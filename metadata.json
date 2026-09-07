@@ -1,0 +1,6 @@
+{
+  "name": "Campus Connect",
+  "description": "Trusted university student collaboration platform connecting students across departments through verified identities, smart skill matching, structured collaboration requests, real-time messaging, project showcases, and events.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

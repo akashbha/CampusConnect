@@ -1,0 +1,377 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { useSearchParams, Link } from 'react-router-dom';
+import {
+  Send,
+  MessageSquare,
+  Sparkles,
+  Users,
+  ShieldCheck,
+  CheckCheck,
+  Paperclip,
+  Smile,
+  Clock,
+  ArrowLeft,
+} from 'lucide-react';
+import { api } from '../api/client';
+import { useAuth } from '../contexts/AuthContext';
+import { useSocket } from '../contexts/SocketContext';
+import { Conversation, Message, User } from '../shared/types';
+import { TrustBadge } from '../components/common/TrustBadge';
+import { UserAvatar } from '../components/common/UserAvatar';
+
+export const Messages: React.FC = () => {
+  const { user } = useAuth();
+  const {
+    sendMessage,
+    startTyping,
+    stopTyping,
+    markConversationRead,
+    typingMap,
+    onNewMessage,
+    isUserOnline,
+    setActiveConversationId,
+  } = useSocket();
+
+  const [searchParams, setSearchParams] = useSearchParams();
+  const queryConvId = searchParams.get('c');
+
+  const [conversations, setConversations] = useState<Conversation[]>([]);
+  const [selectedConversation, setSelectedConversation] = useState<Conversation | null>(null);
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [inputText, setInputText] = useState('');
+  const [loading, setLoading] = useState(true);
+
+  const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const fetchConversations = async () => {
+    setLoading(true);
+    const res = await api.get<Conversation[]>('/conversations');
+    if (res.success && res.data) {
+      setConversations(res.data);
+      if (queryConvId) {
+        const found = res.data.find((c) => c.id === queryConvId);
+        if (found) setSelectedConversation(found);
+      } else if (res.data.length > 0 && !selectedConversation) {
+        setSelectedConversation(res.data[0]);
+      }
+    }
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    fetchConversations();
+  }, [user?.id]);
+
+  useEffect(() => {
+    if (selectedConversation) {
+      setActiveConversationId(selectedConversation.id);
+      markConversationRead(selectedConversation.id);
+
+      // fetch messages for this conversation
+      api.get<Message[]>(`/conversations/${selectedConversation.id}/messages`).then((res) => {
+        if (res.success && res.data) {
+          setMessages(res.data);
+        }
+      });
+    } else {
+      setActiveConversationId(null);
+    }
+  }, [selectedConversation?.id]);
+
+  // Listen for real-time new incoming messages
+  useEffect(() => {
+    const unsubscribe = onNewMessage((msg) => {
+      if (selectedConversation && msg.conversationId === selectedConversation.id) {
+        setMessages((prev) => [...prev, msg]);
+        markConversationRead(selectedConversation.id);
+      }
+      // Update snippet in conversation list
+      setConversations((prev) =>
+        prev.map((c) =>
+          c.id === msg.conversationId
+            ? { ...c, lastMessage: msg.content, lastMessageAt: msg.createdAt, updatedAt: msg.createdAt }
+            : c
+        )
+      );
+    });
+    return unsubscribe;
+  }, [selectedConversation?.id]);
+
+  // Scroll to bottom on messages update
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, typingMap[selectedConversation?.id || '']]);
+
+  const handleSend = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!inputText.trim() || !selectedConversation) return;
+
+    sendMessage(selectedConversation.id, inputText.trim());
+    stopTyping(selectedConversation.id);
+    setInputText('');
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setInputText(e.target.value);
+    if (!selectedConversation) return;
+
+    startTyping(selectedConversation.id);
+
+    if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
+    typingTimeoutRef.current = setTimeout(() => {
+      stopTyping(selectedConversation.id);
+    }, 1500);
+  };
+
+  const getOtherParticipant = (conv: Conversation): User | undefined => {
+    return conv.participantUsers?.find((p) => p.id !== user?.id);
+  };
+
+  const otherUser = selectedConversation ? getOtherParticipant(selectedConversation) : undefined;
+  const isOtherOnline = otherUser ? isUserOnline(otherUser.id) : false;
+  const typingUsers = selectedConversation ? typingMap[selectedConversation.id] || [] : [];
+
+  return (
+    <div id="messages-page" className="h-[calc(100vh-8.5rem)] flex flex-col animate-in fade-in">
+      <div className="flex items-center justify-between pb-3">
+        <div>
+          <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight flex items-center gap-2">
+            <MessageSquare size={20} className="text-[#2563EB]" />
+            Team Collaboration Messages
+          </h1>
+          <p className="text-xs text-[#64748B] mt-0.5">
+            Secure, verified chat rooms enabled through accepted collaboration requests.
+          </p>
+        </div>
+      </div>
+
+      <div className="flex-1 flex bg-white rounded-xl border border-[#E2E8F0] shadow-sm overflow-hidden">
+        {/* Conversations List (Sidebar) */}
+        <div
+          className={`w-full sm:w-80 md:w-96 border-r border-[#E2E8F0] flex flex-col bg-[#F8FAFC] ${
+            selectedConversation ? 'hidden sm:flex' : 'flex'
+          }`}
+        >
+          <div className="p-3.5 border-b border-[#E2E8F0]">
+            <h3 className="text-xs font-semibold text-[#64748B] uppercase tracking-wider">
+              Active Collaboration Rooms ({conversations.length})
+            </h3>
+          </div>
+
+          <div className="flex-1 overflow-y-auto divide-y divide-[#F1F5F9]">
+            {conversations.length === 0 ? (
+              <div className="p-8 text-center text-xs text-[#64748B] space-y-2">
+                <Users size={32} className="mx-auto text-slate-300" />
+                <p>No conversations yet.</p>
+                <p className="text-[11px] text-[#94A3B8]">
+                  Send a collaboration request to a student and once accepted, your team room opens here.
+                </p>
+              </div>
+            ) : (
+              conversations.map((conv) => {
+                const other = getOtherParticipant(conv);
+                const isSelected = selectedConversation?.id === conv.id;
+                const online = other ? isUserOnline(other.id) : false;
+
+                return (
+                  <button
+                    key={conv.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedConversation(conv);
+                      setSearchParams({ c: conv.id });
+                    }}
+                    className={`w-full p-3.5 flex items-start gap-3 text-left transition-colors ${
+                      isSelected ? 'bg-[#EFF6FF] border-l-2 border-[#2563EB]' : 'hover:bg-white'
+                    }`}
+                  >
+                    <div className="relative shrink-0">
+                      <UserAvatar
+                        src={other?.avatar}
+                        name={other?.name || 'Student'}
+                        role={other?.role}
+                        id={other?.id}
+                        showBadge={online}
+                        className="w-10 h-10 rounded-lg"
+                      />
+                    </div>
+
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between">
+                        <p className="text-xs font-bold text-[#0F172A] truncate flex items-center gap-1">
+                          {other?.name || 'Collaborator'}
+                        </p>
+                        {conv.lastMessageAt && (
+                          <span className="text-[10px] text-[#94A3B8] shrink-0">
+                            {new Date(conv.lastMessageAt).toLocaleTimeString([], {
+                              hour: '2-digit',
+                              minute: '2-digit',
+                            })}
+                          </span>
+                        )}
+                      </div>
+
+                      <p className="text-[11px] text-[#64748B] truncate">
+                        {other?.department} • {conv.project?.title || 'Interdisciplinary Project'}
+                      </p>
+
+                      <p className="text-xs text-[#475569] truncate mt-0.5">
+                        {conv.lastMessage || 'Team room created.'}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })
+            )}
+          </div>
+        </div>
+
+        {/* Chat Room Window */}
+        {selectedConversation && otherUser ? (
+          <div className="flex-1 flex flex-col bg-white">
+            {/* Chat header */}
+            <div className="p-3.5 border-b border-[#E2E8F0] flex items-center justify-between bg-[#F8FAFC]">
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setSelectedConversation(null)}
+                  className="p-1.5 -ml-1 text-[#64748B] hover:bg-slate-100 rounded-md sm:hidden"
+                >
+                  <ArrowLeft size={16} />
+                </button>
+
+                <div className="relative">
+                  <UserAvatar
+                    src={otherUser.avatar}
+                    name={otherUser.name}
+                    role={otherUser.role}
+                    id={otherUser.id}
+                    showBadge={isOtherOnline}
+                    className="w-9 h-9 rounded-lg"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex items-center gap-1.5">
+                    <Link
+                      to={`/profile/${otherUser.id}`}
+                      className="text-sm font-bold text-[#0F172A] hover:text-[#2563EB] transition-colors"
+                    >
+                      {otherUser.name}
+                    </Link>
+                    <TrustBadge size="sm" showLabel={false} />
+                  </div>
+                  <p className="text-[11px] text-[#64748B]">
+                    {otherUser.department} • {selectedConversation.project?.title || 'Cross-Department Collaboration'}
+                    {isOtherOnline ? ' • Active now' : ' • Offline'}
+                  </p>
+                </div>
+              </div>
+
+              <Link
+                to={`/profile/${otherUser.id}`}
+                className="text-xs font-medium text-[#2563EB] hover:underline hidden sm:inline-block"
+              >
+                View Profile
+              </Link>
+            </div>
+
+            {/* Messages Scroll Area */}
+            <div className="flex-1 p-4 sm:p-6 overflow-y-auto space-y-3.5 bg-[#F8FAFC]">
+              {/* Trust disclaimer banner */}
+              <div className="p-3 rounded-md bg-white border border-[#E2E8F0] text-center text-xs text-[#64748B] max-w-md mx-auto space-y-1 shadow-sm">
+                <p className="font-semibold text-[#0F172A] flex items-center justify-center gap-1">
+                  <ShieldCheck size={14} className="text-[#2563EB]" />
+                  Verified Student Collaboration Room
+                </p>
+                <p className="text-[11px] text-[#64748B]">
+                  Respect university community guidelines. Academic integrity and mutual accountability are expected.
+                </p>
+              </div>
+
+              {messages.map((msg) => {
+                const isMe = msg.senderId === user?.id;
+                return (
+                  <div
+                    key={msg.id}
+                    className={`flex flex-col ${isMe ? 'items-end' : 'items-start'}`}
+                  >
+                    <div
+                      className={`max-w-[80%] sm:max-w-md p-3 rounded-lg text-xs sm:text-sm leading-relaxed shadow-sm ${
+                        isMe
+                          ? 'bg-[#2563EB] text-white rounded-br-xs'
+                          : 'bg-white text-[#1E293B] border border-[#E2E8F0] rounded-bl-xs'
+                      }`}
+                    >
+                      <p>{msg.content}</p>
+                    </div>
+
+                    <div className="flex items-center gap-1 mt-1 text-[10px] text-[#94A3B8] px-1">
+                      <span>
+                        {new Date(msg.createdAt).toLocaleTimeString([], {
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })}
+                      </span>
+                      {isMe && (
+                        <CheckCheck
+                          size={12}
+                          className={msg.read ? 'text-[#2563EB]' : 'text-slate-400'}
+                        />
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+
+              {/* Typing indicator */}
+              {typingUsers.length > 0 && (
+                <div className="flex items-center gap-2 text-xs text-[#64748B] italic px-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce [animation-delay:0.2s]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce [animation-delay:0.4s]" />
+                  <span>{typingUsers.join(', ')} {typingUsers.length === 1 ? 'is' : 'are'} typing...</span>
+                </div>
+              )}
+
+              <div ref={messagesEndRef} />
+            </div>
+
+            {/* Input Bar */}
+            <form
+              onSubmit={handleSend}
+              className="p-3 sm:p-3.5 border-t border-[#E2E8F0] flex items-center gap-2 bg-white"
+            >
+              <input
+                id="chat-message-input"
+                type="text"
+                value={inputText}
+                onChange={handleInputChange}
+                placeholder={`Message ${otherUser.name.split(' ')[0]} in team room...`}
+                className="flex-1 px-3.5 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B] placeholder:text-slate-400"
+              />
+
+              <button
+                id="chat-send-btn"
+                type="submit"
+                disabled={!inputText.trim()}
+                className="p-2 rounded-md bg-[#2563EB] text-white hover:bg-[#1D4ED8] disabled:opacity-40 disabled:hover:bg-[#2563EB] transition-colors shadow-sm"
+              >
+                <Send size={16} />
+              </button>
+            </form>
+          </div>
+        ) : (
+          <div className="flex-1 flex flex-col items-center justify-center p-8 text-center text-slate-400">
+            <MessageSquare size={44} className="text-slate-300 mb-3" />
+            <h3 className="text-base font-bold text-[#0F172A]">Select a team room</h3>
+            <p className="text-xs text-[#64748B] max-w-sm mt-1">
+              Conversations are enabled as soon as mutual collaboration requests are accepted.
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};

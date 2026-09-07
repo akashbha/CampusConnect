@@ -1,0 +1,204 @@
+import { Server, Socket } from 'socket.io';
+import { db } from '../db/store';
+import { verifyAccessToken } from '../utils/auth';
+import { Message, Notification } from '../../../src/shared/types';
+
+// Map of userId -> Set of socket IDs
+const onlineUsers = new Map<string, Set<string>>();
+
+export function setupSockets(io: Server) {
+  // Authentication middleware for socket connections
+  io.use((socket: Socket, next) => {
+    const token = socket.handshake.auth?.token || socket.handshake.query?.token;
+    const directUserId = socket.handshake.auth?.userId || socket.handshake.query?.userId;
+
+    if (token && typeof token === 'string') {
+      const payload = verifyAccessToken(token);
+      if (payload) {
+        socket.data.userId = payload.userId;
+        return next();
+      }
+    }
+
+    // Direct fallback for instant demo development / testing
+    if (directUserId && typeof directUserId === 'string') {
+      const user = db.getUserById(directUserId);
+      if (user) {
+        socket.data.userId = user.id;
+        return next();
+      }
+    }
+
+    return next(new Error('Socket authentication failed'));
+  });
+
+  io.on('connection', (socket: Socket) => {
+    const userId = socket.data.userId as string;
+    if (!userId) {
+      socket.disconnect();
+      return;
+    }
+
+    // Add to personal room
+    socket.join(`user:${userId}`);
+
+    // Update presence
+    let socketSet = onlineUsers.get(userId);
+    if (!socketSet) {
+      socketSet = new Set();
+      onlineUsers.set(userId, socketSet);
+    }
+    socketSet.add(socket.id);
+
+    // Broadcast user online if first connection
+    if (socketSet.size === 1) {
+      db.updateUser(userId, { lastSeen: new Date().toISOString() });
+      io.emit('user:presence', { userId, status: 'online' });
+    }
+
+    // Send current online user list to the connected socket
+    const activeUserIds = Array.from(onlineUsers.keys());
+    socket.emit('presence:list', activeUserIds);
+
+    // Join conversation rooms
+    socket.on('conversation:join', (conversationId: string) => {
+      const conv = db.getConversationById(conversationId);
+      if (conv && conv.participants.includes(userId)) {
+        socket.join(`conversation:${conversationId}`);
+      }
+    });
+
+    socket.on('conversation:leave', (conversationId: string) => {
+      socket.leave(`conversation:${conversationId}`);
+    });
+
+    // Typing indicators
+    socket.on('typing:start', ({ conversationId }: { conversationId: string }) => {
+      const conv = db.getConversationById(conversationId);
+      if (conv && conv.participants.includes(userId)) {
+        const user = db.getUserById(userId);
+        socket.to(`conversation:${conversationId}`).emit('typing:status', {
+          conversationId,
+          userId,
+          userName: user?.name || 'Someone',
+          isTyping: true,
+        });
+      }
+    });
+
+    socket.on('typing:stop', ({ conversationId }: { conversationId: string }) => {
+      socket.to(`conversation:${conversationId}`).emit('typing:status', {
+        conversationId,
+        userId,
+        isTyping: false,
+      });
+    });
+
+    // Send Message
+    socket.on(
+      'message:send',
+      async ({
+        conversationId,
+        content,
+        attachments,
+      }: {
+        conversationId: string;
+        content: string;
+        attachments?: any[];
+      }) => {
+        if (!content && (!attachments || attachments.length === 0)) return;
+
+        const conv = db.getConversationById(conversationId);
+        if (!conv || !conv.participants.includes(userId)) {
+          socket.emit('error', { message: 'Unauthorized conversation access' });
+          return;
+        }
+
+        const now = new Date().toISOString();
+        const newMsg: Message = {
+          id: `msg_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
+          conversationId,
+          senderId: userId,
+          content: content.trim(),
+          attachments,
+          deliveredAt: now,
+          createdAt: now,
+        };
+
+        const savedMsg = db.createMessage(newMsg);
+
+        // Emit to everyone in the conversation room
+        io.to(`conversation:${conversationId}`).emit('message:new', savedMsg);
+
+        // Also emit to participants' personal rooms for badge & notification updates
+        conv.participants.forEach((pId) => {
+          if (pId !== userId) {
+            io.to(`user:${pId}`).emit('message:new', savedMsg);
+
+            // Create notification for recipient
+            const sender = db.getUserById(userId);
+            const notif: Notification = {
+              id: `notif_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
+              recipientId: pId,
+              type: 'NEW_MESSAGE',
+              title: `New message from ${sender?.name || 'Collaborator'}`,
+              message: savedMsg.content.slice(0, 80),
+              relatedUserId: userId,
+              read: false,
+              createdAt: now,
+            };
+            const savedNotif = db.createNotification(notif);
+            io.to(`user:${pId}`).emit('notification:new', savedNotif);
+          }
+        });
+      }
+    );
+
+    // Read receipt
+    socket.on('message:read', ({ conversationId }: { conversationId: string }) => {
+      db.markMessagesRead(conversationId, userId);
+      io.to(`conversation:${conversationId}`).emit('message:read_update', {
+        conversationId,
+        readerId: userId,
+        readAt: new Date().toISOString(),
+      });
+    });
+
+    // Disconnection
+    socket.on('disconnect', () => {
+      const userSockets = onlineUsers.get(userId);
+      if (userSockets) {
+        userSockets.delete(socket.id);
+        if (userSockets.size === 0) {
+          onlineUsers.delete(userId);
+          const lastSeen = new Date().toISOString();
+          db.updateUser(userId, { lastSeen });
+          io.emit('user:presence', { userId, status: 'offline', lastSeen });
+        }
+      }
+    });
+  });
+
+  return {
+    emitNotification(recipientId: string, notification: Notification) {
+      io.to(`user:${recipientId}`).emit('notification:new', notification);
+    },
+    sendNotificationToUser(recipientId: string, notification: Notification) {
+      io.to(`user:${recipientId}`).emit('notification:new', notification);
+    },
+    sendToUser(recipientId: string, eventName: string, payload: any) {
+      io.to(`user:${recipientId}`).emit(eventName, payload);
+    },
+    broadcastEvent(eventName: string, payload: any) {
+      io.emit(eventName, payload);
+    },
+    emitRequestUpdate(recipientId: string, eventType: string, payload: any) {
+      io.to(`user:${recipientId}`).emit(eventType, payload);
+    },
+    getOnlineUsers(): string[] {
+      return Array.from(onlineUsers.keys());
+    },
+  };
+}
+
+export type SocketManager = ReturnType<typeof setupSockets>;

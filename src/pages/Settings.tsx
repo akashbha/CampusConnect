@@ -1,0 +1,236 @@
+import React, { useState } from 'react';
+import {
+  Settings as SettingsIcon,
+  ShieldCheck,
+  User,
+  Bell,
+  CheckCircle2,
+  Lock,
+  Save,
+} from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
+import { api } from '../api/client';
+import { TrustBadge } from '../components/common/TrustBadge';
+
+export const Settings: React.FC = () => {
+  const { user, updateUser, refreshUser } = useAuth();
+
+  const [bio, setBio] = useState(user?.bio || '');
+  const [availability, setAvailability] = useState(user?.availability || 'AVAILABLE');
+  const [skillsStr, setSkillsStr] = useState(user?.skills?.join(', ') || '');
+  const [interestsStr, setInterestsStr] = useState(user?.interests?.join(', ') || '');
+  const [github, setGithub] = useState(user?.github || '');
+  const [linkedin, setLinkedin] = useState(user?.linkedin || '');
+  const [portfolio, setPortfolio] = useState(user?.portfolio || '');
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveMessage, setSaveMessage] = useState('');
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSaving(true);
+    setSaveMessage('');
+
+    const skills = skillsStr
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const interests = interestsStr
+      .split(',')
+      .map((i) => i.trim())
+      .filter(Boolean);
+
+    const updates = {
+      bio,
+      availability: availability as any,
+      skills,
+      interests,
+      github: github.trim(),
+      linkedin: linkedin.trim(),
+      portfolio: portfolio.trim(),
+    };
+
+    if (!user) return;
+    const res = await api.patch(`/users/${user.id}`, updates);
+    setIsSaving(false);
+
+    if (res.success && res.data) {
+      updateUser(res.data);
+      setSaveMessage('Profile and collaboration preferences saved successfully!');
+      setTimeout(() => setSaveMessage(''), 3000);
+    }
+  };
+
+  return (
+    <div id="settings-page" className="max-w-3xl mx-auto space-y-6 animate-in fade-in">
+      <div>
+        <h1 className="text-2xl font-bold text-[#0F172A] tracking-tight flex items-center gap-2">
+          <SettingsIcon size={22} className="text-[#2563EB]" />
+          Settings & Student Identity
+        </h1>
+        <p className="text-xs text-[#64748B] mt-0.5">
+          Manage your institutional identity, collaboration availability, and cross-department presence.
+        </p>
+      </div>
+
+      {saveMessage && (
+        <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
+          <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+          <span>{saveMessage}</span>
+        </div>
+      )}
+
+      {/* Institutional Verification Card (Read-only verified data) */}
+      <div className="p-6 rounded-xl bg-white border border-[#E2E8F0] shadow-sm space-y-4">
+        <div className="flex items-center justify-between">
+          <h3 className="text-sm font-bold text-[#0F172A] flex items-center gap-2">
+            <ShieldCheck size={18} className="text-[#2563EB]" />
+            Institutional Verification Status
+          </h3>
+          <TrustBadge verified={user?.verified} size="md" />
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+            <span className="text-xs font-semibold text-[#64748B] uppercase tracking-wider block">
+              University Email
+            </span>
+            <p className="font-mono font-medium text-[#1E293B] mt-0.5 truncate">{user?.email}</p>
+          </div>
+
+          <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+            <span className="text-xs font-semibold text-[#64748B] uppercase tracking-wider block">
+              Department & Year
+            </span>
+            <p className="font-medium text-[#1E293B] mt-0.5">{user?.department} • {user?.year}</p>
+          </div>
+
+          <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+            <span className="text-xs font-semibold text-[#64748B] uppercase tracking-wider block">
+              Student ID Card
+            </span>
+            <p className="font-mono font-medium text-[#1E293B] mt-0.5">{user?.studentId}</p>
+          </div>
+        </div>
+
+        <p className="text-[11px] text-[#64748B]">
+          Official academic enrollment verified via university Single Sign-On and registrar database.
+        </p>
+      </div>
+
+      {/* Profile & Collaboration Preferences Form */}
+      <form onSubmit={handleSave} className="p-6 rounded-xl bg-white border border-[#E2E8F0] shadow-sm space-y-4">
+        <h3 className="text-sm font-bold text-[#0F172A]">Collaboration Preferences</h3>
+
+        {/* Availability */}
+        <div>
+          <label className="block text-xs font-semibold text-[#475569] uppercase tracking-wider mb-1.5">
+            Availability Status
+          </label>
+          <select
+            value={availability}
+            onChange={(e) => setAvailability(e.target.value as any)}
+            className="w-full px-3.5 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B]"
+          >
+            <option value="AVAILABLE">AVAILABLE - Actively seeking new project collaborations</option>
+            <option value="OPEN_FOR_PROJECTS">OPEN FOR PROJECTS - Open to exciting team proposals</option>
+            <option value="BUSY">BUSY - At team capacity for this academic quarter</option>
+          </select>
+        </div>
+
+        {/* Bio */}
+        <div>
+          <label className="block text-xs font-semibold text-[#475569] uppercase tracking-wider mb-1.5">
+            Bio & Value Proposition
+          </label>
+          <textarea
+            rows={3}
+            value={bio}
+            onChange={(e) => setBio(e.target.value)}
+            className="w-full px-3.5 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B] resize-none"
+          />
+        </div>
+
+        {/* Skills */}
+        <div>
+          <label className="block text-xs font-semibold text-[#475569] uppercase tracking-wider mb-1.5">
+            Technical & Practical Skills (comma separated)
+          </label>
+          <input
+            type="text"
+            value={skillsStr}
+            onChange={(e) => setSkillsStr(e.target.value)}
+            placeholder="e.g. React, Figma, Python, SolidWorks"
+            className="w-full px-3.5 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B]"
+          />
+        </div>
+
+        {/* Academic Interests */}
+        <div>
+          <label className="block text-xs font-semibold text-[#475569] uppercase tracking-wider mb-1.5">
+            Interests & Exploration Areas (comma separated)
+          </label>
+          <input
+            type="text"
+            value={interestsStr}
+            onChange={(e) => setInterestsStr(e.target.value)}
+            placeholder="e.g. Robotics, Sustainable Tech, HealthTech, AI Agents"
+            className="w-full px-3.5 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B]"
+          />
+        </div>
+
+        {/* Social and Portfolio URLs */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label className="block text-xs font-semibold text-[#475569] uppercase tracking-wider mb-1.5">
+              GitHub Handle
+            </label>
+            <input
+              type="text"
+              value={github}
+              onChange={(e) => setGithub(e.target.value)}
+              placeholder="github.com/username"
+              className="w-full px-3 py-1.5 text-xs bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:border-[#2563EB] text-[#1E293B]"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-[#475569] uppercase tracking-wider mb-1.5">
+              LinkedIn
+            </label>
+            <input
+              type="text"
+              value={linkedin}
+              onChange={(e) => setLinkedin(e.target.value)}
+              placeholder="linkedin.com/in/username"
+              className="w-full px-3 py-1.5 text-xs bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:border-[#2563EB] text-[#1E293B]"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-[#475569] uppercase tracking-wider mb-1.5">
+              Portfolio URL
+            </label>
+            <input
+              type="text"
+              value={portfolio}
+              onChange={(e) => setPortfolio(e.target.value)}
+              placeholder="myportfolio.dev"
+              className="w-full px-3 py-1.5 text-xs bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:border-[#2563EB] text-[#1E293B]"
+            />
+          </div>
+        </div>
+
+        <div className="pt-3 border-t border-[#F1F5F9] flex justify-end">
+          <button
+            type="submit"
+            disabled={isSaving}
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-md shadow-sm transition-colors"
+          >
+            <Save size={14} />
+            {isSaving ? 'Saving Updates...' : 'Save Settings'}
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+};
