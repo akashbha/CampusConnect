@@ -1,22 +1,8 @@
-# Campus Connect — RVCE Cross-Department Collaboration, Mentoring & Official Circulars Platform
+# Campus Connect — Cross-Department Collaboration, Mentoring & Official Circulars Platform
 
-> **Academic Student Project Notice:** This repository contains a full-stack university student project developed for the **MCA261IA — Full Stack Application Development (Experiential Learning)** course at **R.V. College of Engineering® (RVCE), Bengaluru**.
+> **Student Project:** Campus Connect is a full-stack student project designed as a centralized, mobile-compatible university platform for cross-department collaboration, peer discovery, faculty mentoring, and official institutional announcements.
 
-Campus Connect is a centralized, mobile-compatible full-stack academic platform built on a strict **Model–View–Controller (MVC)** separation for students, faculty mentors, and institutional authorities at RVCE. It combines cross-department peer discovery, **"Trust Before Contact"** request-gated real-time messaging, faculty academic mentoring/counselling workflows, and an auditable **Official Announcements & Circulars** governance subsystem.
-
----
-
-## Project & Team Details
-
-| Field | Details |
-| :--- | :--- |
-| **Project Title** | Campus Connect — RVCE Cross-Department Collaboration, Mentoring & Official Circulars Platform |
-| **Course** | III Semester MCA — Experiential Learning (`MCA261IA`: Full Stack Application Development) |
-| **Institution** | Department of Master of Computer Applications (MCA), R.V. College of Engineering®, Bengaluru – 560059 |
-| **Students** | Akash Gurusiddappa Bhagoji (`1RV25MC006`) & Anmol Jain (`1RV25MC009`) |
-| **Project Guide** | Dr. R. Savitha, Assistant Professor, Department of MCA, RVCE |
-| **Documentation** | [Campus_Connect_Experiential_Learning_Report.docx](./Campus_Connect_Experiential_Learning_Report.docx) |
-| **Repository** | https://github.com/akashbha/CampusConnect |
+Built on a clean **Model–View–Controller (MVC)** separation, Campus Connect unifies Student, Faculty Mentor, and Institutional Administration portals in a single full-stack TypeScript codebase.
 
 ---
 
@@ -25,22 +11,22 @@ Campus Connect is a centralized, mobile-compatible full-stack academic platform 
 ### 1. Official Announcements & Circulars Governance
 - **Publisher Authority System:** `11` backend-enforced permissions (`announcement.create`, `announcement.publish`, `announcement.edit.own`, `announcement.edit.any`, `announcement.delete`, `announcement.cancel`, `announcement.schedule`, `announcement.publish.institution`, `announcement.publish.department`, `announcement.view.analytics`, `announcement.manage.publishers`) across official designations (`Principal`, `Dean Academics`, `Dean Student Affairs`, `Dean Research`, `Registrar`, `Examination Controller`, `HOD`, `Authorized College Administrator`).
 - **6-State Lifecycle & IST Scheduling:** `DRAFT`, `SCHEDULED`, `PUBLISHED`, `CANCELLED`, `EXPIRED`, and `ARCHIVED` managed by a backend `15s` `Asia/Kolkata` (`+05:30`) scheduler (`startAnnouncementScheduler`).
-- **Audience Targeting & Attachments:** Institution-wide, faculty-only, combined student/faculty, branch-scoped (enforced for HODs), academic year, program, and student-group targeting with magic-byte validated PDF, image, DOC/DOCX, and TXT attachments (up to `10 MB`).
+- **Audience Targeting & Attachments:** Institution-wide, faculty-only, combined student/faculty, department-scoped (enforced for HODs), academic year, program, and student-group targeting with magic-byte validated PDF, image, DOC/DOCX, and TXT attachments (up to `10 MB`).
 - **Batched Notification & Audit Trail:** Non-blocking `50`-user chunked dispatch via `Socket.IO` + database notifications with duplicate suppression, immutable before/after audit diffs, separate read tracking (`/:id/read`), and explicit mandatory student acknowledgement (`/:id/acknowledge`) with live analytics.
 
 ### 2. Cross-Department Matching & "Trust Before Contact" Chat
-- **6-Factor Weighted Matching Engine (`server/src/services/matchingEngine.ts`):** Computes match percentages and human-readable compatibility reasons across domain overlap, complementary technical skills, intent, goal alignment, availability, and academic year proximity.
+- **6-Factor Weighted Matching Engine (`server/src/services/matchingEngine.ts`):** Computes match percentages and compatibility reasons across domain overlap, complementary technical skills, intent, goal alignment, availability, and academic year proximity.
 - **Request-Gated Collaboration (`POST /api/requests` -> `PATCH /api/requests/:id/accept`):** Students exchange structured proposals before direct messaging unlocks, backed by pending duplicate (`409`) and 7-day rejection cooldown (`429`) guards.
 - **Real-Time Socket.IO Communication (`server/src/sockets/socketHandler.ts`):** Room-isolated team messaging (`conversation:<id>`), online presence tracking, typing indicators, read receipts, and toast notifications.
 
 ### 3. Role-Based Portals & Academic Counselling
-- **Dedicated Role Portals (`/login`, `/demo-login`, `/register`):** Separate entry flows and role-protected dashboards for Students, Faculty Mentors, and Institution Administrators (including a 1-click Demo Sandbox for academic evaluation).
-- **Counselling & Mentorship Tracking:** Dedicated workflows for counsellors (`/professor/counselling`), mentee profiles, student counsellor views (`/student/counsellor`), and administrative cohort distribution (`/institution/counselling`).
+- **Dedicated Role Portals (`/login`, `/demo-login`, `/register`):** Separate entry flows and role-protected dashboards for Students, Faculty Mentors, and Institution Administrators (including a 1-click Demo Sandbox for quick evaluation).
+- **Counselling & Mentorship Tracking:** Dedicated workflows for faculty counsellors (`/professor/counselling`), mentee profiles, student counsellor views (`/student/counsellor`), and administrative cohort distribution (`/institution/counselling`).
 - **Mobile-Compatible Responsive UI:** Built with a `100dvh` viewport shell, fixed 5-tab mobile bottom navigation (`MobileBottomNav.tsx`), expandable mobile navbar search, bottom-sheet modals, and card-based responsive tables.
 
 ### 4. Security & Authentication
 - Dual-token JWT session model (`15m` in-memory access tokens paired with `7d` `httpOnly` refresh cookies).
-- `bcryptjs` password hashing, institution scoping (`normalizeInstitutionId`), suspended-account rejection (`HTTP 403`), and sliding-window rate limiting on sensitive announcement endpoints.
+- `bcryptjs` password hashing, multi-tenant institution scoping (`normalizeInstitutionId`), suspended-account rejection (`HTTP 403`), and sliding-window rate limiting on sensitive announcement endpoints.
 
 ---
 
@@ -50,7 +36,7 @@ Campus Connect is a centralized, mobile-compatible full-stack academic platform 
 | :--- | :--- |
 | **Frontend (View)** | React `19`, TypeScript `~5.8.2`, React Router `^7.18.3`, Tailwind CSS `^4.1.14`, Motion `^12.23.24`, Recharts `^3.10.1`, Lucide React |
 | **Backend (Controller)** | Node.js, Express `^4.21.2`, Socket.IO `^4.8.3`, JSON Web Token (`jsonwebtoken`), `bcryptjs`, `cookie-parser`, `nodemailer` |
-| **Persistence (Model)** | File-backed `DatabaseStore` (`server/src/db/store.ts` syncing `.campus_connect_data.json` for zero-setup student portability) |
+| **Persistence (Model)** | File-backed `DatabaseStore` (`server/src/db/store.ts` syncing `.campus_connect_data.json` for zero-setup portability) |
 | **Build & Tooling** | Vite `^6.2.3`, `tsx` `^4.21.0`, `esbuild` `^0.25.0` (single-bundle backend output to `dist/server.cjs`) |
 
 ---
@@ -61,7 +47,7 @@ Campus Connect is a centralized, mobile-compatible full-stack academic platform 
 campus-connect/
 ├── server.ts                              # Unified Express 4 + Socket.IO + Vite/dist entrypoint
 ├── server/src/
-│   ├── db/store.ts                        # DatabaseStore entity persistence & RVCE seed data
+│   ├── db/store.ts                        # DatabaseStore entity persistence & seed data
 │   ├── routes/
 │   │   ├── api.ts                         # Auth, matching, projects, requests, counselling & chat APIs
 │   │   └── announcements.ts               # Official Announcements, publishers, attachments & analytics APIs
@@ -79,12 +65,12 @@ campus-connect/
 │   │   ├── layout/                        # AppLayout, Navbar, Sidebar & MobileBottomNav
 │   │   └── ...                            # Collaboration, discovery, opportunity & notification widgets
 │   ├── pages/                             # Landing, Portals, Discover, Projects, Requests, Messages, Announcements
+│   ├── utils/                             # Department catalog, avatar, notification & announcement helpers
 │   └── shared/                            # Shared domain TypeScript interfaces (types.ts) & constants
 ├── scripts/
 │   ├── create-admin.ts                    # CLI helper to provision institutional admin accounts
 │   └── test-announcements.ts              # 13-case automated Official Announcements integration test suite
-├── public/assets/                         # Institutional logo & redesigned hero banner assets
-└── Campus_Connect_Experiential_Learning_Report.docx
+└── public/assets/                         # Static visual & hero illustration assets
 ```
 
 ---
@@ -100,7 +86,7 @@ npm install
 ```
 
 ### 3. Configure Environment Variables (Optional for Local Dev)
-Default fallbacks are provided for local evaluation; to customize secrets or SMTP credentials, copy `.env.example`:
+Default fallbacks are provided for local development; to customize secrets or SMTP credentials, copy `.env.example`:
 ```bash
 cp .env.example .env
 ```
