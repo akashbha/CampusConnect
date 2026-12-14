@@ -64,10 +64,13 @@ export default function ProfessorSignup() {
       .map((s) => s.trim())
       .filter(Boolean);
 
+    const deptObj = RVCE_DEPARTMENTS.find((d) => d.name === formData.department);
+    const deptCode = deptObj ? deptObj.code : 'MCA';
+
     const res = await register({
       name: formData.name.trim(),
       email: formData.email.trim().toLowerCase(),
-      facultyId: formData.facultyId.trim() || `FAC-RV-${formData.department.substring(0, 3).toUpperCase()}-${Math.floor(100 + Math.random() * 900)}`,
+      facultyId: formData.facultyId.trim() || `FAC-RV-${deptCode}-${Math.floor(100 + Math.random() * 900)}`,
       designation: formData.designation,
       department: formData.department,
       researchInterests: researchArray,

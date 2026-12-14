@@ -52,7 +52,7 @@ export const Messages: React.FC = () => {
       if (queryConvId) {
         const found = res.data.find((c) => c.id === queryConvId);
         if (found) setSelectedConversation(found);
-      } else if (res.data.length > 0 && !selectedConversation) {
+      } else if (res.data.length > 0 && !selectedConversation && window.innerWidth >= 640) {
         setSelectedConversation(res.data[0]);
       }
     }
@@ -133,7 +133,7 @@ export const Messages: React.FC = () => {
   const typingUsers = selectedConversation ? typingMap[selectedConversation.id] || [] : [];
 
   return (
-    <div id="messages-page" className="h-[calc(100vh-8.5rem)] flex flex-col animate-in fade-in">
+    <div id="messages-page" className="h-[calc(100dvh-11.5rem)] md:h-[calc(100dvh-8.5rem)] flex flex-col animate-in fade-in">
       <div className="flex items-center justify-between pb-3">
         <div>
           <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight flex items-center gap-2">
@@ -231,17 +231,21 @@ export const Messages: React.FC = () => {
         {selectedConversation && otherUser ? (
           <div className="flex-1 flex flex-col bg-white">
             {/* Chat header */}
-            <div className="p-3.5 border-b border-[#E2E8F0] flex items-center justify-between bg-[#F8FAFC]">
-              <div className="flex items-center gap-3">
+            <div className="p-3 sm:p-3.5 border-b border-[#E2E8F0] flex items-center justify-between gap-2 bg-[#F8FAFC]">
+              <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
                 <button
                   type="button"
-                  onClick={() => setSelectedConversation(null)}
-                  className="p-1.5 -ml-1 text-[#64748B] hover:bg-slate-100 rounded-md sm:hidden"
+                  onClick={() => {
+                    setSelectedConversation(null);
+                    setSearchParams({});
+                  }}
+                  aria-label="Back to conversations"
+                  className="p-2 -ml-1 text-[#64748B] hover:bg-slate-200/70 rounded-xl sm:hidden shrink-0"
                 >
-                  <ArrowLeft size={16} />
+                  <ArrowLeft size={18} />
                 </button>
 
-                <div className="relative">
+                <div className="relative shrink-0">
                   <UserAvatar
                     src={otherUser.avatar}
                     name={otherUser.name}
@@ -252,17 +256,17 @@ export const Messages: React.FC = () => {
                   />
                 </div>
 
-                <div>
+                <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
                     <Link
                       to={`/profile/${otherUser.id}`}
-                      className="text-sm font-bold text-[#0F172A] hover:text-[#2563EB] transition-colors"
+                      className="text-sm font-bold text-[#0F172A] hover:text-[#2563EB] transition-colors truncate"
                     >
                       {otherUser.name}
                     </Link>
                     <TrustBadge size="sm" showLabel={false} />
                   </div>
-                  <p className="text-[11px] text-[#64748B]">
+                  <p className="text-[11px] text-[#64748B] truncate">
                     {otherUser.department} • {selectedConversation.project?.title || 'Cross-Department Collaboration'}
                     {isOtherOnline ? ' • Active now' : ' • Offline'}
                   </p>
@@ -363,7 +367,7 @@ export const Messages: React.FC = () => {
             </form>
           </div>
         ) : (
-          <div className="flex-1 flex flex-col items-center justify-center p-8 text-center text-slate-400">
+          <div className="hidden sm:flex flex-1 flex-col items-center justify-center p-8 text-center text-slate-400">
             <MessageSquare size={44} className="text-slate-300 mb-3" />
             <h3 className="text-base font-bold text-[#0F172A]">Select a team room</h3>
             <p className="text-xs text-[#64748B] max-w-sm mt-1">

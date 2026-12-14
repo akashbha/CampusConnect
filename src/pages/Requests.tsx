@@ -102,7 +102,7 @@ export const Requests: React.FC = () => {
       )}
 
       {/* Tabs */}
-      <div className="flex border-b border-[#E2E8F0]">
+      <div className="flex border-b border-[#E2E8F0] overflow-x-auto no-scrollbar whitespace-nowrap">
         <button
           type="button"
           onClick={() => setActiveTab('RECEIVED')}

@@ -4,7 +4,7 @@
       "id": "usr_akash",
       "name": "Akash Bhagoji",
       "email": "akashbhagoji90163@gmail.com",
-      "studentId": "AIT-2024-MCA-089",
+      "studentId": "1RV21CS089",
       "department": "Computer Science",
       "year": 4,
       "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=AkashBhagoji&backgroundColor=b6e3f4",
@@ -38,23 +38,28 @@
       "verified": true,
       "role": "STUDENT",
       "status": "ACTIVE",
-      "lastSeen": "2026-09-07T14:07:43.403Z",
+      "lastSeen": "2026-12-03T23:07:26.183Z",
       "createdAt": "2026-07-09T11:01:17.873Z",
-      "updatedAt": "2026-09-07T14:07:43.403Z",
+      "updatedAt": "2026-12-03T23:07:26.183Z",
       "stats": {
         "completedProjects": 4,
-        "collaborationCount": 7,
+        "collaborationCount": 8,
         "rating": 4.9,
         "reviewCount": 6
       },
       "institutionId": "inst_apex",
-      "passwordHash": "$2b$10$mFbjO10LXWHJNKDX2/HEpe/RC1DsBw3aedb7xHmXyTxf9A8IBGazW"
+      "passwordHash": "$2b$10$mFbjO10LXWHJNKDX2/HEpe/RC1DsBw3aedb7xHmXyTxf9A8IBGazW",
+      "usn": "1RV21CS089",
+      "gpa": 9.15,
+      "semester": 7,
+      "degreeLevel": "UG",
+      "program": "B.E. Computer Science & Engineering"
     },
     {
       "id": "usr_priya",
       "name": "Priya Sharma",
       "email": "priya.sharma@apex.edu",
-      "studentId": "AIT-2024-DES-014",
+      "studentId": "1RV22DS014",
       "department": "Design",
       "year": 3,
       "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=PriyaSharma&backgroundColor=ffd5dc",
@@ -94,13 +99,18 @@
         "reviewCount": 8
       },
       "institutionId": "inst_apex",
-      "passwordHash": "$2b$10$mFbjO10LXWHJNKDX2/HEpe/RC1DsBw3aedb7xHmXyTxf9A8IBGazW"
+      "passwordHash": "$2b$10$mFbjO10LXWHJNKDX2/HEpe/RC1DsBw3aedb7xHmXyTxf9A8IBGazW",
+      "usn": "1RV22DS014",
+      "gpa": 9.42,
+      "semester": 5,
+      "degreeLevel": "UG",
+      "program": "B.Des Interaction & UI/UX Design"
     },
     {
       "id": "usr_rahul",
       "name": "Rahul Verma",
       "email": "rahul.verma@apex.edu",
-      "studentId": "AIT-2023-MEC-102",
+      "studentId": "1RV21ME102",
       "department": "Mechanical",
       "year": 4,
       "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=RahulVerma&backgroundColor=c0aede",
@@ -132,23 +142,28 @@
       "verified": true,
       "role": "STUDENT",
       "status": "ACTIVE",
-      "lastSeen": "2026-09-07T13:25:04.991Z",
+      "lastSeen": "2026-12-03T22:36:51.795Z",
       "createdAt": "2026-06-19T11:01:17.873Z",
-      "updatedAt": "2026-09-07T13:25:04.991Z",
+      "updatedAt": "2026-12-03T22:36:51.795Z",
       "stats": {
         "completedProjects": 3,
-        "collaborationCount": 5,
+        "collaborationCount": 6,
         "rating": 4.8,
         "reviewCount": 5
       },
       "institutionId": "inst_apex",
-      "passwordHash": "$2b$10$mFbjO10LXWHJNKDX2/HEpe/RC1DsBw3aedb7xHmXyTxf9A8IBGazW"
+      "passwordHash": "$2b$10$mFbjO10LXWHJNKDX2/HEpe/RC1DsBw3aedb7xHmXyTxf9A8IBGazW",
+      "usn": "1RV21ME102",
+      "gpa": 8.65,
+      "semester": 7,
+      "degreeLevel": "UG",
+      "program": "B.E. Mechanical Engineering"
     },
     {
       "id": "usr_ananya",
       "name": "Ananya Iyer",
       "email": "ananya.iyer@apex.edu",
-      "studentId": "AIT-2024-MBA-033",
+      "studentId": "1RV23MB033",
       "department": "MBA",
       "year": 2,
       "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=AnanyaIyer&backgroundColor=ffdfbf",
@@ -188,13 +203,18 @@
         "reviewCount": 4
       },
       "institutionId": "inst_apex",
-      "passwordHash": "$2b$10$mFbjO10LXWHJNKDX2/HEpe/RC1DsBw3aedb7xHmXyTxf9A8IBGazW"
+      "passwordHash": "$2b$10$mFbjO10LXWHJNKDX2/HEpe/RC1DsBw3aedb7xHmXyTxf9A8IBGazW",
+      "usn": "1RV23MB033",
+      "gpa": 8.88,
+      "semester": 3,
+      "degreeLevel": "PG",
+      "program": "MBA Tech Management"
     },
     {
       "id": "usr_vivek",
       "name": "Vivek Patel",
       "email": "vivek.patel@apex.edu",
-      "studentId": "AIT-2023-ECE-077",
+      "studentId": "1RV22EC077",
       "department": "ECE",
       "year": 3,
       "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=VivekPatel&backgroundColor=d1d4f9",
@@ -235,13 +255,18 @@
         "reviewCount": 5
       },
       "institutionId": "inst_apex",
-      "passwordHash": "$2b$10$mFbjO10LXWHJNKDX2/HEpe/RC1DsBw3aedb7xHmXyTxf9A8IBGazW"
+      "passwordHash": "$2b$10$mFbjO10LXWHJNKDX2/HEpe/RC1DsBw3aedb7xHmXyTxf9A8IBGazW",
+      "usn": "1RV22EC077",
+      "gpa": 8.94,
+      "semester": 5,
+      "degreeLevel": "UG",
+      "program": "B.E. Electronics & Communication"
     },
     {
       "id": "usr_sneha",
       "name": "Sneha Kulkarni",
       "email": "sneha.kulkarni@apex.edu",
-      "studentId": "AIT-2024-CSE-210",
+      "studentId": "1RV22CS210",
       "department": "Computer Science",
       "year": 3,
       "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=SnehaKulkarni&backgroundColor=ffd5dc",
@@ -282,13 +307,18 @@
         "reviewCount": 4
       },
       "institutionId": "inst_apex",
-      "passwordHash": "$2b$10$mFbjO10LXWHJNKDX2/HEpe/RC1DsBw3aedb7xHmXyTxf9A8IBGazW"
+      "passwordHash": "$2b$10$mFbjO10LXWHJNKDX2/HEpe/RC1DsBw3aedb7xHmXyTxf9A8IBGazW",
+      "usn": "1RV22CS210",
+      "gpa": 9.08,
+      "semester": 5,
+      "degreeLevel": "UG",
+      "program": "B.E. Computer Science & Engineering"
     },
     {
       "id": "usr_arjun",
       "name": "Arjun Deshmukh",
       "email": "arjun.deshmukh@apex.edu",
-      "studentId": "AIT-2023-CIV-045",
+      "studentId": "1RV21CV045",
       "department": "Civil",
       "year": 4,
       "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=ArjunDeshmukh&backgroundColor=b6e3f4",
@@ -326,13 +356,18 @@
         "reviewCount": 3
       },
       "institutionId": "inst_apex",
-      "passwordHash": "$2b$10$mFbjO10LXWHJNKDX2/HEpe/RC1DsBw3aedb7xHmXyTxf9A8IBGazW"
+      "passwordHash": "$2b$10$mFbjO10LXWHJNKDX2/HEpe/RC1DsBw3aedb7xHmXyTxf9A8IBGazW",
+      "usn": "1RV21CV045",
+      "gpa": 8.12,
+      "semester": 7,
+      "degreeLevel": "UG",
+      "program": "B.E. Civil Engineering"
     },
     {
       "id": "usr_meera",
       "name": "Meera Nambiar",
       "email": "meera.nambiar@apex.edu",
-      "studentId": "AIT-2024-SCI-019",
+      "studentId": "1RV21BT019",
       "department": "Science",
       "year": 4,
       "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=MeeraNambiar&backgroundColor=c0aede",
@@ -373,7 +408,12 @@
         "reviewCount": 4
       },
       "institutionId": "inst_apex",
-      "passwordHash": "$2b$10$mFbjO10LXWHJNKDX2/HEpe/RC1DsBw3aedb7xHmXyTxf9A8IBGazW"
+      "passwordHash": "$2b$10$mFbjO10LXWHJNKDX2/HEpe/RC1DsBw3aedb7xHmXyTxf9A8IBGazW",
+      "usn": "1RV21BT019",
+      "gpa": 9.35,
+      "semester": 7,
+      "degreeLevel": "UG",
+      "program": "B.E. Biotechnology & Bioinformatics"
     },
     {
       "id": "usr_admin",
@@ -403,9 +443,9 @@
       "verified": true,
       "role": "ADMIN",
       "status": "ACTIVE",
-      "lastSeen": "2026-09-07T14:03:24.009Z",
+      "lastSeen": "2026-12-03T22:45:44.893Z",
       "createdAt": "2026-05-30T11:01:17.873Z",
-      "updatedAt": "2026-09-07T14:03:24.009Z",
+      "updatedAt": "2026-12-03T22:45:44.893Z",
       "institutionId": "inst_apex",
       "passwordHash": "$2b$10$v4V0gkZFGUWU11B8kfhup.yUj.LUW7IUNU/Pf6P5D5CE3li1tF2Li"
     },
@@ -480,9 +520,9 @@
       "verificationStatus": "VERIFIED",
       "role": "FACULTY",
       "status": "ACTIVE",
-      "lastSeen": "2026-09-07T14:07:43.513Z",
+      "lastSeen": "2026-12-02T17:46:46.108Z",
       "createdAt": "2026-05-10T11:01:17.873Z",
-      "updatedAt": "2026-09-07T14:07:43.513Z",
+      "updatedAt": "2026-12-02T17:46:46.108Z",
       "passwordHash": "$2b$10$jo6Etoh3orbKm/yOIuqs9OMwCX/.g1YM9qIxZ7IStiZsxLujgvwrm"
     },
     {
@@ -540,9 +580,9 @@
       "verificationStatus": "VERIFIED",
       "role": "FACULTY",
       "status": "ACTIVE",
-      "lastSeen": "2026-09-07T14:02:22.463Z",
+      "lastSeen": "2026-12-03T22:39:30.619Z",
       "createdAt": "2026-05-20T11:01:17.873Z",
-      "updatedAt": "2026-09-07T14:02:22.463Z",
+      "updatedAt": "2026-12-03T22:39:30.619Z",
       "passwordHash": "$2b$10$jo6Etoh3orbKm/yOIuqs9OMwCX/.g1YM9qIxZ7IStiZsxLujgvwrm"
     },
     {
@@ -583,10 +623,1052 @@
       "verificationStatus": "VERIFIED",
       "role": "COLLEGE_ADMIN",
       "status": "ACTIVE",
-      "lastSeen": "2026-09-07T14:20:56.202Z",
+      "lastSeen": "2026-12-02T17:46:42.619Z",
       "createdAt": "2026-04-10T11:01:17.873Z",
-      "updatedAt": "2026-09-07T14:20:56.202Z",
+      "updatedAt": "2026-12-02T17:46:42.619Z",
       "passwordHash": "$2b$10$vyJAFhS/Kul5U.HiowmT7uH.jU7ouTZARsxRhSYnzMd/IhmIzMKse"
+    },
+    {
+      "id": "usr_1790243419438_usse",
+      "name": "Akash",
+      "email": "akashgbhagoji@rvce.edu.in",
+      "institutionId": "inst_rvce",
+      "studentId": "1RV25MC006",
+      "usn": "1RV25MC006",
+      "degreeLevel": "PG",
+      "program": "M.Tech in Computer Science & Engineering",
+      "department": "Computer Science and Engineering (CSE)",
+      "year": 2,
+      "semester": 3,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Akash&backgroundColor=b6e3f4,ffd5dc,c0aede,ffdfbf&mouth=smile&eyes=happy",
+      "bio": "Student looking to build meaningful cross-department projects.",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Python"
+      ],
+      "interests": [
+        "Interdisciplinary Hackathons",
+        "Robotics & Hardware",
+        "AI Startups"
+      ],
+      "languages": [
+        "English"
+      ],
+      "availability": "AVAILABLE",
+      "verified": true,
+      "verificationStatus": "VERIFIED",
+      "role": "STUDENT",
+      "status": "ACTIVE",
+      "lastSeen": "2026-09-24T09:50:48.566Z",
+      "createdAt": "2026-09-24T09:50:19.438Z",
+      "updatedAt": "2026-09-24T09:50:48.566Z",
+      "researchInterests": [],
+      "areasOfExpertise": [],
+      "qualifications": [],
+      "stats": {
+        "completedProjects": 0,
+        "collaborationCount": 0,
+        "rating": 5,
+        "reviewCount": 0
+      },
+      "passwordHash": "$2b$10$3TuGmSMqjDjzCgDtq5oy4OxYvjue6h3L4KwMfqw9HiZhDaMS6pUjW",
+      "github": "",
+      "linkedin": "",
+      "portfolio": "",
+      "resume": ""
+    },
+    {
+      "id": "usr_prof_dharani",
+      "name": "Dr. Andhe Dharani",
+      "email": "andhedharani@rvce.edu.in",
+      "institutionId": "inst_rvce",
+      "facultyId": "FAC-RV-MCA-001",
+      "designation": "Professor & Director, MCA",
+      "department": "Master of Computer Applications (MCA)",
+      "year": 4,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=DrAndheDharani&backgroundColor=b6e3f4",
+      "bio": "Professor & Director, Department of Master of Computer Applications (MCA) at RVCE. Spearheading research in Enterprise Cloud Architectures, Web3 Distributed Systems, and Applied AI.",
+      "skills": [
+        "Cloud Architecture",
+        "Distributed Systems",
+        "Enterprise Web Apps",
+        "Cybersecurity",
+        "Research Supervision"
+      ],
+      "interests": [
+        "Cloud Computing",
+        "Web3 & Blockchain",
+        "Enterprise Software",
+        "AI Applications"
+      ],
+      "researchInterests": [
+        "Cloud Computing",
+        "Enterprise Software Architecture",
+        "Applied AI",
+        "Cybersecurity"
+      ],
+      "qualifications": [
+        "Ph.D. in Computer Science & Applications",
+        "M.Tech in Software Engineering",
+        "MCA"
+      ],
+      "publications": [
+        {
+          "id": "pub_mca_1",
+          "title": "Scalable Microservices Architecture for Hybrid Cloud Environments",
+          "journal": "IEEE Cloud Computing",
+          "year": 2024,
+          "citations": 52
+        },
+        {
+          "id": "pub_mca_2",
+          "title": "Decentralized Identity Verification for Academic Credentials",
+          "journal": "Journal of Network and Computer Applications",
+          "year": 2023,
+          "citations": 64
+        }
+      ],
+      "googleScholar": "https://scholar.google.com/citations?user=andhe_dharani_rvce",
+      "orcid": "0000-0002-7718-4912",
+      "officeHours": "Mon, Wed & Fri, 11:00 AM - 1:00 PM (MCA Dept, 2nd Floor)",
+      "researchProjectsCount": 3,
+      "languages": [
+        "English",
+        "Kannada",
+        "Hindi"
+      ],
+      "availability": "AVAILABLE",
+      "verified": true,
+      "verificationStatus": "VERIFIED",
+      "role": "FACULTY",
+      "status": "ACTIVE",
+      "lastSeen": "2026-11-11T07:20:56.434Z",
+      "createdAt": "2026-05-17T11:11:15.328Z",
+      "updatedAt": "2026-11-11T07:20:56.434Z",
+      "passwordHash": "$2b$10$oPmFx7fHrMnudQoohnRHLuML9ztNCpy8iOjw9a1FwFyrqmGVax.dS"
+    },
+    {
+      "id": "usr_stu_rohan",
+      "name": "Rohan Nadkarni",
+      "email": "rohan.nadkarni@rvce.edu.in",
+      "institutionId": "inst_apex",
+      "studentId": "1RV21CS104",
+      "usn": "1RV21CS104",
+      "degreeLevel": "UG",
+      "program": "B.E. Computer Science",
+      "department": "Computer Science",
+      "year": 4,
+      "semester": 7,
+      "gpa": 7.45,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=RohanNadkarni&backgroundColor=b6e3f4,ffd5dc,c0aede,ffdfbf",
+      "bio": "Final year CSE student building distributed backend microservices.",
+      "skills": [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "Docker"
+      ],
+      "interests": [
+        "Backend Engineering",
+        "Cloud Native"
+      ],
+      "languages": [
+        "English",
+        "Kannada",
+        "Hindi"
+      ],
+      "availability": "AVAILABLE",
+      "verified": true,
+      "verificationStatus": "VERIFIED",
+      "role": "STUDENT",
+      "status": "ACTIVE",
+      "lastSeen": "2026-11-11T05:05:58.578Z",
+      "createdAt": "2026-10-07T05:05:58.640Z",
+      "updatedAt": "2026-11-11T05:05:58.578Z",
+      "stats": {
+        "completedProjects": 2,
+        "collaborationCount": 4,
+        "rating": 4.8,
+        "reviewCount": 3
+      },
+      "passwordHash": "$2b$10$2dyIMxfoh0gH1ATTJgnkIunFHhehHcmwxN.3kE3u.FyzHkRm8N3ZG"
+    },
+    {
+      "id": "usr_stu_kavya",
+      "name": "Kavya Hegde",
+      "email": "kavya.hegde@rvce.edu.in",
+      "institutionId": "inst_apex",
+      "studentId": "1RV22CS056",
+      "usn": "1RV22CS056",
+      "degreeLevel": "UG",
+      "program": "B.E. Computer Science",
+      "department": "Computer Science",
+      "year": 3,
+      "semester": 5,
+      "gpa": 9.28,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=KavyaHegde&backgroundColor=b6e3f4,ffd5dc,c0aede,ffdfbf",
+      "bio": "Undergraduate researcher working on retinal scan diagnostics.",
+      "skills": [
+        "Python",
+        "TensorFlow",
+        "Computer Vision",
+        "React"
+      ],
+      "interests": [
+        "Medical Imaging AI",
+        "Deep Learning"
+      ],
+      "languages": [
+        "English",
+        "Kannada",
+        "Hindi"
+      ],
+      "availability": "AVAILABLE",
+      "verified": true,
+      "verificationStatus": "VERIFIED",
+      "role": "STUDENT",
+      "status": "ACTIVE",
+      "lastSeen": "2026-11-11T05:05:58.578Z",
+      "createdAt": "2026-10-07T05:05:58.641Z",
+      "updatedAt": "2026-11-11T05:05:58.578Z",
+      "stats": {
+        "completedProjects": 2,
+        "collaborationCount": 4,
+        "rating": 4.8,
+        "reviewCount": 3
+      },
+      "passwordHash": "$2b$10$2dyIMxfoh0gH1ATTJgnkIunFHhehHcmwxN.3kE3u.FyzHkRm8N3ZG"
+    },
+    {
+      "id": "usr_stu_aditya",
+      "name": "Aditya Kulkarni",
+      "email": "aditya.k@rvce.edu.in",
+      "institutionId": "inst_apex",
+      "studentId": "1RV22CS018",
+      "usn": "1RV22CS018",
+      "degreeLevel": "UG",
+      "program": "B.E. Computer Science",
+      "department": "Computer Science",
+      "year": 3,
+      "semester": 5,
+      "gpa": 6.82,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=AdityaKulkarni&backgroundColor=b6e3f4,ffd5dc,c0aede,ffdfbf",
+      "bio": "Passionate about algorithms and low-latency game servers.",
+      "skills": [
+        "C++",
+        "Data Structures",
+        "JavaScript",
+        "Node.js"
+      ],
+      "interests": [
+        "Competitive Programming",
+        "Gaming"
+      ],
+      "languages": [
+        "English",
+        "Kannada",
+        "Hindi"
+      ],
+      "availability": "AVAILABLE",
+      "verified": true,
+      "verificationStatus": "VERIFIED",
+      "role": "STUDENT",
+      "status": "ACTIVE",
+      "lastSeen": "2026-11-11T05:05:58.578Z",
+      "createdAt": "2026-10-07T05:05:58.641Z",
+      "updatedAt": "2026-11-11T05:05:58.578Z",
+      "stats": {
+        "completedProjects": 2,
+        "collaborationCount": 4,
+        "rating": 4.8,
+        "reviewCount": 3
+      },
+      "passwordHash": "$2b$10$2dyIMxfoh0gH1ATTJgnkIunFHhehHcmwxN.3kE3u.FyzHkRm8N3ZG"
+    },
+    {
+      "id": "usr_stu_nikhil",
+      "name": "Nikhil Gowda",
+      "email": "nikhil.gowda@rvce.edu.in",
+      "institutionId": "inst_apex",
+      "studentId": "1RV23CS091",
+      "usn": "1RV23CS091",
+      "degreeLevel": "UG",
+      "program": "B.E. Computer Science",
+      "department": "Computer Science",
+      "year": 2,
+      "semester": 3,
+      "gpa": 8.54,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=NikhilGowda&backgroundColor=b6e3f4,ffd5dc,c0aede,ffdfbf",
+      "bio": "Sophomore developer contributing to campus developer tools.",
+      "skills": [
+        "TypeScript",
+        "Next.js",
+        "Tailwind CSS",
+        "PostgreSQL"
+      ],
+      "interests": [
+        "Full Stack Web",
+        "Open Source"
+      ],
+      "languages": [
+        "English",
+        "Kannada",
+        "Hindi"
+      ],
+      "availability": "AVAILABLE",
+      "verified": true,
+      "verificationStatus": "VERIFIED",
+      "role": "STUDENT",
+      "status": "ACTIVE",
+      "lastSeen": "2026-11-11T05:05:58.578Z",
+      "createdAt": "2026-10-07T05:05:58.641Z",
+      "updatedAt": "2026-11-11T05:05:58.578Z",
+      "stats": {
+        "completedProjects": 2,
+        "collaborationCount": 4,
+        "rating": 4.8,
+        "reviewCount": 3
+      },
+      "passwordHash": "$2b$10$2dyIMxfoh0gH1ATTJgnkIunFHhehHcmwxN.3kE3u.FyzHkRm8N3ZG"
+    },
+    {
+      "id": "usr_stu_shreya",
+      "name": "Shreya Pai",
+      "email": "shreya.pai@rvce.edu.in",
+      "institutionId": "inst_apex",
+      "studentId": "1RV21CS142",
+      "usn": "1RV21CS142",
+      "degreeLevel": "UG",
+      "program": "B.E. Computer Science",
+      "department": "Computer Science",
+      "year": 4,
+      "semester": 7,
+      "gpa": 8.95,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=ShreyaPai&backgroundColor=b6e3f4,ffd5dc,c0aede,ffdfbf",
+      "bio": "Security researcher focusing on verifiable computation.",
+      "skills": [
+        "Rust",
+        "Cryptography",
+        "Zero Knowledge Proofs",
+        "Solidity"
+      ],
+      "interests": [
+        "Cybersecurity",
+        "Applied Cryptography"
+      ],
+      "languages": [
+        "English",
+        "Kannada",
+        "Hindi"
+      ],
+      "availability": "AVAILABLE",
+      "verified": true,
+      "verificationStatus": "VERIFIED",
+      "role": "STUDENT",
+      "status": "ACTIVE",
+      "lastSeen": "2026-11-11T05:05:58.578Z",
+      "createdAt": "2026-10-07T05:05:58.641Z",
+      "updatedAt": "2026-11-11T05:05:58.578Z",
+      "stats": {
+        "completedProjects": 2,
+        "collaborationCount": 4,
+        "rating": 4.8,
+        "reviewCount": 3
+      },
+      "passwordHash": "$2b$10$2dyIMxfoh0gH1ATTJgnkIunFHhehHcmwxN.3kE3u.FyzHkRm8N3ZG"
+    },
+    {
+      "id": "usr_stu_varun",
+      "name": "Varun Bhat",
+      "email": "varun.bhat@rvce.edu.in",
+      "institutionId": "inst_apex",
+      "studentId": "1RV23CS115",
+      "usn": "1RV23CS115",
+      "degreeLevel": "UG",
+      "program": "B.E. Computer Science",
+      "department": "Computer Science",
+      "year": 2,
+      "semester": 3,
+      "gpa": 7.18,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=VarunBhat&backgroundColor=b6e3f4,ffd5dc,c0aede,ffdfbf",
+      "bio": "Exploring Linux kernel internals and automated infrastructure.",
+      "skills": [
+        "Python",
+        "Flask",
+        "SQL",
+        "Linux"
+      ],
+      "interests": [
+        "Network Security",
+        "DevOps"
+      ],
+      "languages": [
+        "English",
+        "Kannada",
+        "Hindi"
+      ],
+      "availability": "AVAILABLE",
+      "verified": true,
+      "verificationStatus": "VERIFIED",
+      "role": "STUDENT",
+      "status": "ACTIVE",
+      "lastSeen": "2026-11-11T05:05:58.578Z",
+      "createdAt": "2026-10-07T05:05:58.641Z",
+      "updatedAt": "2026-11-11T05:05:58.578Z",
+      "stats": {
+        "completedProjects": 2,
+        "collaborationCount": 4,
+        "rating": 4.8,
+        "reviewCount": 3
+      },
+      "passwordHash": "$2b$10$2dyIMxfoh0gH1ATTJgnkIunFHhehHcmwxN.3kE3u.FyzHkRm8N3ZG"
+    },
+    {
+      "id": "usr_stu_tanvi",
+      "name": "Tanvi Joshi",
+      "email": "tanvi.joshi@rvce.edu.in",
+      "institutionId": "inst_apex",
+      "studentId": "1RV22CS167",
+      "usn": "1RV22CS167",
+      "degreeLevel": "UG",
+      "program": "B.E. Computer Science",
+      "department": "Computer Science",
+      "year": 3,
+      "semester": 5,
+      "gpa": 8.76,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=TanviJoshi&backgroundColor=b6e3f4,ffd5dc,c0aede,ffdfbf",
+      "bio": "Building Indic language NLP pipelines and RAG assistants.",
+      "skills": [
+        "PyTorch",
+        "NLP",
+        "LangChain",
+        "FastAPI"
+      ],
+      "interests": [
+        "Generative AI",
+        "Multilingual LLMs"
+      ],
+      "languages": [
+        "English",
+        "Kannada",
+        "Hindi"
+      ],
+      "availability": "AVAILABLE",
+      "verified": true,
+      "verificationStatus": "VERIFIED",
+      "role": "STUDENT",
+      "status": "ACTIVE",
+      "lastSeen": "2026-11-11T05:05:58.578Z",
+      "createdAt": "2026-10-07T05:05:58.641Z",
+      "updatedAt": "2026-11-11T05:05:58.578Z",
+      "stats": {
+        "completedProjects": 2,
+        "collaborationCount": 4,
+        "rating": 4.8,
+        "reviewCount": 3
+      },
+      "passwordHash": "$2b$10$2dyIMxfoh0gH1ATTJgnkIunFHhehHcmwxN.3kE3u.FyzHkRm8N3ZG"
+    },
+    {
+      "id": "usr_stu_prateek",
+      "name": "Prateek Shetty",
+      "email": "prateek.shetty@rvce.edu.in",
+      "institutionId": "inst_apex",
+      "studentId": "1RV21CS129",
+      "usn": "1RV21CS129",
+      "degreeLevel": "UG",
+      "program": "B.E. Computer Science",
+      "department": "Computer Science",
+      "year": 4,
+      "semester": 7,
+      "gpa": 8.34,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=PrateekShetty&backgroundColor=b6e3f4,ffd5dc,c0aede,ffdfbf",
+      "bio": "Cloud native enthusiast interning in platform engineering.",
+      "skills": [
+        "Go",
+        "Kubernetes",
+        "Prometheus",
+        "gRPC"
+      ],
+      "interests": [
+        "Cloud Infrastructure",
+        "SRE"
+      ],
+      "languages": [
+        "English",
+        "Kannada",
+        "Hindi"
+      ],
+      "availability": "AVAILABLE",
+      "verified": true,
+      "verificationStatus": "VERIFIED",
+      "role": "STUDENT",
+      "status": "ACTIVE",
+      "lastSeen": "2026-11-11T05:05:58.578Z",
+      "createdAt": "2026-10-07T05:05:58.641Z",
+      "updatedAt": "2026-11-11T05:05:58.578Z",
+      "stats": {
+        "completedProjects": 2,
+        "collaborationCount": 4,
+        "rating": 4.8,
+        "reviewCount": 3
+      },
+      "passwordHash": "$2b$10$2dyIMxfoh0gH1ATTJgnkIunFHhehHcmwxN.3kE3u.FyzHkRm8N3ZG"
+    },
+    {
+      "id": "usr_stu_ishita",
+      "name": "Ishita Menon",
+      "email": "ishita.menon@rvce.edu.in",
+      "institutionId": "inst_apex",
+      "studentId": "1RV23CS044",
+      "usn": "1RV23CS044",
+      "degreeLevel": "UG",
+      "program": "B.E. Computer Science",
+      "department": "Computer Science",
+      "year": 2,
+      "semester": 3,
+      "gpa": 9.51,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=IshitaMenon&backgroundColor=b6e3f4,ffd5dc,c0aede,ffdfbf",
+      "bio": "Building cross-platform mobile experiences for student wellness.",
+      "skills": [
+        "React Native",
+        "Swift",
+        "Firebase",
+        "Figma"
+      ],
+      "interests": [
+        "Mobile Health Apps",
+        "HCI"
+      ],
+      "languages": [
+        "English",
+        "Kannada",
+        "Hindi"
+      ],
+      "availability": "AVAILABLE",
+      "verified": true,
+      "verificationStatus": "VERIFIED",
+      "role": "STUDENT",
+      "status": "ACTIVE",
+      "lastSeen": "2026-11-11T05:05:58.578Z",
+      "createdAt": "2026-10-07T05:05:58.641Z",
+      "updatedAt": "2026-11-11T05:05:58.578Z",
+      "stats": {
+        "completedProjects": 2,
+        "collaborationCount": 4,
+        "rating": 4.8,
+        "reviewCount": 3
+      },
+      "passwordHash": "$2b$10$2dyIMxfoh0gH1ATTJgnkIunFHhehHcmwxN.3kE3u.FyzHkRm8N3ZG"
+    },
+    {
+      "id": "usr_stu_siddharth",
+      "name": "Siddharth Nair",
+      "email": "siddharth.nair@rvce.edu.in",
+      "institutionId": "inst_apex",
+      "studentId": "1RV22CS188",
+      "usn": "1RV22CS188",
+      "degreeLevel": "UG",
+      "program": "B.E. Computer Science",
+      "department": "Computer Science",
+      "year": 3,
+      "semester": 5,
+      "gpa": 6.45,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=SiddharthNair&backgroundColor=b6e3f4,ffd5dc,c0aede,ffdfbf",
+      "bio": "Frontend developer working on improving academic consistency.",
+      "skills": [
+        "HTML/CSS",
+        "JavaScript",
+        "React",
+        "MongoDB"
+      ],
+      "interests": [
+        "Web Development",
+        "UI Engineering"
+      ],
+      "languages": [
+        "English",
+        "Kannada",
+        "Hindi"
+      ],
+      "availability": "AVAILABLE",
+      "verified": true,
+      "verificationStatus": "VERIFIED",
+      "role": "STUDENT",
+      "status": "ACTIVE",
+      "lastSeen": "2026-11-11T05:05:58.578Z",
+      "createdAt": "2026-10-07T05:05:58.641Z",
+      "updatedAt": "2026-11-11T05:05:58.578Z",
+      "stats": {
+        "completedProjects": 2,
+        "collaborationCount": 4,
+        "rating": 4.8,
+        "reviewCount": 3
+      },
+      "passwordHash": "$2b$10$2dyIMxfoh0gH1ATTJgnkIunFHhehHcmwxN.3kE3u.FyzHkRm8N3ZG"
+    },
+    {
+      "id": "usr_stu_kiran",
+      "name": "Kiran Kumar R",
+      "email": "kirankumar.mca@rvce.edu.in",
+      "institutionId": "inst_apex",
+      "studentId": "1RV23MC012",
+      "usn": "1RV23MC012",
+      "degreeLevel": "PG",
+      "program": "Master of Computer Applications (MCA)",
+      "department": "Master of Computer Applications (MCA)",
+      "year": 2,
+      "semester": 3,
+      "gpa": 8.92,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=KiranKumarR&backgroundColor=b6e3f4,ffd5dc,c0aede,ffdfbf",
+      "bio": "MCA student researching cloud-native enterprise resource systems.",
+      "skills": [
+        "Java",
+        "Spring Cloud",
+        "AWS",
+        "React",
+        "Microservices"
+      ],
+      "interests": [
+        "Enterprise Architecture",
+        "Cloud Computing"
+      ],
+      "languages": [
+        "English",
+        "Kannada",
+        "Hindi"
+      ],
+      "availability": "AVAILABLE",
+      "verified": true,
+      "verificationStatus": "VERIFIED",
+      "role": "STUDENT",
+      "status": "ACTIVE",
+      "lastSeen": "2026-11-11T05:05:58.578Z",
+      "createdAt": "2026-10-07T05:05:58.641Z",
+      "updatedAt": "2026-11-11T05:05:58.578Z",
+      "stats": {
+        "completedProjects": 2,
+        "collaborationCount": 4,
+        "rating": 4.8,
+        "reviewCount": 3
+      },
+      "passwordHash": "$2b$10$2dyIMxfoh0gH1ATTJgnkIunFHhehHcmwxN.3kE3u.FyzHkRm8N3ZG"
+    },
+    {
+      "id": "usr_stu_deepika",
+      "name": "Deepika Murthy",
+      "email": "deepika.mca@rvce.edu.in",
+      "institutionId": "inst_apex",
+      "studentId": "1RV23MC027",
+      "usn": "1RV23MC027",
+      "degreeLevel": "PG",
+      "program": "Master of Computer Applications (MCA)",
+      "department": "Master of Computer Applications (MCA)",
+      "year": 2,
+      "semester": 3,
+      "gpa": 9.34,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=DeepikaMurthy&backgroundColor=b6e3f4,ffd5dc,c0aede,ffdfbf",
+      "bio": "Focusing on financial fraud detection using ensemble ML models.",
+      "skills": [
+        "Python",
+        "Data Analytics",
+        "PowerBI",
+        "Machine Learning",
+        "SQL"
+      ],
+      "interests": [
+        "Predictive Analytics",
+        "FinTech"
+      ],
+      "languages": [
+        "English",
+        "Kannada",
+        "Hindi"
+      ],
+      "availability": "AVAILABLE",
+      "verified": true,
+      "verificationStatus": "VERIFIED",
+      "role": "STUDENT",
+      "status": "ACTIVE",
+      "lastSeen": "2026-11-11T05:05:58.578Z",
+      "createdAt": "2026-10-07T05:05:58.641Z",
+      "updatedAt": "2026-11-11T05:05:58.578Z",
+      "stats": {
+        "completedProjects": 2,
+        "collaborationCount": 4,
+        "rating": 4.8,
+        "reviewCount": 3
+      },
+      "passwordHash": "$2b$10$2dyIMxfoh0gH1ATTJgnkIunFHhehHcmwxN.3kE3u.FyzHkRm8N3ZG"
+    },
+    {
+      "id": "usr_stu_harish",
+      "name": "Harish V",
+      "email": "harish.mca@rvce.edu.in",
+      "institutionId": "inst_apex",
+      "studentId": "1RV24MC008",
+      "usn": "1RV24MC008",
+      "degreeLevel": "PG",
+      "program": "Master of Computer Applications (MCA)",
+      "department": "Master of Computer Applications (MCA)",
+      "year": 1,
+      "semester": 1,
+      "gpa": 7.25,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=HarishV&backgroundColor=b6e3f4,ffd5dc,c0aede,ffdfbf",
+      "bio": "First-year MCA student building secure REST and GraphQL APIs.",
+      "skills": [
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "interests": [
+        "Backend Systems",
+        "API Security"
+      ],
+      "languages": [
+        "English",
+        "Kannada",
+        "Hindi"
+      ],
+      "availability": "AVAILABLE",
+      "verified": true,
+      "verificationStatus": "VERIFIED",
+      "role": "STUDENT",
+      "status": "ACTIVE",
+      "lastSeen": "2026-11-11T05:05:58.578Z",
+      "createdAt": "2026-10-07T05:05:58.641Z",
+      "updatedAt": "2026-11-11T05:05:58.578Z",
+      "stats": {
+        "completedProjects": 2,
+        "collaborationCount": 4,
+        "rating": 4.8,
+        "reviewCount": 3
+      },
+      "passwordHash": "$2b$10$2dyIMxfoh0gH1ATTJgnkIunFHhehHcmwxN.3kE3u.FyzHkRm8N3ZG"
+    },
+    {
+      "id": "usr_stu_pooja",
+      "name": "Pooja Kamath",
+      "email": "pooja.mca@rvce.edu.in",
+      "institutionId": "inst_apex",
+      "studentId": "1RV23MC041",
+      "usn": "1RV23MC041",
+      "degreeLevel": "PG",
+      "program": "Master of Computer Applications (MCA)",
+      "department": "Master of Computer Applications (MCA)",
+      "year": 2,
+      "semester": 3,
+      "gpa": 8.68,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=PoojaKamath&backgroundColor=b6e3f4,ffd5dc,c0aede,ffdfbf",
+      "bio": "Member of the RVCE XR Center building immersive mobile apps.",
+      "skills": [
+        "Flutter",
+        "Dart",
+        "Firebase",
+        "GraphQL"
+      ],
+      "interests": [
+        "Cross-Platform Mobile",
+        "Extended Reality (XR)"
+      ],
+      "languages": [
+        "English",
+        "Kannada",
+        "Hindi"
+      ],
+      "availability": "AVAILABLE",
+      "verified": true,
+      "verificationStatus": "VERIFIED",
+      "role": "STUDENT",
+      "status": "ACTIVE",
+      "lastSeen": "2026-11-11T05:05:58.578Z",
+      "createdAt": "2026-10-07T05:05:58.641Z",
+      "updatedAt": "2026-11-11T05:05:58.578Z",
+      "stats": {
+        "completedProjects": 2,
+        "collaborationCount": 4,
+        "rating": 4.8,
+        "reviewCount": 3
+      },
+      "passwordHash": "$2b$10$2dyIMxfoh0gH1ATTJgnkIunFHhehHcmwxN.3kE3u.FyzHkRm8N3ZG"
+    },
+    {
+      "id": "usr_stu_manoj",
+      "name": "Manoj Prabhakar",
+      "email": "manoj.mca@rvce.edu.in",
+      "institutionId": "inst_apex",
+      "studentId": "1RV24MC019",
+      "usn": "1RV24MC019",
+      "degreeLevel": "PG",
+      "program": "Master of Computer Applications (MCA)",
+      "department": "Master of Computer Applications (MCA)",
+      "year": 1,
+      "semester": 1,
+      "gpa": 6.95,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=ManojPrabhakar&backgroundColor=b6e3f4,ffd5dc,c0aede,ffdfbf",
+      "bio": "MCA student passionate about rapid web application prototyping.",
+      "skills": [
+        "Python",
+        "Django",
+        "React",
+        "Git"
+      ],
+      "interests": [
+        "Full Stack Web",
+        "DevOps"
+      ],
+      "languages": [
+        "English",
+        "Kannada",
+        "Hindi"
+      ],
+      "availability": "AVAILABLE",
+      "verified": true,
+      "verificationStatus": "VERIFIED",
+      "role": "STUDENT",
+      "status": "ACTIVE",
+      "lastSeen": "2026-11-11T05:05:58.578Z",
+      "createdAt": "2026-10-07T05:05:58.641Z",
+      "updatedAt": "2026-11-11T05:05:58.578Z",
+      "stats": {
+        "completedProjects": 2,
+        "collaborationCount": 4,
+        "rating": 4.8,
+        "reviewCount": 3
+      },
+      "passwordHash": "$2b$10$2dyIMxfoh0gH1ATTJgnkIunFHhehHcmwxN.3kE3u.FyzHkRm8N3ZG"
+    },
+    {
+      "id": "usr_stu_divya",
+      "name": "Divya Srinivas",
+      "email": "divya.mca@rvce.edu.in",
+      "institutionId": "inst_apex",
+      "studentId": "1RV23MC055",
+      "usn": "1RV23MC055",
+      "degreeLevel": "PG",
+      "program": "Master of Computer Applications (MCA)",
+      "department": "Master of Computer Applications (MCA)",
+      "year": 2,
+      "semester": 3,
+      "gpa": 9.12,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=DivyaSrinivas&backgroundColor=b6e3f4,ffd5dc,c0aede,ffdfbf",
+      "bio": "Researching automated vulnerability scanning for enterprise clouds.",
+      "skills": [
+        "Cybersecurity",
+        "Penetration Testing",
+        "Python",
+        "SIEM"
+      ],
+      "interests": [
+        "Zero-Trust Security",
+        "Cloud Compliance"
+      ],
+      "languages": [
+        "English",
+        "Kannada",
+        "Hindi"
+      ],
+      "availability": "AVAILABLE",
+      "verified": true,
+      "verificationStatus": "VERIFIED",
+      "role": "STUDENT",
+      "status": "ACTIVE",
+      "lastSeen": "2026-11-11T05:05:58.578Z",
+      "createdAt": "2026-10-07T05:05:58.641Z",
+      "updatedAt": "2026-11-11T05:05:58.578Z",
+      "stats": {
+        "completedProjects": 2,
+        "collaborationCount": 4,
+        "rating": 4.8,
+        "reviewCount": 3
+      },
+      "passwordHash": "$2b$10$2dyIMxfoh0gH1ATTJgnkIunFHhehHcmwxN.3kE3u.FyzHkRm8N3ZG"
+    },
+    {
+      "id": "usr_stu_ayush",
+      "name": "Ayush Singhania",
+      "email": "ayush.ece@rvce.edu.in",
+      "institutionId": "inst_apex",
+      "studentId": "1RV22EC112",
+      "usn": "1RV22EC112",
+      "degreeLevel": "UG",
+      "program": "B.E. ECE",
+      "department": "ECE",
+      "year": 3,
+      "semester": 5,
+      "gpa": 8.48,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=AyushSinghania&backgroundColor=b6e3f4,ffd5dc,c0aede,ffdfbf",
+      "bio": "Designing custom RISC-V neural network accelerators on FPGA.",
+      "skills": [
+        "Verilog",
+        "FPGA",
+        "VLSI Design",
+        "Embedded C"
+      ],
+      "interests": [
+        "Hardware Accelerators",
+        "RISC-V"
+      ],
+      "languages": [
+        "English",
+        "Kannada",
+        "Hindi"
+      ],
+      "availability": "AVAILABLE",
+      "verified": true,
+      "verificationStatus": "VERIFIED",
+      "role": "STUDENT",
+      "status": "ACTIVE",
+      "lastSeen": "2026-11-11T05:05:58.578Z",
+      "createdAt": "2026-10-07T05:05:58.641Z",
+      "updatedAt": "2026-11-11T05:05:58.578Z",
+      "stats": {
+        "completedProjects": 2,
+        "collaborationCount": 4,
+        "rating": 4.8,
+        "reviewCount": 3
+      },
+      "passwordHash": "$2b$10$2dyIMxfoh0gH1ATTJgnkIunFHhehHcmwxN.3kE3u.FyzHkRm8N3ZG"
+    },
+    {
+      "id": "usr_stu_neha",
+      "name": "Neha Deshpande",
+      "email": "neha.des@rvce.edu.in",
+      "institutionId": "inst_apex",
+      "studentId": "1RV23DS029",
+      "usn": "1RV23DS029",
+      "degreeLevel": "UG",
+      "program": "B.E. Design",
+      "department": "Design",
+      "year": 2,
+      "semester": 3,
+      "gpa": 9.05,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=NehaDeshpande&backgroundColor=b6e3f4,ffd5dc,c0aede,ffdfbf",
+      "bio": "Exploring spatial UI patterns for educational simulations.",
+      "skills": [
+        "Figma",
+        "Blender 3D",
+        "Motion Design",
+        "Design Research"
+      ],
+      "interests": [
+        "3D Spatial Interfaces",
+        "AR/VR UX"
+      ],
+      "languages": [
+        "English",
+        "Kannada",
+        "Hindi"
+      ],
+      "availability": "AVAILABLE",
+      "verified": true,
+      "verificationStatus": "VERIFIED",
+      "role": "STUDENT",
+      "status": "ACTIVE",
+      "lastSeen": "2026-11-11T05:05:58.578Z",
+      "createdAt": "2026-10-07T05:05:58.641Z",
+      "updatedAt": "2026-11-11T05:05:58.578Z",
+      "stats": {
+        "completedProjects": 2,
+        "collaborationCount": 4,
+        "rating": 4.8,
+        "reviewCount": 3
+      },
+      "passwordHash": "$2b$10$2dyIMxfoh0gH1ATTJgnkIunFHhehHcmwxN.3kE3u.FyzHkRm8N3ZG"
+    },
+    {
+      "id": "usr_stu_karthik",
+      "name": "Karthik Reddy",
+      "email": "karthik.mech@rvce.edu.in",
+      "institutionId": "inst_apex",
+      "studentId": "1RV22ME064",
+      "usn": "1RV22ME064",
+      "degreeLevel": "UG",
+      "program": "B.E. Mechanical",
+      "department": "Mechanical",
+      "year": 3,
+      "semester": 5,
+      "gpa": 7.88,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=KarthikReddy&backgroundColor=b6e3f4,ffd5dc,c0aede,ffdfbf",
+      "bio": "Working on autonomous quadcopter airframes and thermal management.",
+      "skills": [
+        "ANSYS",
+        "SolidWorks",
+        "ROS2",
+        "Python"
+      ],
+      "interests": [
+        "Mechatronics",
+        "UAV Design"
+      ],
+      "languages": [
+        "English",
+        "Kannada",
+        "Hindi"
+      ],
+      "availability": "AVAILABLE",
+      "verified": true,
+      "verificationStatus": "VERIFIED",
+      "role": "STUDENT",
+      "status": "ACTIVE",
+      "lastSeen": "2026-11-11T05:05:58.578Z",
+      "createdAt": "2026-10-07T05:05:58.641Z",
+      "updatedAt": "2026-11-11T05:05:58.578Z",
+      "stats": {
+        "completedProjects": 2,
+        "collaborationCount": 4,
+        "rating": 4.8,
+        "reviewCount": 3
+      },
+      "passwordHash": "$2b$10$2dyIMxfoh0gH1ATTJgnkIunFHhehHcmwxN.3kE3u.FyzHkRm8N3ZG"
+    },
+    {
+      "id": "usr_stu_ritika",
+      "name": "Ritika Agarwal",
+      "email": "ritika.cse@rvce.edu.in",
+      "institutionId": "inst_apex",
+      "studentId": "1RV23CS152",
+      "usn": "1RV23CS152",
+      "degreeLevel": "UG",
+      "program": "B.E. Computer Science",
+      "department": "Computer Science",
+      "year": 2,
+      "semester": 3,
+      "gpa": 8.82,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=RitikaAgarwal&backgroundColor=b6e3f4,ffd5dc,c0aede,ffdfbf",
+      "bio": "Building interactive algorithm visualizers for engineering students.",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Python",
+        "Data Visualization"
+      ],
+      "interests": [
+        "EdTech",
+        "Human-Centered AI"
+      ],
+      "languages": [
+        "English",
+        "Kannada",
+        "Hindi"
+      ],
+      "availability": "AVAILABLE",
+      "verified": true,
+      "verificationStatus": "VERIFIED",
+      "role": "STUDENT",
+      "status": "ACTIVE",
+      "lastSeen": "2026-11-11T05:05:58.578Z",
+      "createdAt": "2026-10-07T05:05:58.641Z",
+      "updatedAt": "2026-11-11T05:05:58.578Z",
+      "stats": {
+        "completedProjects": 2,
+        "collaborationCount": 4,
+        "rating": 4.8,
+        "reviewCount": 3
+      },
+      "passwordHash": "$2b$10$2dyIMxfoh0gH1ATTJgnkIunFHhehHcmwxN.3kE3u.FyzHkRm8N3ZG"
     }
   ],
   "portfolioItems": [
@@ -876,6 +1958,32 @@
   ],
   "requests": [
     {
+      "id": "req_1796337386596_pzs1",
+      "senderId": "usr_akash",
+      "receiverId": "usr_rahul",
+      "purpose": "i am good at react",
+      "requiredSkill": "SolidWorks",
+      "reason": "fkjjf",
+      "expectedContribution": "react",
+      "availability": "5-8 hours / week, flexible weekends",
+      "status": "PENDING",
+      "createdAt": "2026-12-03T22:36:26.596Z",
+      "updatedAt": "2026-12-03T22:36:26.596Z"
+    },
+    {
+      "id": "req_1794392324851_7zxt",
+      "senderId": "usr_rahul",
+      "receiverId": "usr_akash",
+      "purpose": "i am good ar react",
+      "requiredSkill": "React",
+      "reason": "bdd",
+      "expectedContribution": "jhasf",
+      "availability": "5-8 hours / week, flexible weekends",
+      "status": "ACCEPTED",
+      "createdAt": "2026-11-11T10:18:44.851Z",
+      "updatedAt": "2026-11-11T10:20:39.310Z"
+    },
+    {
       "id": "req_1",
       "senderId": "usr_akash",
       "receiverId": "usr_priya",
@@ -946,6 +2054,18 @@
     }
   ],
   "conversations": [
+    {
+      "id": "conv_1794392439312_wxbe",
+      "participants": [
+        "usr_rahul",
+        "usr_akash"
+      ],
+      "lastMessage": "hii",
+      "lastMessageAt": "2026-11-11T10:20:47.024Z",
+      "lastMessageSenderId": "usr_akash",
+      "createdAt": "2026-11-11T10:20:39.310Z",
+      "updatedAt": "2026-11-11T10:20:47.024Z"
+    },
     {
       "id": "conv_akash_priya",
       "participants": [
@@ -1049,9 +2169,109 @@
       "deliveredAt": "2026-09-06T17:01:18.062Z",
       "readAt": "2026-09-06T17:01:18.062Z",
       "createdAt": "2026-09-06T17:01:18.062Z"
+    },
+    {
+      "id": "msg_sys_1794392439314",
+      "conversationId": "conv_1794392439312_wxbe",
+      "senderId": "usr_akash",
+      "content": "🤝 Collaboration request accepted! Welcome to the team discussion.",
+      "createdAt": "2026-11-11T10:20:39.310Z",
+      "readAt": "2026-12-03T22:35:03.055Z"
+    },
+    {
+      "id": "msg_1794392447024_e9br2",
+      "conversationId": "conv_1794392439312_wxbe",
+      "senderId": "usr_akash",
+      "content": "hii",
+      "deliveredAt": "2026-11-11T10:20:47.024Z",
+      "createdAt": "2026-11-11T10:20:47.024Z",
+      "readAt": "2026-12-03T22:35:03.055Z"
     }
   ],
   "notifications": [
+    {
+      "id": "notif_1796337653363_ag2o",
+      "recipientId": "usr_prof_rao",
+      "type": "COUNSELLING_ASSIGNED",
+      "title": "New Counselling Students Allocated",
+      "message": "1 student(s) have been allocated to your counselling cohort by Campus Connect Administration.",
+      "relatedUserId": "usr_admin",
+      "read": false,
+      "createdAt": "2026-12-03T22:40:53.354Z"
+    },
+    {
+      "id": "notif_1796337653354_mthm",
+      "recipientId": "usr_arjun",
+      "type": "COUNSELLING_ASSIGNED",
+      "title": "Faculty Counsellor Assigned",
+      "message": "Dr. Rajeshwar Rao (Computer Science) has been assigned as your academic counsellor.",
+      "relatedUserId": "usr_prof_rao",
+      "read": false,
+      "createdAt": "2026-12-03T22:40:53.354Z"
+    },
+    {
+      "id": "notif_1796337386607_tsts",
+      "recipientId": "usr_rahul",
+      "type": "REQUEST_RECEIVED",
+      "title": "New Collaboration Request Received",
+      "message": "Akash Bhagoji (Computer Science) expressed interest to collaborate: \"i am good at react\"",
+      "relatedUserId": "usr_akash",
+      "relatedRequestId": "req_1796337386596_pzs1",
+      "read": false,
+      "createdAt": "2026-12-03T22:36:26.596Z"
+    },
+    {
+      "id": "notif_1794933061455_jt5i",
+      "recipientId": "usr_prof_rao",
+      "type": "COUNSELLING_ASSIGNED",
+      "title": "New Counselling Students Allocated",
+      "message": "1 student(s) have been allocated to your counselling cohort by Dr. H. V. Venkatesh.",
+      "relatedUserId": "usr_principal",
+      "read": false,
+      "createdAt": "2026-11-17T16:31:01.446Z"
+    },
+    {
+      "id": "notif_1794933061446_0zn8",
+      "recipientId": "usr_stu_ayush",
+      "type": "COUNSELLING_ASSIGNED",
+      "title": "Faculty Counsellor Assigned",
+      "message": "Dr. Rajeshwar Rao (Computer Science) has been assigned as your academic counsellor.",
+      "relatedUserId": "usr_prof_rao",
+      "read": false,
+      "createdAt": "2026-11-17T16:31:01.446Z"
+    },
+    {
+      "id": "notif_1794392447037_m6w0c",
+      "recipientId": "usr_rahul",
+      "type": "NEW_MESSAGE",
+      "title": "New message from Akash Bhagoji",
+      "message": "hii",
+      "relatedUserId": "usr_akash",
+      "read": false,
+      "createdAt": "2026-11-11T10:20:47.024Z"
+    },
+    {
+      "id": "notif_1794392439334_3uwi",
+      "recipientId": "usr_rahul",
+      "type": "REQUEST_ACCEPTED",
+      "title": "Collaboration Request Accepted! 🎉",
+      "message": "Akash Bhagoji accepted your request to collaborate on \"i am good ar react\". Start chatting now!",
+      "relatedUserId": "usr_akash",
+      "relatedRequestId": "req_1794392324851_7zxt",
+      "read": false,
+      "createdAt": "2026-11-11T10:20:39.310Z"
+    },
+    {
+      "id": "notif_1794392324857_v599",
+      "recipientId": "usr_akash",
+      "type": "REQUEST_RECEIVED",
+      "title": "New Collaboration Request Received",
+      "message": "Rahul Verma (Mechanical) expressed interest to collaborate: \"i am good ar react\"",
+      "relatedUserId": "usr_rahul",
+      "relatedRequestId": "req_1794392324851_7zxt",
+      "read": true,
+      "createdAt": "2026-11-11T10:18:44.851Z"
+    },
     {
       "id": "notif_1",
       "recipientId": "usr_akash",
@@ -1392,6 +2612,35 @@
       "applicantsCount": 0,
       "createdAt": "2026-08-28T11:01:18.063Z",
       "updatedAt": "2026-09-07T11:01:17.872Z"
+    },
+    {
+      "id": "opp_mca_1",
+      "institutionId": "inst_rvce",
+      "title": "Enterprise Cloud Microservices & Scalable API Gateway",
+      "department": "Master of Computer Applications (MCA)",
+      "facultyId": "usr_prof_dharani",
+      "facultyName": "Dr. Andhe Dharani",
+      "facultyAvatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=DrAndheDharani&backgroundColor=b6e3f4",
+      "designation": "Professor & Director, MCA",
+      "description": "Building high-throughput, fault-tolerant microservice architectures and automated deployment pipelines with Kubernetes, Go, and Kafka. Open to committed MCA, CSE, and ISE student researchers.",
+      "requiredSkills": [
+        "Node.js",
+        "Go",
+        "Docker",
+        "Kubernetes",
+        "System Design",
+        "Kafka"
+      ],
+      "prerequisites": "Strong grasp of distributed backend architectures and RESTful/gRPC APIs",
+      "stipend": "₹16,000 / month",
+      "credits": 4,
+      "spots": 3,
+      "filledSpots": 1,
+      "deadline": "2026-10-29T11:11:15.537Z",
+      "status": "OPEN",
+      "applicantsCount": 2,
+      "createdAt": "2026-09-12T11:11:15.537Z",
+      "updatedAt": "2026-09-24T11:11:15.327Z"
     }
   ],
   "researchApplications": [
@@ -1472,11 +2721,40 @@
   ],
   "announcements": [
     {
+      "id": "ann_1",
+      "institutionId": "inst_rvce",
+      "title": "Apex Interdisciplinary Innovation Grant 2026 Announced",
+      "content": "The Office of the Principal has allocated ₹25 Lakhs for student-faculty collaborative projects bridging Computer Science, Design, and Hardware Engineering. Teams must have members from at least two separate academic departments to qualify for the seed grant.",
+      "category": "Administrative Notice",
+      "targetRole": "ALL",
+      "authorId": "usr_principal",
+      "authorName": "Dr. H. V. Venkatesh (Principal)",
+      "authorRole": "COLLEGE_ADMIN",
+      "authorAvatar": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+      "pinned": true,
+      "createdAt": "2026-08-28T11:01:18.063Z",
+      "description": "The Office of the Principal has allocated ₹25 Lakhs for student-faculty collaborative projects bridging Computer Science, Design, and Hardware Engineering. Teams must have members from at least two separate academic departments to qualify for the seed grant.",
+      "priority": "IMPORTANT",
+      "status": "PUBLISHED",
+      "publisherId": "usr_principal",
+      "publisherName": "Dr. H. V. Venkatesh (Principal)",
+      "publisherDesignation": "Principal",
+      "targetAudience": "ALL_STUDENTS_AND_FACULTY",
+      "departmentIds": [],
+      "academicYears": [],
+      "programs": [],
+      "attachments": [],
+      "isPinned": true,
+      "requiresAcknowledgement": false,
+      "publishedAt": "2026-08-28T11:01:18.063Z",
+      "updatedAt": "2026-08-28T11:01:18.063Z"
+    },
+    {
       "id": "ann_1788790063678_jt4c",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "title": "Test Principal Circular",
       "content": "Principal notice testing",
-      "category": "CIRCULAR",
+      "category": "Administrative Notice",
       "targetRole": "ALL",
       "authorId": "usr_principal",
       "authorName": "Dr. H. V. Venkatesh",
@@ -1484,28 +2762,59 @@
       "authorAvatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=DrVenkateshPrincipal&backgroundColor=c0aede",
       "department": "Academic Administration",
       "pinned": false,
-      "createdAt": "2026-09-07T14:07:43.678Z"
+      "createdAt": "2026-09-07T14:07:43.678Z",
+      "description": "Principal notice testing",
+      "priority": "GENERAL",
+      "status": "PUBLISHED",
+      "publisherId": "usr_principal",
+      "publisherName": "Dr. H. V. Venkatesh",
+      "publisherDesignation": "Principal",
+      "targetAudience": "ALL_STUDENTS_AND_FACULTY",
+      "departmentIds": [
+        "Academic Administration"
+      ],
+      "academicYears": [],
+      "programs": [],
+      "attachments": [],
+      "isPinned": false,
+      "requiresAcknowledgement": false,
+      "publishedAt": "2026-09-07T14:07:43.678Z",
+      "updatedAt": "2026-09-07T14:07:43.678Z"
     },
     {
-      "id": "ann_1",
-      "institutionId": "inst_apex",
-      "title": "Apex Interdisciplinary Innovation Grant 2026 Announced",
-      "content": "The Office of the Principal has allocated ₹25 Lakhs for student-faculty collaborative projects bridging Computer Science, Design, and Hardware Engineering. Teams must have members from at least two separate academic departments to qualify for the seed grant.",
-      "category": "CIRCULAR",
+      "id": "ann_3",
+      "institutionId": "inst_rvce",
+      "title": "Mid-Semester Project Milestone & Evaluation Reviews",
+      "content": "All student project leaders and team members are reminded to update their live progress indicators and milestone deliverables in the portal ahead of departmental reviews next week.",
+      "category": "Academic Notice",
       "targetRole": "ALL",
-      "authorId": "usr_principal",
-      "authorName": "Dr. H. V. Venkatesh (Principal)",
-      "authorRole": "COLLEGE_ADMIN",
-      "authorAvatar": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
-      "pinned": true,
-      "createdAt": "2026-08-28T11:01:18.063Z"
+      "authorId": "usr_admin",
+      "authorName": "Campus Connect Administration",
+      "authorRole": "ADMIN",
+      "pinned": false,
+      "createdAt": "2026-09-05T11:01:18.063Z",
+      "description": "All student project leaders and team members are reminded to update their live progress indicators and milestone deliverables in the portal ahead of departmental reviews next week.",
+      "priority": "GENERAL",
+      "status": "PUBLISHED",
+      "publisherId": "usr_admin",
+      "publisherName": "Campus Connect Administration",
+      "publisherDesignation": "Authorized College Administrator",
+      "targetAudience": "ALL_STUDENTS_AND_FACULTY",
+      "departmentIds": [],
+      "academicYears": [],
+      "programs": [],
+      "attachments": [],
+      "isPinned": false,
+      "requiresAcknowledgement": false,
+      "publishedAt": "2026-09-05T11:01:18.063Z",
+      "updatedAt": "2026-09-05T11:01:18.063Z"
     },
     {
       "id": "ann_2",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "title": "Undergraduate Research Fellowships in AI & Edge Computing",
       "content": "Machine Intelligence Lab is accepting applications for the Spring research cohort. Selected undergraduate fellows receive a monthly research stipend of ₹15,000 and 4 academic course credits.",
-      "category": "RESEARCH",
+      "category": "Research & Innovation",
       "targetRole": "STUDENT",
       "authorId": "usr_prof_rao",
       "authorName": "Dr. Rajeshwar Rao",
@@ -1513,20 +2822,24 @@
       "authorAvatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
       "department": "Computer Science",
       "pinned": false,
-      "createdAt": "2026-09-02T11:01:18.063Z"
-    },
-    {
-      "id": "ann_3",
-      "institutionId": "inst_apex",
-      "title": "Mid-Semester Project Milestone & Evaluation Reviews",
-      "content": "All student project leaders and team members are reminded to update their live progress indicators and milestone deliverables in the portal ahead of departmental reviews next week.",
-      "category": "ACADEMIC",
-      "targetRole": "ALL",
-      "authorId": "usr_admin",
-      "authorName": "Campus Connect Administration",
-      "authorRole": "ADMIN",
-      "pinned": false,
-      "createdAt": "2026-09-05T11:01:18.063Z"
+      "createdAt": "2026-09-02T11:01:18.063Z",
+      "description": "Machine Intelligence Lab is accepting applications for the Spring research cohort. Selected undergraduate fellows receive a monthly research stipend of ₹15,000 and 4 academic course credits.",
+      "priority": "GENERAL",
+      "status": "PUBLISHED",
+      "publisherId": "usr_prof_rao",
+      "publisherName": "Dr. Rajeshwar Rao",
+      "publisherDesignation": "Dean Research",
+      "targetAudience": "ALL_STUDENTS",
+      "departmentIds": [
+        "Computer Science"
+      ],
+      "academicYears": [],
+      "programs": [],
+      "attachments": [],
+      "isPinned": false,
+      "requiresAcknowledgement": false,
+      "publishedAt": "2026-09-02T11:01:18.063Z",
+      "updatedAt": "2026-09-02T11:01:18.063Z"
     }
   ],
   "departments": [
@@ -2393,5 +3706,3982 @@
       "createdAt": "2026-09-07T11:01:18.063Z",
       "updatedAt": "2026-09-07T11:01:18.063Z"
     }
-  ]
+  ],
+  "counsellingConfig": {
+    "maxStudentsPerProfessor": 15
+  },
+  "counsellingAssignments": [
+    {
+      "id": "casgn_usr_akash",
+      "institutionId": "inst_apex",
+      "studentId": "usr_akash",
+      "professorId": "usr_prof_rao",
+      "department": "Computer Science",
+      "status": "ACTIVE",
+      "assignedBy": "usr_principal",
+      "assignedByName": "Dr. H. V. Venkatesh",
+      "assignedAt": "2026-09-27T05:05:58.641Z",
+      "updatedAt": "2026-09-27T05:05:58.641Z",
+      "notes": "Standard academic year faculty counselling cohort allocation.",
+      "history": [
+        {
+          "id": "chist_usr_akash_1",
+          "studentId": "usr_akash",
+          "studentName": "Akash Bhagoji",
+          "newProfessorId": "usr_prof_rao",
+          "newProfessorName": "Dr. Rajeshwar Rao",
+          "assignedById": "usr_principal",
+          "assignedByName": "Dr. H. V. Venkatesh",
+          "action": "ASSIGNED",
+          "reason": "Initial departmental counselling allocation (Academic Year 2026-27)",
+          "timestamp": "2026-09-27T05:05:58.641Z"
+        }
+      ]
+    },
+    {
+      "id": "casgn_usr_sneha",
+      "institutionId": "inst_apex",
+      "studentId": "usr_sneha",
+      "professorId": "usr_prof_rao",
+      "department": "Computer Science",
+      "status": "ACTIVE",
+      "assignedBy": "usr_principal",
+      "assignedByName": "Dr. H. V. Venkatesh",
+      "assignedAt": "2026-09-28T05:05:58.641Z",
+      "updatedAt": "2026-09-28T05:05:58.641Z",
+      "notes": "Standard academic year faculty counselling cohort allocation.",
+      "history": [
+        {
+          "id": "chist_usr_sneha_1",
+          "studentId": "usr_sneha",
+          "studentName": "Sneha Kulkarni",
+          "newProfessorId": "usr_prof_rao",
+          "newProfessorName": "Dr. Rajeshwar Rao",
+          "assignedById": "usr_principal",
+          "assignedByName": "Dr. H. V. Venkatesh",
+          "action": "ASSIGNED",
+          "reason": "Initial departmental counselling allocation (Academic Year 2026-27)",
+          "timestamp": "2026-09-28T05:05:58.641Z"
+        }
+      ]
+    },
+    {
+      "id": "casgn_usr_stu_rohan",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_rohan",
+      "professorId": "usr_prof_rao",
+      "department": "Computer Science",
+      "status": "ACTIVE",
+      "assignedBy": "usr_principal",
+      "assignedByName": "Dr. H. V. Venkatesh",
+      "assignedAt": "2026-09-29T05:05:58.641Z",
+      "updatedAt": "2026-09-29T05:05:58.641Z",
+      "notes": "Standard academic year faculty counselling cohort allocation.",
+      "history": [
+        {
+          "id": "chist_usr_stu_rohan_1",
+          "studentId": "usr_stu_rohan",
+          "studentName": "Rohan Nadkarni",
+          "newProfessorId": "usr_prof_rao",
+          "newProfessorName": "Dr. Rajeshwar Rao",
+          "assignedById": "usr_principal",
+          "assignedByName": "Dr. H. V. Venkatesh",
+          "action": "ASSIGNED",
+          "reason": "Initial departmental counselling allocation (Academic Year 2026-27)",
+          "timestamp": "2026-09-29T05:05:58.641Z"
+        }
+      ]
+    },
+    {
+      "id": "casgn_usr_stu_kavya",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_kavya",
+      "professorId": "usr_prof_rao",
+      "department": "Computer Science",
+      "status": "ACTIVE",
+      "assignedBy": "usr_principal",
+      "assignedByName": "Dr. H. V. Venkatesh",
+      "assignedAt": "2026-09-30T05:05:58.641Z",
+      "updatedAt": "2026-09-30T05:05:58.641Z",
+      "notes": "Standard academic year faculty counselling cohort allocation.",
+      "history": [
+        {
+          "id": "chist_usr_stu_kavya_1",
+          "studentId": "usr_stu_kavya",
+          "studentName": "Kavya Hegde",
+          "newProfessorId": "usr_prof_rao",
+          "newProfessorName": "Dr. Rajeshwar Rao",
+          "assignedById": "usr_principal",
+          "assignedByName": "Dr. H. V. Venkatesh",
+          "action": "ASSIGNED",
+          "reason": "Initial departmental counselling allocation (Academic Year 2026-27)",
+          "timestamp": "2026-09-30T05:05:58.641Z"
+        }
+      ]
+    },
+    {
+      "id": "casgn_usr_stu_aditya",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_aditya",
+      "professorId": "usr_prof_rao",
+      "department": "Computer Science",
+      "status": "ACTIVE",
+      "assignedBy": "usr_principal",
+      "assignedByName": "Dr. H. V. Venkatesh",
+      "assignedAt": "2026-10-01T05:05:58.641Z",
+      "updatedAt": "2026-10-01T05:05:58.641Z",
+      "notes": "Standard academic year faculty counselling cohort allocation.",
+      "history": [
+        {
+          "id": "chist_usr_stu_aditya_1",
+          "studentId": "usr_stu_aditya",
+          "studentName": "Aditya Kulkarni",
+          "newProfessorId": "usr_prof_rao",
+          "newProfessorName": "Dr. Rajeshwar Rao",
+          "assignedById": "usr_principal",
+          "assignedByName": "Dr. H. V. Venkatesh",
+          "action": "ASSIGNED",
+          "reason": "Initial departmental counselling allocation (Academic Year 2026-27)",
+          "timestamp": "2026-10-01T05:05:58.641Z"
+        }
+      ]
+    },
+    {
+      "id": "casgn_usr_stu_nikhil",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_nikhil",
+      "professorId": "usr_prof_rao",
+      "department": "Computer Science",
+      "status": "ACTIVE",
+      "assignedBy": "usr_principal",
+      "assignedByName": "Dr. H. V. Venkatesh",
+      "assignedAt": "2026-10-02T05:05:58.641Z",
+      "updatedAt": "2026-10-02T05:05:58.641Z",
+      "notes": "Standard academic year faculty counselling cohort allocation.",
+      "history": [
+        {
+          "id": "chist_usr_stu_nikhil_1",
+          "studentId": "usr_stu_nikhil",
+          "studentName": "Nikhil Gowda",
+          "newProfessorId": "usr_prof_rao",
+          "newProfessorName": "Dr. Rajeshwar Rao",
+          "assignedById": "usr_principal",
+          "assignedByName": "Dr. H. V. Venkatesh",
+          "action": "ASSIGNED",
+          "reason": "Initial departmental counselling allocation (Academic Year 2026-27)",
+          "timestamp": "2026-10-02T05:05:58.641Z"
+        }
+      ]
+    },
+    {
+      "id": "casgn_usr_stu_shreya",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_shreya",
+      "professorId": "usr_prof_rao",
+      "department": "Computer Science",
+      "status": "ACTIVE",
+      "assignedBy": "usr_principal",
+      "assignedByName": "Dr. H. V. Venkatesh",
+      "assignedAt": "2026-10-03T05:05:58.641Z",
+      "updatedAt": "2026-10-03T05:05:58.641Z",
+      "notes": "Standard academic year faculty counselling cohort allocation.",
+      "history": [
+        {
+          "id": "chist_usr_stu_shreya_1",
+          "studentId": "usr_stu_shreya",
+          "studentName": "Shreya Pai",
+          "newProfessorId": "usr_prof_rao",
+          "newProfessorName": "Dr. Rajeshwar Rao",
+          "assignedById": "usr_principal",
+          "assignedByName": "Dr. H. V. Venkatesh",
+          "action": "ASSIGNED",
+          "reason": "Initial departmental counselling allocation (Academic Year 2026-27)",
+          "timestamp": "2026-10-03T05:05:58.641Z"
+        }
+      ]
+    },
+    {
+      "id": "casgn_usr_stu_varun",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_varun",
+      "professorId": "usr_prof_rao",
+      "department": "Computer Science",
+      "status": "ACTIVE",
+      "assignedBy": "usr_principal",
+      "assignedByName": "Dr. H. V. Venkatesh",
+      "assignedAt": "2026-10-04T05:05:58.641Z",
+      "updatedAt": "2026-10-04T05:05:58.641Z",
+      "notes": "Standard academic year faculty counselling cohort allocation.",
+      "history": [
+        {
+          "id": "chist_usr_stu_varun_1",
+          "studentId": "usr_stu_varun",
+          "studentName": "Varun Bhat",
+          "newProfessorId": "usr_prof_rao",
+          "newProfessorName": "Dr. Rajeshwar Rao",
+          "assignedById": "usr_principal",
+          "assignedByName": "Dr. H. V. Venkatesh",
+          "action": "ASSIGNED",
+          "reason": "Initial departmental counselling allocation (Academic Year 2026-27)",
+          "timestamp": "2026-10-04T05:05:58.641Z"
+        }
+      ]
+    },
+    {
+      "id": "casgn_usr_stu_tanvi",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_tanvi",
+      "professorId": "usr_prof_rao",
+      "department": "Computer Science",
+      "status": "ACTIVE",
+      "assignedBy": "usr_principal",
+      "assignedByName": "Dr. H. V. Venkatesh",
+      "assignedAt": "2026-10-05T05:05:58.641Z",
+      "updatedAt": "2026-10-05T05:05:58.641Z",
+      "notes": "Standard academic year faculty counselling cohort allocation.",
+      "history": [
+        {
+          "id": "chist_usr_stu_tanvi_1",
+          "studentId": "usr_stu_tanvi",
+          "studentName": "Tanvi Joshi",
+          "newProfessorId": "usr_prof_rao",
+          "newProfessorName": "Dr. Rajeshwar Rao",
+          "assignedById": "usr_principal",
+          "assignedByName": "Dr. H. V. Venkatesh",
+          "action": "ASSIGNED",
+          "reason": "Initial departmental counselling allocation (Academic Year 2026-27)",
+          "timestamp": "2026-10-05T05:05:58.641Z"
+        }
+      ]
+    },
+    {
+      "id": "casgn_usr_stu_prateek",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_prateek",
+      "professorId": "usr_prof_rao",
+      "department": "Computer Science",
+      "status": "ACTIVE",
+      "assignedBy": "usr_principal",
+      "assignedByName": "Dr. H. V. Venkatesh",
+      "assignedAt": "2026-10-06T05:05:58.641Z",
+      "updatedAt": "2026-10-06T05:05:58.641Z",
+      "notes": "Standard academic year faculty counselling cohort allocation.",
+      "history": [
+        {
+          "id": "chist_usr_stu_prateek_1",
+          "studentId": "usr_stu_prateek",
+          "studentName": "Prateek Shetty",
+          "newProfessorId": "usr_prof_rao",
+          "newProfessorName": "Dr. Rajeshwar Rao",
+          "assignedById": "usr_principal",
+          "assignedByName": "Dr. H. V. Venkatesh",
+          "action": "ASSIGNED",
+          "reason": "Initial departmental counselling allocation (Academic Year 2026-27)",
+          "timestamp": "2026-10-06T05:05:58.641Z"
+        }
+      ]
+    },
+    {
+      "id": "casgn_usr_stu_ishita",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_ishita",
+      "professorId": "usr_prof_rao",
+      "department": "Computer Science",
+      "status": "ACTIVE",
+      "assignedBy": "usr_principal",
+      "assignedByName": "Dr. H. V. Venkatesh",
+      "assignedAt": "2026-10-07T05:05:58.641Z",
+      "updatedAt": "2026-10-07T05:05:58.641Z",
+      "notes": "Standard academic year faculty counselling cohort allocation.",
+      "history": [
+        {
+          "id": "chist_usr_stu_ishita_1",
+          "studentId": "usr_stu_ishita",
+          "studentName": "Ishita Menon",
+          "newProfessorId": "usr_prof_rao",
+          "newProfessorName": "Dr. Rajeshwar Rao",
+          "assignedById": "usr_principal",
+          "assignedByName": "Dr. H. V. Venkatesh",
+          "action": "ASSIGNED",
+          "reason": "Initial departmental counselling allocation (Academic Year 2026-27)",
+          "timestamp": "2026-10-07T05:05:58.641Z"
+        }
+      ]
+    },
+    {
+      "id": "casgn_usr_stu_siddharth",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_siddharth",
+      "professorId": "usr_prof_rao",
+      "department": "Computer Science",
+      "status": "ACTIVE",
+      "assignedBy": "usr_principal",
+      "assignedByName": "Dr. H. V. Venkatesh",
+      "assignedAt": "2026-10-08T05:05:58.641Z",
+      "updatedAt": "2026-10-08T05:05:58.641Z",
+      "notes": "Standard academic year faculty counselling cohort allocation.",
+      "history": [
+        {
+          "id": "chist_usr_stu_siddharth_1",
+          "studentId": "usr_stu_siddharth",
+          "studentName": "Siddharth Nair",
+          "newProfessorId": "usr_prof_rao",
+          "newProfessorName": "Dr. Rajeshwar Rao",
+          "assignedById": "usr_principal",
+          "assignedByName": "Dr. H. V. Venkatesh",
+          "action": "ASSIGNED",
+          "reason": "Initial departmental counselling allocation (Academic Year 2026-27)",
+          "timestamp": "2026-10-08T05:05:58.641Z"
+        }
+      ]
+    },
+    {
+      "id": "casgn_usr_stu_kiran",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_kiran",
+      "professorId": "usr_prof_dharani",
+      "department": "Master of Computer Applications (MCA)",
+      "status": "ACTIVE",
+      "assignedBy": "usr_principal",
+      "assignedByName": "Dr. H. V. Venkatesh",
+      "assignedAt": "2026-10-02T05:05:58.641Z",
+      "updatedAt": "2026-10-02T05:05:58.641Z",
+      "notes": "Standard academic year faculty counselling cohort allocation.",
+      "history": [
+        {
+          "id": "chist_usr_stu_kiran_1",
+          "studentId": "usr_stu_kiran",
+          "studentName": "Kiran Kumar R",
+          "newProfessorId": "usr_prof_dharani",
+          "newProfessorName": "Dr. Andhe Dharani",
+          "assignedById": "usr_principal",
+          "assignedByName": "Dr. H. V. Venkatesh",
+          "action": "ASSIGNED",
+          "reason": "Initial departmental counselling allocation (Academic Year 2026-27)",
+          "timestamp": "2026-10-02T05:05:58.641Z"
+        }
+      ]
+    },
+    {
+      "id": "casgn_usr_stu_deepika",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_deepika",
+      "professorId": "usr_prof_dharani",
+      "department": "Master of Computer Applications (MCA)",
+      "status": "ACTIVE",
+      "assignedBy": "usr_principal",
+      "assignedByName": "Dr. H. V. Venkatesh",
+      "assignedAt": "2026-10-03T05:05:58.641Z",
+      "updatedAt": "2026-10-03T05:05:58.641Z",
+      "notes": "Standard academic year faculty counselling cohort allocation.",
+      "history": [
+        {
+          "id": "chist_usr_stu_deepika_1",
+          "studentId": "usr_stu_deepika",
+          "studentName": "Deepika Murthy",
+          "newProfessorId": "usr_prof_dharani",
+          "newProfessorName": "Dr. Andhe Dharani",
+          "assignedById": "usr_principal",
+          "assignedByName": "Dr. H. V. Venkatesh",
+          "action": "ASSIGNED",
+          "reason": "Initial departmental counselling allocation (Academic Year 2026-27)",
+          "timestamp": "2026-10-03T05:05:58.641Z"
+        }
+      ]
+    },
+    {
+      "id": "casgn_usr_stu_harish",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_harish",
+      "professorId": "usr_prof_dharani",
+      "department": "Master of Computer Applications (MCA)",
+      "status": "ACTIVE",
+      "assignedBy": "usr_principal",
+      "assignedByName": "Dr. H. V. Venkatesh",
+      "assignedAt": "2026-10-04T05:05:58.641Z",
+      "updatedAt": "2026-10-04T05:05:58.641Z",
+      "notes": "Standard academic year faculty counselling cohort allocation.",
+      "history": [
+        {
+          "id": "chist_usr_stu_harish_1",
+          "studentId": "usr_stu_harish",
+          "studentName": "Harish V",
+          "newProfessorId": "usr_prof_dharani",
+          "newProfessorName": "Dr. Andhe Dharani",
+          "assignedById": "usr_principal",
+          "assignedByName": "Dr. H. V. Venkatesh",
+          "action": "ASSIGNED",
+          "reason": "Initial departmental counselling allocation (Academic Year 2026-27)",
+          "timestamp": "2026-10-04T05:05:58.641Z"
+        }
+      ]
+    },
+    {
+      "id": "casgn_usr_stu_pooja",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_pooja",
+      "professorId": "usr_prof_dharani",
+      "department": "Master of Computer Applications (MCA)",
+      "status": "ACTIVE",
+      "assignedBy": "usr_principal",
+      "assignedByName": "Dr. H. V. Venkatesh",
+      "assignedAt": "2026-10-05T05:05:58.641Z",
+      "updatedAt": "2026-10-05T05:05:58.641Z",
+      "notes": "Standard academic year faculty counselling cohort allocation.",
+      "history": [
+        {
+          "id": "chist_usr_stu_pooja_1",
+          "studentId": "usr_stu_pooja",
+          "studentName": "Pooja Kamath",
+          "newProfessorId": "usr_prof_dharani",
+          "newProfessorName": "Dr. Andhe Dharani",
+          "assignedById": "usr_principal",
+          "assignedByName": "Dr. H. V. Venkatesh",
+          "action": "ASSIGNED",
+          "reason": "Initial departmental counselling allocation (Academic Year 2026-27)",
+          "timestamp": "2026-10-05T05:05:58.641Z"
+        }
+      ]
+    },
+    {
+      "id": "casgn_usr_stu_manoj",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_manoj",
+      "professorId": "usr_prof_dharani",
+      "department": "Master of Computer Applications (MCA)",
+      "status": "ACTIVE",
+      "assignedBy": "usr_principal",
+      "assignedByName": "Dr. H. V. Venkatesh",
+      "assignedAt": "2026-10-06T05:05:58.641Z",
+      "updatedAt": "2026-10-06T05:05:58.641Z",
+      "notes": "Standard academic year faculty counselling cohort allocation.",
+      "history": [
+        {
+          "id": "chist_usr_stu_manoj_1",
+          "studentId": "usr_stu_manoj",
+          "studentName": "Manoj Prabhakar",
+          "newProfessorId": "usr_prof_dharani",
+          "newProfessorName": "Dr. Andhe Dharani",
+          "assignedById": "usr_principal",
+          "assignedByName": "Dr. H. V. Venkatesh",
+          "action": "ASSIGNED",
+          "reason": "Initial departmental counselling allocation (Academic Year 2026-27)",
+          "timestamp": "2026-10-06T05:05:58.641Z"
+        }
+      ]
+    },
+    {
+      "id": "casgn_usr_stu_divya",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_divya",
+      "professorId": "usr_prof_dharani",
+      "department": "Master of Computer Applications (MCA)",
+      "status": "ACTIVE",
+      "assignedBy": "usr_principal",
+      "assignedByName": "Dr. H. V. Venkatesh",
+      "assignedAt": "2026-10-07T05:05:58.641Z",
+      "updatedAt": "2026-10-07T05:05:58.641Z",
+      "notes": "Standard academic year faculty counselling cohort allocation.",
+      "history": [
+        {
+          "id": "chist_usr_stu_divya_1",
+          "studentId": "usr_stu_divya",
+          "studentName": "Divya Srinivas",
+          "newProfessorId": "usr_prof_dharani",
+          "newProfessorName": "Dr. Andhe Dharani",
+          "assignedById": "usr_principal",
+          "assignedByName": "Dr. H. V. Venkatesh",
+          "action": "ASSIGNED",
+          "reason": "Initial departmental counselling allocation (Academic Year 2026-27)",
+          "timestamp": "2026-10-07T05:05:58.641Z"
+        }
+      ]
+    },
+    {
+      "id": "casgn_usr_priya",
+      "institutionId": "inst_apex",
+      "studentId": "usr_priya",
+      "professorId": "usr_prof_raman",
+      "department": "Design",
+      "status": "ACTIVE",
+      "assignedBy": "usr_principal",
+      "assignedByName": "Dr. H. V. Venkatesh",
+      "assignedAt": "2026-10-04T05:05:58.641Z",
+      "updatedAt": "2026-10-04T05:05:58.641Z",
+      "notes": "Standard academic year faculty counselling cohort allocation.",
+      "history": [
+        {
+          "id": "chist_usr_priya_1",
+          "studentId": "usr_priya",
+          "studentName": "Priya Sharma",
+          "newProfessorId": "usr_prof_raman",
+          "newProfessorName": "Dr. Sunita Raman",
+          "assignedById": "usr_principal",
+          "assignedByName": "Dr. H. V. Venkatesh",
+          "action": "ASSIGNED",
+          "reason": "Initial departmental counselling allocation (Academic Year 2026-27)",
+          "timestamp": "2026-10-04T05:05:58.641Z"
+        }
+      ]
+    },
+    {
+      "id": "casgn_usr_rahul",
+      "institutionId": "inst_apex",
+      "studentId": "usr_rahul",
+      "professorId": "usr_prof_raman",
+      "department": "Mechanical",
+      "status": "ACTIVE",
+      "assignedBy": "usr_principal",
+      "assignedByName": "Dr. H. V. Venkatesh",
+      "assignedAt": "2026-10-05T05:05:58.641Z",
+      "updatedAt": "2026-10-05T05:05:58.641Z",
+      "notes": "Standard academic year faculty counselling cohort allocation.",
+      "history": [
+        {
+          "id": "chist_usr_rahul_1",
+          "studentId": "usr_rahul",
+          "studentName": "Rahul Verma",
+          "newProfessorId": "usr_prof_raman",
+          "newProfessorName": "Dr. Sunita Raman",
+          "assignedById": "usr_principal",
+          "assignedByName": "Dr. H. V. Venkatesh",
+          "action": "ASSIGNED",
+          "reason": "Initial departmental counselling allocation (Academic Year 2026-27)",
+          "timestamp": "2026-10-05T05:05:58.641Z"
+        }
+      ]
+    },
+    {
+      "id": "casgn_usr_ananya",
+      "institutionId": "inst_apex",
+      "studentId": "usr_ananya",
+      "professorId": "usr_prof_raman",
+      "department": "MBA",
+      "status": "ACTIVE",
+      "assignedBy": "usr_principal",
+      "assignedByName": "Dr. H. V. Venkatesh",
+      "assignedAt": "2026-10-06T05:05:58.641Z",
+      "updatedAt": "2026-10-06T05:05:58.641Z",
+      "notes": "Standard academic year faculty counselling cohort allocation.",
+      "history": [
+        {
+          "id": "chist_usr_ananya_1",
+          "studentId": "usr_ananya",
+          "studentName": "Ananya Iyer",
+          "newProfessorId": "usr_prof_raman",
+          "newProfessorName": "Dr. Sunita Raman",
+          "assignedById": "usr_principal",
+          "assignedByName": "Dr. H. V. Venkatesh",
+          "action": "ASSIGNED",
+          "reason": "Initial departmental counselling allocation (Academic Year 2026-27)",
+          "timestamp": "2026-10-06T05:05:58.641Z"
+        }
+      ]
+    },
+    {
+      "id": "casgn_usr_vivek",
+      "institutionId": "inst_apex",
+      "studentId": "usr_vivek",
+      "professorId": "usr_prof_raman",
+      "department": "ECE",
+      "status": "ACTIVE",
+      "assignedBy": "usr_principal",
+      "assignedByName": "Dr. H. V. Venkatesh",
+      "assignedAt": "2026-10-07T05:05:58.641Z",
+      "updatedAt": "2026-10-07T05:05:58.641Z",
+      "notes": "Standard academic year faculty counselling cohort allocation.",
+      "history": [
+        {
+          "id": "chist_usr_vivek_1",
+          "studentId": "usr_vivek",
+          "studentName": "Vivek Patel",
+          "newProfessorId": "usr_prof_raman",
+          "newProfessorName": "Dr. Sunita Raman",
+          "assignedById": "usr_principal",
+          "assignedByName": "Dr. H. V. Venkatesh",
+          "action": "ASSIGNED",
+          "reason": "Initial departmental counselling allocation (Academic Year 2026-27)",
+          "timestamp": "2026-10-07T05:05:58.641Z"
+        }
+      ]
+    },
+    {
+      "id": "casgn_usr_meera",
+      "institutionId": "inst_apex",
+      "studentId": "usr_meera",
+      "professorId": "usr_prof_raman",
+      "department": "Science",
+      "status": "ACTIVE",
+      "assignedBy": "usr_principal",
+      "assignedByName": "Dr. H. V. Venkatesh",
+      "assignedAt": "2026-10-08T05:05:58.641Z",
+      "updatedAt": "2026-10-08T05:05:58.641Z",
+      "notes": "Standard academic year faculty counselling cohort allocation.",
+      "history": [
+        {
+          "id": "chist_usr_meera_1",
+          "studentId": "usr_meera",
+          "studentName": "Meera Nambiar",
+          "newProfessorId": "usr_prof_raman",
+          "newProfessorName": "Dr. Sunita Raman",
+          "assignedById": "usr_principal",
+          "assignedByName": "Dr. H. V. Venkatesh",
+          "action": "ASSIGNED",
+          "reason": "Initial departmental counselling allocation (Academic Year 2026-27)",
+          "timestamp": "2026-10-08T05:05:58.641Z"
+        }
+      ]
+    },
+    {
+      "id": "casgn_usr_stu_ayush",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_ayush",
+      "professorId": "usr_prof_rao",
+      "department": "ECE",
+      "status": "ACTIVE",
+      "assignedBy": "usr_principal",
+      "assignedByName": "Dr. H. V. Venkatesh",
+      "assignedAt": "2026-11-17T16:31:01.437Z",
+      "updatedAt": "2026-11-17T16:31:01.437Z",
+      "notes": "Assigned via College Admin Counselling Allocation",
+      "history": [
+        {
+          "id": "chist_1794933061438_o6jw",
+          "studentId": "usr_stu_ayush",
+          "studentName": "Ayush Singhania",
+          "newProfessorId": "usr_prof_rao",
+          "newProfessorName": "Dr. Rajeshwar Rao",
+          "assignedById": "usr_principal",
+          "assignedByName": "Dr. H. V. Venkatesh",
+          "action": "ASSIGNED",
+          "reason": "Assigned via College Admin Counselling Allocation",
+          "timestamp": "2026-11-17T16:31:01.437Z"
+        }
+      ]
+    },
+    {
+      "id": "casgn_usr_arjun",
+      "institutionId": "inst_apex",
+      "studentId": "usr_arjun",
+      "professorId": "usr_prof_rao",
+      "department": "Civil",
+      "status": "ACTIVE",
+      "assignedBy": "usr_admin",
+      "assignedByName": "Campus Connect Administration",
+      "assignedAt": "2026-12-03T22:40:53.342Z",
+      "updatedAt": "2026-12-03T22:40:53.342Z",
+      "notes": "Assigned via College Admin Counselling Allocation",
+      "history": [
+        {
+          "id": "chist_1796337653344_zxco",
+          "studentId": "usr_arjun",
+          "studentName": "Arjun Deshmukh",
+          "newProfessorId": "usr_prof_rao",
+          "newProfessorName": "Dr. Rajeshwar Rao",
+          "assignedById": "usr_admin",
+          "assignedByName": "Campus Connect Administration",
+          "action": "ASSIGNED",
+          "reason": "Assigned via College Admin Counselling Allocation",
+          "timestamp": "2026-12-03T22:40:53.342Z"
+        }
+      ]
+    }
+  ],
+  "studentProgress": [
+    {
+      "id": "sprog_usr_akash",
+      "institutionId": "inst_apex",
+      "studentId": "usr_akash",
+      "cgpa": 9.15,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 8.9,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 9.05,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 9.2,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 9.3,
+          "creditsEarned": 22,
+          "backlogs": 0
+        }
+      ],
+      "attendancePercentage": 91,
+      "subjectAttendance": [
+        {
+          "courseCode": "21CO51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 38,
+          "totalClasses": 42,
+          "percentage": 91
+        },
+        {
+          "courseCode": "21CO52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 36,
+          "totalClasses": 38,
+          "percentage": 95
+        },
+        {
+          "courseCode": "21CO53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 35,
+          "totalClasses": 40,
+          "percentage": 88
+        },
+        {
+          "courseCode": "21CO54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 33,
+          "totalClasses": 36,
+          "percentage": 93
+        }
+      ],
+      "activeBacklogs": 0,
+      "academicStanding": "EXCELLENT",
+      "requiresFollowUp": false,
+      "lastCounsellingDate": "2026-11-03",
+      "nextFollowUpDate": "2026-11-25",
+      "careerGoals": {
+        "primaryTrack": "Placement / Industry",
+        "targetRoles": [
+          "Senior AI Systems Engineer",
+          "Full-Stack Product Architect",
+          "Founding Engineer"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Google",
+          "Microsoft Research",
+          "Atlassian",
+          "Stripe"
+        ],
+        "shortTermGoal": "Publish research paper on multi-agent collaboration & complete capstone project UniNav.",
+        "longTermGoal": "Lead distributed AI infrastructure engineering or build a venture-backed developer tool startup.",
+        "preparationProgress": 86
+      },
+      "achievements": [
+        "Winner - Smart India Hackathon (National Finale)",
+        "Best Undergraduate Research Prototype Award - RVCE CISSS CoE",
+        "Published 4 full-stack open source campus platforms"
+      ],
+      "confidentialFacultyAssessment": "Exceptional technical maturity and leadership. Ready for Tier-1 R&D roles. Encourage him to file a provisional patent for the UniNav spatial wayfinding engine before semester end.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_priya",
+      "institutionId": "inst_apex",
+      "studentId": "usr_priya",
+      "cgpa": 9.42,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 9.17,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 9.32,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 9.47,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 9.57,
+          "creditsEarned": 22,
+          "backlogs": 0
+        }
+      ],
+      "attendancePercentage": 95,
+      "subjectAttendance": [
+        {
+          "courseCode": "21DE51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 40,
+          "totalClasses": 42,
+          "percentage": 95
+        },
+        {
+          "courseCode": "21DE52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 38,
+          "totalClasses": 38,
+          "percentage": 99
+        },
+        {
+          "courseCode": "21DE53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 37,
+          "totalClasses": 40,
+          "percentage": 92
+        },
+        {
+          "courseCode": "21DE54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 35,
+          "totalClasses": 36,
+          "percentage": 97
+        }
+      ],
+      "activeBacklogs": 0,
+      "academicStanding": "EXCELLENT",
+      "requiresFollowUp": false,
+      "lastCounsellingDate": "2026-11-06",
+      "nextFollowUpDate": "2026-12-01",
+      "careerGoals": {
+        "primaryTrack": "Higher Studies (MS / M.Tech)",
+        "targetRoles": [
+          "Staff Product Designer",
+          "HCI Design Researcher"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Carnegie Mellon University (MHCI)",
+          "Royal College of Art",
+          "Figma",
+          "Apple"
+        ],
+        "shortTermGoal": "Submit first-author HCI accessibility paper to ACM CHI Student Research Competition.",
+        "longTermGoal": "Lead inclusive spatial computing design systems.",
+        "preparationProgress": 92
+      },
+      "achievements": [
+        "Adobe Design Achievement Semifinalist",
+        "UX Lead for 3 Cross-Department RVCE Projects"
+      ],
+      "confidentialFacultyAssessment": "Outstanding design portfolio. Writing her strong Letter of Recommendation for CMU MHCI.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_rahul",
+      "institutionId": "inst_apex",
+      "studentId": "usr_rahul",
+      "cgpa": 8.65,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 8.4,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 8.55,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 8.7,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 8.8,
+          "creditsEarned": 22,
+          "backlogs": 0
+        }
+      ],
+      "attendancePercentage": 91,
+      "subjectAttendance": [
+        {
+          "courseCode": "21ME51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 38,
+          "totalClasses": 42,
+          "percentage": 91
+        },
+        {
+          "courseCode": "21ME52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 36,
+          "totalClasses": 38,
+          "percentage": 95
+        },
+        {
+          "courseCode": "21ME53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 35,
+          "totalClasses": 40,
+          "percentage": 88
+        },
+        {
+          "courseCode": "21ME54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 33,
+          "totalClasses": 36,
+          "percentage": 93
+        }
+      ],
+      "activeBacklogs": 0,
+      "academicStanding": "GOOD",
+      "requiresFollowUp": false,
+      "lastCounsellingDate": "2026-10-30",
+      "nextFollowUpDate": "2026-11-20",
+      "careerGoals": {
+        "primaryTrack": "Placement / Industry",
+        "targetRoles": [
+          "SolidWorks Specialist",
+          "CAD Modeling Specialist"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Cisco",
+          "Bosch",
+          "SAP Labs",
+          "IISc Bangalore"
+        ],
+        "shortTermGoal": "Maintain >8.5 SGPA and complete an interdisciplinary CoE research project.",
+        "longTermGoal": "Secure a core R&D engineering role or admission to a top graduate program.",
+        "preparationProgress": 72
+      },
+      "achievements": [
+        "Active Contributor - Mechanical Innovation Cell",
+        "Completed RVCE Skill Verification Track"
+      ],
+      "confidentialFacultyAssessment": "Student is demonstrating steady progress in Mechanical. Encourage deeper participation in Centre of Excellence projects.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_ananya",
+      "institutionId": "inst_apex",
+      "studentId": "usr_ananya",
+      "cgpa": 8.88,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 8.63,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 8.78,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 8.93,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 9.03,
+          "creditsEarned": 22,
+          "backlogs": 0
+        }
+      ],
+      "attendancePercentage": 92,
+      "subjectAttendance": [
+        {
+          "courseCode": "21MB51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 39,
+          "totalClasses": 42,
+          "percentage": 92
+        },
+        {
+          "courseCode": "21MB52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 36,
+          "totalClasses": 38,
+          "percentage": 96
+        },
+        {
+          "courseCode": "21MB53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 36,
+          "totalClasses": 40,
+          "percentage": 89
+        },
+        {
+          "courseCode": "21MB54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 34,
+          "totalClasses": 36,
+          "percentage": 94
+        }
+      ],
+      "activeBacklogs": 0,
+      "academicStanding": "EXCELLENT",
+      "requiresFollowUp": false,
+      "lastCounsellingDate": "2026-10-29",
+      "nextFollowUpDate": "2026-11-21",
+      "careerGoals": {
+        "primaryTrack": "Higher Studies (MS / M.Tech)",
+        "targetRoles": [
+          "Go-To-Market Specialist",
+          "Product Strategy Specialist"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Cisco",
+          "Bosch",
+          "SAP Labs",
+          "IISc Bangalore"
+        ],
+        "shortTermGoal": "Maintain >8.5 SGPA and complete an interdisciplinary CoE research project.",
+        "longTermGoal": "Secure a core R&D engineering role or admission to a top graduate program.",
+        "preparationProgress": 73
+      },
+      "achievements": [
+        "Active Contributor - MBA Innovation Cell",
+        "Completed RVCE Skill Verification Track"
+      ],
+      "confidentialFacultyAssessment": "Student is demonstrating steady progress in MBA. Encourage deeper participation in Centre of Excellence projects.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_vivek",
+      "institutionId": "inst_apex",
+      "studentId": "usr_vivek",
+      "cgpa": 8.94,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 8.69,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 8.84,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 8.99,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 9.09,
+          "creditsEarned": 22,
+          "backlogs": 0
+        }
+      ],
+      "attendancePercentage": 93,
+      "subjectAttendance": [
+        {
+          "courseCode": "21EC51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 39,
+          "totalClasses": 42,
+          "percentage": 93
+        },
+        {
+          "courseCode": "21EC52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 37,
+          "totalClasses": 38,
+          "percentage": 97
+        },
+        {
+          "courseCode": "21EC53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 36,
+          "totalClasses": 40,
+          "percentage": 90
+        },
+        {
+          "courseCode": "21EC54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 34,
+          "totalClasses": 36,
+          "percentage": 95
+        }
+      ],
+      "activeBacklogs": 0,
+      "academicStanding": "EXCELLENT",
+      "requiresFollowUp": false,
+      "lastCounsellingDate": "2026-10-28",
+      "nextFollowUpDate": "2026-11-22",
+      "careerGoals": {
+        "primaryTrack": "Placement / Industry",
+        "targetRoles": [
+          "Embedded C/C++ Specialist",
+          "IoT Architecture Specialist"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Cisco",
+          "Bosch",
+          "SAP Labs",
+          "IISc Bangalore"
+        ],
+        "shortTermGoal": "Maintain >8.5 SGPA and complete an interdisciplinary CoE research project.",
+        "longTermGoal": "Secure a core R&D engineering role or admission to a top graduate program.",
+        "preparationProgress": 74
+      },
+      "achievements": [
+        "Active Contributor - ECE Innovation Cell",
+        "Completed RVCE Skill Verification Track"
+      ],
+      "confidentialFacultyAssessment": "Student is demonstrating steady progress in ECE. Encourage deeper participation in Centre of Excellence projects.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_sneha",
+      "institutionId": "inst_apex",
+      "studentId": "usr_sneha",
+      "cgpa": 9.08,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 8.83,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 8.98,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 9.13,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 9.23,
+          "creditsEarned": 22,
+          "backlogs": 0
+        }
+      ],
+      "attendancePercentage": 87,
+      "subjectAttendance": [
+        {
+          "courseCode": "21CO51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 37,
+          "totalClasses": 42,
+          "percentage": 87
+        },
+        {
+          "courseCode": "21CO52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 35,
+          "totalClasses": 38,
+          "percentage": 91
+        },
+        {
+          "courseCode": "21CO53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 34,
+          "totalClasses": 40,
+          "percentage": 84
+        },
+        {
+          "courseCode": "21CO54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 32,
+          "totalClasses": 36,
+          "percentage": 89
+        }
+      ],
+      "activeBacklogs": 0,
+      "academicStanding": "EXCELLENT",
+      "requiresFollowUp": false,
+      "lastCounsellingDate": "2026-10-30",
+      "nextFollowUpDate": "2026-11-29",
+      "careerGoals": {
+        "primaryTrack": "Placement / Industry",
+        "targetRoles": [
+          "Site Reliability Engineer",
+          "Cloud Infrastructure Architect",
+          "DevSecOps Lead"
+        ],
+        "targetCompaniesOrUniversities": [
+          "AWS",
+          "Cloudflare",
+          "Datadog",
+          "HashiCorp"
+        ],
+        "shortTermGoal": "Complete CKS (Certified Kubernetes Security Specialist) certification.",
+        "longTermGoal": "Architect planet-scale fault-tolerant cloud platforms.",
+        "preparationProgress": 82
+      },
+      "achievements": [
+        "CNCF Certified Kubernetes Application Developer (CKAD)",
+        "Lead Organizer - RVCE Cloud Native Day"
+      ],
+      "confidentialFacultyAssessment": "Strong systems fundamentals. Balancing multiple external DevOps internships—remind her to keep theory subject attendance safely above 85%.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_arjun",
+      "institutionId": "inst_apex",
+      "studentId": "usr_arjun",
+      "cgpa": 8.12,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 7.87,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 8.02,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 8.17,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 8.27,
+          "creditsEarned": 22,
+          "backlogs": 0
+        }
+      ],
+      "attendancePercentage": 88,
+      "subjectAttendance": [
+        {
+          "courseCode": "21CI51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 37,
+          "totalClasses": 42,
+          "percentage": 88
+        },
+        {
+          "courseCode": "21CI52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 35,
+          "totalClasses": 38,
+          "percentage": 92
+        },
+        {
+          "courseCode": "21CI53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 34,
+          "totalClasses": 40,
+          "percentage": 85
+        },
+        {
+          "courseCode": "21CI54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 32,
+          "totalClasses": 36,
+          "percentage": 90
+        }
+      ],
+      "activeBacklogs": 0,
+      "academicStanding": "GOOD",
+      "requiresFollowUp": false,
+      "lastCounsellingDate": "2026-10-26",
+      "nextFollowUpDate": "2026-11-24",
+      "careerGoals": {
+        "primaryTrack": "Higher Studies (MS / M.Tech)",
+        "targetRoles": [
+          "AutoCAD Specialist",
+          "GIS Mapping Specialist"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Cisco",
+          "Bosch",
+          "SAP Labs",
+          "IISc Bangalore"
+        ],
+        "shortTermGoal": "Maintain >8.5 SGPA and complete an interdisciplinary CoE research project.",
+        "longTermGoal": "Secure a core R&D engineering role or admission to a top graduate program.",
+        "preparationProgress": 76
+      },
+      "achievements": [
+        "Active Contributor - Civil Innovation Cell",
+        "Completed RVCE Skill Verification Track"
+      ],
+      "confidentialFacultyAssessment": "Student is demonstrating steady progress in Civil. Encourage deeper participation in Centre of Excellence projects.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_meera",
+      "institutionId": "inst_apex",
+      "studentId": "usr_meera",
+      "cgpa": 9.35,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 9.1,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 9.25,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 9.4,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 9.5,
+          "creditsEarned": 22,
+          "backlogs": 0
+        }
+      ],
+      "attendancePercentage": 96,
+      "subjectAttendance": [
+        {
+          "courseCode": "21SC51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 40,
+          "totalClasses": 42,
+          "percentage": 96
+        },
+        {
+          "courseCode": "21SC52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 38,
+          "totalClasses": 38,
+          "percentage": 100
+        },
+        {
+          "courseCode": "21SC53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 37,
+          "totalClasses": 40,
+          "percentage": 93
+        },
+        {
+          "courseCode": "21SC54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 35,
+          "totalClasses": 36,
+          "percentage": 98
+        }
+      ],
+      "activeBacklogs": 0,
+      "academicStanding": "EXCELLENT",
+      "requiresFollowUp": false,
+      "lastCounsellingDate": "2026-10-25",
+      "nextFollowUpDate": "2026-11-25",
+      "careerGoals": {
+        "primaryTrack": "Placement / Industry",
+        "targetRoles": [
+          "PyTorch Specialist",
+          "Data Science Specialist"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Cisco",
+          "Bosch",
+          "SAP Labs",
+          "IISc Bangalore"
+        ],
+        "shortTermGoal": "Maintain >8.5 SGPA and complete an interdisciplinary CoE research project.",
+        "longTermGoal": "Secure a core R&D engineering role or admission to a top graduate program.",
+        "preparationProgress": 77
+      },
+      "achievements": [
+        "Active Contributor - Science Innovation Cell",
+        "Completed RVCE Skill Verification Track"
+      ],
+      "confidentialFacultyAssessment": "Student is demonstrating steady progress in Science. Encourage deeper participation in Centre of Excellence projects.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_1790243419438_usse",
+      "institutionId": "inst_apex",
+      "studentId": "usr_1790243419438_usse",
+      "cgpa": 8.6,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 8.35,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 8.5,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 8.65,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 8.75,
+          "creditsEarned": 22,
+          "backlogs": 0
+        }
+      ],
+      "attendancePercentage": 89,
+      "subjectAttendance": [
+        {
+          "courseCode": "21CO51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 37,
+          "totalClasses": 42,
+          "percentage": 89
+        },
+        {
+          "courseCode": "21CO52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 35,
+          "totalClasses": 38,
+          "percentage": 93
+        },
+        {
+          "courseCode": "21CO53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 34,
+          "totalClasses": 40,
+          "percentage": 86
+        },
+        {
+          "courseCode": "21CO54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 33,
+          "totalClasses": 36,
+          "percentage": 91
+        }
+      ],
+      "activeBacklogs": 0,
+      "academicStanding": "GOOD",
+      "requiresFollowUp": false,
+      "lastCounsellingDate": "2026-10-24",
+      "nextFollowUpDate": "2026-11-26",
+      "careerGoals": {
+        "primaryTrack": "Placement / Industry",
+        "targetRoles": [
+          "React Specialist",
+          "TypeScript Specialist"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Cisco",
+          "Bosch",
+          "SAP Labs",
+          "IISc Bangalore"
+        ],
+        "shortTermGoal": "Maintain >8.5 SGPA and complete an interdisciplinary CoE research project.",
+        "longTermGoal": "Secure a core R&D engineering role or admission to a top graduate program.",
+        "preparationProgress": 78
+      },
+      "achievements": [
+        "Active Contributor - Computer Science and Engineering (CSE) Innovation Cell",
+        "Completed RVCE Skill Verification Track"
+      ],
+      "confidentialFacultyAssessment": "Student is demonstrating steady progress in Computer Science and Engineering (CSE). Encourage deeper participation in Centre of Excellence projects.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_stu_rohan",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_rohan",
+      "cgpa": 7.45,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 7.2,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 7.35,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 7.5,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 7.6,
+          "creditsEarned": 22,
+          "backlogs": 1
+        }
+      ],
+      "attendancePercentage": 72,
+      "subjectAttendance": [
+        {
+          "courseCode": "21CO51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 30,
+          "totalClasses": 42,
+          "percentage": 72
+        },
+        {
+          "courseCode": "21CO52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 29,
+          "totalClasses": 38,
+          "percentage": 76
+        },
+        {
+          "courseCode": "21CO53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 28,
+          "totalClasses": 40,
+          "percentage": 69
+        },
+        {
+          "courseCode": "21CO54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 27,
+          "totalClasses": 36,
+          "percentage": 74
+        }
+      ],
+      "activeBacklogs": 1,
+      "academicStanding": "WARNING",
+      "requiresFollowUp": true,
+      "followUpReason": "Attendance in Compiler Design (68%) fell below mandatory 75% threshold; 1 active backlog in Theory of Computation.",
+      "lastCounsellingDate": "2026-10-27",
+      "nextFollowUpDate": "2026-11-13",
+      "careerGoals": {
+        "primaryTrack": "Placement / Industry",
+        "targetRoles": [
+          "Backend Developer",
+          "Java Microservices Engineer"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Oracle",
+          "SAP Labs",
+          "Cisco"
+        ],
+        "shortTermGoal": "Clear Theory of Computation makeup exam and raise attendance above 80%.",
+        "longTermGoal": "Become a senior backend architect in enterprise fintech.",
+        "preparationProgress": 54
+      },
+      "achievements": [
+        "Finalist - RVCE CodeSprint 2025"
+      ],
+      "confidentialFacultyAssessment": "Rohan is strong in practical Java coding but struggled with health issues in September causing missed morning lectures. Needs weekly bi-weekly check-in until attendance crosses 78%.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_stu_kavya",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_kavya",
+      "cgpa": 9.28,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 9.03,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 9.18,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 9.33,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 9.43,
+          "creditsEarned": 22,
+          "backlogs": 0
+        }
+      ],
+      "attendancePercentage": 91,
+      "subjectAttendance": [
+        {
+          "courseCode": "21CO51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 38,
+          "totalClasses": 42,
+          "percentage": 91
+        },
+        {
+          "courseCode": "21CO52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 36,
+          "totalClasses": 38,
+          "percentage": 95
+        },
+        {
+          "courseCode": "21CO53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 35,
+          "totalClasses": 40,
+          "percentage": 88
+        },
+        {
+          "courseCode": "21CO54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 33,
+          "totalClasses": 36,
+          "percentage": 93
+        }
+      ],
+      "activeBacklogs": 0,
+      "academicStanding": "EXCELLENT",
+      "requiresFollowUp": false,
+      "lastCounsellingDate": "2026-10-22",
+      "nextFollowUpDate": "2026-11-28",
+      "careerGoals": {
+        "primaryTrack": "Placement / Industry",
+        "targetRoles": [
+          "Python Specialist",
+          "TensorFlow Specialist"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Cisco",
+          "Bosch",
+          "SAP Labs",
+          "IISc Bangalore"
+        ],
+        "shortTermGoal": "Maintain >8.5 SGPA and complete an interdisciplinary CoE research project.",
+        "longTermGoal": "Secure a core R&D engineering role or admission to a top graduate program.",
+        "preparationProgress": 80
+      },
+      "achievements": [
+        "Active Contributor - Computer Science Innovation Cell",
+        "Completed RVCE Skill Verification Track"
+      ],
+      "confidentialFacultyAssessment": "Student is demonstrating steady progress in Computer Science. Encourage deeper participation in Centre of Excellence projects.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_stu_aditya",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_aditya",
+      "cgpa": 6.82,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 6.57,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 6.72,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 6.87,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 6.97,
+          "creditsEarned": 22,
+          "backlogs": 2
+        }
+      ],
+      "attendancePercentage": 69,
+      "subjectAttendance": [
+        {
+          "courseCode": "21CO51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 29,
+          "totalClasses": 42,
+          "percentage": 69
+        },
+        {
+          "courseCode": "21CO52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 28,
+          "totalClasses": 38,
+          "percentage": 73
+        },
+        {
+          "courseCode": "21CO53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 26,
+          "totalClasses": 40,
+          "percentage": 66
+        },
+        {
+          "courseCode": "21CO54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 26,
+          "totalClasses": 36,
+          "percentage": 71
+        }
+      ],
+      "activeBacklogs": 2,
+      "academicStanding": "PROBATION",
+      "requiresFollowUp": true,
+      "followUpReason": "Low attendance (69%) and 2 active backlogs requiring structured academic recovery plan.",
+      "lastCounsellingDate": "2026-10-20",
+      "nextFollowUpDate": "2026-11-09",
+      "careerGoals": {
+        "primaryTrack": "Placement / Industry",
+        "targetRoles": [
+          "Software Development Engineer",
+          "Game Engine Programmer"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Ubisoft",
+          "EA",
+          "Razorpay"
+        ],
+        "shortTermGoal": "Clear both backlogs in upcoming supplementary exams and attend remedial tutorials.",
+        "longTermGoal": "Build high-performance C++ simulation and game systems.",
+        "preparationProgress": 42
+      },
+      "achievements": [
+        "Top 5% on Codeforces Campus Leaderboard"
+      ],
+      "confidentialFacultyAssessment": "Spends late nights on competitive programming contests and misses 8:30 AM classes. Placed on structured attendance monitoring; paired with peer study group.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_stu_nikhil",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_nikhil",
+      "cgpa": 8.54,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 8.29,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 8.44,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 8.59,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 8.69,
+          "creditsEarned": 22,
+          "backlogs": 0
+        }
+      ],
+      "attendancePercentage": 93,
+      "subjectAttendance": [
+        {
+          "courseCode": "21CO51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 39,
+          "totalClasses": 42,
+          "percentage": 93
+        },
+        {
+          "courseCode": "21CO52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 37,
+          "totalClasses": 38,
+          "percentage": 97
+        },
+        {
+          "courseCode": "21CO53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 36,
+          "totalClasses": 40,
+          "percentage": 90
+        },
+        {
+          "courseCode": "21CO54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 34,
+          "totalClasses": 36,
+          "percentage": 95
+        }
+      ],
+      "activeBacklogs": 0,
+      "academicStanding": "GOOD",
+      "requiresFollowUp": false,
+      "lastCounsellingDate": "2026-10-20",
+      "nextFollowUpDate": "2026-11-30",
+      "careerGoals": {
+        "primaryTrack": "Higher Studies (MS / M.Tech)",
+        "targetRoles": [
+          "TypeScript Specialist",
+          "Next.js Specialist"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Cisco",
+          "Bosch",
+          "SAP Labs",
+          "IISc Bangalore"
+        ],
+        "shortTermGoal": "Maintain >8.5 SGPA and complete an interdisciplinary CoE research project.",
+        "longTermGoal": "Secure a core R&D engineering role or admission to a top graduate program.",
+        "preparationProgress": 82
+      },
+      "achievements": [
+        "Active Contributor - Computer Science Innovation Cell",
+        "Completed RVCE Skill Verification Track"
+      ],
+      "confidentialFacultyAssessment": "Student is demonstrating steady progress in Computer Science. Encourage deeper participation in Centre of Excellence projects.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_stu_shreya",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_shreya",
+      "cgpa": 8.95,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 8.7,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 8.85,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 9,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 9.1,
+          "creditsEarned": 22,
+          "backlogs": 0
+        }
+      ],
+      "attendancePercentage": 94,
+      "subjectAttendance": [
+        {
+          "courseCode": "21CO51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 39,
+          "totalClasses": 42,
+          "percentage": 94
+        },
+        {
+          "courseCode": "21CO52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 37,
+          "totalClasses": 38,
+          "percentage": 98
+        },
+        {
+          "courseCode": "21CO53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 36,
+          "totalClasses": 40,
+          "percentage": 91
+        },
+        {
+          "courseCode": "21CO54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 35,
+          "totalClasses": 36,
+          "percentage": 96
+        }
+      ],
+      "activeBacklogs": 0,
+      "academicStanding": "EXCELLENT",
+      "requiresFollowUp": false,
+      "lastCounsellingDate": "2026-10-19",
+      "nextFollowUpDate": "2026-12-01",
+      "careerGoals": {
+        "primaryTrack": "Placement / Industry",
+        "targetRoles": [
+          "Rust Specialist",
+          "Cryptography Specialist"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Cisco",
+          "Bosch",
+          "SAP Labs",
+          "IISc Bangalore"
+        ],
+        "shortTermGoal": "Maintain >8.5 SGPA and complete an interdisciplinary CoE research project.",
+        "longTermGoal": "Secure a core R&D engineering role or admission to a top graduate program.",
+        "preparationProgress": 83
+      },
+      "achievements": [
+        "Active Contributor - Computer Science Innovation Cell",
+        "Completed RVCE Skill Verification Track"
+      ],
+      "confidentialFacultyAssessment": "Student is demonstrating steady progress in Computer Science. Encourage deeper participation in Centre of Excellence projects.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_stu_varun",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_varun",
+      "cgpa": 7.18,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 6.93,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 7.08,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 7.23,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 7.33,
+          "creditsEarned": 22,
+          "backlogs": 0
+        }
+      ],
+      "attendancePercentage": 76,
+      "subjectAttendance": [
+        {
+          "courseCode": "21CO51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 32,
+          "totalClasses": 42,
+          "percentage": 76
+        },
+        {
+          "courseCode": "21CO52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 30,
+          "totalClasses": 38,
+          "percentage": 80
+        },
+        {
+          "courseCode": "21CO53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 29,
+          "totalClasses": 40,
+          "percentage": 73
+        },
+        {
+          "courseCode": "21CO54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 28,
+          "totalClasses": 36,
+          "percentage": 78
+        }
+      ],
+      "activeBacklogs": 0,
+      "academicStanding": "WARNING",
+      "requiresFollowUp": true,
+      "followUpReason": "Borderline attendance (76%) in Operating Systems & Computer Networks.",
+      "lastCounsellingDate": "2026-10-28",
+      "nextFollowUpDate": "2026-11-16",
+      "careerGoals": {
+        "primaryTrack": "Higher Studies (MS / M.Tech)",
+        "targetRoles": [
+          "Network Security Researcher",
+          "Systems Engineer"
+        ],
+        "targetCompaniesOrUniversities": [
+          "TU Munich",
+          "ETH Zurich",
+          "Georgia Tech"
+        ],
+        "shortTermGoal": "Improve GPA to 8.0+ and publish a workshop paper in network telemetry.",
+        "longTermGoal": "Pursue MS in Systems & Network Security.",
+        "preparationProgress": 60
+      },
+      "achievements": [
+        "2nd Place - RVCE CTF Cybersecurity Challenge"
+      ],
+      "confidentialFacultyAssessment": "Needs consistent lecture attendance and structured GRE/GATE preparation timeline.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_stu_tanvi",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_tanvi",
+      "cgpa": 8.76,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 8.51,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 8.66,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 8.81,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 8.91,
+          "creditsEarned": 22,
+          "backlogs": 0
+        }
+      ],
+      "attendancePercentage": 96,
+      "subjectAttendance": [
+        {
+          "courseCode": "21CO51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 40,
+          "totalClasses": 42,
+          "percentage": 96
+        },
+        {
+          "courseCode": "21CO52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 38,
+          "totalClasses": 38,
+          "percentage": 100
+        },
+        {
+          "courseCode": "21CO53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 37,
+          "totalClasses": 40,
+          "percentage": 93
+        },
+        {
+          "courseCode": "21CO54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 35,
+          "totalClasses": 36,
+          "percentage": 98
+        }
+      ],
+      "activeBacklogs": 0,
+      "academicStanding": "GOOD",
+      "requiresFollowUp": false,
+      "lastCounsellingDate": "2026-11-01",
+      "nextFollowUpDate": "2026-11-19",
+      "careerGoals": {
+        "primaryTrack": "Higher Studies (MS / M.Tech)",
+        "targetRoles": [
+          "PyTorch Specialist",
+          "NLP Specialist"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Cisco",
+          "Bosch",
+          "SAP Labs",
+          "IISc Bangalore"
+        ],
+        "shortTermGoal": "Maintain >8.5 SGPA and complete an interdisciplinary CoE research project.",
+        "longTermGoal": "Secure a core R&D engineering role or admission to a top graduate program.",
+        "preparationProgress": 85
+      },
+      "achievements": [
+        "Active Contributor - Computer Science Innovation Cell",
+        "Completed RVCE Skill Verification Track"
+      ],
+      "confidentialFacultyAssessment": "Student is demonstrating steady progress in Computer Science. Encourage deeper participation in Centre of Excellence projects.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_stu_prateek",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_prateek",
+      "cgpa": 8.34,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 8.09,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 8.24,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 8.39,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 8.49,
+          "creditsEarned": 22,
+          "backlogs": 0
+        }
+      ],
+      "attendancePercentage": 84,
+      "subjectAttendance": [
+        {
+          "courseCode": "21CO51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 35,
+          "totalClasses": 42,
+          "percentage": 84
+        },
+        {
+          "courseCode": "21CO52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 33,
+          "totalClasses": 38,
+          "percentage": 88
+        },
+        {
+          "courseCode": "21CO53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 32,
+          "totalClasses": 40,
+          "percentage": 81
+        },
+        {
+          "courseCode": "21CO54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 31,
+          "totalClasses": 36,
+          "percentage": 86
+        }
+      ],
+      "activeBacklogs": 0,
+      "academicStanding": "GOOD",
+      "requiresFollowUp": false,
+      "lastCounsellingDate": "2026-10-31",
+      "nextFollowUpDate": "2026-11-20",
+      "careerGoals": {
+        "primaryTrack": "Placement / Industry",
+        "targetRoles": [
+          "Go Specialist",
+          "Kubernetes Specialist"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Cisco",
+          "Bosch",
+          "SAP Labs",
+          "IISc Bangalore"
+        ],
+        "shortTermGoal": "Maintain >8.5 SGPA and complete an interdisciplinary CoE research project.",
+        "longTermGoal": "Secure a core R&D engineering role or admission to a top graduate program.",
+        "preparationProgress": 86
+      },
+      "achievements": [
+        "Active Contributor - Computer Science Innovation Cell",
+        "Completed RVCE Skill Verification Track"
+      ],
+      "confidentialFacultyAssessment": "Student is demonstrating steady progress in Computer Science. Encourage deeper participation in Centre of Excellence projects.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_stu_ishita",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_ishita",
+      "cgpa": 9.51,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 9.26,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 9.41,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 9.56,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 9.66,
+          "creditsEarned": 22,
+          "backlogs": 0
+        }
+      ],
+      "attendancePercentage": 90,
+      "subjectAttendance": [
+        {
+          "courseCode": "21CO51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 38,
+          "totalClasses": 42,
+          "percentage": 90
+        },
+        {
+          "courseCode": "21CO52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 36,
+          "totalClasses": 38,
+          "percentage": 94
+        },
+        {
+          "courseCode": "21CO53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 35,
+          "totalClasses": 40,
+          "percentage": 87
+        },
+        {
+          "courseCode": "21CO54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 33,
+          "totalClasses": 36,
+          "percentage": 92
+        }
+      ],
+      "activeBacklogs": 0,
+      "academicStanding": "EXCELLENT",
+      "requiresFollowUp": false,
+      "lastCounsellingDate": "2026-10-30",
+      "nextFollowUpDate": "2026-11-21",
+      "careerGoals": {
+        "primaryTrack": "Placement / Industry",
+        "targetRoles": [
+          "React Native Specialist",
+          "Swift Specialist"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Cisco",
+          "Bosch",
+          "SAP Labs",
+          "IISc Bangalore"
+        ],
+        "shortTermGoal": "Maintain >8.5 SGPA and complete an interdisciplinary CoE research project.",
+        "longTermGoal": "Secure a core R&D engineering role or admission to a top graduate program.",
+        "preparationProgress": 87
+      },
+      "achievements": [
+        "Active Contributor - Computer Science Innovation Cell",
+        "Completed RVCE Skill Verification Track"
+      ],
+      "confidentialFacultyAssessment": "Student is demonstrating steady progress in Computer Science. Encourage deeper participation in Centre of Excellence projects.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_stu_siddharth",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_siddharth",
+      "cgpa": 6.45,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 6.2,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 6.35,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 6.5,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 6.6,
+          "creditsEarned": 22,
+          "backlogs": 1
+        }
+      ],
+      "attendancePercentage": 74,
+      "subjectAttendance": [
+        {
+          "courseCode": "21CO51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 31,
+          "totalClasses": 42,
+          "percentage": 74
+        },
+        {
+          "courseCode": "21CO52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 30,
+          "totalClasses": 38,
+          "percentage": 78
+        },
+        {
+          "courseCode": "21CO53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 28,
+          "totalClasses": 40,
+          "percentage": 71
+        },
+        {
+          "courseCode": "21CO54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 27,
+          "totalClasses": 36,
+          "percentage": 76
+        }
+      ],
+      "activeBacklogs": 1,
+      "academicStanding": "WARNING",
+      "requiresFollowUp": true,
+      "followUpReason": "CGPA below 6.75 placement cutoff; needs academic mentoring for CIE-2 assessments.",
+      "lastCounsellingDate": "2026-10-23",
+      "nextFollowUpDate": "2026-11-14",
+      "careerGoals": {
+        "primaryTrack": "Placement / Industry",
+        "targetRoles": [
+          "Frontend Engineer",
+          "UI Developer"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Swiggy",
+          "Freshworks",
+          "Zoho"
+        ],
+        "shortTermGoal": "Achieve >8.0 SGPA this semester to push cumulative CGPA above 7.0.",
+        "longTermGoal": "Full-stack product engineer.",
+        "preparationProgress": 48
+      },
+      "achievements": [
+        "Built UI for RVCE Cultural Fest 8th Mile Portal"
+      ],
+      "confidentialFacultyAssessment": "Capable frontend developer who loses focus in math-heavy courses. Recommended faculty tutorial slots on Wednesdays.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_stu_kiran",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_kiran",
+      "cgpa": 8.92,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 8.67,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 8.82,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 8.97,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 9.07,
+          "creditsEarned": 22,
+          "backlogs": 0
+        }
+      ],
+      "attendancePercentage": 93,
+      "subjectAttendance": [
+        {
+          "courseCode": "21MA51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 39,
+          "totalClasses": 42,
+          "percentage": 93
+        },
+        {
+          "courseCode": "21MA52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 37,
+          "totalClasses": 38,
+          "percentage": 97
+        },
+        {
+          "courseCode": "21MA53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 36,
+          "totalClasses": 40,
+          "percentage": 90
+        },
+        {
+          "courseCode": "21MA54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 34,
+          "totalClasses": 36,
+          "percentage": 95
+        }
+      ],
+      "activeBacklogs": 0,
+      "academicStanding": "EXCELLENT",
+      "requiresFollowUp": false,
+      "lastCounsellingDate": "2026-11-05",
+      "nextFollowUpDate": "2026-12-02",
+      "careerGoals": {
+        "primaryTrack": "Placement / Industry",
+        "targetRoles": [
+          "Cloud Solutions Architect",
+          "Java Enterprise Developer"
+        ],
+        "targetCompaniesOrUniversities": [
+          "IBM ISL",
+          "Morgan Stanley",
+          "Walmart Global Tech"
+        ],
+        "shortTermGoal": "Complete AWS Solutions Architect Associate & MCA Capstone Phase 1.",
+        "longTermGoal": "Lead cloud modernization architecture for enterprise banking.",
+        "preparationProgress": 88
+      },
+      "achievements": [
+        "Class Representative - MCA Batch 2025-27",
+        "AWS Cloud Practitioner Certified"
+      ],
+      "confidentialFacultyAssessment": "Very proactive MCA scholar. Guiding his Cisco-RVCE IoT CoE internship.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_stu_deepika",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_deepika",
+      "cgpa": 9.34,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 9.09,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 9.24,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 9.39,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 9.49,
+          "creditsEarned": 22,
+          "backlogs": 0
+        }
+      ],
+      "attendancePercentage": 93,
+      "subjectAttendance": [
+        {
+          "courseCode": "21MA51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 39,
+          "totalClasses": 42,
+          "percentage": 93
+        },
+        {
+          "courseCode": "21MA52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 37,
+          "totalClasses": 38,
+          "percentage": 97
+        },
+        {
+          "courseCode": "21MA53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 36,
+          "totalClasses": 40,
+          "percentage": 90
+        },
+        {
+          "courseCode": "21MA54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 34,
+          "totalClasses": 36,
+          "percentage": 95
+        }
+      ],
+      "activeBacklogs": 0,
+      "academicStanding": "EXCELLENT",
+      "requiresFollowUp": false,
+      "lastCounsellingDate": "2026-10-27",
+      "nextFollowUpDate": "2026-11-24",
+      "careerGoals": {
+        "primaryTrack": "Placement / Industry",
+        "targetRoles": [
+          "Python Specialist",
+          "Data Analytics Specialist"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Cisco",
+          "Bosch",
+          "SAP Labs",
+          "IISc Bangalore"
+        ],
+        "shortTermGoal": "Maintain >8.5 SGPA and complete an interdisciplinary CoE research project.",
+        "longTermGoal": "Secure a core R&D engineering role or admission to a top graduate program.",
+        "preparationProgress": 70
+      },
+      "achievements": [
+        "Active Contributor - Master of Computer Applications (MCA) Innovation Cell",
+        "Completed RVCE Skill Verification Track"
+      ],
+      "confidentialFacultyAssessment": "Student is demonstrating steady progress in Master of Computer Applications (MCA). Encourage deeper participation in Centre of Excellence projects.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_stu_harish",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_harish",
+      "cgpa": 7.25,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 7,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 7.15,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 7.3,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 7.4,
+          "creditsEarned": 22,
+          "backlogs": 1
+        }
+      ],
+      "attendancePercentage": 73,
+      "subjectAttendance": [
+        {
+          "courseCode": "21MA51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 31,
+          "totalClasses": 42,
+          "percentage": 73
+        },
+        {
+          "courseCode": "21MA52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 29,
+          "totalClasses": 38,
+          "percentage": 77
+        },
+        {
+          "courseCode": "21MA53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 28,
+          "totalClasses": 40,
+          "percentage": 70
+        },
+        {
+          "courseCode": "21MA54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 27,
+          "totalClasses": 36,
+          "percentage": 75
+        }
+      ],
+      "activeBacklogs": 1,
+      "academicStanding": "WARNING",
+      "requiresFollowUp": true,
+      "followUpReason": "First-semester transition support needed; attendance at 73% in Advanced DBMS.",
+      "lastCounsellingDate": "2026-11-01",
+      "nextFollowUpDate": "2026-11-15",
+      "careerGoals": {
+        "primaryTrack": "Placement / Industry",
+        "targetRoles": [
+          "Backend Node.js Engineer",
+          "Database Administrator"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Infosys Finacle",
+          "Dell Technologies",
+          "PhonePe"
+        ],
+        "shortTermGoal": "Clear DBMS internal remedial test and bring attendance above 85%.",
+        "longTermGoal": "Senior Backend Systems Engineer.",
+        "preparationProgress": 52
+      },
+      "achievements": [
+        "Active Member - MCA Coding Club"
+      ],
+      "confidentialFacultyAssessment": "Coming from a non-CS undergraduate background, Harish needed extra support in data structures and DBMS. Assigned peer buddy Kiran.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_stu_pooja",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_pooja",
+      "cgpa": 8.68,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 8.43,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 8.58,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 8.73,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 8.83,
+          "creditsEarned": 22,
+          "backlogs": 0
+        }
+      ],
+      "attendancePercentage": 95,
+      "subjectAttendance": [
+        {
+          "courseCode": "21MA51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 40,
+          "totalClasses": 42,
+          "percentage": 95
+        },
+        {
+          "courseCode": "21MA52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 38,
+          "totalClasses": 38,
+          "percentage": 99
+        },
+        {
+          "courseCode": "21MA53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 37,
+          "totalClasses": 40,
+          "percentage": 92
+        },
+        {
+          "courseCode": "21MA54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 35,
+          "totalClasses": 36,
+          "percentage": 97
+        }
+      ],
+      "activeBacklogs": 0,
+      "academicStanding": "GOOD",
+      "requiresFollowUp": false,
+      "lastCounsellingDate": "2026-10-25",
+      "nextFollowUpDate": "2026-11-26",
+      "careerGoals": {
+        "primaryTrack": "Placement / Industry",
+        "targetRoles": [
+          "Flutter Specialist",
+          "Dart Specialist"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Cisco",
+          "Bosch",
+          "SAP Labs",
+          "IISc Bangalore"
+        ],
+        "shortTermGoal": "Maintain >8.5 SGPA and complete an interdisciplinary CoE research project.",
+        "longTermGoal": "Secure a core R&D engineering role or admission to a top graduate program.",
+        "preparationProgress": 72
+      },
+      "achievements": [
+        "Active Contributor - Master of Computer Applications (MCA) Innovation Cell",
+        "Completed RVCE Skill Verification Track"
+      ],
+      "confidentialFacultyAssessment": "Student is demonstrating steady progress in Master of Computer Applications (MCA). Encourage deeper participation in Centre of Excellence projects.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_stu_manoj",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_manoj",
+      "cgpa": 6.95,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 6.7,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 6.85,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 7,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 7.1,
+          "creditsEarned": 22,
+          "backlogs": 1
+        }
+      ],
+      "attendancePercentage": 74,
+      "subjectAttendance": [
+        {
+          "courseCode": "21MA51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 31,
+          "totalClasses": 42,
+          "percentage": 74
+        },
+        {
+          "courseCode": "21MA52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 30,
+          "totalClasses": 38,
+          "percentage": 78
+        },
+        {
+          "courseCode": "21MA53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 28,
+          "totalClasses": 40,
+          "percentage": 71
+        },
+        {
+          "courseCode": "21MA54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 27,
+          "totalClasses": 36,
+          "percentage": 76
+        }
+      ],
+      "activeBacklogs": 1,
+      "academicStanding": "WARNING",
+      "requiresFollowUp": true,
+      "followUpReason": "Scheduled academic & attendance review required.",
+      "lastCounsellingDate": "2026-10-24",
+      "nextFollowUpDate": "2026-11-27",
+      "careerGoals": {
+        "primaryTrack": "Placement / Industry",
+        "targetRoles": [
+          "Python Specialist",
+          "Django Specialist"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Cisco",
+          "Bosch",
+          "SAP Labs",
+          "IISc Bangalore"
+        ],
+        "shortTermGoal": "Maintain >8.5 SGPA and complete an interdisciplinary CoE research project.",
+        "longTermGoal": "Secure a core R&D engineering role or admission to a top graduate program.",
+        "preparationProgress": 73
+      },
+      "achievements": [
+        "Active Contributor - Master of Computer Applications (MCA) Innovation Cell",
+        "Completed RVCE Skill Verification Track"
+      ],
+      "confidentialFacultyAssessment": "Student is demonstrating steady progress in Master of Computer Applications (MCA). Encourage deeper participation in Centre of Excellence projects.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_stu_divya",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_divya",
+      "cgpa": 9.12,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 8.87,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 9.02,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 9.17,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 9.27,
+          "creditsEarned": 22,
+          "backlogs": 0
+        }
+      ],
+      "attendancePercentage": 89,
+      "subjectAttendance": [
+        {
+          "courseCode": "21MA51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 37,
+          "totalClasses": 42,
+          "percentage": 89
+        },
+        {
+          "courseCode": "21MA52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 35,
+          "totalClasses": 38,
+          "percentage": 93
+        },
+        {
+          "courseCode": "21MA53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 34,
+          "totalClasses": 40,
+          "percentage": 86
+        },
+        {
+          "courseCode": "21MA54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 33,
+          "totalClasses": 36,
+          "percentage": 91
+        }
+      ],
+      "activeBacklogs": 0,
+      "academicStanding": "EXCELLENT",
+      "requiresFollowUp": false,
+      "lastCounsellingDate": "2026-10-23",
+      "nextFollowUpDate": "2026-11-28",
+      "careerGoals": {
+        "primaryTrack": "Higher Studies (MS / M.Tech)",
+        "targetRoles": [
+          "Cybersecurity Specialist",
+          "Penetration Testing Specialist"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Cisco",
+          "Bosch",
+          "SAP Labs",
+          "IISc Bangalore"
+        ],
+        "shortTermGoal": "Maintain >8.5 SGPA and complete an interdisciplinary CoE research project.",
+        "longTermGoal": "Secure a core R&D engineering role or admission to a top graduate program.",
+        "preparationProgress": 74
+      },
+      "achievements": [
+        "Active Contributor - Master of Computer Applications (MCA) Innovation Cell",
+        "Completed RVCE Skill Verification Track"
+      ],
+      "confidentialFacultyAssessment": "Student is demonstrating steady progress in Master of Computer Applications (MCA). Encourage deeper participation in Centre of Excellence projects.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_stu_ayush",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_ayush",
+      "cgpa": 8.48,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 8.23,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 8.38,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 8.53,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 8.63,
+          "creditsEarned": 22,
+          "backlogs": 0
+        }
+      ],
+      "attendancePercentage": 86,
+      "subjectAttendance": [
+        {
+          "courseCode": "21EC51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 36,
+          "totalClasses": 42,
+          "percentage": 86
+        },
+        {
+          "courseCode": "21EC52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 34,
+          "totalClasses": 38,
+          "percentage": 90
+        },
+        {
+          "courseCode": "21EC53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 33,
+          "totalClasses": 40,
+          "percentage": 83
+        },
+        {
+          "courseCode": "21EC54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 32,
+          "totalClasses": 36,
+          "percentage": 88
+        }
+      ],
+      "activeBacklogs": 0,
+      "academicStanding": "GOOD",
+      "requiresFollowUp": false,
+      "lastCounsellingDate": "2026-10-22",
+      "nextFollowUpDate": "2026-11-29",
+      "careerGoals": {
+        "primaryTrack": "Placement / Industry",
+        "targetRoles": [
+          "Verilog Specialist",
+          "FPGA Specialist"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Cisco",
+          "Bosch",
+          "SAP Labs",
+          "IISc Bangalore"
+        ],
+        "shortTermGoal": "Maintain >8.5 SGPA and complete an interdisciplinary CoE research project.",
+        "longTermGoal": "Secure a core R&D engineering role or admission to a top graduate program.",
+        "preparationProgress": 75
+      },
+      "achievements": [
+        "Active Contributor - ECE Innovation Cell",
+        "Completed RVCE Skill Verification Track"
+      ],
+      "confidentialFacultyAssessment": "Student is demonstrating steady progress in ECE. Encourage deeper participation in Centre of Excellence projects.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_stu_neha",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_neha",
+      "cgpa": 9.05,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 8.8,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 8.95,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 9.1,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 9.2,
+          "creditsEarned": 22,
+          "backlogs": 0
+        }
+      ],
+      "attendancePercentage": 91,
+      "subjectAttendance": [
+        {
+          "courseCode": "21DE51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 38,
+          "totalClasses": 42,
+          "percentage": 91
+        },
+        {
+          "courseCode": "21DE52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 36,
+          "totalClasses": 38,
+          "percentage": 95
+        },
+        {
+          "courseCode": "21DE53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 35,
+          "totalClasses": 40,
+          "percentage": 88
+        },
+        {
+          "courseCode": "21DE54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 33,
+          "totalClasses": 36,
+          "percentage": 93
+        }
+      ],
+      "activeBacklogs": 0,
+      "academicStanding": "EXCELLENT",
+      "requiresFollowUp": false,
+      "lastCounsellingDate": "2026-10-21",
+      "nextFollowUpDate": "2026-11-30",
+      "careerGoals": {
+        "primaryTrack": "Placement / Industry",
+        "targetRoles": [
+          "Figma Specialist",
+          "Blender 3D Specialist"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Cisco",
+          "Bosch",
+          "SAP Labs",
+          "IISc Bangalore"
+        ],
+        "shortTermGoal": "Maintain >8.5 SGPA and complete an interdisciplinary CoE research project.",
+        "longTermGoal": "Secure a core R&D engineering role or admission to a top graduate program.",
+        "preparationProgress": 76
+      },
+      "achievements": [
+        "Active Contributor - Design Innovation Cell",
+        "Completed RVCE Skill Verification Track"
+      ],
+      "confidentialFacultyAssessment": "Student is demonstrating steady progress in Design. Encourage deeper participation in Centre of Excellence projects.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_stu_karthik",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_karthik",
+      "cgpa": 7.88,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 7.63,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 7.78,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 7.93,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 8.03,
+          "creditsEarned": 22,
+          "backlogs": 0
+        }
+      ],
+      "attendancePercentage": 88,
+      "subjectAttendance": [
+        {
+          "courseCode": "21ME51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 37,
+          "totalClasses": 42,
+          "percentage": 88
+        },
+        {
+          "courseCode": "21ME52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 35,
+          "totalClasses": 38,
+          "percentage": 92
+        },
+        {
+          "courseCode": "21ME53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 34,
+          "totalClasses": 40,
+          "percentage": 85
+        },
+        {
+          "courseCode": "21ME54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 32,
+          "totalClasses": 36,
+          "percentage": 90
+        }
+      ],
+      "activeBacklogs": 0,
+      "academicStanding": "GOOD",
+      "requiresFollowUp": false,
+      "lastCounsellingDate": "2026-10-20",
+      "nextFollowUpDate": "2026-12-01",
+      "careerGoals": {
+        "primaryTrack": "Higher Studies (MS / M.Tech)",
+        "targetRoles": [
+          "ANSYS Specialist",
+          "SolidWorks Specialist"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Cisco",
+          "Bosch",
+          "SAP Labs",
+          "IISc Bangalore"
+        ],
+        "shortTermGoal": "Maintain >8.5 SGPA and complete an interdisciplinary CoE research project.",
+        "longTermGoal": "Secure a core R&D engineering role or admission to a top graduate program.",
+        "preparationProgress": 77
+      },
+      "achievements": [
+        "Active Contributor - Mechanical Innovation Cell",
+        "Completed RVCE Skill Verification Track"
+      ],
+      "confidentialFacultyAssessment": "Student is demonstrating steady progress in Mechanical. Encourage deeper participation in Centre of Excellence projects.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    },
+    {
+      "id": "sprog_usr_stu_ritika",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_ritika",
+      "cgpa": 8.82,
+      "semesterSGPAs": [
+        {
+          "semester": 1,
+          "sgpa": 8.57,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 2,
+          "sgpa": 8.72,
+          "creditsEarned": 20,
+          "backlogs": 0
+        },
+        {
+          "semester": 3,
+          "sgpa": 8.87,
+          "creditsEarned": 22,
+          "backlogs": 0
+        },
+        {
+          "semester": 4,
+          "sgpa": 8.97,
+          "creditsEarned": 22,
+          "backlogs": 0
+        }
+      ],
+      "attendancePercentage": 93,
+      "subjectAttendance": [
+        {
+          "courseCode": "21CO51",
+          "courseName": "Core Systems & Architecture",
+          "attendedClasses": 39,
+          "totalClasses": 42,
+          "percentage": 93
+        },
+        {
+          "courseCode": "21CO52",
+          "courseName": "Algorithms & Modeling Lab",
+          "attendedClasses": 37,
+          "totalClasses": 38,
+          "percentage": 97
+        },
+        {
+          "courseCode": "21CO53",
+          "courseName": "Database & Distributed Systems",
+          "attendedClasses": 36,
+          "totalClasses": 40,
+          "percentage": 90
+        },
+        {
+          "courseCode": "21CO54",
+          "courseName": "Interdisciplinary Elective",
+          "attendedClasses": 34,
+          "totalClasses": 36,
+          "percentage": 95
+        }
+      ],
+      "activeBacklogs": 0,
+      "academicStanding": "EXCELLENT",
+      "requiresFollowUp": false,
+      "lastCounsellingDate": "2026-10-19",
+      "nextFollowUpDate": "2026-11-18",
+      "careerGoals": {
+        "primaryTrack": "Placement / Industry",
+        "targetRoles": [
+          "React Specialist",
+          "TypeScript Specialist"
+        ],
+        "targetCompaniesOrUniversities": [
+          "Cisco",
+          "Bosch",
+          "SAP Labs",
+          "IISc Bangalore"
+        ],
+        "shortTermGoal": "Maintain >8.5 SGPA and complete an interdisciplinary CoE research project.",
+        "longTermGoal": "Secure a core R&D engineering role or admission to a top graduate program.",
+        "preparationProgress": 78
+      },
+      "achievements": [
+        "Active Contributor - Computer Science Innovation Cell",
+        "Completed RVCE Skill Verification Track"
+      ],
+      "confidentialFacultyAssessment": "Student is demonstrating steady progress in Computer Science. Encourage deeper participation in Centre of Excellence projects.",
+      "updatedBy": "usr_prof_rao",
+      "updatedAt": "2026-11-11T05:05:58.578Z"
+    }
+  ],
+  "counsellingSessions": [
+    {
+      "id": "csess_1",
+      "institutionId": "inst_apex",
+      "assignmentId": "casgn_usr_akash",
+      "studentId": "usr_akash",
+      "studentName": "Akash Bhagoji",
+      "studentUsn": "1RV21CS089",
+      "studentDepartment": "Computer Science",
+      "studentAvatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=AkashBhagoji&backgroundColor=b6e3f4",
+      "professorId": "usr_prof_rao",
+      "professorName": "Dr. Rajeshwar Rao",
+      "professorDepartment": "Computer Science",
+      "professorAvatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=DrRajeshwarRao&backgroundColor=d1d4f9",
+      "date": "2026-11-03",
+      "time": "14:30",
+      "durationMinutes": 30,
+      "sessionType": "Research & Project Mentoring",
+      "mode": "In-Person",
+      "locationOrLink": "Machine Intelligence Lab 402, CSE Block",
+      "status": "COMPLETED",
+      "requestedBy": "FACULTY",
+      "agenda": "Mid-semester academic review, UniNav AR wayfinding architecture & placement readiness.",
+      "summary": "Reviewed 7th semester academic progress (9.15 CGPA, 91% attendance). Discussed scaling the WebSocket telemetry pipeline for UniNav and preparing the IEEE conference manuscript draft.",
+      "confidentialNotes": "CONFIDENTIAL: Akash is among the top 2% of the batch. Recommended him directly to the CISSS Centre of Excellence fellowship committee for funded hardware grant.",
+      "followUpRequirements": "Submit IEEE paper draft abstract and system architecture diagram before next session.",
+      "nextMeetingDate": "2026-11-25",
+      "createdAt": "2026-10-30T05:05:58.642Z",
+      "updatedAt": "2026-11-03T05:05:58.642Z"
+    },
+    {
+      "id": "csess_2",
+      "institutionId": "inst_apex",
+      "assignmentId": "casgn_usr_akash",
+      "studentId": "usr_akash",
+      "studentName": "Akash Bhagoji",
+      "studentUsn": "1RV21CS089",
+      "studentDepartment": "Computer Science",
+      "studentAvatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=AkashBhagoji&backgroundColor=b6e3f4",
+      "professorId": "usr_prof_rao",
+      "professorName": "Dr. Rajeshwar Rao",
+      "professorDepartment": "Computer Science",
+      "professorAvatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=DrRajeshwarRao&backgroundColor=d1d4f9",
+      "date": "2026-11-16",
+      "time": "15:00",
+      "durationMinutes": 30,
+      "sessionType": "Career & Placement Guidance",
+      "mode": "In-Person",
+      "locationOrLink": "Faculty Cabin 402, CSE Block",
+      "status": "PENDING",
+      "requestedBy": "FACULTY",
+      "agenda": "Review resume for Tier-1 R&D roles and finalize CoE research publication submission.",
+      "createdAt": "2026-11-09T05:05:58.642Z",
+      "updatedAt": "2026-11-09T05:05:58.642Z"
+    },
+    {
+      "id": "csess_3",
+      "institutionId": "inst_apex",
+      "assignmentId": "casgn_usr_stu_rohan",
+      "studentId": "usr_stu_rohan",
+      "studentName": "Rohan Nadkarni",
+      "studentUsn": "1RV21CS104",
+      "studentDepartment": "Computer Science",
+      "studentAvatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=RohanNadkarni&backgroundColor=b6e3f4",
+      "professorId": "usr_prof_rao",
+      "professorName": "Dr. Rajeshwar Rao",
+      "professorDepartment": "Computer Science",
+      "professorAvatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=DrRajeshwarRao&backgroundColor=d1d4f9",
+      "date": "2026-10-27",
+      "time": "11:00",
+      "durationMinutes": 45,
+      "sessionType": "Attendance Follow-up",
+      "mode": "In-Person",
+      "locationOrLink": "Faculty Cabin 402, CSE Block",
+      "status": "COMPLETED",
+      "requestedBy": "FACULTY",
+      "agenda": "Mandatory counselling regarding 72% attendance and Theory of Computation backlog.",
+      "summary": "Reviewed medical certificates from September viral fever. Formulated a 3-week attendance recovery plan and enrolled Rohan in evening remedial classes for Theory of Computation.",
+      "confidentialNotes": "CONFIDENTIAL: Student was anxious about placement eligibility due to the 1 active backlog. Reassured him and spoke with the Compiler Design course instructor to allow make-up lab sessions.",
+      "followUpRequirements": "Attend 100% of lectures for the next 15 working days and submit remedial assignment #2.",
+      "nextMeetingDate": "2026-11-13",
+      "createdAt": "2026-10-24T05:05:58.642Z",
+      "updatedAt": "2026-10-27T05:05:58.642Z"
+    },
+    {
+      "id": "csess_4",
+      "institutionId": "inst_apex",
+      "assignmentId": "casgn_usr_stu_rohan",
+      "studentId": "usr_stu_rohan",
+      "studentName": "Rohan Nadkarni",
+      "studentUsn": "1RV21CS104",
+      "studentDepartment": "Computer Science",
+      "studentAvatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=RohanNadkarni&backgroundColor=b6e3f4",
+      "professorId": "usr_prof_rao",
+      "professorName": "Dr. Rajeshwar Rao",
+      "professorDepartment": "Computer Science",
+      "professorAvatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=DrRajeshwarRao&backgroundColor=d1d4f9",
+      "date": "2026-11-13",
+      "time": "16:00",
+      "durationMinutes": 30,
+      "sessionType": "Attendance Follow-up",
+      "mode": "In-Person",
+      "locationOrLink": "Faculty Cabin 402, CSE Block",
+      "status": "PENDING",
+      "requestedBy": "FACULTY",
+      "agenda": "Bi-weekly attendance verification and CIE-2 preparation check.",
+      "createdAt": "2026-11-06T05:05:58.642Z",
+      "updatedAt": "2026-11-06T05:05:58.642Z"
+    },
+    {
+      "id": "csess_5",
+      "institutionId": "inst_apex",
+      "assignmentId": "casgn_usr_sneha",
+      "studentId": "usr_sneha",
+      "studentName": "Sneha Kulkarni",
+      "studentUsn": "1RV22CS210",
+      "studentDepartment": "Computer Science",
+      "studentAvatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=SnehaKulkarni&backgroundColor=ffd5dc",
+      "professorId": "usr_prof_rao",
+      "professorName": "Dr. Rajeshwar Rao",
+      "professorDepartment": "Computer Science",
+      "professorAvatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=DrRajeshwarRao&backgroundColor=d1d4f9",
+      "date": "2026-11-14",
+      "time": "14:00",
+      "durationMinutes": 30,
+      "sessionType": "Academic Review",
+      "mode": "Online / Video",
+      "locationOrLink": "Google Meet (rvce-counselling-rao)",
+      "status": "REQUESTED",
+      "requestedBy": "STUDENT",
+      "agenda": "Requesting NOC approval and credit mapping for upcoming Cloud Native Summer Fellowship.",
+      "createdAt": "2026-11-10T05:05:58.642Z",
+      "updatedAt": "2026-11-10T05:05:58.642Z"
+    },
+    {
+      "id": "csess_6",
+      "institutionId": "inst_apex",
+      "assignmentId": "casgn_usr_stu_kiran",
+      "studentId": "usr_stu_kiran",
+      "studentName": "Kiran Kumar R",
+      "studentUsn": "1RV23MC012",
+      "studentDepartment": "Master of Computer Applications (MCA)",
+      "studentAvatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=KiranKumarR&backgroundColor=b6e3f4",
+      "professorId": "usr_prof_dharani",
+      "professorName": "Dr. Andhe Dharani",
+      "professorDepartment": "Master of Computer Applications (MCA)",
+      "professorAvatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=DrAndheDharani&backgroundColor=b6e3f4",
+      "date": "2026-11-05",
+      "time": "11:30",
+      "durationMinutes": 30,
+      "sessionType": "Research & Project Mentoring",
+      "mode": "In-Person",
+      "locationOrLink": "Director Cabin, MCA Block 2nd Floor",
+      "status": "COMPLETED",
+      "requestedBy": "FACULTY",
+      "agenda": "Review MCA 3rd Semester Enterprise Cloud Architecture project & Cisco-RVCE IoT CoE progress.",
+      "summary": "Evaluated microservices deployment benchmarks. Approved cloud credits request for load testing.",
+      "confidentialNotes": "CONFIDENTIAL: Strong candidate for the best outgoing MCA project award. Recommend pairing him with industry mentor from Cisco.",
+      "followUpRequirements": "Complete Kubernetes horizontal pod autoscaler benchmark report.",
+      "nextMeetingDate": "2026-11-26",
+      "createdAt": "2026-11-02T05:05:58.642Z",
+      "updatedAt": "2026-11-05T05:05:58.642Z"
+    },
+    {
+      "id": "csess_7",
+      "institutionId": "inst_apex",
+      "assignmentId": "casgn_usr_priya",
+      "studentId": "usr_priya",
+      "studentName": "Priya Sharma",
+      "studentUsn": "1RV22DS014",
+      "studentDepartment": "Design",
+      "studentAvatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=PriyaSharma&backgroundColor=ffd5dc",
+      "professorId": "usr_prof_raman",
+      "professorName": "Dr. Sunita Raman",
+      "professorDepartment": "Design",
+      "professorAvatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=DrSunitaRaman&backgroundColor=ffdfbf",
+      "date": "2026-11-06",
+      "time": "10:30",
+      "durationMinutes": 40,
+      "sessionType": "Career & Placement Guidance",
+      "mode": "Lab / Office Visit",
+      "locationOrLink": "HCI Studio 201, Design Dept",
+      "status": "COMPLETED",
+      "requestedBy": "STUDENT",
+      "agenda": "Graduate school SOP review and ACM CHI student research competition submission.",
+      "summary": "Reviewed Statement of Purpose for CMU MHCI and Royal College of Art. Refined user study methodology section for the accessibility paper.",
+      "confidentialNotes": "CONFIDENTIAL: Exceptionally strong researcher. Will submit her fellowship nomination to the Dean of Academics this Friday.",
+      "followUpRequirements": "Finalize IRB ethics consent form for campus usability testing.",
+      "nextMeetingDate": "2026-12-01",
+      "createdAt": "2026-11-04T05:05:58.642Z",
+      "updatedAt": "2026-11-06T05:05:58.642Z"
+    }
+  ],
+  "counsellingConcerns": [
+    {
+      "id": "cconc_1",
+      "institutionId": "inst_apex",
+      "studentId": "usr_akash",
+      "studentName": "Akash Bhagoji",
+      "studentUsn": "1RV21CS089",
+      "studentDepartment": "Computer Science",
+      "professorId": "usr_prof_rao",
+      "professorName": "Dr. Rajeshwar Rao",
+      "category": "PROJECT_RESEARCH",
+      "priority": "MEDIUM",
+      "subject": "Requesting GPU Server Cluster Access & Academic Credit Equivalence for CoE Research",
+      "description": "Our interdisciplinary team is training spatial point-cloud models for the UniNav accessible navigation project. We need access to the CISSS A100 GPU node and guidance on mapping this work toward 7th-semester Open Elective credits.",
+      "status": "IN_PROGRESS",
+      "professorResponse": "I have approved your lab credentials for the CISSS GPU cluster (Node-03). Let us review the credit mapping form during our upcoming session.",
+      "createdAt": "2026-11-07T05:05:58.642Z",
+      "updatedAt": "2026-11-09T05:05:58.642Z"
+    },
+    {
+      "id": "cconc_2",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_rohan",
+      "studentName": "Rohan Nadkarni",
+      "studentUsn": "1RV21CS104",
+      "studentDepartment": "Computer Science",
+      "professorId": "usr_prof_rao",
+      "professorName": "Dr. Rajeshwar Rao",
+      "category": "ATTENDANCE",
+      "priority": "HIGH",
+      "subject": "Medical Condonation Request for September Hospitalization",
+      "description": "I was hospitalized for dengue fever between Sept 12 and Sept 22, which caused my attendance in Compiler Design to drop to 72%. I have uploaded my discharge summary and medical certificate and request condonation.",
+      "status": "OPEN",
+      "createdAt": "2026-11-09T05:05:58.642Z",
+      "updatedAt": "2026-11-09T05:05:58.642Z"
+    },
+    {
+      "id": "cconc_3",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_aditya",
+      "studentName": "Aditya Kulkarni",
+      "studentUsn": "1RV22CS018",
+      "studentDepartment": "Computer Science",
+      "professorId": "usr_prof_rao",
+      "professorName": "Dr. Rajeshwar Rao",
+      "category": "ACADEMIC",
+      "priority": "URGENT",
+      "subject": "Need Remedial Tutoring Support for Theory of Computation & Microprocessors",
+      "description": "I am finding it difficult to balance my supplementary exam preparation with current 5th-semester lab submissions. Requesting guidance on prioritizing topics and joining the department remedial batch.",
+      "status": "OPEN",
+      "createdAt": "2026-11-10T05:05:58.642Z",
+      "updatedAt": "2026-11-10T05:05:58.642Z"
+    },
+    {
+      "id": "cconc_4",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_harish",
+      "studentName": "Harish V",
+      "studentUsn": "1RV24MC008",
+      "studentDepartment": "Master of Computer Applications (MCA)",
+      "professorId": "usr_prof_dharani",
+      "professorName": "Dr. Andhe Dharani",
+      "category": "ACADEMIC",
+      "priority": "HIGH",
+      "subject": "Bridge Course Material for Advanced Database Management Systems",
+      "description": "Since my undergraduate degree was in B.Sc Mathematics, I need additional lab practice on query optimization and indexing in PostgreSQL.",
+      "status": "IN_PROGRESS",
+      "professorResponse": "Assigned you to the MCA Peer Mentorship group led by Kiran Kumar (3rd Sem) and unlocked the self-paced DBMS lab sandbox.",
+      "createdAt": "2026-11-06T05:05:58.642Z",
+      "updatedAt": "2026-11-08T05:05:58.642Z"
+    }
+  ],
+  "counsellingActionItems": [
+    {
+      "id": "cact_1",
+      "institutionId": "inst_apex",
+      "studentId": "usr_akash",
+      "studentName": "Akash Bhagoji",
+      "professorId": "usr_prof_rao",
+      "professorName": "Dr. Rajeshwar Rao",
+      "sessionId": "csess_1",
+      "title": "Submit IEEE Manuscript Draft for UniNav Spatial Wayfinding",
+      "description": "Complete the 6-page IEEE double-column draft including latency benchmarks and accessibility user study metrics.",
+      "category": "Project / Research",
+      "priority": "HIGH",
+      "dueDate": "2026-11-18",
+      "status": "IN_PROGRESS",
+      "studentProgressNote": "Completed sections 1-4 and benchmark graphs. Refining conclusion section.",
+      "professorFeedback": "Great progress—include the indoor BLE beacon triangulation accuracy table.",
+      "createdAt": "2026-11-03T05:05:58.642Z",
+      "updatedAt": "2026-11-09T05:05:58.642Z"
+    },
+    {
+      "id": "cact_2",
+      "institutionId": "inst_apex",
+      "studentId": "usr_akash",
+      "studentName": "Akash Bhagoji",
+      "professorId": "usr_prof_rao",
+      "professorName": "Dr. Rajeshwar Rao",
+      "sessionId": "csess_1",
+      "title": "Update Resume & Portfolio for Tier-1 R&D Campus Placements",
+      "description": "Add quantified impact metrics for Campus Food Rescue Pipeline and Nexus Code Collab.",
+      "category": "Career / Resume",
+      "priority": "MEDIUM",
+      "dueDate": "2026-11-09",
+      "status": "COMPLETED",
+      "studentProgressNote": "Updated portfolio and resume PDF with GitHub links and architecture diagrams.",
+      "professorFeedback": "Reviewed and approved.",
+      "completedAt": "2026-11-08T05:05:58.642Z",
+      "createdAt": "2026-10-28T05:05:58.642Z",
+      "updatedAt": "2026-11-08T05:05:58.642Z"
+    },
+    {
+      "id": "cact_3",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_rohan",
+      "studentName": "Rohan Nadkarni",
+      "professorId": "usr_prof_rao",
+      "professorName": "Dr. Rajeshwar Rao",
+      "sessionId": "csess_3",
+      "title": "Maintain 100% Attendance in Compiler Design & TOC Remedial Tutorials",
+      "description": "Attend all morning lectures and submit weekly signed attendance sheet from course instructor.",
+      "category": "Attendance",
+      "priority": "HIGH",
+      "dueDate": "2026-11-15",
+      "status": "IN_PROGRESS",
+      "studentProgressNote": "Attended all 8 lectures over the last two weeks; overall attendance rose from 68% to 72%.",
+      "createdAt": "2026-10-27T05:05:58.642Z",
+      "updatedAt": "2026-11-10T05:05:58.642Z"
+    },
+    {
+      "id": "cact_4",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_aditya",
+      "studentName": "Aditya Kulkarni",
+      "professorId": "usr_prof_rao",
+      "professorName": "Dr. Rajeshwar Rao",
+      "title": "Submit Solved Previous 3-Year Question Papers for Backlog Subjects",
+      "description": "Write out solutions for Theory of Computation and Microprocessors supplementary exam papers and get them verified.",
+      "category": "Academic",
+      "priority": "HIGH",
+      "dueDate": "2026-11-08",
+      "status": "OVERDUE",
+      "createdAt": "2026-10-22T05:05:58.642Z",
+      "updatedAt": "2026-11-08T05:05:58.642Z"
+    },
+    {
+      "id": "cact_5",
+      "institutionId": "inst_apex",
+      "studentId": "usr_stu_kiran",
+      "studentName": "Kiran Kumar R",
+      "professorId": "usr_prof_dharani",
+      "professorName": "Dr. Andhe Dharani",
+      "sessionId": "csess_6",
+      "title": "Complete Kubernetes Autoscaling Benchmark Report for MCA Capstone",
+      "description": "Document p95 latency under 5,000 concurrent requests on the Cisco-RVCE IoT cluster.",
+      "category": "Project / Research",
+      "priority": "HIGH",
+      "dueDate": "2026-11-17",
+      "status": "PENDING",
+      "createdAt": "2026-11-05T05:05:58.642Z",
+      "updatedAt": "2026-11-05T05:05:58.642Z"
+    }
+  ],
+  "counsellingAuditLogs": [
+    {
+      "actorId": "usr_admin",
+      "actorName": "Campus Connect Administration",
+      "actorRole": "ADMIN",
+      "action": "STUDENT_COUNSELLOR_ASSIGNMENT",
+      "resourceType": "ASSIGNMENT",
+      "details": "Assigned 1 student(s) to Dr. Rajeshwar Rao. Reason: Assigned via College Admin Counselling Allocation",
+      "id": "caudit_1796337653345_5587",
+      "institutionId": "inst_apex",
+      "timestamp": "2026-12-03T22:40:53.345Z"
+    },
+    {
+      "actorId": "usr_prof_raman",
+      "actorName": "Dr. Sunita Raman",
+      "actorRole": "FACULTY",
+      "targetStudentId": "usr_ananya",
+      "targetStudentName": "Ananya Iyer",
+      "action": "VIEWED_STUDENT_COUNSELLING_PROFILE",
+      "resourceType": "PROGRESS",
+      "resourceId": "sprog_usr_ananya",
+      "details": "Accessed full counselling profile & confidential notes for Ananya Iyer (1RV23MB033).",
+      "id": "caudit_1796337428659_nkru",
+      "institutionId": "inst_apex",
+      "timestamp": "2026-12-03T22:37:08.659Z"
+    },
+    {
+      "actorId": "usr_prof_raman",
+      "actorName": "Dr. Sunita Raman",
+      "actorRole": "FACULTY",
+      "targetStudentId": "usr_ananya",
+      "targetStudentName": "Ananya Iyer",
+      "action": "VIEWED_STUDENT_COUNSELLING_PROFILE",
+      "resourceType": "PROGRESS",
+      "resourceId": "sprog_usr_ananya",
+      "details": "Accessed full counselling profile & confidential notes for Ananya Iyer (1RV23MB033).",
+      "id": "caudit_1796337428649_x2nl",
+      "institutionId": "inst_apex",
+      "timestamp": "2026-12-03T22:37:08.650Z"
+    },
+    {
+      "actorId": "usr_principal",
+      "actorName": "Dr. H. V. Venkatesh",
+      "actorRole": "COLLEGE_ADMIN",
+      "action": "STUDENT_COUNSELLOR_ASSIGNMENT",
+      "resourceType": "ASSIGNMENT",
+      "details": "Assigned 1 student(s) to Dr. Rajeshwar Rao. Reason: Assigned via College Admin Counselling Allocation",
+      "id": "caudit_1794933061438_bxhi",
+      "institutionId": "inst_apex",
+      "timestamp": "2026-11-17T16:31:01.438Z"
+    },
+    {
+      "actorId": "usr_principal",
+      "actorName": "Dr. H. V. Venkatesh",
+      "actorRole": "COLLEGE_ADMIN",
+      "action": "UPDATED_MAX_ALLOCATION_CONFIG",
+      "resourceType": "ASSIGNMENT",
+      "details": "Updated maximum student counselling allocation per professor to 15.",
+      "id": "caudit_1794933049671_ijc1",
+      "institutionId": "inst_apex",
+      "timestamp": "2026-11-17T16:30:49.672Z"
+    },
+    {
+      "actorId": "usr_principal",
+      "actorName": "Dr. H. V. Venkatesh",
+      "actorRole": "COLLEGE_ADMIN",
+      "action": "UPDATED_MAX_ALLOCATION_CONFIG",
+      "resourceType": "ASSIGNMENT",
+      "details": "Updated maximum student counselling allocation per professor to 15.",
+      "id": "caudit_1794933049456_lagg",
+      "institutionId": "inst_apex",
+      "timestamp": "2026-11-17T16:30:49.457Z"
+    },
+    {
+      "actorId": "usr_principal",
+      "actorName": "Dr. H. V. Venkatesh",
+      "actorRole": "COLLEGE_ADMIN",
+      "action": "UPDATED_MAX_ALLOCATION_CONFIG",
+      "resourceType": "ASSIGNMENT",
+      "details": "Updated maximum student counselling allocation per professor to 15.",
+      "id": "caudit_1794933048800_0wo9",
+      "institutionId": "inst_apex",
+      "timestamp": "2026-11-17T16:30:48.801Z"
+    },
+    {
+      "actorId": "usr_prof_rao",
+      "actorName": "Dr. Rajeshwar Rao",
+      "actorRole": "FACULTY",
+      "targetStudentId": "usr_stu_aditya",
+      "targetStudentName": "Aditya Kulkarni",
+      "action": "VIEWED_STUDENT_COUNSELLING_PROFILE",
+      "resourceType": "PROGRESS",
+      "resourceId": "sprog_usr_stu_aditya",
+      "details": "Accessed full counselling profile & confidential notes for Aditya Kulkarni (1RV22CS018).",
+      "id": "caudit_1794392498878_e5x8",
+      "institutionId": "inst_apex",
+      "timestamp": "2026-11-11T10:21:38.878Z"
+    },
+    {
+      "actorId": "usr_prof_rao",
+      "actorName": "Dr. Rajeshwar Rao",
+      "actorRole": "FACULTY",
+      "targetStudentId": "usr_stu_aditya",
+      "targetStudentName": "Aditya Kulkarni",
+      "action": "VIEWED_STUDENT_COUNSELLING_PROFILE",
+      "resourceType": "PROGRESS",
+      "resourceId": "sprog_usr_stu_aditya",
+      "details": "Accessed full counselling profile & confidential notes for Aditya Kulkarni (1RV22CS018).",
+      "id": "caudit_1794392498872_gjj2",
+      "institutionId": "inst_apex",
+      "timestamp": "2026-11-11T10:21:38.872Z"
+    },
+    {
+      "actorId": "usr_prof_raman",
+      "actorName": "Dr. Sunita Raman",
+      "actorRole": "FACULTY",
+      "targetStudentId": "usr_rahul",
+      "targetStudentName": "Rahul Verma",
+      "action": "VIEWED_STUDENT_COUNSELLING_PROFILE",
+      "resourceType": "PROGRESS",
+      "resourceId": "sprog_usr_rahul",
+      "details": "Accessed full counselling profile & confidential notes for Rahul Verma (1RV21ME102).",
+      "id": "caudit_1794377437520_oa2v",
+      "institutionId": "inst_apex",
+      "timestamp": "2026-11-11T06:10:37.520Z"
+    },
+    {
+      "actorId": "usr_prof_raman",
+      "actorName": "Dr. Sunita Raman",
+      "actorRole": "FACULTY",
+      "targetStudentId": "usr_rahul",
+      "targetStudentName": "Rahul Verma",
+      "action": "VIEWED_STUDENT_COUNSELLING_PROFILE",
+      "resourceType": "PROGRESS",
+      "resourceId": "sprog_usr_rahul",
+      "details": "Accessed full counselling profile & confidential notes for Rahul Verma (1RV21ME102).",
+      "id": "caudit_1794377437512_8vjv",
+      "institutionId": "inst_apex",
+      "timestamp": "2026-11-11T06:10:37.512Z"
+    },
+    {
+      "id": "caudit_1",
+      "institutionId": "inst_apex",
+      "actorId": "usr_principal",
+      "actorName": "Dr. H. V. Venkatesh",
+      "actorRole": "COLLEGE_ADMIN",
+      "action": "BULK_ALLOCATION_INITIALIZED",
+      "resourceType": "ASSIGNMENT",
+      "details": "Allocated 23 students across 3 participating faculty counsellors (Max limit: 15 students/professor).",
+      "timestamp": "2026-10-02T05:05:58.642Z"
+    },
+    {
+      "id": "caudit_2",
+      "institutionId": "inst_apex",
+      "actorId": "usr_prof_rao",
+      "actorName": "Dr. Rajeshwar Rao",
+      "actorRole": "FACULTY",
+      "targetStudentId": "usr_akash",
+      "targetStudentName": "Akash Bhagoji",
+      "action": "RECORDED_CONFIDENTIAL_COUNSELLING_NOTE",
+      "resourceType": "CONFIDENTIAL_NOTE",
+      "resourceId": "csess_1",
+      "details": "Recorded confidential faculty assessment and session notes for Akash Bhagoji (1RV21CS089).",
+      "timestamp": "2026-11-03T05:05:58.642Z"
+    },
+    {
+      "id": "caudit_3",
+      "institutionId": "inst_apex",
+      "actorId": "usr_prof_rao",
+      "actorName": "Dr. Rajeshwar Rao",
+      "actorRole": "FACULTY",
+      "targetStudentId": "usr_stu_rohan",
+      "targetStudentName": "Rohan Nadkarni",
+      "action": "UPDATED_ACADEMIC_FOLLOWUP_STATUS",
+      "resourceType": "PROGRESS",
+      "resourceId": "sprog_usr_stu_rohan",
+      "details": "Flagged student for mandatory attendance follow-up and scheduled remedial review.",
+      "timestamp": "2026-10-27T05:05:58.642Z"
+    }
+  ],
+  "announcementPublishers": [
+    {
+      "id": "pub_principal",
+      "userId": "usr_principal",
+      "institutionId": "inst_rvce",
+      "designation": "Principal",
+      "permissions": [
+        "announcement.create",
+        "announcement.publish",
+        "announcement.edit.own",
+        "announcement.edit.any",
+        "announcement.delete",
+        "announcement.cancel",
+        "announcement.schedule",
+        "announcement.publish.institution",
+        "announcement.publish.department",
+        "announcement.view.analytics",
+        "announcement.manage.publishers"
+      ],
+      "allowedDepartments": [],
+      "isActive": true,
+      "grantedBy": "usr_admin",
+      "grantedByName": "Campus Connect Administration",
+      "notes": "Default institutional Principal authority",
+      "createdAt": "2026-11-17T16:50:00.533Z",
+      "updatedAt": "2026-11-17T16:50:00.533Z"
+    },
+    {
+      "id": "pub_admin",
+      "userId": "usr_admin",
+      "institutionId": "inst_rvce",
+      "designation": "Authorized College Administrator",
+      "permissions": [
+        "announcement.create",
+        "announcement.publish",
+        "announcement.edit.own",
+        "announcement.edit.any",
+        "announcement.delete",
+        "announcement.cancel",
+        "announcement.schedule",
+        "announcement.publish.institution",
+        "announcement.publish.department",
+        "announcement.view.analytics",
+        "announcement.manage.publishers"
+      ],
+      "allowedDepartments": [],
+      "isActive": true,
+      "grantedBy": "usr_admin",
+      "grantedByName": "Campus Connect Administration",
+      "notes": "Default institutional super-admin publisher & permission manager",
+      "createdAt": "2026-11-17T16:50:00.533Z",
+      "updatedAt": "2026-11-17T16:50:00.533Z"
+    },
+    {
+      "id": "pub_dean_rao",
+      "userId": "usr_prof_rao",
+      "institutionId": "inst_rvce",
+      "designation": "Dean Research",
+      "permissions": [
+        "announcement.create",
+        "announcement.publish",
+        "announcement.edit.own",
+        "announcement.cancel",
+        "announcement.schedule",
+        "announcement.publish.institution",
+        "announcement.publish.department",
+        "announcement.view.analytics"
+      ],
+      "allowedDepartments": [],
+      "isActive": true,
+      "grantedBy": "usr_principal",
+      "grantedByName": "Dr. H. V. Venkatesh",
+      "notes": "Dean Research authority for research & academic circulars",
+      "createdAt": "2026-11-17T16:50:00.533Z",
+      "updatedAt": "2026-11-17T16:50:00.533Z"
+    },
+    {
+      "id": "pub_hod_dharani",
+      "userId": "usr_prof_dharani",
+      "institutionId": "inst_rvce",
+      "designation": "HOD",
+      "permissions": [
+        "announcement.create",
+        "announcement.publish",
+        "announcement.edit.own",
+        "announcement.cancel",
+        "announcement.schedule",
+        "announcement.publish.department",
+        "announcement.view.analytics"
+      ],
+      "allowedDepartments": [
+        "dept_mca",
+        "Master of Computer Applications (MCA)",
+        "MCA"
+      ],
+      "isActive": true,
+      "grantedBy": "usr_principal",
+      "grantedByName": "Dr. H. V. Venkatesh",
+      "notes": "HOD department-scoped publishing authority for MCA",
+      "createdAt": "2026-11-17T16:50:00.533Z",
+      "updatedAt": "2026-11-17T16:50:00.533Z"
+    }
+  ],
+  "announcementReads": [
+    {
+      "id": "ann_read_1794934304780_xafn",
+      "announcementId": "ann_1",
+      "userId": "usr_akash",
+      "institutionId": "inst_rvce",
+      "readAt": "2026-11-17T16:51:44.780Z"
+    },
+    {
+      "id": "ann_read_1794934313970_msr7",
+      "announcementId": "ann_3",
+      "userId": "usr_akash",
+      "institutionId": "inst_rvce",
+      "readAt": "2026-11-17T16:51:53.970Z"
+    }
+  ],
+  "announcementAcknowledgements": [],
+  "announcementAuditLogs": []
 }

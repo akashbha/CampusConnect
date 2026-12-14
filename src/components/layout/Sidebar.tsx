@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { 
   Home, 
@@ -17,9 +17,14 @@ import {
   Calendar,
   ShieldCheck,
   CheckCircle2,
-  Users
+  Users,
+  ClipboardCheck,
+  UserCheck,
+  Megaphone,
+  SlidersHorizontal
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
+import { api } from '../../api/client';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -28,16 +33,38 @@ interface SidebarProps {
 
 export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   const { user, logout } = useAuth();
+  const [canManageAnnouncements, setCanManageAnnouncements] = useState(false);
 
   const isStudent = user?.role === 'STUDENT';
   const isFaculty = user?.role === 'FACULTY' || user?.role === 'PROFESSOR';
   const isAdmin = user?.role === 'COLLEGE_ADMIN' || user?.role === 'ADMIN';
+
+  useEffect(() => {
+    let active = true;
+    if (!user || user.role === 'STUDENT') {
+      setCanManageAnnouncements(false);
+      return;
+    }
+    api.get<{ canAccessManagement: boolean }>('/announcements/my-authority').then((res) => {
+      if (active && res.success && res.data) {
+        setCanManageAnnouncements(Boolean(res.data.canAccessManagement));
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [user?.id, user?.role]);
 
   // Role-specific navigation arrays
   const getNavItems = () => {
     if (isFaculty) {
       return [
         { icon: Home, label: 'Faculty Dashboard', path: '/professor/dashboard' },
+        { icon: Megaphone, label: 'Official Announcements', path: '/announcements' },
+        ...(canManageAnnouncements
+          ? [{ icon: SlidersHorizontal, label: 'Announcement Management', path: '/announcements/manage' }]
+          : []),
+        { icon: ClipboardCheck, label: 'My Counselling Students', path: '/professor/counselling' },
         { icon: GitPullRequest, label: 'Student Applications', path: '/requests' },
         { icon: FolderGit2, label: 'Research Projects', path: '/projects' },
         { icon: Users, label: 'Discover Students', path: '/discover' },
@@ -50,6 +77,9 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
     if (isAdmin) {
       return [
         { icon: Building2, label: 'Institution Governance', path: '/institution/dashboard' },
+        { icon: SlidersHorizontal, label: 'Announcement Management', path: '/announcements/manage' },
+        { icon: Megaphone, label: 'Official Announcements', path: '/announcements' },
+        { icon: ClipboardCheck, label: 'Counselling Allocation', path: '/institution/counselling' },
         { icon: ShieldCheck, label: 'Student USN Directory', path: '/institution/dashboard' },
         { icon: FolderGit2, label: 'All Campus Projects', path: '/projects' },
         { icon: Search, label: 'Discover Campus', path: '/discover' },
@@ -62,6 +92,8 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
     // Default Student
     return [
       { icon: Home, label: 'Student Dashboard', path: '/student/dashboard' },
+      { icon: Megaphone, label: 'Official Announcements', path: '/announcements' },
+      { icon: UserCheck, label: 'My Counsellor', path: '/student/counsellor' },
       { icon: Search, label: 'Discover Teammates', path: '/discover' },
       { icon: FolderGit2, label: 'Project Board', path: '/projects' },
       { icon: GitPullRequest, label: 'Collaboration Requests', path: '/requests' },
@@ -77,20 +109,23 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
     if (isFaculty) {
       return {
         label: 'Faculty Portal',
-        color: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        color: 'bg-emerald-500/15 text-emerald-800 border-emerald-400/30',
+        activeClass: 'bg-emerald-500/15 text-emerald-800 border border-emerald-400/30 backdrop-blur-md shadow-xs',
         icon: BookOpen,
       };
     }
     if (isAdmin) {
       return {
         label: 'Institution Portal',
-        color: 'bg-purple-50 text-purple-700 border-purple-200',
+        color: 'bg-purple-500/15 text-purple-800 border-purple-400/30',
+        activeClass: 'bg-purple-500/15 text-purple-800 border border-purple-400/30 backdrop-blur-md shadow-xs',
         icon: Building2,
       };
     }
     return {
       label: 'Student Portal',
-      color: 'bg-blue-50 text-blue-700 border-blue-200',
+      color: 'bg-blue-500/15 text-blue-800 border-blue-400/30',
+      activeClass: 'bg-blue-500/15 text-blue-800 border border-blue-400/30 backdrop-blur-md shadow-xs',
       icon: GraduationCap,
     };
   };
@@ -100,67 +135,65 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   return (
     <>
       <div 
-        className={`fixed inset-0 bg-slate-900/50 z-20 transition-opacity md:hidden ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+        className={`fixed inset-0 bg-slate-900/30 backdrop-blur-sm z-20 transition-opacity md:hidden ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
         onClick={onClose}
       />
       
-      <div className={`fixed md:static inset-y-0 left-0 z-30 w-64 bg-white border-r border-slate-200 transform transition-transform duration-300 ease-in-out flex flex-col ${isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}`}>
-        <div className="h-16 flex items-center justify-between px-4 border-b border-slate-100 shrink-0">
+      <div className={`fixed md:static inset-y-0 left-0 z-40 md:z-30 w-[82vw] max-w-72 md:w-64 bg-white/95 md:bg-white/15 backdrop-blur-xl border-r border-white/25 shadow-[0_8px_32px_0_rgba(0,0,0,0.12)] md:shadow-[0_8px_32px_0_rgba(0,0,0,0.06)] transform transition-transform duration-300 ease-in-out flex flex-col pb-safe md:pb-0 ${isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}`}>
+        <div className="h-16 flex items-center justify-between px-4 border-b border-white/20 shrink-0">
           <div className="flex items-center gap-2.5">
-            <img
-              src="/rvce-logo.png"
-              alt="RVCE Logo"
-              className="w-8 h-8 object-contain shrink-0"
-            />
+            <div className="p-1 rounded-xl bg-white/40 backdrop-blur-md border border-white/40 shadow-xs">
+              <img
+                src="/rvce-logo.png"
+                alt="RVCE Logo"
+                className="w-7 h-7 object-contain shrink-0"
+              />
+            </div>
             <div>
-              <span className="text-sm font-bold tracking-tight text-slate-900 block leading-none">Campus Connect</span>
-              <span className={`text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border inline-block mt-1 ${portal.color}`}>
+              <span className="text-sm font-extrabold tracking-tight text-slate-900 block leading-none">Campus Connect</span>
+              <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-lg border inline-block mt-1 backdrop-blur-xs ${portal.color}`}>
                 {portal.label}
               </span>
             </div>
           </div>
-          <button onClick={onClose} className="md:hidden text-slate-400 hover:text-slate-600">
+          <button onClick={onClose} className="md:hidden text-slate-500 hover:text-slate-700 p-1.5 rounded-xl hover:bg-white/30 transition-colors">
             <X size={20} />
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto py-5 px-3 space-y-1">
+        <nav className="flex-1 overflow-y-auto py-5 px-3 space-y-1.5">
           {navItems.map((item) => (
             <NavLink
               key={item.label}
               to={item.path}
               onClick={() => onClose()}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors ${
+                `flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 ${
                   isActive 
-                    ? isFaculty 
-                      ? 'bg-emerald-50 text-emerald-800 font-bold'
-                      : isAdmin 
-                      ? 'bg-purple-50 text-purple-800 font-bold'
-                      : 'bg-blue-50 text-blue-700 font-bold'
-                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                    ? portal.activeClass
+                    : 'text-slate-700 hover:bg-white/35 hover:text-slate-900'
                 }`
               }
             >
-              <item.icon className="h-4 w-4 shrink-0" />
+              <item.icon className="h-4 w-4 shrink-0 text-slate-600" />
               <span>{item.label}</span>
             </NavLink>
           ))}
         </nav>
 
-        <div className="p-3 border-t border-slate-100 space-y-1 shrink-0 text-xs">
+        <div className="p-3 border-t border-white/20 space-y-1 shrink-0 text-xs">
           <NavLink
             to={`/profile/${user?.id}`}
             onClick={() => onClose()}
             className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2 rounded-xl font-medium transition-colors ${
+              `flex items-center gap-3 px-3 py-2 rounded-xl font-bold transition-all ${
                 isActive 
-                  ? 'bg-slate-100 text-slate-900 font-bold' 
-                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                  ? 'bg-white/40 text-slate-900 border border-white/30 shadow-xs' 
+                  : 'text-slate-700 hover:bg-white/30 hover:text-slate-900'
               }`
             }
           >
-            <User className="h-4 w-4 shrink-0" />
+            <User className="h-4 w-4 shrink-0 text-slate-600" />
             <span>My Profile</span>
           </NavLink>
           
@@ -168,14 +201,14 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
             to="/settings"
             onClick={() => onClose()}
             className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2 rounded-xl font-medium transition-colors ${
+              `flex items-center gap-3 px-3 py-2 rounded-xl font-bold transition-all ${
                 isActive 
-                  ? 'bg-slate-100 text-slate-900 font-bold' 
-                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                  ? 'bg-white/40 text-slate-900 border border-white/30 shadow-xs' 
+                  : 'text-slate-700 hover:bg-white/30 hover:text-slate-900'
               }`
             }
           >
-            <Settings className="h-4 w-4 shrink-0" />
+            <Settings className="h-4 w-4 shrink-0 text-slate-600" />
             <span>Settings</span>
           </NavLink>
           
@@ -184,7 +217,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
               logout();
               onClose();
             }}
-            className="w-full flex items-center gap-3 px-3 py-2 rounded-xl font-semibold text-red-600 hover:bg-red-50 transition-colors"
+            className="w-full flex items-center gap-3 px-3 py-2 rounded-xl font-bold text-rose-700 hover:bg-rose-500/15 hover:text-rose-900 border border-transparent hover:border-rose-400/20 transition-all"
           >
             <LogOut className="h-4 w-4 shrink-0" />
             <span>Sign Out</span>

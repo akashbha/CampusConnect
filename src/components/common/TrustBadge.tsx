@@ -9,9 +9,9 @@ export const TrustBadge: React.FC<{
   if (!verified) return null;
 
   const sizeClasses = {
-    sm: 'text-xs py-0.5 px-2',
-    md: 'text-xs py-1 px-2.5',
-    lg: 'text-sm py-1 px-3',
+    sm: 'text-xs py-0.5 px-2 rounded-lg',
+    md: 'text-xs py-1 px-2.5 rounded-xl',
+    lg: 'text-sm py-1.5 px-3.5 rounded-xl',
   };
 
   const iconSizes = {
@@ -23,10 +23,10 @@ export const TrustBadge: React.FC<{
   return (
     <span
       id="verified-student-badge"
-      className={`inline-flex items-center gap-1.5 rounded-md font-medium bg-[#EFF6FF] text-[#2563EB] border border-blue-200/70 ${sizeClasses[size]} select-none`}
+      className={`inline-flex items-center gap-1.5 font-extrabold bg-blue-500/15 text-blue-900 border border-blue-400/30 backdrop-blur-md shadow-2xs ${sizeClasses[size]} select-none`}
       title="Verified University Student: Enrolled with verified institutional email"
     >
-      <ShieldCheck size={iconSizes[size]} className="text-[#2563EB] shrink-0" />
+      <ShieldCheck size={iconSizes[size]} className="text-blue-600 shrink-0" />
       {showLabel && <span>Verified Student</span>}
     </span>
   );
@@ -38,9 +38,9 @@ export const MatchBadge: React.FC<{
   onClick?: () => void;
 }> = ({ score, reasons, onClick }) => {
   const getBadgeColor = (s: number) => {
-    if (s >= 90) return 'bg-[#ECFDF5] text-[#065F46] border-[#A7F3D0]';
-    if (s >= 75) return 'bg-[#EFF6FF] text-[#1E40AF] border-[#BFDBFE]';
-    return 'bg-[#FFFBEB] text-[#92400E] border-[#FDE68A]';
+    if (s >= 90) return 'bg-emerald-500/15 text-emerald-900 border-emerald-400/30';
+    if (s >= 75) return 'bg-blue-500/15 text-blue-900 border-blue-400/30';
+    return 'bg-amber-500/15 text-amber-900 border-amber-400/30';
   };
 
   return (
@@ -48,12 +48,12 @@ export const MatchBadge: React.FC<{
       id={`match-badge-${score}`}
       type="button"
       onClick={onClick}
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold border ${getBadgeColor(
+      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-black border backdrop-blur-md shadow-2xs ${getBadgeColor(
         score
-      )} cursor-pointer transition-all hover:bg-opacity-80 active:scale-95`}
+      )} cursor-pointer transition-all hover:bg-white/40 active:scale-95`}
       title={reasons && reasons.length > 0 ? reasons.join(' • ') : 'Calculated collaboration compatibility'}
     >
-      <Sparkles size={13} className="shrink-0 text-[#F59E0B]" />
+      <Sparkles size={13} className="shrink-0 text-amber-500" />
       <span>{score}% Match</span>
     </button>
   );

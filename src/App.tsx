@@ -12,6 +12,8 @@ import { Requests } from './pages/Requests';
 import { Messages } from './pages/Messages';
 import { Events } from './pages/Events';
 import { Notifications } from './pages/Notifications';
+import Announcements from './pages/Announcements';
+import AnnouncementManagement from './pages/AnnouncementManagement';
 import { Admin } from './pages/Admin';
 import { Settings } from './pages/Settings';
 import Landing from './pages/Landing';
@@ -25,16 +27,20 @@ import StudentLogin from './pages/student/StudentLogin';
 import StudentSignup from './pages/student/StudentSignup';
 import StudentOnboarding from './pages/student/StudentOnboarding';
 import StudentDashboard from './pages/student/StudentDashboard';
+import MyCounsellor from './pages/student/MyCounsellor';
 
 import ProfessorLogin from './pages/professor/ProfessorLogin';
 import ProfessorSignup from './pages/professor/ProfessorSignup';
 import ProfessorOnboarding from './pages/professor/ProfessorOnboarding';
 import ProfessorDashboard from './pages/professor/ProfessorDashboard';
+import MyCounsellingStudents from './pages/professor/MyCounsellingStudents';
+import StudentCounsellingProfile from './pages/professor/StudentCounsellingProfile';
 
 import InstitutionLogin from './pages/institution/InstitutionLogin';
 import InstitutionSignup from './pages/institution/InstitutionSignup';
 import InstitutionSetup from './pages/institution/InstitutionSetup';
 import InstitutionDashboard from './pages/institution/InstitutionDashboard';
+import AdminCounselling from './pages/institution/AdminCounselling';
 
 // Role-based Router Dispatcher
 const RoleBasedDashboard: React.FC = () => {
@@ -193,6 +199,14 @@ export default function App() {
                 }
               />
               <Route
+                path="student/counsellor"
+                element={
+                  <RoleProtectedRoute allowedRoles={['STUDENT']}>
+                    <MyCounsellor />
+                  </RoleProtectedRoute>
+                }
+              />
+              <Route
                 path="professor/dashboard"
                 element={
                   <RoleProtectedRoute allowedRoles={['FACULTY', 'PROFESSOR']}>
@@ -209,10 +223,50 @@ export default function App() {
                 }
               />
               <Route
+                path="professor/counselling"
+                element={
+                  <RoleProtectedRoute allowedRoles={['FACULTY', 'PROFESSOR']}>
+                    <MyCounsellingStudents />
+                  </RoleProtectedRoute>
+                }
+              />
+              <Route
+                path="faculty/counselling"
+                element={
+                  <RoleProtectedRoute allowedRoles={['FACULTY', 'PROFESSOR']}>
+                    <MyCounsellingStudents />
+                  </RoleProtectedRoute>
+                }
+              />
+              <Route
+                path="professor/counselling/:studentId"
+                element={
+                  <RoleProtectedRoute allowedRoles={['FACULTY', 'PROFESSOR']}>
+                    <StudentCounsellingProfile />
+                  </RoleProtectedRoute>
+                }
+              />
+              <Route
+                path="faculty/counselling/:studentId"
+                element={
+                  <RoleProtectedRoute allowedRoles={['FACULTY', 'PROFESSOR']}>
+                    <StudentCounsellingProfile />
+                  </RoleProtectedRoute>
+                }
+              />
+              <Route
                 path="institution/dashboard"
                 element={
                   <RoleProtectedRoute allowedRoles={['COLLEGE_ADMIN', 'ADMIN']}>
                     <InstitutionDashboard />
+                  </RoleProtectedRoute>
+                }
+              />
+              <Route
+                path="institution/counselling"
+                element={
+                  <RoleProtectedRoute allowedRoles={['COLLEGE_ADMIN', 'ADMIN']}>
+                    <AdminCounselling />
                   </RoleProtectedRoute>
                 }
               />
@@ -227,6 +281,9 @@ export default function App() {
               <Route path="messages" element={<Messages />} />
               <Route path="events" element={<Events />} />
               <Route path="events/:id" element={<Events />} />
+              <Route path="announcements" element={<Announcements />} />
+              <Route path="announcements/manage" element={<AnnouncementManagement />} />
+              <Route path="announcements/:id" element={<Announcements />} />
               <Route path="notifications" element={<Notifications />} />
               <Route path="settings" element={<Settings />} />
 

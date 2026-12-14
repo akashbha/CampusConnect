@@ -288,6 +288,13 @@ export default function InstitutionDashboard() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Link
+              to="/institution/counselling"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-white text-xs sm:text-sm font-extrabold rounded-xl transition-all shadow-md"
+            >
+              <Users className="w-4 h-4" />
+              <span>Counselling Allocation & Analytics</span>
+            </Link>
             <button
               onClick={() => setActiveTab('HODS')}
               className="inline-flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 text-xs sm:text-sm font-bold rounded-xl transition-all shadow-md"

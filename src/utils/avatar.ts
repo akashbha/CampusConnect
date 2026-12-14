@@ -74,6 +74,13 @@ export const PRESET_ANIMATED_AVATARS: Record<string, string> = {
   'sunita.raman@rvce.edu.in':
     'https://api.dicebear.com/7.x/avataaars/svg?seed=DrSunitaRaman&backgroundColor=ffdfbf',
 
+  usr_prof_dharani:
+    'https://api.dicebear.com/7.x/avataaars/svg?seed=DrAndheDharani&backgroundColor=b6e3f4',
+  'andhedharani@rvce.edu.in':
+    'https://api.dicebear.com/7.x/avataaars/svg?seed=DrAndheDharani&backgroundColor=b6e3f4',
+  'andhe.dharani@rvce.edu.in':
+    'https://api.dicebear.com/7.x/avataaars/svg?seed=DrAndheDharani&backgroundColor=b6e3f4',
+
   // Institution Head / Principal
   usr_principal:
     'https://api.dicebear.com/7.x/avataaars/svg?seed=DrVenkateshPrincipal&backgroundColor=c0aede',

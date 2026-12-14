@@ -169,9 +169,16 @@ export const Profile: React.FC = () => {
                 <TrustBadge verified={profileUser.verified} size="md" />
               </div>
 
-              <p className="text-xs sm:text-sm font-medium text-[#64748B]">
-                {profileUser.department} • Year {profileUser.year} {profileUser.semester ? `(Sem ${profileUser.semester})` : ''}
-              </p>
+              <div className="flex items-center gap-2 flex-wrap">
+                {profileUser.degreeLevel && (
+                  <span className="bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                    {profileUser.degreeLevel} Program
+                  </span>
+                )}
+                <p className="text-xs sm:text-sm font-medium text-[#64748B]">
+                  {profileUser.program || profileUser.department} • Year {profileUser.year} {profileUser.semester ? `(Sem ${profileUser.semester})` : ''}
+                </p>
+              </div>
 
               <div className="flex items-center gap-3 pt-1 text-xs text-[#64748B] flex-wrap">
                 <span className="flex items-center gap-1 font-semibold text-[#0F172A]">

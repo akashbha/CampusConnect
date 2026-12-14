@@ -10,17 +10,33 @@ import {
   ArrowRight, 
   AlertCircle, 
   CheckCircle2, 
-  ShieldCheck 
+  ShieldCheck,
+  BookOpen,
+  Layers,
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
-import { RVCE_DEPARTMENTS, RVCE_SEMESTERS, RVCE_YEARS, validateUSN, validateRVCEEmail } from '../../utils/rvce';
+import { 
+  RVCE_DEPARTMENTS, 
+  RVCE_UG_PROGRAMS,
+  RVCE_PG_PROGRAMS,
+  DegreeLevel,
+  getProgramsByDegreeLevel,
+  getYearsForDegreeLevel,
+  getSemestersForDegreeLevel,
+  validateUSN, 
+  validateRVCEEmail 
+} from '../../utils/rvce';
 
 export default function StudentSignup() {
+  const [degreeLevel, setDegreeLevel] = useState<DegreeLevel>('UG');
+  const availablePrograms = getProgramsByDegreeLevel(degreeLevel);
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     usn: '',
-    department: RVCE_DEPARTMENTS[0].name,
+    program: availablePrograms[0].name,
+    department: availablePrograms[0].departmentName,
     year: '3',
     semester: '5',
     password: '',
@@ -33,9 +49,39 @@ export default function StudentSignup() {
   const { register } = useAuth();
   const navigate = useNavigate();
 
+  // Handle switching between UG and PG
+  const handleDegreeLevelChange = (level: DegreeLevel) => {
+    setDegreeLevel(level);
+    const newPrograms = getProgramsByDegreeLevel(level);
+    const defaultProgram = newPrograms[0];
+    const defaultYear = level === 'PG' ? '1' : '3';
+    const defaultSemester = level === 'PG' ? '1' : '5';
+
+    setFormData((prev) => ({
+      ...prev,
+      program: defaultProgram.name,
+      department: defaultProgram.departmentName,
+      year: defaultYear,
+      semester: defaultSemester,
+    }));
+  };
+
+  // Handle selecting a program
+  const handleProgramChange = (programName: string) => {
+    const selectedProg = availablePrograms.find((p) => p.name === programName);
+    setFormData((prev) => ({
+      ...prev,
+      program: programName,
+      department: selectedProg ? selectedProg.departmentName : prev.department,
+    }));
+  };
+
   // Real-time validations
   const emailValidation = validateRVCEEmail(formData.email);
-  const usnValidation = validateUSN(formData.usn, formData.department);
+  const usnValidation = validateUSN(formData.usn, formData.department, degreeLevel, formData.program);
+
+  const yearsList = getYearsForDegreeLevel(degreeLevel);
+  const semestersList = getSemestersForDegreeLevel(degreeLevel, formData.program);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -53,7 +99,7 @@ export default function StudentSignup() {
     }
 
     if (!usnValidation.isValid) {
-      setError(usnValidation.message || 'Invalid VTU USN format. Must be 1RV<YY><BRANCH><NNN>');
+      setError(usnValidation.message || 'Invalid VTU USN format.');
       return;
     }
 
@@ -79,6 +125,8 @@ export default function StudentSignup() {
       email: formData.email.trim().toLowerCase(),
       usn: formData.usn.trim().toUpperCase(),
       studentId: formData.usn.trim().toUpperCase(),
+      degreeLevel,
+      program: formData.program,
       department: formData.department,
       year: Number(formData.year),
       semester: Number(formData.semester),
@@ -131,6 +179,72 @@ export default function StudentSignup() {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
+            {/* Degree Level Selector (UG vs PG) */}
+            <div>
+              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                Academic Degree Level
+              </label>
+              <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100/80 rounded-2xl border border-slate-200">
+                <button
+                  type="button"
+                  onClick={() => handleDegreeLevelChange('UG')}
+                  className={`flex flex-col items-center justify-center py-2.5 px-3 rounded-xl font-bold text-xs transition-all ${
+                    degreeLevel === 'UG'
+                      ? 'bg-white text-blue-600 shadow-sm border border-slate-200/60'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  <div className="flex items-center gap-1.5">
+                    <GraduationCap size={15} />
+                    <span>Undergraduate (UG)</span>
+                  </div>
+                  <span className="text-[10px] text-slate-400 font-normal mt-0.5">B.E. 4-Year Programs</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleDegreeLevelChange('PG')}
+                  className={`flex flex-col items-center justify-center py-2.5 px-3 rounded-xl font-bold text-xs transition-all ${
+                    degreeLevel === 'PG'
+                      ? 'bg-white text-blue-600 shadow-sm border border-slate-200/60'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  <div className="flex items-center gap-1.5">
+                    <BookOpen size={15} />
+                    <span>Postgraduate (PG)</span>
+                  </div>
+                  <span className="text-[10px] text-slate-400 font-normal mt-0.5">M.Tech / MCA Programs</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Degree Program Dropdown */}
+            <div>
+              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                {degreeLevel === 'UG' ? 'Select UG Degree Program' : 'Select PG Degree Program'}
+              </label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                  <Layers className="h-4 w-4 text-slate-400" />
+                </div>
+                <select
+                  value={formData.program}
+                  onChange={(e) => handleProgramChange(e.target.value)}
+                  className="block w-full pl-10 pr-8 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white text-slate-800"
+                >
+                  {availablePrograms.map((prog) => (
+                    <option key={prog.id} value={prog.name}>
+                      {prog.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <p className="mt-1 text-[11px] text-slate-500">
+                Department: <span className="font-semibold text-slate-700">{formData.department}</span>
+              </p>
+            </div>
+
             {/* Full Name */}
             <div>
               <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
@@ -195,7 +309,9 @@ export default function StudentSignup() {
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
                   VTU University Seat Number (USN)
                 </label>
-                <span className="text-[11px] font-mono text-slate-400">Pattern: 1RV21CS089</span>
+                <span className="text-[11px] font-mono text-slate-400">
+                  {degreeLevel === 'UG' ? 'Pattern: 1RV21CS089' : 'Pattern: 1RV23SCS01 / 1RV23MCA021'}
+                </span>
               </div>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
@@ -213,7 +329,7 @@ export default function StudentSignup() {
                       ? 'border-emerald-300 focus:ring-emerald-500'
                       : 'border-slate-200 focus:ring-blue-500'
                   }`}
-                  placeholder="1RV21CS089"
+                  placeholder={degreeLevel === 'UG' ? '1RV21CS089' : '1RV23SCS01'}
                 />
                 {formData.usn && (
                   <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
@@ -230,30 +346,7 @@ export default function StudentSignup() {
               )}
             </div>
 
-            {/* RVCE Department */}
-            <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                Department
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                  <Building className="h-4 w-4 text-slate-400" />
-                </div>
-                <select
-                  value={formData.department}
-                  onChange={(e) => setFormData({ ...formData, department: e.target.value })}
-                  className="block w-full pl-10 pr-8 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white text-slate-800"
-                >
-                  {RVCE_DEPARTMENTS.map((dept) => (
-                    <option key={dept.id} value={dept.name}>
-                      {dept.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            {/* Year & Semester Grid */}
+            {/* Academic Year & Semester Grid */}
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
@@ -268,9 +361,9 @@ export default function StudentSignup() {
                   }}
                   className="block w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white text-slate-800"
                 >
-                  {RVCE_YEARS.map((yr) => (
-                    <option key={yr} value={yr}>
-                      Year {yr} (B.E.)
+                  {yearsList.map((yr) => (
+                    <option key={yr.year} value={yr.year}>
+                      {yr.label}
                     </option>
                   ))}
                 </select>
@@ -285,7 +378,7 @@ export default function StudentSignup() {
                   onChange={(e) => setFormData({ ...formData, semester: e.target.value })}
                   className="block w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white text-slate-800"
                 >
-                  {RVCE_SEMESTERS.map((sem) => (
+                  {semestersList.map((sem) => (
                     <option key={sem} value={sem}>
                       Semester {sem}
                     </option>
@@ -357,11 +450,11 @@ export default function StudentSignup() {
               {loading ? (
                 <>
                   <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  <span>Registering Account...</span>
+                  <span>Registering {degreeLevel} Student...</span>
                 </>
               ) : (
                 <>
-                  <span>Create Student Profile</span>
+                  <span>Create {degreeLevel} Student Profile</span>
                   <ArrowRight className="w-4 h-4" />
                 </>
               )}

@@ -63,6 +63,17 @@ const DEFAULT_DEMO_ACCOUNTS: DemoAccount[] = [
     designation: 'Associate Faculty of Design & HCI',
   },
   {
+    id: 'usr_prof_dharani',
+    name: 'Dr. Andhe Dharani',
+    email: 'andhedharani@rvce.edu.in',
+    role: 'FACULTY',
+    department: 'Master of Computer Applications (MCA)',
+    year: '4',
+    avatar: PRESET_ANIMATED_AVATARS['usr_prof_dharani'],
+    facultyId: 'FAC-RV-MCA-001',
+    designation: 'Professor & Director, MCA',
+  },
+  {
     id: 'usr_principal',
     name: 'Dr. H. V. Venkatesh',
     email: 'principal@apex.edu',

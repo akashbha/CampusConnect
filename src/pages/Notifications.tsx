@@ -8,18 +8,42 @@ import {
   Calendar,
   Star,
   CheckCheck,
-  Clock,
-  ShieldCheck,
+  Radio,
+  Volume2,
+  VolumeX,
+  Send,
+  Sparkles,
+  AlertCircle,
 } from 'lucide-react';
 import { useSocket } from '../contexts/SocketContext';
 import { Notification } from '../shared/types';
 
 export const Notifications: React.FC = () => {
-  const { notifications, markNotificationRead, markAllNotificationsRead } = useSocket();
+  const {
+    notifications,
+    markNotificationRead,
+    markAllNotificationsRead,
+    pushPermission,
+    requestPushPermission,
+    soundEnabled,
+    setSoundEnabled,
+    sendTestPushNotification,
+  } = useSocket();
+
   const [filter, setFilter] = useState<'ALL' | 'UNREAD'>('ALL');
+  const [testingPush, setTestingPush] = useState(false);
   const navigate = useNavigate();
 
   const filtered = notifications.filter((n) => (filter === 'UNREAD' ? !n.read : true));
+
+  const handleTestNotification = async () => {
+    setTestingPush(true);
+    try {
+      await sendTestPushNotification();
+    } finally {
+      setTimeout(() => setTestingPush(false), 600);
+    }
+  };
 
   const getIcon = (type: Notification['type']) => {
     switch (type) {
@@ -34,6 +58,8 @@ export const Notifications: React.FC = () => {
         return <Calendar size={18} className="text-purple-600" />;
       case 'NEW_REVIEW':
         return <Star size={18} className="text-amber-500 fill-amber-500" />;
+      case 'ADMIN_ANNOUNCEMENT':
+        return <Radio size={18} className="text-amber-600" />;
       default:
         return <Bell size={18} className="text-slate-600" />;
     }
@@ -41,7 +67,13 @@ export const Notifications: React.FC = () => {
 
   const handleClick = (n: Notification) => {
     markNotificationRead(n.id);
-    if (n.type.includes('REQUEST')) {
+    if (n.type === 'ADMIN_ANNOUNCEMENT' || n.relatedAnnouncementId) {
+      navigate(
+        n.relatedAnnouncementId
+          ? `/announcements?id=${n.relatedAnnouncementId}`
+          : '/announcements'
+      );
+    } else if (n.type.includes('REQUEST')) {
       navigate('/requests');
     } else if (n.type === 'NEW_MESSAGE') {
       navigate('/messages');
@@ -54,23 +86,117 @@ export const Notifications: React.FC = () => {
 
   return (
     <div id="notifications-page" className="max-w-3xl mx-auto space-y-6 animate-in fade-in">
-      <div className="flex items-center justify-between">
+      {/* Top Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
             <Bell size={24} className="text-blue-600" />
-            Notifications
+            Real-Time Push Notifications
           </h1>
-          <p className="text-xs text-slate-500">Real-time alerts for collaboration updates and community activity</p>
+          <p className="text-xs text-slate-500">
+            Instant WebSocket and OS-level browser push alerts for interdisciplinary activities
+          </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => markAllNotificationsRead()}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 rounded-xl transition-colors border border-slate-200"
-        >
-          <CheckCheck size={14} />
-          Mark all as read
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setSoundEnabled(!soundEnabled)}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border transition-colors ${
+              soundEnabled
+                ? 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100'
+                : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+            }`}
+            title={soundEnabled ? 'Chime sound enabled' : 'Chime sound muted'}
+          >
+            {soundEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />}
+            <span>{soundEnabled ? 'Chimes On' : 'Muted'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => markAllNotificationsRead()}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 rounded-xl transition-colors border border-slate-200"
+          >
+            <CheckCheck size={14} />
+            Mark all read
+          </button>
+        </div>
+      </div>
+
+      {/* Realtime Push Notification Status Banner */}
+      <div className="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-xs space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-start gap-3">
+            <div
+              className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 shadow-xs ${
+                pushPermission === 'granted'
+                  ? 'bg-emerald-50 text-emerald-600 border border-emerald-200'
+                  : pushPermission === 'denied'
+                  ? 'bg-amber-50 text-amber-600 border border-amber-200'
+                  : 'bg-blue-50 text-blue-600 border border-blue-200'
+              }`}
+            >
+              {pushPermission === 'granted' ? (
+                <Radio size={20} className="animate-pulse" />
+              ) : pushPermission === 'denied' ? (
+                <AlertCircle size={20} />
+              ) : (
+                <Bell size={20} />
+              )}
+            </div>
+
+            <div>
+              <div className="flex items-center gap-2">
+                <h3 className="text-sm font-bold text-slate-900">Browser Desktop Push Alerts</h3>
+                <span
+                  className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${
+                    pushPermission === 'granted'
+                      ? 'bg-emerald-100 text-emerald-800'
+                      : pushPermission === 'denied'
+                      ? 'bg-amber-100 text-amber-800'
+                      : 'bg-blue-100 text-blue-800'
+                  }`}
+                >
+                  {pushPermission === 'granted'
+                    ? 'Active & Enabled'
+                    : pushPermission === 'denied'
+                    ? 'Blocked by Browser'
+                    : 'Permission Required'}
+                </span>
+              </div>
+              <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
+                {pushPermission === 'granted'
+                  ? 'You will receive real-time OS desktop & mobile notifications even when working in other tabs.'
+                  : pushPermission === 'denied'
+                  ? 'Desktop notifications were blocked in browser site permissions. In-app push banners and audio chimes remain active.'
+                  : 'Grant browser permission so you never miss collaboration requests, messages, or circulars.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 self-start sm:self-center shrink-0">
+            {pushPermission !== 'granted' && pushPermission !== 'denied' && (
+              <button
+                type="button"
+                onClick={requestPushPermission}
+                className="px-3.5 py-1.5 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-xs transition-colors"
+              >
+                Enable Desktop Push
+              </button>
+            )}
+
+            <button
+              type="button"
+              disabled={testingPush}
+              onClick={handleTestNotification}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-xl shadow-xs transition-all disabled:opacity-50"
+            >
+              <Send size={12} className={testingPush ? 'animate-spin' : ''} />
+              <span>{testingPush ? 'Dispatching...' : 'Test Push Alert'}</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* Filter Tabs */}

@@ -110,7 +110,14 @@ export default function StudentOnboarding() {
           <h1 className="text-2xl sm:text-3xl font-black text-slate-900">
             Welcome, {user?.name || 'Student'}!
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
+          <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 bg-blue-50 text-blue-800 rounded-full text-xs font-semibold border border-blue-200">
+            <span className="font-bold text-blue-900">{user?.degreeLevel || 'UG'}</span>
+            <span>•</span>
+            <span>{user?.program || user?.department || 'Engineering'}</span>
+            <span>•</span>
+            <span>Year {user?.year || '1'}, Sem {user?.semester || '1'}</span>
+          </div>
+          <p className="text-xs sm:text-sm text-slate-600 mt-2">
             Let&apos;s complete your student profile so students across RVCE departments can discover and team up with you.
           </p>
 

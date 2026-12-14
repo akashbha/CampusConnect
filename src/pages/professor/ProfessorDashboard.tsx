@@ -168,6 +168,13 @@ export default function ProfessorDashboard() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Link
+              to="/professor/counselling"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold rounded-xl transition-all shadow-md"
+            >
+              <Users className="w-4 h-4" />
+              <span>My Counselling Students</span>
+            </Link>
             <button
               onClick={() => setShowCreateModal(true)}
               className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-white text-xs sm:text-sm font-bold rounded-xl transition-all shadow-sm"

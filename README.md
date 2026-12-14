@@ -54,8 +54,6 @@ npm run build
 npm start
 ```
 
----
-
 ## 📦 How to Push to GitHub
 
 ### Option A: Using Google AI Studio UI (Easiest)

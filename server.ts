@@ -8,6 +8,7 @@ import { createServer as createViteServer } from 'vite';
 import { db } from './server/src/db/store';
 import { setupSockets } from './server/src/sockets/socketHandler';
 import { createApiRouter } from './server/src/routes/api';
+import { startAnnouncementScheduler } from './server/src/services/announcementService';
 
 async function startServer() {
   const app = express();
@@ -30,6 +31,7 @@ async function startServer() {
   });
 
   const socketManager = setupSockets(io);
+  startAnnouncementScheduler(socketManager);
 
   // Health and Readiness Check Endpoints (Section 33)
   app.get('/api/health', (req, res) => {

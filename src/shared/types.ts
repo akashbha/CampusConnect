@@ -3,6 +3,7 @@ export type UserRole = 'STUDENT' | 'FACULTY' | 'PROFESSOR' | 'COLLEGE_ADMIN' | '
 export type UserStatus = 'ACTIVE' | 'SUSPENDED' | 'PENDING_VERIFICATION';
 export type VerificationStatus = 'VERIFIED' | 'PENDING' | 'REJECTED';
 export type AvailabilityStatus = 'AVAILABLE' | 'BUSY' | 'OPEN_FOR_PROJECTS' | 'UNAVAILABLE';
+export type DegreeLevel = 'UG' | 'PG';
 
 export interface Publication {
   id: string;
@@ -21,6 +22,8 @@ export interface User {
   departmentId?: string;
   studentId?: string; 
   usn?: string;
+  degreeLevel?: DegreeLevel;
+  program?: string;
   department: string;
   year: number; 
   semester?: number; 
@@ -197,7 +200,12 @@ export type NotificationType =
   | 'PROJECT_UPDATE'
   | 'EVENT_REGISTRATION'
   | 'ADMIN_ANNOUNCEMENT'
-  | 'NEW_REVIEW';
+  | 'NEW_REVIEW'
+  | 'COUNSELLING_ASSIGNED'
+  | 'COUNSELLING_SESSION_SCHEDULED'
+  | 'COUNSELLING_SESSION_UPDATED'
+  | 'COUNSELLING_ACTION_ITEM'
+  | 'COUNSELLING_CONCERN_UPDATE';
 
 export interface Notification {
   id: string;
@@ -213,6 +221,7 @@ export interface Notification {
   relatedProject?: Project;
   relatedRequestId?: string;
   relatedEventId?: string;
+  relatedAnnouncementId?: string;
   read: boolean;
   createdAt: string;
 }
@@ -343,15 +352,96 @@ export interface ResearchApplication {
   updatedAt: string;
 }
 
-export type AnnouncementCategory = 'CIRCULAR' | 'ACADEMIC' | 'RESEARCH' | 'EVENT' | 'GENERAL';
+export type OfficialDesignation =
+  | 'Principal'
+  | 'Dean Academics'
+  | 'Dean Student Affairs'
+  | 'Dean Research'
+  | 'Registrar'
+  | 'Examination Controller'
+  | 'HOD'
+  | 'Authorized College Administrator';
+
+export type AnnouncementPermission =
+  | 'announcement.create'
+  | 'announcement.publish'
+  | 'announcement.edit.own'
+  | 'announcement.edit.any'
+  | 'announcement.delete'
+  | 'announcement.cancel'
+  | 'announcement.schedule'
+  | 'announcement.publish.institution'
+  | 'announcement.publish.department'
+  | 'announcement.view.analytics'
+  | 'announcement.manage.publishers';
+
+export type OfficialAnnouncementCategory =
+  | 'Holiday'
+  | 'Academic Notice'
+  | 'Examination'
+  | 'Student Affairs'
+  | 'Administrative Notice'
+  | 'Events'
+  | 'Research & Innovation'
+  | 'Placement & Career'
+  | 'Emergency'
+  | 'General Notice';
+
+export type LegacyAnnouncementCategory = 'CIRCULAR' | 'ACADEMIC' | 'RESEARCH' | 'EVENT' | 'GENERAL';
+export type AnnouncementCategory = OfficialAnnouncementCategory | LegacyAnnouncementCategory;
+export type AnnouncementPriority = 'URGENT' | 'IMPORTANT' | 'GENERAL';
+export type AnnouncementStatus = 'DRAFT' | 'SCHEDULED' | 'PUBLISHED' | 'CANCELLED' | 'EXPIRED' | 'ARCHIVED';
+export type AnnouncementAudienceType =
+  | 'ALL_STUDENTS'
+  | 'ALL_FACULTY'
+  | 'ALL_STUDENTS_AND_FACULTY'
+  | 'SPECIFIC_DEPARTMENT'
+  | 'SPECIFIC_ACADEMIC_YEAR'
+  | 'SPECIFIC_PROGRAM'
+  | 'SELECTED_STUDENT_GROUPS';
+
 export type TargetRole = 'ALL' | 'STUDENT' | 'FACULTY';
+
+export interface AnnouncementAttachment {
+  id: string;
+  name: string;
+  url: string;
+  mimeType: string;
+  size: number;
+  uploadedAt: string;
+  uploadedBy?: string;
+}
+
 export interface Announcement {
   id: string;
   institutionId: string;
   title: string;
+  description: string;
+  /** Legacy alias kept in sync with description for existing dashboard views */
   content: string;
   category: AnnouncementCategory;
+  priority: AnnouncementPriority;
+  publisherId: string;
+  publisherName?: string;
+  publisherDesignation: OfficialDesignation | string;
+  targetAudience: AnnouncementAudienceType;
+  /** Legacy alias kept in sync with targetAudience for existing dashboard views */
   targetRole: TargetRole;
+  departmentIds: string[];
+  academicYears: number[];
+  programs: string[];
+  studentGroupIds?: string[];
+  attachments: AnnouncementAttachment[];
+  status: AnnouncementStatus;
+  publishAt?: string;
+  publishedAt?: string;
+  expiresAt?: string;
+  isPinned: boolean;
+  requiresAcknowledgement: boolean;
+  cancelledAt?: string;
+  cancellationReason?: string;
+  archivedAt?: string;
+  notificationsDispatchedAt?: string;
   authorId: string;
   authorName: string;
   authorRole: UserRole;
@@ -359,6 +449,90 @@ export interface Announcement {
   department?: string;
   pinned?: boolean;
   createdAt: string;
+  updatedAt: string;
+  // Hydrated per-request student/client fields
+  isRead?: boolean;
+  readAt?: string;
+  isAcknowledged?: boolean;
+  acknowledgedAt?: string;
+  stats?: {
+    totalTargeted: number;
+    readCount: number;
+    acknowledgedCount: number;
+    unacknowledgedCount: number;
+    readPercentage: number;
+    acknowledgementPercentage: number;
+  };
+}
+
+export interface PublisherPermissionRecord {
+  id: string;
+  userId: string;
+  institutionId: string;
+  designation: OfficialDesignation;
+  permissions: AnnouncementPermission[];
+  allowedDepartments: string[];
+  allowedCategories?: OfficialAnnouncementCategory[];
+  isActive: boolean;
+  grantedBy: string;
+  grantedByName?: string;
+  notes?: string;
+  createdAt: string;
+  updatedAt: string;
+  user?: {
+    id: string;
+    name: string;
+    email: string;
+    role: UserRole;
+    department: string;
+    avatar?: string;
+    facultyId?: string;
+  };
+}
+
+export interface AnnouncementRead {
+  id: string;
+  announcementId: string;
+  userId: string;
+  institutionId: string;
+  readAt: string;
+}
+
+export interface AnnouncementAcknowledgement {
+  id: string;
+  announcementId: string;
+  userId: string;
+  institutionId: string;
+  acknowledgedAt: string;
+}
+
+export type AnnouncementAuditAction =
+  | 'CREATED_DRAFT'
+  | 'SCHEDULED'
+  | 'PUBLISHED'
+  | 'AUTO_PUBLISHED_SCHEDULED'
+  | 'UPDATED'
+  | 'CANCELLED'
+  | 'ARCHIVED'
+  | 'EXPIRED'
+  | 'DELETED'
+  | 'PIN_TOGGLED'
+  | 'PUBLISHER_GRANTED'
+  | 'PUBLISHER_UPDATED'
+  | 'PUBLISHER_REVOKED';
+
+export interface AnnouncementAuditLog {
+  id: string;
+  announcementId?: string;
+  publisherPermissionId?: string;
+  actorId: string;
+  actorName?: string;
+  institutionId: string;
+  action: AnnouncementAuditAction;
+  reason?: string;
+  previousValues?: Record<string, any>;
+  newValues?: Record<string, any>;
+  timestamp: string;
 }
 
 export interface DepartmentInfo {
@@ -417,3 +591,187 @@ export interface CentreOfExcellence {
   createdAt: string;
   updatedAt: string;
 }
+
+// ==========================================
+// FACULTY COUNSELLING & STUDENT MONITORING MODULE
+// ==========================================
+
+export interface CounsellingAssignmentHistoryEntry {
+  id: string;
+  studentId: string;
+  studentName?: string;
+  previousProfessorId?: string;
+  previousProfessorName?: string;
+  newProfessorId: string;
+  newProfessorName: string;
+  assignedById: string;
+  assignedByName: string;
+  action: 'ASSIGNED' | 'TRANSFERRED' | 'AUTO_DISTRIBUTED' | 'UNASSIGNED';
+  reason?: string;
+  timestamp: string;
+}
+
+export interface CounsellingAssignment {
+  id: string;
+  institutionId: string;
+  studentId: string;
+  student?: User;
+  professorId: string;
+  professor?: User;
+  department: string;
+  status: 'ACTIVE' | 'TRANSFERRED' | 'INACTIVE';
+  assignedBy: string;
+  assignedByName?: string;
+  assignedAt: string;
+  updatedAt: string;
+  notes?: string;
+  history: CounsellingAssignmentHistoryEntry[];
+}
+
+export type CounsellingSessionType =
+  | 'Academic Review'
+  | 'Attendance Follow-up'
+  | 'Career & Placement Guidance'
+  | 'Research & Project Mentoring'
+  | 'Personal / Well-being Support'
+  | 'General Check-in';
+
+export type CounsellingSessionMode = 'In-Person' | 'Online / Video' | 'Lab / Office Visit';
+
+export type CounsellingSessionStatus = 'REQUESTED' | 'PENDING' | 'COMPLETED' | 'CANCELLED';
+
+export interface CounsellingSession {
+  id: string;
+  institutionId: string;
+  assignmentId?: string;
+  studentId: string;
+  studentName: string;
+  studentUsn?: string;
+  studentDepartment: string;
+  studentAvatar?: string;
+  professorId: string;
+  professorName: string;
+  professorDepartment: string;
+  professorAvatar?: string;
+  date: string; // YYYY-MM-DD
+  time: string; // HH:mm or formatted time
+  durationMinutes?: number;
+  sessionType: CounsellingSessionType;
+  mode: CounsellingSessionMode;
+  locationOrLink?: string;
+  status: CounsellingSessionStatus;
+  requestedBy: 'STUDENT' | 'FACULTY';
+  agenda?: string;
+  summary?: string; // Permitted meeting summary visible to both student and professor
+  confidentialNotes?: string; // Restricted strictly to assigned professor! Never exposed to student
+  followUpRequirements?: string;
+  nextMeetingDate?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface SemesterSGPA {
+  semester: number;
+  sgpa: number;
+  creditsEarned: number;
+  backlogs: number;
+}
+
+export interface SubjectAttendance {
+  courseCode: string;
+  courseName: string;
+  attendedClasses: number;
+  totalClasses: number;
+  percentage: number;
+}
+
+export interface StudentProgress {
+  id: string;
+  institutionId: string;
+  studentId: string;
+  cgpa: number;
+  semesterSGPAs: SemesterSGPA[];
+  attendancePercentage: number;
+  subjectAttendance: SubjectAttendance[];
+  activeBacklogs: number;
+  academicStanding: 'EXCELLENT' | 'GOOD' | 'WARNING' | 'PROBATION';
+  requiresFollowUp: boolean;
+  followUpReason?: string;
+  lastCounsellingDate?: string;
+  nextFollowUpDate?: string;
+  careerGoals: {
+    primaryTrack: 'Placement / Industry' | 'Higher Studies (MS / M.Tech)' | 'Entrepreneurship / Startup' | 'Research / Ph.D.';
+    targetRoles: string[];
+    targetCompaniesOrUniversities: string[];
+    shortTermGoal: string;
+    longTermGoal: string;
+    preparationProgress: number; // 0-100
+  };
+  achievements: string[];
+  confidentialFacultyAssessment?: string; // Strictly restricted to assigned professor
+  updatedBy?: string;
+  updatedAt: string;
+}
+
+export type ConcernCategory = 'ACADEMIC' | 'ATTENDANCE' | 'CAREER' | 'PROJECT_RESEARCH' | 'PERSONAL_WELLBEING' | 'FINANCIAL_ADMIN';
+export type ConcernStatus = 'OPEN' | 'IN_PROGRESS' | 'RESOLVED';
+export type ConcernPriority = 'LOW' | 'MEDIUM' | 'HIGH' | 'URGENT';
+
+export interface CounsellingConcern {
+  id: string;
+  institutionId: string;
+  studentId: string;
+  studentName: string;
+  studentUsn?: string;
+  studentDepartment: string;
+  professorId: string;
+  professorName?: string;
+  category: ConcernCategory;
+  priority: ConcernPriority;
+  subject: string;
+  description: string;
+  status: ConcernStatus;
+  professorResponse?: string;
+  resolvedAt?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type ActionItemStatus = 'PENDING' | 'IN_PROGRESS' | 'COMPLETED' | 'OVERDUE';
+
+export interface CounsellingActionItem {
+  id: string;
+  institutionId: string;
+  studentId: string;
+  studentName?: string;
+  professorId: string;
+  professorName?: string;
+  sessionId?: string;
+  title: string;
+  description: string;
+  category: 'Academic' | 'Attendance' | 'Skill Building' | 'Project / Research' | 'Career / Resume' | 'General';
+  priority: 'LOW' | 'MEDIUM' | 'HIGH';
+  dueDate: string;
+  status: ActionItemStatus;
+  studentProgressNote?: string;
+  professorFeedback?: string;
+  completedAt?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CounsellingAuditLog {
+  id: string;
+  institutionId: string;
+  actorId: string;
+  actorName: string;
+  actorRole: UserRole;
+  targetStudentId?: string;
+  targetStudentName?: string;
+  action: string;
+  resourceType: 'ASSIGNMENT' | 'SESSION' | 'PROGRESS' | 'CONFIDENTIAL_NOTE' | 'CONCERN' | 'ACTION_ITEM';
+  resourceId?: string;
+  details: string;
+  timestamp: string;
+}
+
