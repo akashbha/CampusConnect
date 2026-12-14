@@ -1,125 +1,142 @@
-# Campus Connect — RVCE Inter-Department Collaboration Platform
+# Campus Connect — RVCE Cross-Department Collaboration, Mentoring & Official Circulars Platform
 
-Campus Connect is a verified university collaboration platform engineered for students, faculty mentors, and academic administrators (Principal, Deans, HODs) across engineering departments.
+> **Academic Student Project Notice:** This repository contains a full-stack university student project developed for the **MCA261IA — Full Stack Application Development (Experiential Learning)** course at **R.V. College of Engineering® (RVCE), Bengaluru**.
 
----
-
-## 🚀 Key Features
-
-- **Department HODs Council & Institutional Governance**: Official directory of all academic branches, student/faculty metrics, live synergy matrix, and administrative circulars broadcasting.
-- **Role-Aware Portals**:
-  - **Student Portal**: Skill matching, project recruitment, collaboration applications, and notifications.
-  - **Faculty Mentor Portal**: Sponsoring research capstones, reviewing student applications, and mentoring.
-  - **Principal & Administration Portal**: VTU USN audits, circulars broadcast, and interdisciplinary analytics.
-- **Real-Time Messaging & Sockets**: Instant project discussions and messaging powered by Socket.io.
-- **Smart Skill Matching**: Interdisciplinary recommendations across RVCE departments.
-- **Hackathons & Campus Events**: Multi-department team formation and events calendar.
+Campus Connect is a centralized, mobile-compatible full-stack academic platform built on a strict **Model–View–Controller (MVC)** separation for students, faculty mentors, and institutional authorities at RVCE. It combines cross-department peer discovery, **"Trust Before Contact"** request-gated real-time messaging, faculty academic mentoring/counselling workflows, and an auditable **Official Announcements & Circulars** governance subsystem.
 
 ---
 
-## 🛠️ Tech Stack
+## Project & Team Details
 
-- **Frontend**: React 19, TypeScript, Tailwind CSS, Lucide Icons, Recharts, Canvas-Confetti
-- **Backend**: Node.js, Express, Socket.io, TypeScript (`tsx`), `esbuild`
-- **Build**: Vite + esbuild bundling to self-contained `dist/server.cjs`
+| Field | Details |
+| :--- | :--- |
+| **Project Title** | Campus Connect — RVCE Cross-Department Collaboration, Mentoring & Official Circulars Platform |
+| **Course** | III Semester MCA — Experiential Learning (`MCA261IA`: Full Stack Application Development) |
+| **Institution** | Department of Master of Computer Applications (MCA), R.V. College of Engineering®, Bengaluru – 560059 |
+| **Students** | Akash Gurusiddappa Bhagoji (`1RV25MC006`) & Anmol Jain (`1RV25MC009`) |
+| **Project Guide** | Dr. R. Savitha, Assistant Professor, Department of MCA, RVCE |
+| **Documentation** | [Campus_Connect_Experiential_Learning_Report.docx](./Campus_Connect_Experiential_Learning_Report.docx) |
+| **Repository** | https://github.com/akashbha/CampusConnect |
 
 ---
 
-## 💻 Local Development Setup
+## Key Features Implemented
+
+### 1. Official Announcements & Circulars Governance
+- **Publisher Authority System:** `11` backend-enforced permissions (`announcement.create`, `announcement.publish`, `announcement.edit.own`, `announcement.edit.any`, `announcement.delete`, `announcement.cancel`, `announcement.schedule`, `announcement.publish.institution`, `announcement.publish.department`, `announcement.view.analytics`, `announcement.manage.publishers`) across official designations (`Principal`, `Dean Academics`, `Dean Student Affairs`, `Dean Research`, `Registrar`, `Examination Controller`, `HOD`, `Authorized College Administrator`).
+- **6-State Lifecycle & IST Scheduling:** `DRAFT`, `SCHEDULED`, `PUBLISHED`, `CANCELLED`, `EXPIRED`, and `ARCHIVED` managed by a backend `15s` `Asia/Kolkata` (`+05:30`) scheduler (`startAnnouncementScheduler`).
+- **Audience Targeting & Attachments:** Institution-wide, faculty-only, combined student/faculty, branch-scoped (enforced for HODs), academic year, program, and student-group targeting with magic-byte validated PDF, image, DOC/DOCX, and TXT attachments (up to `10 MB`).
+- **Batched Notification & Audit Trail:** Non-blocking `50`-user chunked dispatch via `Socket.IO` + database notifications with duplicate suppression, immutable before/after audit diffs, separate read tracking (`/:id/read`), and explicit mandatory student acknowledgement (`/:id/acknowledge`) with live analytics.
+
+### 2. Cross-Department Matching & "Trust Before Contact" Chat
+- **6-Factor Weighted Matching Engine (`server/src/services/matchingEngine.ts`):** Computes match percentages and human-readable compatibility reasons across domain overlap, complementary technical skills, intent, goal alignment, availability, and academic year proximity.
+- **Request-Gated Collaboration (`POST /api/requests` -> `PATCH /api/requests/:id/accept`):** Students exchange structured proposals before direct messaging unlocks, backed by pending duplicate (`409`) and 7-day rejection cooldown (`429`) guards.
+- **Real-Time Socket.IO Communication (`server/src/sockets/socketHandler.ts`):** Room-isolated team messaging (`conversation:<id>`), online presence tracking, typing indicators, read receipts, and toast notifications.
+
+### 3. Role-Based Portals & Academic Counselling
+- **Dedicated Role Portals (`/login`, `/demo-login`, `/register`):** Separate entry flows and role-protected dashboards for Students, Faculty Mentors, and Institution Administrators (including a 1-click Demo Sandbox for academic evaluation).
+- **Counselling & Mentorship Tracking:** Dedicated workflows for counsellors (`/professor/counselling`), mentee profiles, student counsellor views (`/student/counsellor`), and administrative cohort distribution (`/institution/counselling`).
+- **Mobile-Compatible Responsive UI:** Built with a `100dvh` viewport shell, fixed 5-tab mobile bottom navigation (`MobileBottomNav.tsx`), expandable mobile navbar search, bottom-sheet modals, and card-based responsive tables.
+
+### 4. Security & Authentication
+- Dual-token JWT session model (`15m` in-memory access tokens paired with `7d` `httpOnly` refresh cookies).
+- `bcryptjs` password hashing, institution scoping (`normalizeInstitutionId`), suspended-account rejection (`HTTP 403`), and sliding-window rate limiting on sensitive announcement endpoints.
+
+---
+
+## Tech Stack
+
+| Layer | Technologies (`package.json`) |
+| :--- | :--- |
+| **Frontend (View)** | React `19`, TypeScript `~5.8.2`, React Router `^7.18.3`, Tailwind CSS `^4.1.14`, Motion `^12.23.24`, Recharts `^3.10.1`, Lucide React |
+| **Backend (Controller)** | Node.js, Express `^4.21.2`, Socket.IO `^4.8.3`, JSON Web Token (`jsonwebtoken`), `bcryptjs`, `cookie-parser`, `nodemailer` |
+| **Persistence (Model)** | File-backed `DatabaseStore` (`server/src/db/store.ts` syncing `.campus_connect_data.json` for zero-setup student portability) |
+| **Build & Tooling** | Vite `^6.2.3`, `tsx` `^4.21.0`, `esbuild` `^0.25.0` (single-bundle backend output to `dist/server.cjs`) |
+
+---
+
+## Repository Structure
+
+```text
+campus-connect/
+├── server.ts                              # Unified Express 4 + Socket.IO + Vite/dist entrypoint
+├── server/src/
+│   ├── db/store.ts                        # DatabaseStore entity persistence & RVCE seed data
+│   ├── routes/
+│   │   ├── api.ts                         # Auth, matching, projects, requests, counselling & chat APIs
+│   │   └── announcements.ts               # Official Announcements, publishers, attachments & analytics APIs
+│   ├── services/
+│   │   ├── announcementService.ts         # 11-permission resolver, 15s scheduler, batch dispatch & audit logs
+│   │   └── matchingEngine.ts              # 6-factor interdisciplinary peer scoring engine
+│   ├── sockets/socketHandler.ts           # Authenticated Socket.IO rooms, presence, typing & messaging
+│   └── utils/                             # JWT auth helpers (auth.ts) & SMTP/Ethereal mailer (mailer.ts)
+├── src/
+│   ├── App.tsx                            # Public, student, faculty, admin & announcement routes + guards
+│   ├── api/client.ts                      # Fetch wrapper with Bearer JWT & silent refresh retry
+│   ├── contexts/                          # AuthContext.tsx & SocketContext.tsx
+│   ├── components/
+│   │   ├── announcements/                 # AnnouncementEditorModal, DetailModal & AnalyticsModal
+│   │   ├── layout/                        # AppLayout, Navbar, Sidebar & MobileBottomNav
+│   │   └── ...                            # Collaboration, discovery, opportunity & notification widgets
+│   ├── pages/                             # Landing, Portals, Discover, Projects, Requests, Messages, Announcements
+│   └── shared/                            # Shared domain TypeScript interfaces (types.ts) & constants
+├── scripts/
+│   ├── create-admin.ts                    # CLI helper to provision institutional admin accounts
+│   └── test-announcements.ts              # 13-case automated Official Announcements integration test suite
+├── public/assets/                         # Institutional logo & redesigned hero banner assets
+└── Campus_Connect_Experiential_Learning_Report.docx
+```
+
+---
+
+## Local Development Setup
 
 ### 1. Prerequisites
-- Node.js (v18 or higher recommended)
-- npm or yarn or pnpm
+- **Node.js** `v18+` (LTS v20+ recommended) and **npm**
 
 ### 2. Install Dependencies
 ```bash
 npm install
 ```
 
-### 3. Environment Variables
-Copy `.env.example` to `.env` (optional, default fallbacks are provided for local dev):
+### 3. Configure Environment Variables (Optional for Local Dev)
+Default fallbacks are provided for local evaluation; to customize secrets or SMTP credentials, copy `.env.example`:
 ```bash
 cp .env.example .env
 ```
 
 ### 4. Start Development Server
+On Linux/macOS:
 ```bash
-npm run dev
+DISABLE_HMR=true npm run dev
 ```
-Open your browser at `http://localhost:3000`.
+On Windows PowerShell:
+```powershell
+$env:DISABLE_HMR='true'; npm run dev
+```
+> **Note:** `DISABLE_HMR=true` prevents Vite's file watcher from reloading the browser when presence/session writes update `.campus_connect_data.json`.
 
-### 5. Production Build & Run
+Open **http://localhost:3000** in your browser.
+- Health probes: `GET /api/health` and `GET /api/health/ready`
+- Key views: `/`, `/login`, `/demo-login`, `/announcements`, `/announcements/manage`
+
+### 5. Typecheck, Integration Tests & Production Build
 ```bash
+# TypeScript static type check
+npm run lint
+
+# Automated Official Announcements & Circulars integration suite (13 tests)
+npx tsx scripts/test-announcements.ts
+
+# Build frontend (dist/) and bundle server (dist/server.cjs)
 npm run build
+
+# Start production server
 npm start
 ```
 
-## 📦 How to Push to GitHub
-
-### Option A: Using Google AI Studio UI (Easiest)
-1. In the top-right header or Settings menu of Google AI Studio, look for the **Export** / **GitHub** button.
-2. Select **Export to GitHub**.
-3. Authorize your GitHub account and choose a new or existing repository.
-4. AI Studio will automatically push the entire codebase and commit history to your repository.
-
-### Option B: Using Git CLI (Manual)
-1. Initialize git and make your initial commit:
-   ```bash
-   git init
-   git add .
-   git commit -m "feat: Initial commit of Campus Connect platform"
-   ```
-2. Create a new repository on [GitHub](https://github.com/new).
-3. Link your remote and push:
-   ```bash
-   git branch -M main
-   git remote add origin https://github.com/<YOUR-USERNAME>/<YOUR-REPO-NAME>.git
-   git push -u origin main
-   ```
-
 ---
 
-## 🌐 Deploy to Any Platform
+## Deployment
 
-### 1. Deploying to Render (Recommended - Free & Easy)
-1. Go to [Render.com](https://render.com) and click **New +** → **Web Service**.
-2. Connect your GitHub repository.
-3. Configure the settings:
-   - **Environment**: `Node`
-   - **Build Command**: `npm install && npm run build`
-   - **Start Command**: `npm run start`
-4. Under **Environment Variables**, add:
-   - `NODE_ENV` = `production`
-   - Any custom variables from `.env.example` (such as `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `GEMINI_API_KEY` if using AI).
-5. Click **Deploy Web Service**. Render provides automatic HTTPS and custom domains.
-
----
-
-### 2. Deploying to Railway
-1. Go to [Railway.app](https://railway.app) and create a **New Project**.
-2. Select **Deploy from GitHub repo** and pick your repository.
-3. Railway automatically detects Node.js.
-4. Set Build Command: `npm run build` and Start Command: `npm run start`.
-5. Under service settings, generate a domain.
-
----
-
-### 3. Deploying to Google Cloud Run (Direct Container)
-1. Build and deploy using Google Cloud SDK:
-   ```bash
-   gcloud run deploy campus-connect \
-     --source . \
-     --platform managed \
-     --region asia-south1 \
-     --allow-unauthenticated \
-     --port 3000
-   ```
-
----
-
-### 4. Deploying with Docker (Any VPS / Server)
-A multi-stage `Dockerfile` is included in the project:
-```bash
-docker build -t campus-connect .
-docker run -p 3000:3000 -e NODE_ENV=production campus-connect
-```
+Because Campus Connect combines Express REST routes, a stateful Socket.IO WebSocket server, and a 15-second background scheduler in `server.ts`, deploy it on a persistent Node.js host (`npm install && npm run build` -> `npm start`), such as Render, Railway, or a Linux/Windows VM, setting `NODE_ENV=production` and strong `JWT_ACCESS_SECRET` / `JWT_REFRESH_SECRET` environment variables.
