@@ -22,7 +22,7 @@ const DEFAULT_DEMO_ACCOUNTS: DemoAccount[] = [
   {
     id: 'usr_akash',
     name: 'Akash Bhagoji',
-    email: 'akashbhagoji90163@gmail.com',
+    email: 'demo.student@apex.edu',
     role: 'STUDENT',
     department: 'Computer Science',
     year: '4',
@@ -66,7 +66,7 @@ const DEFAULT_DEMO_ACCOUNTS: DemoAccount[] = [
   {
     id: 'usr_prof_dharani',
     name: 'Dr. Andhe Dharani',
-    email: 'andhedharani@rvce.edu.in',
+    email: 'hod.mca@apex.edu',
     role: 'FACULTY',
     department: 'Master of Computer Applications (MCA)',
     year: '4',

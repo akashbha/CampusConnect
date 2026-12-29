@@ -54,7 +54,7 @@ export default function ProfessorLogin() {
     (a) =>
       (a.role === 'FACULTY' || a.role === 'PROFESSOR') &&
       a.id !== 'usr_prof_dharani' &&
-      a.email.toLowerCase() !== 'andhedharani@rvce.edu.in'
+      a.email.toLowerCase() !== 'hod.mca@apex.edu'
   );
 
   return (

@@ -15,7 +15,7 @@ export const PRESET_ANIMATED_AVATARS: Record<string, string> = {
   // Students
   usr_akash:
     'https://api.dicebear.com/7.x/avataaars/svg?seed=AkashBhagoji&backgroundColor=b6e3f4',
-  'akashbhagoji90163@gmail.com':
+  'demo.student@apex.edu':
     'https://api.dicebear.com/7.x/avataaars/svg?seed=AkashBhagoji&backgroundColor=b6e3f4',
 
   usr_priya:
@@ -76,9 +76,9 @@ export const PRESET_ANIMATED_AVATARS: Record<string, string> = {
 
   usr_prof_dharani:
     'https://api.dicebear.com/7.x/avataaars/svg?seed=DrAndheDharani&backgroundColor=b6e3f4',
-  'andhedharani@rvce.edu.in':
+  'hod.mca@apex.edu':
     'https://api.dicebear.com/7.x/avataaars/svg?seed=DrAndheDharani&backgroundColor=b6e3f4',
-  'andhe.dharani@rvce.edu.in':
+  'hod.mca.alt@apex.edu':
     'https://api.dicebear.com/7.x/avataaars/svg?seed=DrAndheDharani&backgroundColor=b6e3f4',
 
   // Institution Head / Principal

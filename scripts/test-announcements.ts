@@ -66,9 +66,9 @@ async function runTests() {
     // Authenticate existing roles
     const principalToken = await loginAs(baseUrl, 'principal@apex.edu', 'Principal@123');
     const deanRaoToken = await loginAs(baseUrl, 'rajeshwar.rao@apex.edu', 'Faculty@123');
-    const hodDharaniToken = await loginAs(baseUrl, 'andhedharani@rvce.edu.in', 'Faculty@123');
+    const hodDharaniToken = await loginAs(baseUrl, 'hod.mca@apex.edu', 'Faculty@123');
     const unauthFacultyToken = await loginAs(baseUrl, 'sunita.raman@apex.edu', 'Faculty@123');
-    const studentToken = await loginAs(baseUrl, 'akashbhagoji90163@gmail.com', 'Student@123');
+    const studentToken = await loginAs(baseUrl, 'demo.student@apex.edu', 'Student@123');
 
     await check('Shared demo password cannot bypass stored password verification', async () => {
       const result = await reqJson(baseUrl, '/auth/login', {

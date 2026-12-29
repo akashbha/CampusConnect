@@ -67,7 +67,7 @@ async function runTests() {
     const principal = await loginAs(baseUrl, 'principal@apex.edu', 'Principal@123');
     const profRao = await loginAs(baseUrl, 'rajeshwar.rao@apex.edu', 'Faculty@123');
     const profRaman = await loginAs(baseUrl, 'sunita.raman@apex.edu', 'Faculty@123');
-    const student = await loginAs(baseUrl, 'akashbhagoji90163@gmail.com', 'Student@123');
+    const student = await loginAs(baseUrl, 'demo.student@apex.edu', 'Student@123');
 
     // Create foreign institution student for scoping tests
     const nowIso = new Date().toISOString();
