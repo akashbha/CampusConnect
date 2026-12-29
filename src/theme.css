@@ -38,7 +38,7 @@ button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 .campus-sidebar nav a { font-weight:500; min-height:42px; border-radius:4px; }
 .campus-sidebar nav a[aria-current=page] { background:#20372e; color:#fffdf7; border-color:#20372e; box-shadow:none; }
 .campus-sidebar nav a[aria-current=page] svg { color:inherit; }
-.campus-app header { background:var(--campus-surface); border-bottom-color:var(--campus-line); box-shadow:none; }
+.campus-app > div > header { background:var(--campus-surface); border-bottom-color:var(--campus-line); box-shadow:none; }
 .campus-app main { scrollbar-color:#bec6b7 transparent; }
 .campus-app h1 { font-family:Georgia,serif; font-weight:400; letter-spacing:-.7px; }
 .campus-app h2 { letter-spacing:-.4px; }

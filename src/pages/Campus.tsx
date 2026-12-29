@@ -215,18 +215,18 @@ export default function Campus() {
     return p.kind === filter;
   });
 
-  const headerBg =
+  const headerStyle: React.CSSProperties =
     theme === 'Plum'
-      ? 'from-fuchsia-950 via-purple-900 to-rose-900'
+      ? { background: 'linear-gradient(135deg, #581c87 0%, #831843 55%, #4a044e 100%)' }
       : theme === 'Ocean'
-      ? 'from-brand-950 via-brand-800 to-brand-900'
-      : 'from-emerald-950 via-emerald-900 to-teal-900';
+      ? { background: 'linear-gradient(135deg, #15291f 0%, #203e30 55%, #1d4e56 100%)' }
+      : { background: 'linear-gradient(135deg, #143326 0%, #204a36 55%, #1b3f3b 100%)' };
 
   const toggleUtility = (panel: UtilityDrawer) =>
     setUtilityPanel((current) => (current === panel ? 'none' : panel));
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-6 sm:p-8 space-y-5">
+    <main className="mx-auto max-w-4xl px-4 py-6 sm:p-8 space-y-5">
       <div className="flex items-center justify-between gap-3">
         <Link
           to="/dashboard"
@@ -262,13 +262,13 @@ export default function Campus() {
       </div>
 
       {/* Campus Header */}
-      <header className={`rounded-2xl bg-gradient-to-br ${headerBg} p-6 text-white`}>
-        <h1 className="text-3xl font-bold tracking-tight">Campus Life</h1>
-        <p className="mt-1.5 text-sm text-white/80">
+      <div className="rounded-2xl p-6 text-white shadow-sm" style={headerStyle}>
+        <h1 className="text-3xl font-bold tracking-tight text-white">Campus Life</h1>
+        <p className="mt-1.5 text-sm text-white/85">
           {stories.length} active stories · {posts.filter((p) => p.joined).length} rooms joined ·{' '}
           {posts.filter((p) => p.kind === 'Campus event').length} campus events
         </p>
-      </header>
+      </div>
 
       {/* Instagram-style Stories Tray + Viewer */}
       <StoriesTray

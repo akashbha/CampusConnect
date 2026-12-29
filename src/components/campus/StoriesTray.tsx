@@ -319,40 +319,45 @@ export function StoriesTray({
       {/* Instagram-style horizontal Stories tray */}
       <section
         aria-label="Campus stories"
-        className="rounded-2xl border border-slate-200 bg-white px-4 py-4 shadow-sm"
+        className="rounded-2xl border border-slate-200 bg-white px-4 py-4"
       >
         <div className="flex items-center justify-between mb-3 px-1">
           <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-            Campus Stories · 24h
+            Stories
           </h2>
-          <span className="text-[11px] font-semibold text-slate-400">
-            {stories.length} active
-          </span>
+          <button
+            type="button"
+            onClick={() => setCreateOpen(true)}
+            className="text-xs font-semibold text-brand-700 hover:underline"
+          >
+            + Add story
+          </button>
         </div>
 
         <div className="flex items-start gap-4 overflow-x-auto pb-1 no-scrollbar">
           {/* Your Story / Add Story bubble */}
-          <div className="flex flex-col items-center gap-1.5 shrink-0 w-[72px]">
+          <div className="flex flex-col items-center gap-1.5 shrink-0 w-[76px]">
             <div className="relative">
               <button
                 type="button"
                 onClick={() => (myGroupIdx >= 0 ? openGroup(myGroupIdx) : setCreateOpen(true))}
-                className={`block rounded-full p-[3px] transition-transform active:scale-95 ${
+                className="block rounded-full p-[3px] transition-transform active:scale-95"
+                style={
                   myGroupIdx >= 0
                     ? groups[myGroupIdx].allSeen
-                      ? 'bg-slate-300'
-                      : 'bg-gradient-to-tr from-amber-400 via-rose-500 to-fuchsia-600'
-                    : 'bg-slate-100 border border-dashed border-slate-300'
-                }`}
+                      ? { background: '#cbd5e1' }
+                      : { background: 'linear-gradient(45deg, #f59e0b, #ef4444, #d946ef)' }
+                    : { background: '#e2e8f0' }
+                }
                 aria-label={myGroupIdx >= 0 ? 'View your story' : 'Add your story'}
               >
-                <div className="rounded-full bg-white p-[2px]">
+                <div className="rounded-full bg-white p-[2.5px]">
                   <UserAvatar
                     src={currentUser?.avatar}
                     name={currentUser?.name || 'You'}
                     role={currentUser?.role}
                     id={currentUser?.id}
-                    className="h-14 w-14 rounded-full object-cover"
+                    className="h-16 w-16 rounded-full object-cover"
                   />
                 </div>
               </button>
@@ -360,12 +365,12 @@ export function StoriesTray({
                 type="button"
                 onClick={() => setCreateOpen(true)}
                 aria-label="Create a new story"
-                className="absolute -bottom-0.5 -right-0.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-brand-600 text-white shadow-sm hover:bg-brand-700 transition-colors"
+                className="absolute bottom-0 right-0 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-brand-600 text-white shadow-sm hover:bg-brand-700 transition-colors"
               >
                 <Plus className="h-3.5 w-3.5 stroke-[3]" />
               </button>
             </div>
-            <span className="w-full truncate text-center text-[11px] font-medium text-slate-700">
+            <span className="w-full truncate text-center text-[11px] font-semibold text-slate-700">
               Your story
             </span>
           </div>
@@ -379,21 +384,22 @@ export function StoriesTray({
                 key={group.owner}
                 type="button"
                 onClick={() => openGroup(idx)}
-                className="flex flex-col items-center gap-1.5 shrink-0 w-[72px] group focus:outline-none"
+                className="flex flex-col items-center gap-1.5 shrink-0 w-[76px] group focus:outline-none"
               >
                 <div className="relative">
                   <div
-                    className={`rounded-full p-[3px] transition-transform group-hover:scale-105 group-active:scale-95 ${
+                    className="rounded-full p-[3px] transition-transform group-hover:scale-105 group-active:scale-95"
+                    style={
                       group.allSeen
-                        ? 'bg-slate-300'
-                        : 'bg-gradient-to-tr from-amber-400 via-rose-500 to-fuchsia-600'
-                    }`}
+                        ? { background: '#cbd5e1' }
+                        : { background: 'linear-gradient(45deg, #f59e0b, #ef4444, #d946ef)' }
+                    }
                   >
-                    <div className="rounded-full bg-white p-[2px]">
+                    <div className="rounded-full bg-white p-[2.5px]">
                       <UserAvatar
                         name={group.author}
                         id={group.owner}
-                        className="h-14 w-14 rounded-full object-cover"
+                        className="h-16 w-16 rounded-full object-cover"
                       />
                     </div>
                   </div>
@@ -417,9 +423,14 @@ export function StoriesTray({
             <button
               type="button"
               onClick={() => setCreateOpen(true)}
-              className="flex h-[70px] items-center rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-4 text-xs font-medium text-slate-500 hover:border-brand-300 hover:text-brand-700 transition-colors"
+              className="flex flex-col items-center gap-1.5 shrink-0 w-[76px] text-slate-400 hover:text-brand-700 transition-colors"
             >
-              No active stories yet — share a 24h campus update!
+              <div className="flex h-[74px] w-[74px] items-center justify-center rounded-full border-2 border-dashed border-slate-300 bg-slate-50">
+                <Plus className="h-6 w-6" />
+              </div>
+              <span className="w-full truncate text-center text-[11px] font-medium">
+                New story
+              </span>
             </button>
           )}
         </div>
