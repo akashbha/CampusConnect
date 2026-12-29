@@ -103,11 +103,11 @@ export const AddReviewModal: React.FC<AddReviewModalProps> = ({
   return (
     <div
       id="add-review-modal-backdrop"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60  animate-in fade-in"
     >
       <div
         id="add-review-modal"
-        className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden"
+        className="relative w-full max-w-lg bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden"
       >
         <div className="flex items-center justify-between p-6 border-b border-slate-100 bg-slate-50/50">
           <div>
@@ -142,20 +142,20 @@ export const AddReviewModal: React.FC<AddReviewModalProps> = ({
             )}
 
             {/* Overall Score Summary Header */}
-            <div className="p-4 rounded-2xl bg-blue-50/60 border border-blue-200/60 flex items-center justify-between">
+            <div className="p-4 rounded-lg bg-brand-50/60 border border-brand-200/60 flex items-center justify-between">
               <div>
-                <span className="text-xs font-semibold text-blue-900 uppercase tracking-wider">Overall Collaboration Score</span>
+                <span className="text-xs font-semibold text-brand-900 uppercase tracking-wider">Overall Collaboration Score</span>
                 <p className="text-xs text-slate-600">Calculated composite across 4 competencies</p>
               </div>
-              <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded-xl shadow-xs border border-blue-200">
+              <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded-xl shadow-xs border border-brand-200">
                 <Star size={18} className="fill-amber-400 text-amber-400" />
-                <span className="text-lg font-extrabold text-slate-900">{overall}</span>
+                <span className="text-lg font-semibold text-slate-900">{overall}</span>
                 <span className="text-xs text-slate-400">/ 5.0</span>
               </div>
             </div>
 
             {/* Rating categories */}
-            <div className="space-y-3.5 bg-slate-50/70 p-4 rounded-2xl border border-slate-100">
+            <div className="space-y-3.5 bg-slate-50/70 p-4 rounded-lg border border-slate-100">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-xs font-bold text-slate-800">Communication</p>
@@ -202,7 +202,7 @@ export const AddReviewModal: React.FC<AddReviewModalProps> = ({
                     const selected = projects.find((p) => p.id === e.target.value);
                     if (selected) setProjectTitle(selected.title);
                   }}
-                  className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600/30 text-slate-800"
+                  className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 text-slate-800"
                 >
                   {projects.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -224,7 +224,7 @@ export const AddReviewModal: React.FC<AddReviewModalProps> = ({
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
                 placeholder={`Describe how ${reviewee.name} contributed to the team, their technical strengths, and what future collaborators can expect...`}
-                className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600/30 text-slate-800 resize-none"
+                className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 text-slate-800 resize-none"
               />
             </div>
 
@@ -241,7 +241,7 @@ export const AddReviewModal: React.FC<AddReviewModalProps> = ({
                 id="submit-review-btn"
                 type="submit"
                 disabled={isSubmitting}
-                className="px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 rounded-xl shadow-xs transition-all"
+                className="px-5 py-2.5 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 disabled:opacity-50 rounded-xl shadow-xs transition-all"
               >
                 {isSubmitting ? 'Posting Review...' : 'Publish Official Review'}
               </button>

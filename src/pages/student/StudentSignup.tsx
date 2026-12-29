@@ -103,8 +103,8 @@ export default function StudentSignup() {
       return;
     }
 
-    if (formData.password.length < 6) {
-      setError('Password must be at least 6 characters');
+    if (formData.password.length < 8) {
+      setError('Password must be at least 8 characters');
       return;
     }
 
@@ -149,7 +149,7 @@ export default function StudentSignup() {
     <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
       <div className="sm:mx-auto sm:w-full sm:max-w-lg text-center mb-6 flex flex-col items-center">
         <Link to="/login" className="inline-flex items-center justify-center mb-4 group" title="Return to Login">
-          <div className="p-3 bg-white rounded-2xl border border-slate-200/80 shadow-md group-hover:border-blue-400 group-hover:shadow-lg transition-all">
+          <div className="p-3 bg-white rounded-lg border border-slate-200/80 shadow-md group-hover:border-brand-400 group-hover:shadow-lg transition-all">
             <img
               src="/rvce-logo.png"
               alt="R.V. College of Engineering Logo"
@@ -157,11 +157,11 @@ export default function StudentSignup() {
             />
           </div>
         </Link>
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-bold uppercase tracking-wider mb-2">
-          <GraduationCap className="w-3.5 h-3.5 text-blue-600" />
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-100 text-brand-800 rounded-full text-xs font-bold uppercase tracking-wider mb-2">
+          <GraduationCap className="w-3.5 h-3.5 text-brand-600" />
           R.V. College of Engineering • Student Portal
         </div>
-        <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
           Create Student Account
         </h2>
         <p className="mt-1 text-sm text-slate-600">
@@ -170,9 +170,9 @@ export default function StudentSignup() {
       </div>
 
       <div className="sm:mx-auto sm:w-full sm:max-w-lg">
-        <div className="bg-white py-8 px-6 sm:px-8 shadow-xl shadow-slate-200/50 rounded-3xl border border-slate-100">
+        <div className="bg-white py-8 px-6 sm:px-8 shadow-xl shadow-slate-200/50 rounded-xl border border-slate-100">
           {error && (
-            <div className="mb-5 bg-red-50 text-red-700 p-3.5 rounded-2xl text-xs font-semibold border border-red-100 flex items-center gap-2">
+            <div className="mb-5 bg-red-50 text-red-700 p-3.5 rounded-lg text-xs font-semibold border border-red-100 flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
               <span>{error}</span>
             </div>
@@ -184,13 +184,13 @@ export default function StudentSignup() {
               <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                 Academic Degree Level
               </label>
-              <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100/80 rounded-2xl border border-slate-200">
+              <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100/80 rounded-lg border border-slate-200">
                 <button
                   type="button"
                   onClick={() => handleDegreeLevelChange('UG')}
                   className={`flex flex-col items-center justify-center py-2.5 px-3 rounded-xl font-bold text-xs transition-all ${
                     degreeLevel === 'UG'
-                      ? 'bg-white text-blue-600 shadow-sm border border-slate-200/60'
+                      ? 'bg-white text-brand-600 shadow-sm border border-slate-200/60'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -206,7 +206,7 @@ export default function StudentSignup() {
                   onClick={() => handleDegreeLevelChange('PG')}
                   className={`flex flex-col items-center justify-center py-2.5 px-3 rounded-xl font-bold text-xs transition-all ${
                     degreeLevel === 'PG'
-                      ? 'bg-white text-blue-600 shadow-sm border border-slate-200/60'
+                      ? 'bg-white text-brand-600 shadow-sm border border-slate-200/60'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -231,7 +231,7 @@ export default function StudentSignup() {
                 <select
                   value={formData.program}
                   onChange={(e) => handleProgramChange(e.target.value)}
-                  className="block w-full pl-10 pr-8 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white text-slate-800"
+                  className="block w-full pl-10 pr-8 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white text-slate-800"
                 >
                   {availablePrograms.map((prog) => (
                     <option key={prog.id} value={prog.name}>
@@ -259,7 +259,7 @@ export default function StudentSignup() {
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="block w-full pl-10 pr-3.5 py-2.5 border border-slate-200 rounded-xl text-sm placeholder-slate-400 focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all"
+                  className="block w-full pl-10 pr-3.5 py-2.5 border border-slate-200 rounded-xl text-sm placeholder-slate-400 focus:ring-2 focus:ring-brand-500 focus:outline-none transition-all"
                   placeholder="e.g. Akash Bhagoji"
                 />
               </div>
@@ -271,7 +271,7 @@ export default function StudentSignup() {
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
                   RVCE Institutional Email
                 </label>
-                <span className="text-[11px] font-semibold text-blue-600">Must end in @rvce.edu.in</span>
+                <span className="text-[11px] font-semibold text-brand-600">Must end in @rvce.edu.in</span>
               </div>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
@@ -287,7 +287,7 @@ export default function StudentSignup() {
                       ? 'border-red-300 focus:ring-red-500'
                       : formData.email && emailValidation.isValid
                       ? 'border-emerald-300 focus:ring-emerald-500'
-                      : 'border-slate-200 focus:ring-blue-500'
+                      : 'border-slate-200 focus:ring-brand-500'
                   }`}
                   placeholder="yourname.branch@rvce.edu.in"
                 />
@@ -327,7 +327,7 @@ export default function StudentSignup() {
                       ? 'border-red-300 focus:ring-red-500'
                       : formData.usn && usnValidation.isValid
                       ? 'border-emerald-300 focus:ring-emerald-500'
-                      : 'border-slate-200 focus:ring-blue-500'
+                      : 'border-slate-200 focus:ring-brand-500'
                   }`}
                   placeholder={degreeLevel === 'UG' ? '1RV21CS089' : '1RV23SCS01'}
                 />
@@ -359,7 +359,7 @@ export default function StudentSignup() {
                     const defaultSem = String(Number(y) * 2 - 1);
                     setFormData({ ...formData, year: y, semester: defaultSem });
                   }}
-                  className="block w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white text-slate-800"
+                  className="block w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white text-slate-800"
                 >
                   {yearsList.map((yr) => (
                     <option key={yr.year} value={yr.year}>
@@ -376,7 +376,7 @@ export default function StudentSignup() {
                 <select
                   value={formData.semester}
                   onChange={(e) => setFormData({ ...formData, semester: e.target.value })}
-                  className="block w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white text-slate-800"
+                  className="block w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white text-slate-800"
                 >
                   {semestersList.map((sem) => (
                     <option key={sem} value={sem}>
@@ -396,7 +396,7 @@ export default function StudentSignup() {
                 type="text"
                 value={formData.skills}
                 onChange={(e) => setFormData({ ...formData, skills: e.target.value })}
-                className="block w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm placeholder-slate-400 focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all"
+                className="block w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm placeholder-slate-400 focus:ring-2 focus:ring-brand-500 focus:outline-none transition-all"
                 placeholder="e.g. React, Computer Vision, CAD, Embedded Systems"
               />
             </div>
@@ -416,7 +416,7 @@ export default function StudentSignup() {
                     required
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                    className="block w-full pl-10 pr-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                    className="block w-full pl-10 pr-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"
                     placeholder="Min 6 characters"
                   />
                 </div>
@@ -435,7 +435,7 @@ export default function StudentSignup() {
                     required
                     value={formData.confirmPassword}
                     onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                    className="block w-full pl-10 pr-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                    className="block w-full pl-10 pr-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"
                     placeholder="Repeat password"
                   />
                 </div>
@@ -445,7 +445,7 @@ export default function StudentSignup() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full mt-3 py-3 px-4 rounded-xl text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all shadow-md shadow-blue-500/20 disabled:opacity-60 flex items-center justify-center gap-2"
+              className="w-full mt-3 py-3 px-4 rounded-xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-all shadow-md shadow-brand-500/20 disabled:opacity-60 flex items-center justify-center gap-2"
             >
               {loading ? (
                 <>
@@ -464,7 +464,7 @@ export default function StudentSignup() {
           <div className="mt-6 pt-5 border-t border-slate-100 text-center">
             <p className="text-xs text-slate-600">
               Already registered?{' '}
-              <Link to="/student/login" className="font-bold text-blue-600 hover:underline">
+              <Link to="/student/login" className="font-bold text-brand-600 hover:underline">
                 Sign in to Student Portal
               </Link>
             </p>

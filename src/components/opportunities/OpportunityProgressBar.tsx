@@ -47,7 +47,7 @@ export const OpportunityProgressBar: React.FC<OpportunityProgressBarProps> = ({
     <div id="opportunity-progress-indicator" className={`space-y-1.5 ${className}`}>
       {effectiveShowLabel && (
         <div className="flex items-center justify-between text-xs">
-          <span className="font-semibold text-[#64748B] flex items-center gap-1.5">
+          <span className="font-semibold text-[#66705f] flex items-center gap-1.5">
             <span>Opportunity Progress</span>
             {milestone && (
               <span className="hidden sm:inline-block font-normal text-[#94A3B8] truncate max-w-[200px]" title={milestone}>
@@ -55,7 +55,7 @@ export const OpportunityProgressBar: React.FC<OpportunityProgressBarProps> = ({
               </span>
             )}
           </span>
-          <span className="font-bold text-[#0F172A] tabular-nums">
+          <span className="font-bold text-[#20372e] tabular-nums">
             {computedProgress}%
           </span>
         </div>
@@ -63,7 +63,7 @@ export const OpportunityProgressBar: React.FC<OpportunityProgressBarProps> = ({
 
       {/* Progress Track */}
       <div
-        className={`w-full bg-[#F1F5F9] rounded-full overflow-hidden border border-[#E2E8F0] ${heightClasses}`}
+        className={`w-full bg-[#F1F5F9] rounded-full overflow-hidden border border-[#d5d9cc] ${heightClasses}`}
         role="progressbar"
         aria-valuenow={computedProgress}
         aria-valuemin={0}
@@ -76,7 +76,7 @@ export const OpportunityProgressBar: React.FC<OpportunityProgressBarProps> = ({
       </div>
 
       {milestone && !showLabel && (
-        <p className="text-[11px] text-[#64748B] truncate" title={milestone}>
+        <p className="text-[11px] text-[#66705f] truncate" title={milestone}>
           <span className="font-medium text-[#475569]">Milestone:</span> {milestone}
         </p>
       )}

@@ -63,11 +63,11 @@ export const Settings: React.FC = () => {
   return (
     <div id="settings-page" className="max-w-3xl mx-auto space-y-6 animate-in fade-in">
       <div>
-        <h1 className="text-2xl font-bold text-[#0F172A] tracking-tight flex items-center gap-2">
-          <SettingsIcon size={22} className="text-[#2563EB]" />
-          Settings & Student Identity
+        <h1 className="text-2xl font-bold text-[#20372e] tracking-tight flex items-center gap-2">
+          <SettingsIcon size={22} className="text-[#365c47]" />
+          Settings & Campus Identity
         </h1>
-        <p className="text-xs text-[#64748B] mt-0.5">
+        <p className="text-xs text-[#66705f] mt-0.5">
           Manage your institutional identity, collaboration availability, and cross-department presence.
         </p>
       </div>
@@ -80,46 +80,46 @@ export const Settings: React.FC = () => {
       )}
 
       {/* Institutional Verification Card (Read-only verified data) */}
-      <div className="p-6 rounded-xl bg-white border border-[#E2E8F0] shadow-sm space-y-4">
+      <div className="p-6 rounded-xl bg-white border border-[#d5d9cc] shadow-sm space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-bold text-[#0F172A] flex items-center gap-2">
-            <ShieldCheck size={18} className="text-[#2563EB]" />
+          <h3 className="text-sm font-bold text-[#20372e] flex items-center gap-2">
+            <ShieldCheck size={18} className="text-[#365c47]" />
             Institutional Verification Status
           </h3>
           <TrustBadge verified={user?.verified} size="md" />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-          <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
-            <span className="text-xs font-semibold text-[#64748B] uppercase tracking-wider block">
+          <div className="p-3 rounded-lg bg-[#f6f4ed] border border-[#d5d9cc]">
+            <span className="text-xs font-semibold text-[#66705f] uppercase tracking-wider block">
               University Email
             </span>
-            <p className="font-mono font-medium text-[#1E293B] mt-0.5 truncate">{user?.email}</p>
+            <p className="font-mono font-medium text-[#314638] mt-0.5 truncate">{user?.email}</p>
           </div>
 
-          <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
-            <span className="text-xs font-semibold text-[#64748B] uppercase tracking-wider block">
+          <div className="p-3 rounded-lg bg-[#f6f4ed] border border-[#d5d9cc]">
+            <span className="text-xs font-semibold text-[#66705f] uppercase tracking-wider block">
               Department & Year
             </span>
-            <p className="font-medium text-[#1E293B] mt-0.5">{user?.department} • {user?.year}</p>
+            <p className="font-medium text-[#314638] mt-0.5">{user?.department} • {user?.year}</p>
           </div>
 
-          <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
-            <span className="text-xs font-semibold text-[#64748B] uppercase tracking-wider block">
-              Student ID Card
+          <div className="p-3 rounded-lg bg-[#f6f4ed] border border-[#d5d9cc]">
+            <span className="text-xs font-semibold text-[#66705f] uppercase tracking-wider block">
+              Institution ID
             </span>
-            <p className="font-mono font-medium text-[#1E293B] mt-0.5">{user?.studentId}</p>
+            <p className="font-mono font-medium text-[#314638] mt-0.5">{user?.studentId}</p>
           </div>
         </div>
 
-        <p className="text-[11px] text-[#64748B]">
+        <p className="text-[11px] text-[#66705f]">
           Official academic enrollment verified via university Single Sign-On and registrar database.
         </p>
       </div>
 
       {/* Profile & Collaboration Preferences Form */}
-      <form onSubmit={handleSave} className="p-6 rounded-xl bg-white border border-[#E2E8F0] shadow-sm space-y-4">
-        <h3 className="text-sm font-bold text-[#0F172A]">Collaboration Preferences</h3>
+      <form onSubmit={handleSave} className="p-6 rounded-xl bg-white border border-[#d5d9cc] shadow-sm space-y-4">
+        <h3 className="text-sm font-bold text-[#20372e]">Collaboration Preferences</h3>
 
         {/* Availability */}
         <div>
@@ -129,7 +129,7 @@ export const Settings: React.FC = () => {
           <select
             value={availability}
             onChange={(e) => setAvailability(e.target.value as any)}
-            className="w-full px-3.5 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B]"
+            className="w-full px-3.5 py-2 text-xs sm:text-sm bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:outline-none focus:border-[#365c47] text-[#314638]"
           >
             <option value="AVAILABLE">AVAILABLE - Actively seeking new project collaborations</option>
             <option value="OPEN_FOR_PROJECTS">OPEN FOR PROJECTS - Open to exciting team proposals</option>
@@ -146,7 +146,7 @@ export const Settings: React.FC = () => {
             rows={3}
             value={bio}
             onChange={(e) => setBio(e.target.value)}
-            className="w-full px-3.5 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B] resize-none"
+            className="w-full px-3.5 py-2 text-xs sm:text-sm bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:outline-none focus:border-[#365c47] text-[#314638] resize-none"
           />
         </div>
 
@@ -160,7 +160,7 @@ export const Settings: React.FC = () => {
             value={skillsStr}
             onChange={(e) => setSkillsStr(e.target.value)}
             placeholder="e.g. React, Figma, Python, SolidWorks"
-            className="w-full px-3.5 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B]"
+            className="w-full px-3.5 py-2 text-xs sm:text-sm bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:outline-none focus:border-[#365c47] text-[#314638]"
           />
         </div>
 
@@ -174,7 +174,7 @@ export const Settings: React.FC = () => {
             value={interestsStr}
             onChange={(e) => setInterestsStr(e.target.value)}
             placeholder="e.g. Robotics, Sustainable Tech, HealthTech, AI Agents"
-            className="w-full px-3.5 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B]"
+            className="w-full px-3.5 py-2 text-xs sm:text-sm bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:outline-none focus:border-[#365c47] text-[#314638]"
           />
         </div>
 
@@ -189,7 +189,7 @@ export const Settings: React.FC = () => {
               value={github}
               onChange={(e) => setGithub(e.target.value)}
               placeholder="github.com/username"
-              className="w-full px-3 py-1.5 text-xs bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:border-[#2563EB] text-[#1E293B]"
+              className="w-full px-3 py-1.5 text-xs bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:border-[#365c47] text-[#314638]"
             />
           </div>
 
@@ -202,7 +202,7 @@ export const Settings: React.FC = () => {
               value={linkedin}
               onChange={(e) => setLinkedin(e.target.value)}
               placeholder="linkedin.com/in/username"
-              className="w-full px-3 py-1.5 text-xs bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:border-[#2563EB] text-[#1E293B]"
+              className="w-full px-3 py-1.5 text-xs bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:border-[#365c47] text-[#314638]"
             />
           </div>
 
@@ -215,7 +215,7 @@ export const Settings: React.FC = () => {
               value={portfolio}
               onChange={(e) => setPortfolio(e.target.value)}
               placeholder="myportfolio.dev"
-              className="w-full px-3 py-1.5 text-xs bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:border-[#2563EB] text-[#1E293B]"
+              className="w-full px-3 py-1.5 text-xs bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:border-[#365c47] text-[#314638]"
             />
           </div>
         </div>
@@ -224,7 +224,7 @@ export const Settings: React.FC = () => {
           <button
             type="submit"
             disabled={isSaving}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-md shadow-sm transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-[#365c47] hover:bg-[#20372e] rounded-md shadow-sm transition-colors"
           >
             <Save size={14} />
             {isSaving ? 'Saving Updates...' : 'Save Settings'}

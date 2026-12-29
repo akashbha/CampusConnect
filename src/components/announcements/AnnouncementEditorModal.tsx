@@ -345,20 +345,20 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
   return (
     <>
       <div
-        className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in"
+        className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/50  animate-in fade-in"
         role="dialog"
         aria-modal="true"
         aria-label={isEditing ? 'Edit Official Announcement' : 'Create Official Announcement'}
       >
-        <div className="bg-white/95 backdrop-blur-2xl rounded-t-3xl sm:rounded-3xl border border-white/50 shadow-[0_24px_60px_rgba(15,23,42,0.28)] max-w-4xl w-full max-h-[95dvh] sm:max-h-[92dvh] flex flex-col overflow-hidden">
+        <div className="bg-white  rounded-t-3xl sm:rounded-xl border border-white/50 shadow-sm max-w-4xl w-full max-h-[95dvh] sm:max-h-[92dvh] flex flex-col overflow-hidden">
           {/* Header */}
-          <div className="px-6 py-4 bg-gradient-to-r from-[#0F214D] to-[#1D4ED8] text-white flex items-center justify-between gap-4 shrink-0">
+          <div className="px-6 py-4 bg-brand-900 text-white flex items-center justify-between gap-4 shrink-0">
             <div>
-              <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-blue-100">
+              <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-brand-100">
                 <ShieldCheck size={14} className="text-emerald-300" />
                 <span>Verified Publisher: {authority.designation}</span>
               </div>
-              <h2 className="text-lg sm:text-xl font-black tracking-tight mt-0.5">
+              <h2 className="text-lg sm:text-xl font-semibold tracking-tight mt-0.5">
                 {isEditing ? 'Edit Official Announcement' : 'Create Official Announcement'}
               </h2>
             </div>
@@ -375,7 +375,7 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
           {/* Scrollable Form */}
           <div className="flex-1 overflow-y-auto p-6 space-y-6">
             {error && (
-              <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold flex items-center gap-2">
+              <div className="p-3.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold flex items-center gap-2">
                 <AlertTriangle size={15} className="text-rose-600 shrink-0" />
                 <span>{error}</span>
               </div>
@@ -383,7 +383,7 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
 
             {/* A. Basic Information */}
             <div className="space-y-4">
-              <h3 className="text-xs font-black uppercase tracking-wider text-slate-500">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                 A. Basic Information
               </h3>
 
@@ -397,7 +397,7 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="e.g., College Holiday Announcement — Institutional Holiday"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500"
                     maxLength={200}
                   />
                 </div>
@@ -409,7 +409,7 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value as OfficialAnnouncementCategory)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500/40"
                   >
                     {allowedCategories.map((cat) => (
                       <option key={cat} value={cat}>
@@ -423,8 +423,8 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
                   <label className="block text-xs font-bold text-slate-800 mb-1.5">
                     Official Publisher Designation (Server-Verified)
                   </label>
-                  <div className="px-3.5 py-2.5 rounded-xl border border-blue-200 bg-blue-50/70 text-sm font-bold text-blue-950 flex items-center gap-2">
-                    <ShieldCheck size={15} className="text-blue-600 shrink-0" />
+                  <div className="px-3.5 py-2.5 rounded-xl border border-brand-200 bg-brand-50/70 text-sm font-bold text-brand-950 flex items-center gap-2">
+                    <ShieldCheck size={15} className="text-brand-600 shrink-0" />
                     <span className="truncate">{authority.designation}, R.V. College of Engineering</span>
                   </div>
                 </div>
@@ -452,7 +452,7 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
                           val: 'GENERAL',
                           label: 'General',
                           hint: 'Standard campus circular',
-                          active: 'bg-blue-50 border-blue-500 text-blue-950 ring-2 ring-blue-500/20',
+                          active: 'bg-brand-50 border-brand-500 text-brand-950 ring-2 ring-brand-500/20',
                         },
                       ] as const
                     ).map((p) => (
@@ -466,7 +466,7 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
                             : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
                         }`}
                       >
-                        <p className="text-xs font-black">{p.label}</p>
+                        <p className="text-xs font-semibold">{p.label}</p>
                         <p className="text-[10px] opacity-80 font-medium mt-0.5">{p.hint}</p>
                       </button>
                     ))}
@@ -482,7 +482,7 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="Write the official notice details, dates, instructions, and relevant references..."
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500"
                     maxLength={6000}
                   />
                 </div>
@@ -492,7 +492,7 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
             {/* B. Audience Targeting */}
             <div className="space-y-4 pt-4 border-t border-slate-200">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-xs font-black uppercase tracking-wider text-slate-500">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                   B. Audience Targeting
                 </h3>
                 <span className="text-[11px] font-bold text-slate-500">
@@ -513,13 +513,13 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
                       onClick={() => setTargetAudience(opt.value)}
                       className={`p-3 rounded-xl border text-left transition-all ${
                         targetAudience === opt.value
-                          ? 'bg-blue-50 border-blue-500 ring-2 ring-blue-500/20 text-blue-950'
+                          ? 'bg-brand-50 border-brand-500 ring-2 ring-brand-500/20 text-brand-950'
                           : disabled
                           ? 'bg-slate-50 border-slate-200 text-slate-400 cursor-not-allowed opacity-60'
-                          : 'bg-white border-slate-200 text-slate-800 hover:border-blue-300'
+                          : 'bg-white border-slate-200 text-slate-800 hover:border-brand-300'
                       }`}
                     >
-                      <p className="text-xs font-extrabold">{opt.label}</p>
+                      <p className="text-xs font-semibold">{opt.label}</p>
                       <p className="text-[11px] opacity-75 font-medium mt-0.5">{opt.description}</p>
                     </button>
                   );
@@ -527,7 +527,7 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
               </div>
 
               {/* Combined / Specific Filter Controls */}
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-4">
+              <div className="p-4 rounded-lg bg-slate-50 border border-slate-200/80 space-y-4">
                 {/* Department Filter */}
                 {(targetAudience === 'SPECIFIC_DEPARTMENT' ||
                   targetAudience === 'SPECIFIC_ACADEMIC_YEAR' ||
@@ -547,8 +547,8 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
                             onClick={() => toggleDepartment(dept.name)}
                             className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors ${
                               active
-                                ? 'bg-blue-600 text-white border-blue-600'
-                                : 'bg-white text-slate-700 border-slate-300 hover:border-blue-400'
+                                ? 'bg-brand-600 text-white border-brand-600'
+                                : 'bg-white text-slate-700 border-slate-300 hover:border-brand-400'
                             }`}
                           >
                             {dept.code} — {dept.name}
@@ -577,8 +577,8 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
                             onClick={() => toggleYear(yr)}
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors ${
                               active
-                                ? 'bg-indigo-600 text-white border-indigo-600'
-                                : 'bg-white text-slate-700 border-slate-300 hover:border-indigo-400'
+                                ? 'bg-brand-600 text-white border-brand-600'
+                                : 'bg-white text-slate-700 border-slate-300 hover:border-brand-400'
                             }`}
                           >
                             Year {yr}
@@ -605,8 +605,8 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
                             onClick={() => toggleProgram(prog.name)}
                             className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
                               active
-                                ? 'bg-purple-600 text-white border-purple-600'
-                                : 'bg-white text-slate-700 border-slate-300 hover:border-purple-400'
+                                ? 'bg-brand-600 text-white border-brand-600'
+                                : 'bg-white text-slate-700 border-slate-300 hover:border-brand-400'
                             }`}
                           >
                             {prog.name}
@@ -650,7 +650,7 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
             {/* C. Official Circular Attachments */}
             <div className="space-y-3 pt-4 border-t border-slate-200">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-xs font-black uppercase tracking-wider text-slate-500">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                   C. Official Attachments (PDF, Images, Docs — Max 10 MB)
                 </h3>
                 <input
@@ -664,7 +664,7 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
                   type="button"
                   disabled={uploading || attachments.length >= 5}
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-bold transition-colors disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 text-xs font-bold transition-colors disabled:opacity-50"
                 >
                   <Upload size={13} />
                   {uploading ? 'Uploading...' : 'Attach Circular File'}
@@ -683,7 +683,7 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
                       className="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <FileText size={16} className="text-blue-600 shrink-0" />
+                        <FileText size={16} className="text-brand-600 shrink-0" />
                         <div className="min-w-0">
                           <p className="text-xs font-bold text-slate-900 truncate">{att.name}</p>
                           <p className="text-[11px] text-slate-500">
@@ -709,7 +709,7 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
 
             {/* D. Publishing Options */}
             <div className="space-y-4 pt-4 border-t border-slate-200">
-              <h3 className="text-xs font-black uppercase tracking-wider text-slate-500">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                 D. Publishing & Tracking Options (Timezone: Asia/Kolkata)
               </h3>
 
@@ -725,7 +725,7 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
                         : 'bg-white border-slate-200 text-slate-700 disabled:opacity-50'
                     }`}
                   >
-                    <p className="text-xs font-black">Publish Immediately</p>
+                    <p className="text-xs font-semibold">Publish Immediately</p>
                     <p className="text-[11px] opacity-75">Deliver now to targeted users</p>
                   </button>
 
@@ -735,11 +735,11 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
                     onClick={() => setPublishMode('SCHEDULED')}
                     className={`p-3 rounded-xl border text-left transition-all ${
                       publishMode === 'SCHEDULED'
-                        ? 'bg-indigo-50 border-indigo-500 text-indigo-950 ring-2 ring-indigo-500/20'
+                        ? 'bg-brand-50 border-brand-500 text-brand-950 ring-2 ring-brand-500/20'
                         : 'bg-white border-slate-200 text-slate-700 disabled:opacity-50'
                     }`}
                   >
-                    <p className="text-xs font-black">Schedule for Later</p>
+                    <p className="text-xs font-semibold">Schedule for Later</p>
                     <p className="text-[11px] opacity-75">Auto-publish on server (IST)</p>
                   </button>
 
@@ -752,7 +752,7 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
                         : 'bg-white border-slate-200 text-slate-700'
                     }`}
                   >
-                    <p className="text-xs font-black">Save as Draft</p>
+                    <p className="text-xs font-semibold">Save as Draft</p>
                     <p className="text-[11px] opacity-75">Visible only to creator & admins</p>
                   </button>
                 </div>
@@ -762,7 +762,7 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
                 {(publishMode === 'SCHEDULED' || initialAnnouncement?.status === 'SCHEDULED') && (
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
-                      <Calendar size={13} className="text-indigo-600" />
+                      <Calendar size={13} className="text-brand-600" />
                       Schedule Publish Time (IST) *
                     </label>
                     <input
@@ -794,7 +794,7 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
                     type="checkbox"
                     checked={isPinned}
                     onChange={(e) => setIsPinned(e.target.checked)}
-                    className="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                    className="rounded border-slate-300 text-brand-600 focus:ring-brand-500"
                   />
                   <Pin size={13} className="text-amber-600" />
                   Pin Announcement to Top
@@ -860,7 +860,7 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
                 type="button"
                 disabled={submitting || (!isEditing && publishMode === 'PUBLISHED' && !canPublish)}
                 onClick={() => handleActionClick(isEditing ? (initialAnnouncement!.status as any) : publishMode)}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold transition-all shadow-sm hover:-translate-y-0.5 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition-all shadow-sm  disabled:opacity-50"
               >
                 <Send size={14} />
                 {submitting
@@ -890,17 +890,17 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
       {/* Confirmation Dialog for Institution-Wide Urgent Announcements */}
       {confirmUrgentModal && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm"
+          className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/60 "
           role="alertdialog"
           aria-modal="true"
         >
-          <div className="bg-white rounded-3xl border border-rose-200 shadow-2xl max-w-md w-full p-6 space-y-4">
+          <div className="bg-white rounded-xl border border-rose-200 shadow-2xl max-w-md w-full p-6 space-y-4">
             <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
                 <AlertTriangle size={20} />
               </div>
               <div>
-                <h3 className="text-base font-black text-slate-900">
+                <h3 className="text-base font-semibold text-slate-900">
                   Confirm Urgent Campus-Wide Broadcast
                 </h3>
                 <p className="text-xs text-slate-600 font-medium mt-1 leading-relaxed">
@@ -922,7 +922,7 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
                 type="button"
                 disabled={submitting}
                 onClick={() => performSubmit('PUBLISHED')}
-                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm disabled:opacity-60"
+                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-sm disabled:opacity-60"
               >
                 {submitting ? 'Publishing...' : 'Confirm & Publish Now'}
               </button>

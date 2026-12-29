@@ -46,7 +46,7 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
     <div className="sticky top-0 z-30">
     <header
       id="main-navbar"
-      className="flex items-center justify-between h-15 sm:h-16 px-3 sm:px-4 md:px-8 bg-white/75 md:bg-white/25 backdrop-blur-xl border-b border-white/25 shadow-[0_8px_32px_0_rgba(0,0,0,0.06)]"
+      className="flex items-center justify-between h-15 sm:h-16 px-3 sm:px-4 md:px-8 bg-white/75 md:bg-white/25  border-b border-white/25 shadow-sm"
     >
       {/* Left section */}
       <div className="flex items-center gap-2 sm:gap-3 md:gap-4 min-w-0">
@@ -54,14 +54,14 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
           id="sidebar-toggle-btn"
           type="button"
           onClick={onToggleSidebar}
-          className="p-2 -ml-1 text-slate-700 rounded-xl hover:bg-white/50 backdrop-blur-md md:hidden transition-colors shrink-0"
+          className="p-2 -ml-1 text-slate-700 rounded-xl hover:bg-white/50  md:hidden transition-colors shrink-0"
           aria-label="Toggle Navigation"
         >
           <Menu size={20} />
         </button>
 
         <Link to="/dashboard" className="flex items-center gap-2 sm:gap-2.5 group min-w-0">
-          <div className="p-1 rounded-xl bg-white/60 backdrop-blur-md border border-white/40 shadow-xs shrink-0">
+          <div className="p-1 rounded-xl bg-white/60  border border-white/40 shadow-xs shrink-0">
             <img
               src="/rvce-logo.png"
               alt="RVCE Logo"
@@ -69,9 +69,9 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
             />
           </div>
           <div className="flex flex-col min-w-0">
-            <span className="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 flex items-center gap-1.5 leading-tight truncate">
+            <span className="text-sm sm:text-base font-semibold tracking-tight text-slate-900 flex items-center gap-1.5 leading-tight truncate">
               Campus Connect
-              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-lg bg-blue-500/15 text-blue-800 border border-blue-400/30 backdrop-blur-xs hidden md:inline-block ml-1">
+              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-lg bg-brand-500/15 text-brand-800 border border-brand-400/30  hidden md:inline-block ml-1">
                 RVCE Hub
               </span>
             </span>
@@ -92,7 +92,7 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by skill, department, student, or project..."
-            className="w-full pl-10 pr-4 py-1.5 text-sm bg-white/30 backdrop-blur-md border border-white/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:bg-white/50 transition-all placeholder:text-slate-500 text-slate-900 shadow-inner"
+            className="w-full pl-10 pr-4 py-1.5 text-sm bg-white/30  border border-white/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:bg-white/50 transition-all placeholder:text-slate-500 text-slate-900 shadow-inner"
           />
         </form>
       </div>
@@ -116,18 +116,19 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
         {/* Real-time Presence Indicator */}
         <div
           id="realtime-status-pill"
-          className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold bg-white/20 backdrop-blur-md text-slate-700 border border-white/25 shadow-xs"
+          className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold bg-white/20  text-slate-700 border border-white/25 shadow-xs"
           title={isConnected ? 'Real-time WebSocket connected' : 'Connecting to real-time service...'}
         >
           <span
             className={`w-2 h-2 rounded-full ${
-              isConnected ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.7)] animate-pulse' : 'bg-amber-400'
+              isConnected ? 'bg-emerald-500 shadow-sm animate-pulse' : 'bg-amber-400'
             }`}
           />
           <span className="text-[11px] font-bold">{isConnected ? 'Live' : 'Connecting'}</span>
         </div>
 
         {/* Demo Switcher Quick Chip */}
+        {import.meta.env.DEV && (
         <div className="relative">
           <button
             id="demo-switcher-btn"
@@ -137,10 +138,10 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
               setShowNotifMenu(false);
               setShowMobileSearch(false);
             }}
-            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-xl bg-white/45 sm:bg-white/25 backdrop-blur-md border border-white/35 text-slate-800 hover:bg-white/60 shadow-[0_4px_16px_0_rgba(0,0,0,0.06)] hover:shadow-[0_8px_24px_0_rgba(0,0,0,0.1)] transition-all hover:-translate-y-0.5"
+            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-xl bg-white/45 sm:bg-white/25  border border-white/35 text-slate-800 hover:bg-white/60 shadow-sm hover:shadow-sm transition-all "
             title="Switch student or admin demo persona"
           >
-            <UserCheck size={14} className="text-blue-600" />
+            <UserCheck size={14} className="text-brand-600" />
             <span className="hidden sm:inline">Demo Switcher</span>
             <ChevronDown size={13} className="text-slate-500" />
           </button>
@@ -148,7 +149,7 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
           {showAccountMenu && (
             <div
               id="demo-accounts-dropdown"
-              className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-[4.25rem] sm:top-auto sm:mt-2 sm:w-72 bg-white/95 sm:bg-white/85 backdrop-blur-2xl rounded-2xl shadow-[0_16px_40px_0_rgba(0,0,0,0.18)] border border-slate-200/80 sm:border-white/40 py-1.5 z-50 animate-in fade-in"
+              className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-[4.25rem] sm:top-auto sm:mt-2 sm:w-72 bg-white sm:bg-white  rounded-lg shadow-sm border border-slate-200/80 sm:border-white/40 py-1.5 z-50 animate-in fade-in"
             >
               <div className="px-3.5 py-2.5 border-b border-white/20 bg-white/20">
                 <p className="text-xs font-bold text-slate-900">Switch Demo Persona</p>
@@ -164,7 +165,7 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
                       setShowAccountMenu(false);
                     }}
                     className={`w-full flex items-center gap-2.5 px-3.5 py-2 text-left hover:bg-white/40 transition-colors ${
-                      user?.id === account.id ? 'bg-blue-500/15 font-semibold' : ''
+                      user?.id === account.id ? 'bg-brand-500/15 font-semibold' : ''
                     }`}
                   >
                     <UserAvatar
@@ -178,7 +179,7 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
                       <p className="text-xs font-bold text-slate-900 truncate flex items-center gap-1">
                         {account.name}
                         {account.role === 'ADMIN' && (
-                          <span className="text-[9px] px-1 py-0.2 bg-purple-500/15 text-purple-800 font-bold rounded border border-purple-300/40">
+                          <span className="text-[9px] px-1 py-0.2 bg-brand-500/15 text-brand-800 font-bold rounded border border-brand-300/40">
                             ADMIN
                           </span>
                         )}
@@ -188,7 +189,7 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
                       </p>
                     </div>
                     {user?.id === account.id && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0 shadow-xs" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-brand-600 shrink-0 shadow-xs" />
                     )}
                   </button>
                 ))}
@@ -196,6 +197,8 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
             </div>
           )}
         </div>
+
+        )}
 
         {/* Notifications Icon & Popover */}
         <div className="relative">
@@ -207,14 +210,14 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
               setShowAccountMenu(false);
               setShowMobileSearch(false);
             }}
-            className="relative p-2 text-slate-700 rounded-xl bg-white/45 sm:bg-white/20 hover:bg-white/60 backdrop-blur-md border border-white/30 transition-all shadow-xs"
+            className="relative p-2 text-slate-700 rounded-xl bg-white/45 sm:bg-white/20 hover:bg-white/60  border border-white/30 transition-all shadow-xs"
             aria-label="Notifications"
           >
             <Bell size={18} />
             {unreadNotificationCount > 0 && (
               <span
                 id="unread-notifications-count"
-                className="absolute top-1 right-1 flex items-center justify-center min-w-[16px] h-[16px] px-1 text-[9px] font-bold text-white bg-blue-600 rounded-full shadow-[0_0_8px_rgba(37,99,235,0.6)]"
+                className="absolute top-1 right-1 flex items-center justify-center min-w-[16px] h-[16px] px-1 text-[9px] font-bold text-white bg-brand-600 rounded-full shadow-sm"
               >
                 {unreadNotificationCount}
               </span>
@@ -224,13 +227,13 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
           {showNotifMenu && (
             <div
               id="notifications-dropdown-menu"
-              className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-[4.25rem] sm:top-auto sm:mt-2 sm:w-96 bg-white/95 sm:bg-white/85 backdrop-blur-2xl rounded-2xl shadow-[0_16px_40px_0_rgba(0,0,0,0.18)] border border-slate-200/80 sm:border-white/40 py-1.5 z-50 animate-in fade-in"
+              className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-[4.25rem] sm:top-auto sm:mt-2 sm:w-96 bg-white sm:bg-white  rounded-lg shadow-sm border border-slate-200/80 sm:border-white/40 py-1.5 z-50 animate-in fade-in"
             >
               <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/20 bg-white/20">
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-bold text-slate-900">Notifications</span>
                   {unreadNotificationCount > 0 && (
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-800 font-bold border border-blue-400/30">
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-brand-500/20 text-brand-800 font-bold border border-brand-400/30">
                       {unreadNotificationCount} new
                     </span>
                   )}
@@ -238,22 +241,22 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
                 <Link
                   to="/notifications"
                   onClick={() => setShowNotifMenu(false)}
-                  className="text-xs font-bold text-blue-700 hover:text-blue-800 hover:underline"
+                  className="text-xs font-bold text-brand-700 hover:text-brand-800 hover:underline"
                 >
                   View all
                 </Link>
               </div>
 
               {pushPermission !== 'granted' && pushPermission !== 'denied' && (
-                <div className="px-3.5 py-2 bg-blue-500/10 border-b border-blue-200/40 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-[11px] text-blue-950 font-semibold">
-                    <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
+                <div className="px-3.5 py-2 bg-brand-500/10 border-b border-brand-200/40 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 text-[11px] text-brand-950 font-semibold">
+                    <span className="w-2 h-2 rounded-full bg-brand-600 animate-pulse" />
                     <span>Real-time push alerts available</span>
                   </div>
                   <button
                     type="button"
                     onClick={requestPushPermission}
-                    className="text-[11px] font-bold text-white bg-blue-600 hover:bg-blue-700 px-2.5 py-0.5 rounded-lg shadow-sm transition-colors"
+                    className="text-[11px] font-bold text-white bg-brand-600 hover:bg-brand-700 px-2.5 py-0.5 rounded-lg shadow-sm transition-colors"
                   >
                     Enable
                   </button>
@@ -290,7 +293,7 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
                         else if (n.relatedUserId) navigate(`/profile/${n.relatedUserId}`);
                       }}
                       className={`p-3 text-left hover:bg-white/40 cursor-pointer transition-colors ${
-                        !n.read ? 'bg-blue-500/10' : ''
+                        !n.read ? 'bg-brand-500/10' : ''
                       }`}
                     >
                       <p className="text-xs font-bold text-slate-900">{n.title}</p>
@@ -311,7 +314,7 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
           <div className="flex items-center gap-2 pl-2 border-l border-white/25">
             <Link
               to={`/profile/${user.id}`}
-              className="flex items-center gap-2 p-1 px-2 rounded-xl bg-white/20 hover:bg-white/35 backdrop-blur-md border border-white/25 transition-all shadow-2xs hover:scale-[1.02]"
+              className="flex items-center gap-2 p-1 px-2 rounded-xl bg-white/20 hover:bg-white/35  border border-white/25 transition-all shadow-2xs hover:scale-[1.02]"
             >
               <UserAvatar
                 src={user.avatar}
@@ -333,7 +336,7 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
         ) : (
           <Link
             to="/login"
-            className="px-4 py-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-[0_4px_16px_rgba(37,99,235,0.3)] transition-all hover:-translate-y-0.5"
+            className="px-4 py-1.5 text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-xl shadow-sm transition-all "
           >
             Sign In
           </Link>
@@ -343,7 +346,7 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
 
     {/* Expandable Mobile Search Bar */}
     {showMobileSearch && (
-      <div className="md:hidden px-3 py-2.5 bg-white/95 backdrop-blur-xl border-b border-slate-200/80 shadow-sm">
+      <div className="md:hidden px-3 py-2.5 bg-white  border-b border-slate-200/80 shadow-sm">
         <form onSubmit={handleSearch} className="relative">
           <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
           <input
@@ -352,7 +355,7 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search skills, departments, students..."
-            className="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/40 text-slate-900"
+            className="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/40 text-slate-900"
           />
         </form>
       </div>

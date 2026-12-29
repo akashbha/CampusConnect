@@ -73,14 +73,14 @@ export const ExpressInterestModal: React.FC<ExpressInterestModalProps> = ({
   return (
     <div
       id="express-interest-modal-backdrop"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs animate-in fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50  animate-in fade-in"
     >
       <div
         id="express-interest-modal"
-        className="relative w-full max-w-xl bg-white rounded-xl shadow-xl border border-[#E2E8F0] overflow-hidden"
+        className="relative w-full max-w-xl bg-white rounded-xl shadow-xl border border-[#d5d9cc] overflow-hidden"
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-[#E2E8F0] bg-white">
+        <div className="flex items-center justify-between p-5 border-b border-[#d5d9cc] bg-white">
           <div className="flex items-center gap-3">
             <UserAvatar
               src={targetUser.avatar}
@@ -91,10 +91,10 @@ export const ExpressInterestModal: React.FC<ExpressInterestModalProps> = ({
             />
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-sm font-bold text-[#0F172A]">{targetUser.name}</h3>
+                <h3 className="text-sm font-bold text-[#20372e]">{targetUser.name}</h3>
                 <TrustBadge size="sm" showLabel={false} />
               </div>
-              <p className="text-xs text-[#64748B]">
+              <p className="text-xs text-[#66705f]">
                 {targetUser.department} • Year {targetUser.year} {targetUser.semester ? `(Sem ${targetUser.semester})` : ''}
               </p>
             </div>
@@ -102,7 +102,7 @@ export const ExpressInterestModal: React.FC<ExpressInterestModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-[#64748B] hover:text-[#0F172A] rounded-md hover:bg-slate-100 transition-colors"
+            className="p-1.5 text-[#66705f] hover:text-[#20372e] rounded-md hover:bg-slate-100 transition-colors"
           >
             <X size={18} />
           </button>
@@ -113,8 +113,8 @@ export const ExpressInterestModal: React.FC<ExpressInterestModalProps> = ({
             <div className="w-12 h-12 mx-auto rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-200">
               <CheckCircle2 size={28} />
             </div>
-            <h4 className="text-base font-bold text-[#0F172A]">Collaboration Request Sent!</h4>
-            <p className="text-xs text-[#64748B] max-w-sm mx-auto">
+            <h4 className="text-base font-bold text-[#20372e]">Collaboration Request Sent!</h4>
+            <p className="text-xs text-[#66705f] max-w-sm mx-auto">
               {targetUser.name} will be notified in real time. Once they accept, your team conversation will unlock immediately.
             </p>
           </div>
@@ -126,10 +126,10 @@ export const ExpressInterestModal: React.FC<ExpressInterestModalProps> = ({
               </div>
             )}
 
-            <div className="p-3 rounded-lg bg-[#EFF6FF] border border-blue-100 text-xs text-[#1E293B] flex items-start gap-2.5">
-              <Sparkles size={15} className="text-[#2563EB] shrink-0 mt-0.5" />
+            <div className="p-3 rounded-lg bg-[#edf0e6] border border-brand-100 text-xs text-[#314638] flex items-start gap-2.5">
+              <Sparkles size={15} className="text-[#365c47] shrink-0 mt-0.5" />
               <div>
-                <span className="font-semibold text-[#0F172A]">Trust Before Contact:</span> Detailed requests with clear expectations are 3.8× more likely to be accepted by students from other departments.
+                <span className="font-semibold text-[#20372e]">Trust Before Contact:</span> Detailed requests with clear expectations are 3.8× more likely to be accepted by students from other departments.
               </div>
             </div>
 
@@ -142,7 +142,7 @@ export const ExpressInterestModal: React.FC<ExpressInterestModalProps> = ({
                 id="interest-project-select"
                 value={projectId}
                 onChange={(e) => setProjectId(e.target.value)}
-                className="w-full px-3 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B]"
+                className="w-full px-3 py-2 text-xs sm:text-sm bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:outline-none focus:border-[#365c47] text-[#314638]"
               >
                 <option value="">General Interdisciplinary Collaboration</option>
                 {projects.map((p) => (
@@ -165,7 +165,7 @@ export const ExpressInterestModal: React.FC<ExpressInterestModalProps> = ({
                 value={purpose}
                 onChange={(e) => setPurpose(e.target.value)}
                 placeholder="e.g. Lead UI/UX Designer for Campus Navigation App"
-                className="w-full px-3 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B]"
+                className="w-full px-3 py-2 text-xs sm:text-sm bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:outline-none focus:border-[#365c47] text-[#314638]"
               />
             </div>
 
@@ -182,8 +182,8 @@ export const ExpressInterestModal: React.FC<ExpressInterestModalProps> = ({
                     onClick={() => setRequiredSkill(skill)}
                     className={`text-xs px-2.5 py-1 rounded-md border font-medium transition-colors ${
                       requiredSkill === skill
-                        ? 'bg-[#2563EB] text-white border-[#2563EB]'
-                        : 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:bg-slate-100'
+                        ? 'bg-[#365c47] text-white border-[#365c47]'
+                        : 'bg-[#f6f4ed] text-[#475569] border-[#d5d9cc] hover:bg-slate-100'
                     }`}
                   >
                     {skill}
@@ -196,7 +196,7 @@ export const ExpressInterestModal: React.FC<ExpressInterestModalProps> = ({
                 value={requiredSkill}
                 onChange={(e) => setRequiredSkill(e.target.value)}
                 placeholder="Or specify custom technical capability"
-                className="w-full px-3 py-1.5 text-xs bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B]"
+                className="w-full px-3 py-1.5 text-xs bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:outline-none focus:border-[#365c47] text-[#314638]"
               />
             </div>
 
@@ -212,7 +212,7 @@ export const ExpressInterestModal: React.FC<ExpressInterestModalProps> = ({
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
                 placeholder="Reference their specific projects, skills, or portfolio items that caught your attention..."
-                className="w-full px-3 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B] resize-none"
+                className="w-full px-3 py-2 text-xs sm:text-sm bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:outline-none focus:border-[#365c47] text-[#314638] resize-none"
               />
             </div>
 
@@ -228,7 +228,7 @@ export const ExpressInterestModal: React.FC<ExpressInterestModalProps> = ({
                 value={expectedContribution}
                 onChange={(e) => setExpectedContribution(e.target.value)}
                 placeholder="e.g. Conduct user interviews, deliver Figma components, participate in weekly sprint reviews..."
-                className="w-full px-3 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B] resize-none"
+                className="w-full px-3 py-2 text-xs sm:text-sm bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:outline-none focus:border-[#365c47] text-[#314638] resize-none"
               />
             </div>
 
@@ -243,7 +243,7 @@ export const ExpressInterestModal: React.FC<ExpressInterestModalProps> = ({
                 value={availability}
                 onChange={(e) => setAvailability(e.target.value)}
                 placeholder="e.g. 5-8 hours per week, Thursday afternoons and weekends"
-                className="w-full px-3 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B]"
+                className="w-full px-3 py-2 text-xs sm:text-sm bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:outline-none focus:border-[#365c47] text-[#314638]"
               />
             </div>
 
@@ -260,7 +260,7 @@ export const ExpressInterestModal: React.FC<ExpressInterestModalProps> = ({
                 id="send-collab-request-btn"
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-50 rounded-md shadow-sm transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-[#365c47] hover:bg-[#20372e] disabled:opacity-50 rounded-md shadow-sm transition-colors"
               >
                 <Send size={14} />
                 {isSubmitting ? 'Sending Request...' : 'Send Collaboration Request'}

@@ -104,14 +104,14 @@ export default function StudentOnboarding() {
       <div className="max-w-2xl mx-auto w-full">
         {/* Progress Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-md mb-3">
+          <div className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-brand-600 text-white shadow-md mb-3">
             <GraduationCap className="h-6 w-6" />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900">
+          <h1 className="text-2xl sm:text-3xl font-semibold text-slate-900">
             Welcome, {user?.name || 'Student'}!
           </h1>
-          <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 bg-blue-50 text-blue-800 rounded-full text-xs font-semibold border border-blue-200">
-            <span className="font-bold text-blue-900">{user?.degreeLevel || 'UG'}</span>
+          <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 bg-brand-50 text-brand-800 rounded-full text-xs font-semibold border border-brand-200">
+            <span className="font-bold text-brand-900">{user?.degreeLevel || 'UG'}</span>
             <span>•</span>
             <span>{user?.program || user?.department || 'Engineering'}</span>
             <span>•</span>
@@ -127,7 +127,7 @@ export default function StudentOnboarding() {
               <div
                 key={s}
                 className={`h-2 rounded-full transition-all duration-300 ${
-                  s === step ? 'w-10 bg-blue-600' : s < step ? 'w-6 bg-blue-400' : 'w-6 bg-slate-200'
+                  s === step ? 'w-10 bg-brand-600' : s < step ? 'w-6 bg-brand-400' : 'w-6 bg-slate-200'
                 }`}
               />
             ))}
@@ -135,7 +135,7 @@ export default function StudentOnboarding() {
         </div>
 
         {/* Step Card */}
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/50 p-6 sm:p-8">
+        <div className="bg-white rounded-xl border border-slate-200 shadow-xl shadow-slate-200/50 p-6 sm:p-8">
           {step === 1 && (
             <div className="space-y-6">
               <div>
@@ -153,13 +153,13 @@ export default function StudentOnboarding() {
                   {skills.map((skill) => (
                     <span
                       key={skill}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 text-blue-700 rounded-xl text-xs font-semibold border border-blue-200"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-50 text-brand-700 rounded-xl text-xs font-semibold border border-brand-200"
                     >
                       {skill}
                       <button
                         type="button"
                         onClick={() => handleRemoveSkill(skill)}
-                        className="text-blue-400 hover:text-blue-600 font-bold"
+                        className="text-brand-400 hover:text-brand-600 font-bold"
                       >
                         ×
                       </button>
@@ -173,7 +173,7 @@ export default function StudentOnboarding() {
                     value={newSkill}
                     onChange={(e) => setNewSkill(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddSkill())}
-                    className="flex-1 px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                    className="flex-1 px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"
                     placeholder="e.g. PyTorch, Figma, SolidWorks, Embedded C, Next.js"
                   />
                   <button
@@ -214,7 +214,7 @@ export default function StudentOnboarding() {
                     value={newInterest}
                     onChange={(e) => setNewInterest(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddInterest())}
-                    className="flex-1 px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                    className="flex-1 px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"
                     placeholder="e.g. Autonomous Drones, EdTech, Medical Devices, Smart Cities"
                   />
                   <button
@@ -231,7 +231,7 @@ export default function StudentOnboarding() {
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-xl flex items-center gap-2 transition-all shadow-sm"
+                  className="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold rounded-xl flex items-center gap-2 transition-all shadow-sm"
                 >
                   <span>Next: Portfolio Links</span>
                   <ArrowRight className="w-4 h-4" />
@@ -262,7 +262,7 @@ export default function StudentOnboarding() {
                       type="url"
                       value={links.github}
                       onChange={(e) => setLinks({ ...links, github: e.target.value })}
-                      className="w-full pl-10 pr-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                      className="w-full pl-10 pr-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"
                       placeholder="https://github.com/yourhandle"
                     />
                   </div>
@@ -280,7 +280,7 @@ export default function StudentOnboarding() {
                       type="url"
                       value={links.linkedin}
                       onChange={(e) => setLinks({ ...links, linkedin: e.target.value })}
-                      className="w-full pl-10 pr-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                      className="w-full pl-10 pr-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"
                       placeholder="https://linkedin.com/in/yourprofile"
                     />
                   </div>
@@ -298,7 +298,7 @@ export default function StudentOnboarding() {
                       type="url"
                       value={links.portfolio}
                       onChange={(e) => setLinks({ ...links, portfolio: e.target.value })}
-                      className="w-full pl-10 pr-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                      className="w-full pl-10 pr-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"
                       placeholder="https://yourportfolio.dev"
                     />
                   </div>
@@ -316,7 +316,7 @@ export default function StudentOnboarding() {
                       type="url"
                       value={links.resume}
                       onChange={(e) => setLinks({ ...links, resume: e.target.value })}
-                      className="w-full pl-10 pr-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                      className="w-full pl-10 pr-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"
                       placeholder="https://drive.google.com/file/..."
                     />
                   </div>
@@ -335,7 +335,7 @@ export default function StudentOnboarding() {
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-xl flex items-center gap-2 transition-all shadow-sm"
+                  className="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold rounded-xl flex items-center gap-2 transition-all shadow-sm"
                 >
                   <span>Next: Bio & Availability</span>
                   <ArrowRight className="w-4 h-4" />
@@ -361,7 +361,7 @@ export default function StudentOnboarding() {
                   rows={3}
                   value={links.bio}
                   onChange={(e) => setLinks({ ...links, bio: e.target.value })}
-                  className="w-full p-3 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none leading-relaxed"
+                  className="w-full p-3 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none leading-relaxed"
                   placeholder="Tell your story, your engineering interests, and what you love building..."
                 />
               </div>
@@ -395,7 +395,7 @@ export default function StudentOnboarding() {
                   <label
                     className={`p-3 rounded-xl border cursor-pointer flex items-center gap-3 transition-all ${
                       links.availability === 'OPEN_FOR_PROJECTS'
-                        ? 'border-blue-500 bg-blue-50/50 text-blue-900'
+                        ? 'border-brand-500 bg-brand-50/50 text-brand-900'
                         : 'border-slate-200 hover:bg-slate-50 text-slate-700'
                     }`}
                   >
@@ -405,7 +405,7 @@ export default function StudentOnboarding() {
                       value="OPEN_FOR_PROJECTS"
                       checked={links.availability === 'OPEN_FOR_PROJECTS'}
                       onChange={() => setLinks({ ...links, availability: 'OPEN_FOR_PROJECTS' })}
-                      className="text-blue-600 focus:ring-blue-500"
+                      className="text-brand-600 focus:ring-brand-500"
                     />
                     <div>
                       <p className="text-xs font-bold">Open for High-Impact Projects</p>
@@ -428,7 +428,7 @@ export default function StudentOnboarding() {
                   type="button"
                   onClick={handleFinish}
                   disabled={loading}
-                  className="px-7 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-xl flex items-center gap-2 transition-all shadow-md shadow-blue-500/20 disabled:opacity-60"
+                  className="px-7 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold rounded-xl flex items-center gap-2 transition-all shadow-md shadow-brand-500/20 disabled:opacity-60"
                 >
                   {loading ? (
                     <span>Saving Profile...</span>

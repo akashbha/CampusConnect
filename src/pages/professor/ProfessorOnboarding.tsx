@@ -69,10 +69,10 @@ export default function ProfessorOnboarding() {
       <div className="max-w-2xl mx-auto w-full">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-md mb-3">
+          <div className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-md mb-3">
             <BookOpen className="h-6 w-6" />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900">
+          <h1 className="text-2xl sm:text-3xl font-semibold text-slate-900">
             Welcome, {user?.name || 'Professor'}!
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 mt-1">
@@ -92,7 +92,7 @@ export default function ProfessorOnboarding() {
         </div>
 
         {/* Stepper Card */}
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/50 p-6 sm:p-8">
+        <div className="bg-white rounded-xl border border-slate-200 shadow-xl shadow-slate-200/50 p-6 sm:p-8">
           {step === 1 && (
             <div className="space-y-6">
               <div>

@@ -1,3 +1,6 @@
+import { campusRouter } from './campus';
+import { createAccountsRouter } from './accounts';
+import { normalizeInstitutionId } from '../services/announcementService';
 import { Router, Response } from 'express';
 import { db } from '../db/store';
 import {
@@ -66,6 +69,8 @@ function paginate(list: any[], pageStr?: any, limitStr?: any) {
   };
 }
   const router = Router();
+  router.use('/campus', campusRouter);
+  router.use(createAccountsRouter());
 
   // ==========================================
   // AUTH ROUTES
@@ -103,12 +108,24 @@ function paginate(list: any[], pageStr?: any, limitStr?: any) {
       });
     }
 
+    if (typeof email !== 'string' || typeof password !== 'string' || typeof name !== 'string' || typeof department !== 'string' ||
+        password.length < 8 || ['Student@123', 'Faculty@123', 'Principal@123', 'Admin@123'].includes(password)) {
+      return res.status(400).json({
+        success: false,
+        error: { code: 'VALIDATION_ERROR', message: 'Enter valid account details and a unique password of at least 8 characters.' },
+      });
+    }
+
     const allowedDomain = process.env.ALLOWED_EMAIL_DOMAIN || 'rvce.edu.in';
     if (!email.toLowerCase().endsWith(`@${allowedDomain}`)) {
       return res.status(403).json({
         success: false,
         error: { code: 'INVALID_DOMAIN', message: `Registration is restricted to ${allowedDomain} emails.` },
       });
+    }
+
+    if (role !== 'STUDENT') {
+      return res.status(403).json({ success: false, error: { code: 'ROLE_REQUIRES_APPROVAL', message: 'Faculty and administrator accounts must be provisioned by your institution.' } });
     }
 
     const assignedRole: UserRole = ['STUDENT', 'FACULTY', 'COLLEGE_ADMIN', 'ADMIN'].includes(role) ? role as UserRole : 'STUDENT';
@@ -155,7 +172,7 @@ function paginate(list: any[], pageStr?: any, limitStr?: any) {
       id: `usr_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
       name: name.trim(),
       email: email.trim().toLowerCase(),
-      institutionId: institutionId || 'inst_rvce',
+      institutionId: 'inst_rvce',
       studentId: assignedRole === 'STUDENT' ? resolvedUsn : undefined,
       usn: assignedRole === 'STUDENT' ? resolvedUsn : undefined,
       degreeLevel: assignedRole === 'STUDENT' ? (degreeLevel === 'PG' ? 'PG' : 'UG') : undefined,
@@ -175,8 +192,8 @@ function paginate(list: any[], pageStr?: any, limitStr?: any) {
       interests: [],
       languages: ['English'],
       availability: 'AVAILABLE',
-      verified: true, // verified for prototype onboarding
-      verificationStatus: 'VERIFIED',
+      verified: false,
+      verificationStatus: 'PENDING',
       role: assignedRole,
       status: 'ACTIVE',
       lastSeen: now,
@@ -241,21 +258,15 @@ const { passwordHash, ...safeUser } = newUser as any;
       });
     }
 
-    // Validate password against user hash or standard institutional demo credentials
-    const normalizedInputPassword = (password || '').trim().toLowerCase();
-    const isStandardDemoPassword = [
-      'student@123',
-      'faculty@123',
-      'principal@123',
-      'admin@123',
-      'rvce@123',
-      'rvce123',
-      'password',
-    ].includes(normalizedInputPassword);
-
-    const isHashValid = (user as any).passwordHash ? comparePassword(password, (user as any).passwordHash) : false;
-    const isValid = isHashValid || isStandardDemoPassword;
+    const isValid = typeof password === 'string' && Boolean((user as any).passwordHash) && comparePassword(password, (user as any).passwordHash);
     if (!isValid) {
+      return res.status(401).json({
+        success: false,
+        error: { code: 'INVALID_CREDENTIALS', message: 'Invalid institutional email or password.' },
+      });
+    }
+
+    if (process.env.NODE_ENV === 'production' && ['Student@123', 'Faculty@123', 'Principal@123', 'Admin@123'].includes(password)) {
       return res.status(401).json({
         success: false,
         error: { code: 'INVALID_CREDENTIALS', message: 'Invalid institutional email or password.' },
@@ -412,20 +423,19 @@ const { passwordHash, ...safeUser } = newUser as any;
     return (router as any).handle(Object.assign(req, { url: '/auth/login' }), res, next);
   });
 
-  router.post('/auth/verify-email', (req, res) => {
-    const { email } = req.body;
-    if (!email) {
-      return res.status(400).json({ success: false, error: { message: 'Email is required' } });
+  router.post('/auth/verify-email', authenticate, requireCollegeAdmin, (req: AuthenticatedRequest, res) => {
+    const user = db.getUserByEmail(req.body.email || '');
+    if (!user || user.role !== 'STUDENT' ||
+        normalizeInstitutionId(user.institutionId) !== normalizeInstitutionId(req.user?.institutionId)) {
+      return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Student not found.' } });
     }
-    const user = db.getUserByEmail(email);
-    if (user) {
-      db.updateUser(user.id, { verified: true, verificationStatus: 'VERIFIED' });
-    }
-    return res.json({ success: true, message: 'Email verified successfully.' });
+    db.updateUser(user.id, { verified: true, verificationStatus: 'VERIFIED' });
+    return res.json({ success: true, message: 'Student verified.' });
   });
 
   // Demo accounts list for seamless testing
   router.get('/auth/demo-accounts', (req, res) => {
+    if (process.env.NODE_ENV === 'production') return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Demo unavailable.' } });
     const users = db.getUsers().map((u) => ({
       id: u.id,
       name: u.name,
@@ -1849,6 +1859,9 @@ const { passwordHash, ...safeUser } = newUser as any;
   });
 
   router.post('/admin/reset-data', authenticate, requireAdmin, (req: AuthenticatedRequest, res) => {
+    if (process.env.NODE_ENV === 'production') {
+      return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Not found.' } });
+    }
     db.resetSeed();
     return res.json({ success: true, message: 'Database reset to initial production demonstration dataset.' });
   });
@@ -2282,7 +2295,7 @@ const { passwordHash, ...safeUser } = newUser as any;
   router.patch('/institution/verify-user/:id', authenticate, requireCollegeAdmin, (req: AuthenticatedRequest, res) => {
     const { verified, verificationStatus = 'VERIFIED' } = req.body;
     const target = db.getUserById(req.params.id);
-    if (!target) {
+    if (!target || target.role !== 'STUDENT' || normalizeInstitutionId(target.institutionId) !== normalizeInstitutionId(req.user?.institutionId)) {
       return res.status(404).json({
         success: false,
         error: { code: 'NOT_FOUND', message: 'User not found.' },
@@ -2294,7 +2307,7 @@ const { passwordHash, ...safeUser } = newUser as any;
       verificationStatus: verificationStatus as any,
     });
 
-    return res.json({ success: true, data: updated });
+    return res.json({ success: true, data: { id: target.id, verified: updated?.verified, verificationStatus: updated?.verificationStatus } });
   });
 
   // ==========================================

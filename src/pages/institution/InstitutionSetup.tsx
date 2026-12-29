@@ -12,10 +12,10 @@ export default function InstitutionSetup() {
     <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
       <div className="max-w-2xl mx-auto w-full">
         <div className="text-center mb-8">
-          <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-600 text-white shadow-md mb-3">
+          <div className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-brand-600 text-white shadow-md mb-3">
             <Building2 className="h-6 w-6" />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900">
+          <h1 className="text-2xl sm:text-3xl font-semibold text-slate-900">
             Institutional Governance Setup
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 mt-1">
@@ -23,7 +23,7 @@ export default function InstitutionSetup() {
           </p>
         </div>
 
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-8 space-y-6">
+        <div className="bg-white rounded-xl border border-slate-200 shadow-xl p-6 sm:p-8 space-y-6">
           <div>
             <h2 className="text-base font-bold text-slate-900">Department Roster ({RVCE_DEPARTMENTS.length} Engineering Branches)</h2>
             <p className="text-xs text-slate-500 mb-3">All official undergraduate engineering departments enabled for cross-collaboration.</p>
@@ -42,7 +42,7 @@ export default function InstitutionSetup() {
                 type="checkbox"
                 checked={requireUsnVerification}
                 onChange={(e) => setRequireUsnVerification(e.target.value === 'true' || e.target.checked)}
-                className="mt-1 w-4 h-4 text-purple-600 rounded"
+                className="mt-1 w-4 h-4 text-brand-600 rounded"
               />
               <div>
                 <p className="text-xs font-bold text-slate-800">Enforce VTU USN Validation on Student Registration</p>
@@ -55,7 +55,7 @@ export default function InstitutionSetup() {
                 type="checkbox"
                 checked={allowCrossDeptCredit}
                 onChange={(e) => setAllowCrossDeptCredit(e.target.value === 'true' || e.target.checked)}
-                className="mt-1 w-4 h-4 text-purple-600 rounded"
+                className="mt-1 w-4 h-4 text-brand-600 rounded"
               />
               <div>
                 <p className="text-xs font-bold text-slate-800">Enable Cross-Department Academic Credits</p>
@@ -67,7 +67,7 @@ export default function InstitutionSetup() {
           <div className="pt-4 flex justify-end">
             <button
               onClick={() => navigate('/institution/dashboard', { replace: true })}
-              className="px-7 py-3 bg-purple-600 hover:bg-purple-700 text-white text-sm font-bold rounded-xl flex items-center gap-2 shadow-md shadow-purple-500/20"
+              className="px-7 py-3 bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold rounded-xl flex items-center gap-2 shadow-md shadow-brand-500/20"
             >
               <span>Confirm & Launch Administration Portal</span>
               <ArrowRight className="w-4 h-4" />

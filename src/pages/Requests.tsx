@@ -77,14 +77,14 @@ export const Requests: React.FC = () => {
     <div id="requests-page" className="space-y-6 animate-in fade-in">
       {/* Page Header */}
       <div>
-        <div className="flex items-center gap-2 text-xs font-semibold text-[#2563EB] uppercase tracking-wider mb-1">
+        <div className="flex items-center gap-2 text-xs font-semibold text-[#365c47] uppercase tracking-wider mb-1">
           <GitPullRequest size={14} />
           <span>Structured Collaboration Hub</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-bold text-[#20372e] tracking-tight">
           Collaboration Requests
         </h1>
-        <p className="text-xs sm:text-sm text-[#64748B] mt-1">
+        <p className="text-xs sm:text-sm text-[#66705f] mt-1">
           Manage inbound and outbound interdisciplinary team proposals with transparent expectations.
         </p>
       </div>
@@ -102,19 +102,19 @@ export const Requests: React.FC = () => {
       )}
 
       {/* Tabs */}
-      <div className="flex border-b border-[#E2E8F0] overflow-x-auto no-scrollbar whitespace-nowrap">
+      <div className="flex border-b border-[#d5d9cc] overflow-x-auto no-scrollbar whitespace-nowrap">
         <button
           type="button"
           onClick={() => setActiveTab('RECEIVED')}
           className={`flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors ${
             activeTab === 'RECEIVED'
-              ? 'border-[#2563EB] text-[#2563EB]'
-              : 'border-transparent text-[#64748B] hover:text-[#0F172A]'
+              ? 'border-[#365c47] text-[#365c47]'
+              : 'border-transparent text-[#66705f] hover:text-[#20372e]'
           }`}
         >
           <span>Received Requests</span>
           {pendingReceivedCount > 0 && (
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] text-[#2563EB] border border-blue-200">
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#edf0e6] text-[#365c47] border border-brand-200">
               {pendingReceivedCount} pending
             </span>
           )}
@@ -125,12 +125,12 @@ export const Requests: React.FC = () => {
           onClick={() => setActiveTab('SENT')}
           className={`flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors ${
             activeTab === 'SENT'
-              ? 'border-[#2563EB] text-[#2563EB]'
-              : 'border-transparent text-[#64748B] hover:text-[#0F172A]'
+              ? 'border-[#365c47] text-[#365c47]'
+              : 'border-transparent text-[#66705f] hover:text-[#20372e]'
           }`}
         >
           <span>Sent Proposals</span>
-          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F1F5F9] text-[#64748B]">
+          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F1F5F9] text-[#66705f]">
             {sentRequests.length}
           </span>
         </button>
@@ -140,10 +140,10 @@ export const Requests: React.FC = () => {
       {activeTab === 'RECEIVED' ? (
         <div className="space-y-4">
           {receivedRequests.length === 0 ? (
-            <div className="p-12 text-center bg-white rounded-xl border border-[#E2E8F0] space-y-2 shadow-sm">
+            <div className="p-12 text-center bg-white rounded-xl border border-[#d5d9cc] space-y-2 shadow-sm">
               <Clock size={36} className="mx-auto text-slate-300" />
-              <h3 className="text-base font-bold text-[#0F172A]">No received requests yet</h3>
-              <p className="text-xs text-[#64748B]">
+              <h3 className="text-base font-bold text-[#20372e]">No received requests yet</h3>
+              <p className="text-xs text-[#66705f]">
                 Keep your portfolio up to date so students from other departments can discover your work.
               </p>
             </div>
@@ -151,7 +151,7 @@ export const Requests: React.FC = () => {
             receivedRequests.map((req) => (
               <div
                 key={req.id}
-                className="p-6 rounded-xl bg-white border border-[#E2E8F0] shadow-sm space-y-4"
+                className="p-6 rounded-xl bg-white border border-[#d5d9cc] shadow-sm space-y-4"
               >
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#F1F5F9]">
@@ -167,13 +167,13 @@ export const Requests: React.FC = () => {
                       <div className="flex items-center gap-2">
                         <Link
                           to={`/profile/${req.senderId}`}
-                          className="font-bold text-[#0F172A] hover:text-[#2563EB] text-sm sm:text-base transition-colors"
+                          className="font-bold text-[#20372e] hover:text-[#365c47] text-sm sm:text-base transition-colors"
                         >
                           {req.sender?.name || 'Student Collaborator'}
                         </Link>
                         <TrustBadge size="sm" showLabel={false} />
                       </div>
-                      <p className="text-xs text-[#64748B]">
+                      <p className="text-xs text-[#66705f]">
                         {req.sender?.department || 'University Student'} • Received {new Date(req.createdAt).toLocaleDateString()}
                       </p>
                     </div>
@@ -194,26 +194,26 @@ export const Requests: React.FC = () => {
 
                 {/* Structured Request details */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                  <div className="p-3.5 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] space-y-1">
-                    <span className="text-xs font-semibold text-[#64748B] uppercase tracking-wider block">
+                  <div className="p-3.5 rounded-md bg-[#f6f4ed] border border-[#d5d9cc] space-y-1">
+                    <span className="text-xs font-semibold text-[#66705f] uppercase tracking-wider block">
                       Proposed Role / Purpose
                     </span>
-                    <p className="font-bold text-[#0F172A]">{req.purpose}</p>
-                    <p className="text-[#64748B] text-[11px]">
+                    <p className="font-bold text-[#20372e]">{req.purpose}</p>
+                    <p className="text-[#66705f] text-[11px]">
                       Required skill focus:{' '}
-                      <span className="font-semibold text-[#2563EB]">{req.requiredSkill}</span>
+                      <span className="font-semibold text-[#365c47]">{req.requiredSkill}</span>
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] space-y-1">
-                    <span className="text-xs font-semibold text-[#64748B] uppercase tracking-wider block">
+                  <div className="p-3.5 rounded-md bg-[#f6f4ed] border border-[#d5d9cc] space-y-1">
+                    <span className="text-xs font-semibold text-[#66705f] uppercase tracking-wider block">
                       Availability & Commitment
                     </span>
-                    <p className="font-bold text-[#0F172A]">{req.availability}</p>
+                    <p className="font-bold text-[#20372e]">{req.availability}</p>
                     {req.project?.title && (
-                      <p className="text-[#64748B] text-[11px]">
+                      <p className="text-[#66705f] text-[11px]">
                         Linked to project:{' '}
-                        <span className="font-semibold text-[#1E293B]">{req.project.title}</span>
+                        <span className="font-semibold text-[#314638]">{req.project.title}</span>
                       </p>
                     )}
                   </div>
@@ -221,19 +221,19 @@ export const Requests: React.FC = () => {
 
                 <div className="space-y-2 text-xs">
                   <div>
-                    <span className="text-xs font-semibold text-[#64748B] uppercase tracking-wider block mb-1">
+                    <span className="text-xs font-semibold text-[#66705f] uppercase tracking-wider block mb-1">
                       Why They Want to Collaborate
                     </span>
-                    <p className="text-[#334155] leading-relaxed bg-[#F8FAFC] p-3 rounded-md border border-[#E2E8F0]">
+                    <p className="text-[#334155] leading-relaxed bg-[#f6f4ed] p-3 rounded-md border border-[#d5d9cc]">
                       {req.reason}
                     </p>
                   </div>
 
                   <div>
-                    <span className="text-xs font-semibold text-[#64748B] uppercase tracking-wider block mb-1">
+                    <span className="text-xs font-semibold text-[#66705f] uppercase tracking-wider block mb-1">
                       Expected Contribution & Deliverables
                     </span>
-                    <p className="text-[#334155] leading-relaxed bg-[#F8FAFC] p-3 rounded-md border border-[#E2E8F0]">
+                    <p className="text-[#334155] leading-relaxed bg-[#f6f4ed] p-3 rounded-md border border-[#d5d9cc]">
                       {req.expectedContribution}
                     </p>
                   </div>
@@ -243,7 +243,7 @@ export const Requests: React.FC = () => {
                 <div className="pt-3 border-t border-[#F1F5F9] flex items-center justify-between gap-3">
                   <Link
                     to={`/profile/${req.senderId}`}
-                    className="text-xs font-medium text-[#2563EB] hover:underline"
+                    className="text-xs font-medium text-[#365c47] hover:underline"
                   >
                     View {(req.sender?.name || 'Student').split(' ')[0]}'s Profile →
                   </Link>
@@ -253,7 +253,7 @@ export const Requests: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleReject(req.id)}
-                        className="px-3.5 py-1.5 text-xs font-medium text-[#64748B] hover:text-[#0F172A] border border-[#E2E8F0] hover:bg-[#F8FAFC] rounded-md transition-colors"
+                        className="px-3.5 py-1.5 text-xs font-medium text-[#66705f] hover:text-[#20372e] border border-[#d5d9cc] hover:bg-[#f6f4ed] rounded-md transition-colors"
                       >
                         Decline
                       </button>
@@ -261,7 +261,7 @@ export const Requests: React.FC = () => {
                         id={`accept-request-${req.id}`}
                         type="button"
                         onClick={() => handleAccept(req.id)}
-                        className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-medium text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-md shadow-sm transition-all"
+                        className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-medium text-white bg-[#365c47] hover:bg-[#20372e] rounded-md shadow-sm transition-all"
                       >
                         <CheckCircle2 size={14} />
                         Accept Collaboration
@@ -270,7 +270,7 @@ export const Requests: React.FC = () => {
                   ) : req.status === 'ACCEPTED' ? (
                     <Link
                       to="/messages"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-[#2563EB] bg-[#EFF6FF] hover:bg-blue-100 border border-blue-200 rounded-md transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-[#365c47] bg-[#edf0e6] hover:bg-brand-100 border border-brand-200 rounded-md transition-colors"
                     >
                       <MessageSquare size={14} />
                       Open Team Conversation
@@ -287,15 +287,15 @@ export const Requests: React.FC = () => {
         /* SENT PROPOSALS */
         <div className="space-y-4">
           {sentRequests.length === 0 ? (
-            <div className="p-12 text-center bg-white rounded-xl border border-[#E2E8F0] space-y-2 shadow-sm">
+            <div className="p-12 text-center bg-white rounded-xl border border-[#d5d9cc] space-y-2 shadow-sm">
               <Clock size={36} className="mx-auto text-slate-300" />
-              <h3 className="text-base font-bold text-[#0F172A]">No sent proposals</h3>
-              <p className="text-xs text-[#64748B]">
+              <h3 className="text-base font-bold text-[#20372e]">No sent proposals</h3>
+              <p className="text-xs text-[#66705f]">
                 Explore student profiles in the directory to find your next project partner.
               </p>
               <Link
                 to="/discover"
-                className="inline-block mt-3 px-4 py-2 text-xs font-medium text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-md shadow-sm"
+                className="inline-block mt-3 px-4 py-2 text-xs font-medium text-white bg-[#365c47] hover:bg-[#20372e] rounded-md shadow-sm"
               >
                 Find Collaborators
               </Link>
@@ -304,14 +304,14 @@ export const Requests: React.FC = () => {
             sentRequests.map((req) => (
               <div
                 key={req.id}
-                className="p-5 rounded-xl bg-white border border-[#E2E8F0] shadow-sm space-y-3"
+                className="p-5 rounded-xl bg-white border border-[#d5d9cc] shadow-sm space-y-3"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-sm font-bold text-[#0F172A]">
-                      Proposal to <span className="text-[#2563EB]">{req.receiver?.name || 'Student'}</span>
+                    <p className="text-sm font-bold text-[#20372e]">
+                      Proposal to <span className="text-[#365c47]">{req.receiver?.name || 'Student'}</span>
                     </p>
-                    <p className="text-xs text-[#64748B]">
+                    <p className="text-xs text-[#66705f]">
                       Role: {req.purpose} • Sent {new Date(req.createdAt).toLocaleDateString()}
                     </p>
                   </div>
@@ -328,14 +328,14 @@ export const Requests: React.FC = () => {
                   </span>
                 </div>
 
-                <p className="text-xs text-[#334155] leading-relaxed bg-[#F8FAFC] p-3 rounded-md border border-[#E2E8F0]">
+                <p className="text-xs text-[#334155] leading-relaxed bg-[#f6f4ed] p-3 rounded-md border border-[#d5d9cc]">
                   {req.reason}
                 </p>
 
                 <div className="pt-2 border-t border-[#F1F5F9] flex items-center justify-between text-xs">
                   <Link
                     to={`/profile/${req.receiverId}`}
-                    className="text-[#2563EB] hover:underline font-medium"
+                    className="text-[#365c47] hover:underline font-medium"
                   >
                     View recipient profile
                   </Link>
@@ -343,7 +343,7 @@ export const Requests: React.FC = () => {
                   {req.status === 'ACCEPTED' && (
                     <Link
                       to="/messages"
-                      className="inline-flex items-center gap-1.5 font-medium text-[#2563EB] hover:underline"
+                      className="inline-flex items-center gap-1.5 font-medium text-[#365c47] hover:underline"
                     >
                       <MessageSquare size={13} />
                       Chat with {(req.receiver?.name || 'Student').split(' ')[0]}

@@ -136,14 +136,14 @@ export const Opportunities: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#2563EB] uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#365c47] uppercase tracking-wider mb-1">
             <FolderGit2 size={14} />
             <span>Interdisciplinary Project Board</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#20372e] tracking-tight">
             Campus Projects & Collaborations
           </h1>
-          <p className="text-xs sm:text-sm text-[#64748B] mt-1">
+          <p className="text-xs sm:text-sm text-[#66705f] mt-1">
             Join cross-department teams building hardware, apps, sustainable ventures, and research prototypes.
           </p>
         </div>
@@ -152,7 +152,7 @@ export const Opportunities: React.FC = () => {
           id="post-new-project-btn"
           type="button"
           onClick={() => setCreateModalOpen(true)}
-          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-md shadow-sm transition-colors self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#365c47] hover:bg-[#20372e] rounded-md shadow-sm transition-colors self-start sm:self-auto"
         >
           <Plus size={16} />
           Post a Project
@@ -160,7 +160,7 @@ export const Opportunities: React.FC = () => {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="p-5 rounded-xl bg-white border border-[#E2E8F0] shadow-sm space-y-3">
+      <div className="p-5 rounded-xl bg-white border border-[#d5d9cc] shadow-sm space-y-3">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div className="relative md:col-span-1">
             <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -169,7 +169,7 @@ export const Opportunities: React.FC = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search title, skills (e.g. Figma, Python)..."
-              className="w-full pl-9 pr-4 py-1.5 text-xs sm:text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B]"
+              className="w-full pl-9 pr-4 py-1.5 text-xs sm:text-sm bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:outline-none focus:border-[#365c47] text-[#314638]"
             />
           </div>
 
@@ -177,7 +177,7 @@ export const Opportunities: React.FC = () => {
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full px-3 py-1.5 text-xs sm:text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B]"
+              className="w-full px-3 py-1.5 text-xs sm:text-sm bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:outline-none focus:border-[#365c47] text-[#314638]"
             >
               {CATEGORIES.map((c) => (
                 <option key={c} value={c}>
@@ -192,7 +192,7 @@ export const Opportunities: React.FC = () => {
               id="project-status-filter"
               value={status}
               onChange={(e) => setStatus(e.target.value)}
-              className="w-full px-3 py-1.5 text-xs sm:text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B]"
+              className="w-full px-3 py-1.5 text-xs sm:text-sm bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:outline-none focus:border-[#365c47] text-[#314638]"
             >
               <option value="ALL">All Project Statuses</option>
               <option value="PLANNING">Planning (Ideation & Scope)</option>
@@ -206,10 +206,10 @@ export const Opportunities: React.FC = () => {
 
       {/* Projects Grid */}
       {filtered.length === 0 ? (
-        <div className="p-12 text-center bg-white rounded-xl border border-[#E2E8F0] space-y-3 shadow-sm">
+        <div className="p-12 text-center bg-white rounded-xl border border-[#d5d9cc] space-y-3 shadow-sm">
           <FolderGit2 size={36} className="mx-auto text-slate-300" />
-          <h3 className="text-base font-bold text-[#0F172A]">No projects found</h3>
-          <p className="text-xs text-[#64748B]">Be the first to post a new collaboration initiative!</p>
+          <h3 className="text-base font-bold text-[#20372e]">No projects found</h3>
+          <p className="text-xs text-[#66705f]">Be the first to post a new collaboration initiative!</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -220,11 +220,11 @@ export const Opportunities: React.FC = () => {
               <div
                 key={proj.id}
                 id={`project-card-${proj.id}`}
-                className="p-5 rounded-xl bg-white border border-[#E2E8F0] hover:border-slate-300 shadow-sm transition-all flex flex-col justify-between group"
+                className="p-5 rounded-xl bg-white border border-[#d5d9cc] hover:border-slate-300 shadow-sm transition-all flex flex-col justify-between group"
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-2 flex-wrap">
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] uppercase tracking-wider">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#edf0e6] text-[#365c47] uppercase tracking-wider">
                       {proj.category}
                     </span>
                     <div className="flex items-center gap-1.5 flex-wrap">
@@ -241,12 +241,12 @@ export const Opportunities: React.FC = () => {
                   <div>
                     <h3
                       onClick={() => setSelectedProject(proj)}
-                      className="text-base font-bold text-[#0F172A] hover:text-[#2563EB] cursor-pointer transition-colors leading-snug"
+                      className="text-base font-bold text-[#20372e] hover:text-[#365c47] cursor-pointer transition-colors leading-snug"
                     >
                       {proj.title}
                     </h3>
-                    <p className="text-xs text-[#64748B] mt-0.5">
-                      Initiated by <span className="font-semibold text-[#1E293B]">{proj.creator?.name || 'Student Creator'}</span> ({proj.department})
+                    <p className="text-xs text-[#66705f] mt-0.5">
+                      Initiated by <span className="font-semibold text-[#314638]">{proj.creator?.name || 'Student Creator'}</span> ({proj.department})
                     </p>
                   </div>
 
@@ -256,7 +256,7 @@ export const Opportunities: React.FC = () => {
 
                   {/* Required skills */}
                   <div>
-                    <span className="text-xs font-semibold text-[#64748B] uppercase tracking-wider block mb-1">
+                    <span className="text-xs font-semibold text-[#66705f] uppercase tracking-wider block mb-1">
                       Seeking Capabilities:
                     </span>
                     <div className="flex flex-wrap gap-1">
@@ -283,7 +283,7 @@ export const Opportunities: React.FC = () => {
                   </div>
 
                   {/* Team & Deadline info */}
-                  <div className="flex items-center justify-between text-xs text-[#64748B] pt-2 border-t border-[#F1F5F9]">
+                  <div className="flex items-center justify-between text-xs text-[#66705f] pt-2 border-t border-[#F1F5F9]">
                     <span className="flex items-center gap-1">
                       <Users size={13} />
                       <span>
@@ -301,7 +301,7 @@ export const Opportunities: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setSelectedProject(proj)}
-                    className="flex-1 py-1.5 text-center text-xs font-medium text-[#1E293B] border border-[#E2E8F0] hover:bg-[#F8FAFC] rounded-md transition-colors"
+                    className="flex-1 py-1.5 text-center text-xs font-medium text-[#314638] border border-[#d5d9cc] hover:bg-[#f6f4ed] rounded-md transition-colors"
                   >
                     View Details
                   </button>
@@ -316,7 +316,7 @@ export const Opportunities: React.FC = () => {
                           setExpressModalOpen(true);
                         }
                       }}
-                      className="flex-1 py-1.5 text-center text-xs font-medium text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-md shadow-sm transition-all"
+                      className="flex-1 py-1.5 text-center text-xs font-medium text-white bg-[#365c47] hover:bg-[#20372e] rounded-md shadow-sm transition-all"
                     >
                       Join / Collab
                     </button>
@@ -330,21 +330,21 @@ export const Opportunities: React.FC = () => {
 
       {/* Project Details Modal */}
       {selectedProject && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
-          <div className="relative w-full max-w-2xl bg-white rounded-xl p-6 sm:p-8 space-y-5 shadow-sm border border-[#E2E8F0] max-h-[85vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60  animate-in fade-in">
+          <div className="relative w-full max-w-2xl bg-white rounded-xl p-6 sm:p-8 space-y-5 shadow-sm border border-[#d5d9cc] max-h-[85vh] overflow-y-auto">
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-xs font-bold px-2.5 py-1 rounded bg-[#EFF6FF] text-[#2563EB] uppercase tracking-wider">
+                  <span className="text-xs font-bold px-2.5 py-1 rounded bg-[#edf0e6] text-[#365c47] uppercase tracking-wider">
                     {selectedProject.category}
                   </span>
                   <OpportunityStatusBadge status={selectedProject.status} size="md" />
                 </div>
-                <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A] mt-1 leading-snug">
+                <h2 className="text-xl sm:text-2xl font-bold text-[#20372e] mt-1 leading-snug">
                   {selectedProject.title}
                 </h2>
-                <p className="text-xs text-[#64748B]">
-                  Department: <span className="font-semibold text-[#1E293B]">{selectedProject.department}</span> • Initiated by <span className="font-semibold text-[#1E293B]">{selectedProject.creator?.name || 'Student Creator'}</span>
+                <p className="text-xs text-[#66705f]">
+                  Department: <span className="font-semibold text-[#314638]">{selectedProject.department}</span> • Initiated by <span className="font-semibold text-[#314638]">{selectedProject.creator?.name || 'Student Creator'}</span>
                 </p>
               </div>
               <button
@@ -357,7 +357,7 @@ export const Opportunities: React.FC = () => {
             </div>
 
             {/* Lifecycle & Progress Section */}
-            <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-3.5">
+            <div className="p-4 rounded-xl bg-[#f6f4ed] border border-[#d5d9cc] space-y-3.5">
               <OpportunityLifecycleStepper
                 currentStatus={selectedProject.status}
                 isEditable={selectedProject.creatorId === user?.id || user?.role === 'ADMIN'}
@@ -366,7 +366,7 @@ export const Opportunities: React.FC = () => {
                 }}
               />
 
-              <div className="pt-2 border-t border-[#E2E8F0]">
+              <div className="pt-2 border-t border-[#d5d9cc]">
                 <OpportunityProgressBar
                   progress={selectedProject.progress}
                   status={selectedProject.status}
@@ -377,12 +377,12 @@ export const Opportunities: React.FC = () => {
               </div>
 
               {(selectedProject.creatorId === user?.id || user?.role === 'ADMIN') && (
-                <div className="pt-2 border-t border-[#E2E8F0] space-y-2">
+                <div className="pt-2 border-t border-[#d5d9cc] space-y-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-[#0F172A]">
+                    <span className="font-semibold text-[#20372e]">
                       Creator Controls: Update Progress
                     </span>
-                    <span className="font-bold text-[#2563EB] tabular-nums">
+                    <span className="font-bold text-[#365c47] tabular-nums">
                       {selectedProject.progress ?? 40}%
                     </span>
                   </div>
@@ -401,9 +401,9 @@ export const Opportunities: React.FC = () => {
                     onTouchEnd={(e) => {
                       handleUpdateProjectProgress(selectedProject.id, Number((e.target as HTMLInputElement).value));
                     }}
-                    className="w-full accent-[#2563EB] cursor-pointer"
+                    className="w-full accent-[#365c47] cursor-pointer"
                   />
-                  <p className="text-[11px] text-[#64748B]">
+                  <p className="text-[11px] text-[#66705f]">
                     Drag slider to update live milestone completion percentage.
                   </p>
                 </div>
@@ -427,7 +427,7 @@ export const Opportunities: React.FC = () => {
                 {selectedProject.requiredSkills.map((sk) => (
                   <span
                     key={sk}
-                    className="text-xs px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 font-semibold border border-blue-100"
+                    className="text-xs px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 font-semibold border border-brand-100"
                   >
                     {sk}
                   </span>
@@ -444,12 +444,12 @@ export const Opportunities: React.FC = () => {
                 {(selectedProject.memberUsers || []).map((m) => (
                   <div
                     key={m.id}
-                    className="p-3 rounded-2xl bg-slate-50 border border-slate-200/60 flex items-center justify-between"
+                    className="p-3 rounded-lg bg-slate-50 border border-slate-200/60 flex items-center justify-between"
                   >
                     <div>
                       <Link
                         to={`/profile/${m.id}`}
-                        className="text-xs font-bold text-slate-900 hover:text-blue-600"
+                        className="text-xs font-bold text-slate-900 hover:text-brand-600"
                       >
                         {m.name}
                       </Link>
@@ -465,7 +465,7 @@ export const Opportunities: React.FC = () => {
             <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
               <Link
                 to={`/profile/${selectedProject.creatorId}`}
-                className="text-xs font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center gap-1"
+                className="text-xs font-semibold text-brand-600 hover:text-brand-700 inline-flex items-center gap-1"
               >
                 View project creator profile <ArrowRight size={12} />
               </Link>
@@ -488,7 +488,7 @@ export const Opportunities: React.FC = () => {
                         setExpressModalOpen(true);
                       }
                     }}
-                    className="px-5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-xs"
+                    className="px-5 py-2 text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-xl shadow-xs"
                   >
                     Express Interest in Project
                   </button>

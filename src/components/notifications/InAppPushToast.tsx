@@ -33,13 +33,13 @@ const ToastItem: React.FC<{ toast: InAppToast; onDismiss: (id: string) => void }
         return <MessageSquare size={16} className="text-emerald-600" />;
       case 'REQUEST_RECEIVED':
       case 'REQUEST_ACCEPTED':
-        return <GitPullRequest size={16} className="text-blue-600" />;
+        return <GitPullRequest size={16} className="text-brand-600" />;
       case 'ANNOUNCEMENT':
         return <Radio size={16} className="text-amber-600" />;
       case 'EVENT_REGISTRATION':
-        return <Calendar size={16} className="text-purple-600" />;
+        return <Calendar size={16} className="text-brand-600" />;
       default:
-        return <Sparkles size={16} className="text-blue-600" />;
+        return <Sparkles size={16} className="text-brand-600" />;
     }
   };
 
@@ -52,7 +52,7 @@ const ToastItem: React.FC<{ toast: InAppToast; onDismiss: (id: string) => void }
 
   return (
     <div
-      className="pointer-events-auto bg-white/40 hover:bg-white/50 backdrop-blur-xl border border-white/40 shadow-[0_8px_32px_0_rgba(0,0,0,0.15)] rounded-2xl p-4 flex items-start gap-3.5 transition-all duration-300 transform hover:scale-[1.01] animate-in slide-in-from-top-2 fade-in"
+      className="pointer-events-auto bg-white/40 hover:bg-white/50  border border-white/40 shadow-sm rounded-lg p-4 flex items-start gap-3.5 transition-all duration-300 transform hover:scale-[1.01] animate-in slide-in-from-top-2 fade-in"
       role="alert"
     >
       {toast.avatar ? (
@@ -62,14 +62,14 @@ const ToastItem: React.FC<{ toast: InAppToast; onDismiss: (id: string) => void }
           className="w-9 h-9 rounded-xl shrink-0 border border-white/40 shadow-xs"
         />
       ) : (
-        <div className="w-9 h-9 rounded-xl bg-white/40 border border-white/40 backdrop-blur-md flex items-center justify-center shrink-0 shadow-xs">
+        <div className="w-9 h-9 rounded-xl bg-white/40 border border-white/40  flex items-center justify-center shrink-0 shadow-xs">
           {getIcon()}
         </div>
       )}
 
       <div className="flex-1 min-w-0">
         <div className="flex items-center justify-between gap-1">
-          <p className="text-xs font-black text-slate-900 truncate">{toast.title}</p>
+          <p className="text-xs font-semibold text-slate-900 truncate">{toast.title}</p>
           <span className="text-[10px] text-slate-500 shrink-0 font-semibold">Just now</span>
         </div>
         <p className="text-xs text-slate-700 font-medium line-clamp-2 mt-0.5 leading-snug">{toast.message}</p>
@@ -79,7 +79,7 @@ const ToastItem: React.FC<{ toast: InAppToast; onDismiss: (id: string) => void }
             <button
               type="button"
               onClick={handleClickAction}
-              className="inline-flex items-center gap-1 text-[11px] font-extrabold text-blue-800 hover:text-blue-900 bg-blue-500/20 hover:bg-blue-500/30 border border-blue-400/30 px-3 py-1 rounded-xl transition-all shadow-xs"
+              className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-800 hover:text-brand-900 bg-brand-500/20 hover:bg-brand-500/30 border border-brand-400/30 px-3 py-1 rounded-xl transition-all shadow-xs"
             >
               {toast.actionLabel}
               <ArrowRight size={12} />

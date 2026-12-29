@@ -45,14 +45,14 @@ export const UserAvatar: React.FC<UserAvatarProps> = ({
 
   const hasCustomSize = className.includes('w-') || className.includes('h-');
   const sizeClasses = hasCustomSize ? '' : (SIZE_MAP[size] || SIZE_MAP.md);
-  const roundedClass = className.includes('rounded-full') ? 'rounded-full' : 'rounded-2xl';
+  const roundedClass = className.includes('rounded-full') ? 'rounded-full' : 'rounded-lg';
 
   const roleRing =
     role === 'FACULTY' || role === 'PROFESSOR'
       ? 'ring-2 ring-emerald-400/40'
       : role === 'COLLEGE_ADMIN' || role === 'ADMIN'
-      ? 'ring-2 ring-purple-400/40'
-      : 'ring-2 ring-blue-400/40';
+      ? 'ring-2 ring-brand-400/40'
+      : 'ring-2 ring-brand-400/40';
 
   return (
     <div
@@ -68,7 +68,7 @@ export const UserAvatar: React.FC<UserAvatarProps> = ({
         onError={() => setHasError(true)}
         className={`w-full h-full ${roundedClass} object-cover bg-slate-100 shadow-sm transition-all duration-300 ${roleRing} ${
           animated
-            ? 'group-hover:scale-105 group-hover:-translate-y-0.5 group-hover:shadow-md'
+            ? 'group-hover:scale-105 group- group-hover:shadow-md'
             : ''
         }`}
       />

@@ -115,9 +115,9 @@ export const Profile: React.FC = () => {
 
   if (!profileUser) {
     return (
-      <div className="p-12 text-center bg-white rounded-3xl border border-slate-200">
+      <div className="p-12 text-center bg-white rounded-xl border border-slate-200">
         <h3 className="text-base font-bold text-slate-800">Student Profile Not Found</h3>
-        <Link to="/discover" className="text-xs text-blue-600 font-semibold mt-2 inline-block">
+        <Link to="/discover" className="text-xs text-brand-600 font-semibold mt-2 inline-block">
           Return to directory
         </Link>
       </div>
@@ -146,7 +146,7 @@ export const Profile: React.FC = () => {
   return (
     <div id="student-profile-page" className="space-y-6 animate-in fade-in">
       {/* Top Profile Header Card */}
-      <div className="p-6 rounded-xl bg-white border border-[#E2E8F0] shadow-sm">
+      <div className="p-6 rounded-xl bg-white border border-[#d5d9cc] shadow-sm">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex items-start sm:items-center gap-4 sm:gap-6">
             <div className="relative">
@@ -163,7 +163,7 @@ export const Profile: React.FC = () => {
 
             <div className="space-y-1.5">
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
+                <h1 className="text-xl sm:text-2xl font-bold text-[#20372e] tracking-tight">
                   {profileUser.name}
                 </h1>
                 <TrustBadge verified={profileUser.verified} size="md" />
@@ -171,17 +171,17 @@ export const Profile: React.FC = () => {
 
               <div className="flex items-center gap-2 flex-wrap">
                 {profileUser.degreeLevel && (
-                  <span className="bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                  <span className="bg-brand-100 text-brand-800 text-[10px] font-bold px-2 py-0.5 rounded-full">
                     {profileUser.degreeLevel} Program
                   </span>
                 )}
-                <p className="text-xs sm:text-sm font-medium text-[#64748B]">
+                <p className="text-xs sm:text-sm font-medium text-[#66705f]">
                   {profileUser.program || profileUser.department} • Year {profileUser.year} {profileUser.semester ? `(Sem ${profileUser.semester})` : ''}
                 </p>
               </div>
 
-              <div className="flex items-center gap-3 pt-1 text-xs text-[#64748B] flex-wrap">
-                <span className="flex items-center gap-1 font-semibold text-[#0F172A]">
+              <div className="flex items-center gap-3 pt-1 text-xs text-[#66705f] flex-wrap">
+                <span className="flex items-center gap-1 font-semibold text-[#20372e]">
                   <Star size={14} className="text-amber-400 fill-amber-400" />
                   {profileUser.stats?.rating || 5.0}
                   <span className="text-[#94A3B8] font-normal">
@@ -195,7 +195,7 @@ export const Profile: React.FC = () => {
                   className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider ${
                     profileUser.availability === 'AVAILABLE'
                       ? 'bg-emerald-50 text-emerald-700'
-                      : 'bg-[#EFF6FF] text-[#2563EB]'
+                      : 'bg-[#edf0e6] text-[#365c47]'
                   }`}
                 >
                   {profileUser.availability.replace(/_/g, ' ')}
@@ -209,7 +209,7 @@ export const Profile: React.FC = () => {
             {connectionStatus === 'SELF' ? (
               <Link
                 to="/settings"
-                className="px-4 py-2 text-xs font-medium text-[#1E293B] bg-[#F8FAFC] border border-[#E2E8F0] hover:bg-slate-100 rounded-md transition-colors shadow-sm"
+                className="px-4 py-2 text-xs font-medium text-[#314638] bg-[#f6f4ed] border border-[#d5d9cc] hover:bg-slate-100 rounded-md transition-colors shadow-sm"
               >
                 Edit Profile
               </Link>
@@ -218,14 +218,14 @@ export const Profile: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setReviewModalOpen(true)}
-                  className="px-3.5 py-2 text-xs font-medium text-[#1E293B] bg-[#F8FAFC] border border-[#E2E8F0] hover:bg-slate-100 rounded-md transition-colors shadow-sm"
+                  className="px-3.5 py-2 text-xs font-medium text-[#314638] bg-[#f6f4ed] border border-[#d5d9cc] hover:bg-slate-100 rounded-md transition-colors shadow-sm"
                 >
                   Rate Collaboration
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate(`/messages${conversationId ? `?c=${conversationId}` : ''}`)}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-md shadow-sm transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-[#365c47] hover:bg-[#20372e] rounded-md shadow-sm transition-colors"
                 >
                   <MessageSquare size={14} />
                   Message in Team Room
@@ -252,7 +252,7 @@ export const Profile: React.FC = () => {
                   id="profile-express-interest-btn"
                   type="button"
                   onClick={() => setInterestModalOpen(true)}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-md shadow-sm transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-white bg-[#365c47] hover:bg-[#20372e] rounded-md shadow-sm transition-colors"
                 >
                   <Sparkles size={15} />
                   Express Interest
@@ -264,20 +264,20 @@ export const Profile: React.FC = () => {
 
         {/* Trust Indicators Bar */}
         <div className="mt-6 pt-5 border-t border-[#F1F5F9] grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="flex items-center gap-2 text-xs text-[#64748B]">
-            <CheckCircle2 size={15} className="text-[#2563EB] shrink-0" />
+          <div className="flex items-center gap-2 text-xs text-[#66705f]">
+            <CheckCircle2 size={15} className="text-[#365c47] shrink-0" />
             <span>Institutional Email Verified</span>
           </div>
-          <div className="flex items-center gap-2 text-xs text-[#64748B]">
-            <CheckCircle2 size={15} className="text-[#2563EB] shrink-0" />
+          <div className="flex items-center gap-2 text-xs text-[#66705f]">
+            <CheckCircle2 size={15} className="text-[#365c47] shrink-0" />
             <span>Enrolled Student ID Confirmed</span>
           </div>
-          <div className="flex items-center gap-2 text-xs text-[#64748B]">
-            <CheckCircle2 size={15} className="text-[#2563EB] shrink-0" />
+          <div className="flex items-center gap-2 text-xs text-[#66705f]">
+            <CheckCircle2 size={15} className="text-[#365c47] shrink-0" />
             <span>{profileUser.portfolioItems?.length || 0} Portfolio Items Verified</span>
           </div>
-          <div className="flex items-center gap-2 text-xs text-[#64748B]">
-            <CheckCircle2 size={15} className="text-[#2563EB] shrink-0" />
+          <div className="flex items-center gap-2 text-xs text-[#66705f]">
+            <CheckCircle2 size={15} className="text-[#365c47] shrink-0" />
             <span>Zero Safety Violations</span>
           </div>
         </div>
@@ -288,8 +288,8 @@ export const Profile: React.FC = () => {
         {/* Left column: Bio, Skills, Interests, Social Links */}
         <div className="space-y-6">
           {/* About Card */}
-          <div className="p-5 rounded-xl bg-white border border-[#E2E8F0] shadow-sm space-y-3">
-            <h3 className="text-xs font-semibold text-[#64748B] uppercase tracking-wider">About</h3>
+          <div className="p-5 rounded-xl bg-white border border-[#d5d9cc] shadow-sm space-y-3">
+            <h3 className="text-xs font-semibold text-[#66705f] uppercase tracking-wider">About</h3>
             <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">{profileUser.bio}</p>
 
             {/* Social and links */}
@@ -299,7 +299,7 @@ export const Profile: React.FC = () => {
                   href={`https://${profileUser.github}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-2 text-[#475569] hover:text-[#0F172A] transition-colors"
+                  className="flex items-center gap-2 text-[#475569] hover:text-[#20372e] transition-colors"
                 >
                   <Github size={14} />
                   <span>{profileUser.github}</span>
@@ -311,7 +311,7 @@ export const Profile: React.FC = () => {
                   href={`https://${profileUser.linkedin}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-2 text-[#475569] hover:text-[#2563EB] transition-colors"
+                  className="flex items-center gap-2 text-[#475569] hover:text-[#365c47] transition-colors"
                 >
                   <Linkedin size={14} />
                   <span>{profileUser.linkedin}</span>
@@ -323,7 +323,7 @@ export const Profile: React.FC = () => {
                   href={`https://${profileUser.portfolio}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-2 text-[#475569] hover:text-[#2563EB] transition-colors"
+                  className="flex items-center gap-2 text-[#475569] hover:text-[#365c47] transition-colors"
                 >
                   <Globe size={14} />
                   <span>{profileUser.portfolio}</span>
@@ -334,15 +334,15 @@ export const Profile: React.FC = () => {
           </div>
 
           {/* Skills Card */}
-          <div className="p-5 rounded-xl bg-white border border-[#E2E8F0] shadow-sm space-y-3">
-            <h3 className="text-xs font-semibold text-[#64748B] uppercase tracking-wider">
+          <div className="p-5 rounded-xl bg-white border border-[#d5d9cc] shadow-sm space-y-3">
+            <h3 className="text-xs font-semibold text-[#66705f] uppercase tracking-wider">
               Skills & Proficiencies
             </h3>
             <div className="flex flex-wrap gap-1.5">
               {profileUser.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="text-xs px-2.5 py-1 rounded bg-[#EFF6FF] text-[#2563EB] font-medium border border-blue-100"
+                  className="text-xs px-2.5 py-1 rounded bg-[#edf0e6] text-[#365c47] font-medium border border-brand-100"
                 >
                   {skill}
                 </span>
@@ -351,8 +351,8 @@ export const Profile: React.FC = () => {
           </div>
 
           {/* Interests Card */}
-          <div className="p-5 rounded-xl bg-white border border-[#E2E8F0] shadow-sm space-y-3">
-            <h3 className="text-xs font-semibold text-[#64748B] uppercase tracking-wider">
+          <div className="p-5 rounded-xl bg-white border border-[#d5d9cc] shadow-sm space-y-3">
+            <h3 className="text-xs font-semibold text-[#66705f] uppercase tracking-wider">
               Academic & Project Interests
             </h3>
             <div className="flex flex-wrap gap-1.5">
@@ -371,11 +371,11 @@ export const Profile: React.FC = () => {
         {/* Right column: Portfolio Items & Collaboration Reviews */}
         <div className="lg:col-span-2 space-y-6">
           {/* Portfolio Showcase */}
-          <div className="p-5 rounded-xl bg-white border border-[#E2E8F0] shadow-sm space-y-4">
+          <div className="p-5 rounded-xl bg-white border border-[#d5d9cc] shadow-sm space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-base font-bold text-[#0F172A]">Portfolio & Past Projects</h3>
-                <p className="text-xs text-[#64748B]">Documented outcomes and artifacts</p>
+                <h3 className="text-base font-bold text-[#20372e]">Portfolio & Past Projects</h3>
+                <p className="text-xs text-[#66705f]">Documented outcomes and artifacts</p>
               </div>
             </div>
 
@@ -383,21 +383,21 @@ export const Profile: React.FC = () => {
               {profileUser.portfolioItems?.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-lg border border-[#E2E8F0] overflow-hidden bg-[#F8FAFC] hover:border-slate-300 transition-all flex flex-col justify-between"
+                  className="rounded-lg border border-[#d5d9cc] overflow-hidden bg-[#f6f4ed] hover:border-slate-300 transition-all flex flex-col justify-between"
                 >
                   {item.image && (
                     <img
                       src={item.image}
                       alt={item.title}
-                      className="w-full h-36 object-cover border-b border-[#E2E8F0]"
+                      className="w-full h-36 object-cover border-b border-[#d5d9cc]"
                     />
                   )}
                   <div className="p-4 space-y-2">
-                    <h4 className="text-sm font-bold text-[#0F172A]">{item.title}</h4>
+                    <h4 className="text-sm font-bold text-[#20372e]">{item.title}</h4>
                     <p className="text-xs text-[#475569] line-clamp-2">{item.description}</p>
                     <div className="flex flex-wrap gap-1 pt-1">
                       {item.technologies.map((t) => (
-                        <span key={t} className="text-[10px] px-2 py-0.5 rounded bg-white border border-[#E2E8F0] text-[#64748B]">
+                        <span key={t} className="text-[10px] px-2 py-0.5 rounded bg-white border border-[#d5d9cc] text-[#66705f]">
                           {t}
                         </span>
                       ))}
@@ -409,7 +409,7 @@ export const Profile: React.FC = () => {
                         href={item.projectUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB] hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#365c47] hover:underline"
                       >
                         <span>View Project Artifact</span>
                         <ExternalLink size={12} />
@@ -422,15 +422,15 @@ export const Profile: React.FC = () => {
           </div>
 
           {/* Collaboration Reviews & Ratings */}
-          <div id="reviews" className="p-5 rounded-xl bg-white border border-[#E2E8F0] shadow-sm space-y-4">
+          <div id="reviews" className="p-5 rounded-xl bg-white border border-[#d5d9cc] shadow-sm space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-base font-bold text-[#0F172A]">Peer Collaboration Reviews</h3>
-                <p className="text-xs text-[#64748B]">Verified feedback from past team partners</p>
+                <h3 className="text-base font-bold text-[#20372e]">Peer Collaboration Reviews</h3>
+                <p className="text-xs text-[#66705f]">Verified feedback from past team partners</p>
               </div>
               <div className="flex items-center gap-1.5 px-3 py-1 bg-amber-50 rounded-md border border-amber-200">
                 <Star size={15} className="fill-amber-400 text-amber-400" />
-                <span className="text-sm font-bold text-[#0F172A]">
+                <span className="text-sm font-bold text-[#20372e]">
                   {profileUser.stats?.rating || 5.0}
                 </span>
                 <span className="text-xs text-[#94A3B8]">/ 5.0</span>
@@ -438,7 +438,7 @@ export const Profile: React.FC = () => {
             </div>
 
             {reviews.length === 0 ? (
-              <div className="p-8 text-center bg-[#F8FAFC] rounded-lg text-xs text-[#94A3B8]">
+              <div className="p-8 text-center bg-[#f6f4ed] rounded-lg text-xs text-[#94A3B8]">
                 No reviews yet for this student.
               </div>
             ) : (
@@ -446,7 +446,7 @@ export const Profile: React.FC = () => {
                 {reviews.map((rev) => (
                   <div
                     key={rev.id}
-                    className="p-4 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-3"
+                    className="p-4 rounded-lg bg-[#f6f4ed] border border-[#d5d9cc] space-y-3"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-2.5">
@@ -458,14 +458,14 @@ export const Profile: React.FC = () => {
                           className="w-8 h-8 rounded-full"
                         />
                         <div>
-                          <p className="text-xs font-bold text-[#0F172A]">{rev.reviewer?.name || rev.reviewerName}</p>
-                          <p className="text-[11px] text-[#64748B]">
+                          <p className="text-xs font-bold text-[#20372e]">{rev.reviewer?.name || rev.reviewerName}</p>
+                          <p className="text-[11px] text-[#66705f]">
                             {rev.projectTitle || 'Cross-Department Collaboration'}
                           </p>
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-1 text-xs font-semibold text-[#0F172A]">
+                      <div className="flex items-center gap-1 text-xs font-semibold text-[#20372e]">
                         <Star size={13} className="fill-amber-400 text-amber-400" />
                         <span>{rev.overall}</span>
                       </div>
@@ -474,11 +474,11 @@ export const Profile: React.FC = () => {
                     <p className="text-xs text-[#475569] leading-relaxed">{rev.comment}</p>
 
                     {/* Breakdown pills */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[#E2E8F0] text-[11px] text-[#64748B]">
-                      <div>Communication: <span className="font-semibold text-[#0F172A]">{rev.communication}.0</span></div>
-                      <div>Technical: <span className="font-semibold text-[#0F172A]">{rev.technicalSkills}.0</span></div>
-                      <div>Reliability: <span className="font-semibold text-[#0F172A]">{rev.reliability}.0</span></div>
-                      <div>Teamwork: <span className="font-semibold text-[#0F172A]">{rev.teamwork}.0</span></div>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[#d5d9cc] text-[11px] text-[#66705f]">
+                      <div>Communication: <span className="font-semibold text-[#20372e]">{rev.communication}.0</span></div>
+                      <div>Technical: <span className="font-semibold text-[#20372e]">{rev.technicalSkills}.0</span></div>
+                      <div>Reliability: <span className="font-semibold text-[#20372e]">{rev.reliability}.0</span></div>
+                      <div>Teamwork: <span className="font-semibold text-[#20372e]">{rev.teamwork}.0</span></div>
                     </div>
                   </div>
                 ))}
@@ -511,9 +511,9 @@ export const Profile: React.FC = () => {
 
       {/* Report Modal */}
       {reportModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-          <div className="relative w-full max-w-md bg-white rounded-xl p-6 space-y-4 shadow-xl border border-[#E2E8F0]">
-            <h3 className="text-base font-bold text-[#0F172A] flex items-center gap-2">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 ">
+          <div className="relative w-full max-w-md bg-white rounded-xl p-6 space-y-4 shadow-xl border border-[#d5d9cc]">
+            <h3 className="text-base font-bold text-[#20372e] flex items-center gap-2">
               <AlertCircle size={18} className="text-red-600" />
               Report Student to Campus Moderators
             </h3>
@@ -526,7 +526,7 @@ export const Profile: React.FC = () => {
                   <select
                     value={reportReason}
                     onChange={(e) => setReportReason(e.target.value)}
-                    className="w-full px-3 py-1.5 text-xs bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:border-[#2563EB] text-[#1E293B]"
+                    className="w-full px-3 py-1.5 text-xs bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:border-[#365c47] text-[#314638]"
                   >
                     <option value="UNPROFESSIONAL">Unprofessional Conduct / Ghosting</option>
                     <option value="SPAM">Spam or Irrelevant Requests</option>
@@ -542,14 +542,14 @@ export const Profile: React.FC = () => {
                     value={reportDetails}
                     onChange={(e) => setReportDetails(e.target.value)}
                     placeholder="Provide specific context to help administrators investigate..."
-                    className="w-full px-3 py-1.5 text-xs bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:border-[#2563EB] text-[#1E293B] resize-none"
+                    className="w-full px-3 py-1.5 text-xs bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:border-[#365c47] text-[#314638] resize-none"
                   />
                 </div>
                 <div className="flex justify-end gap-2 pt-2">
                   <button
                     type="button"
                     onClick={() => setReportModalOpen(false)}
-                    className="px-3 py-1.5 text-xs text-[#64748B] hover:text-[#0F172A]"
+                    className="px-3 py-1.5 text-xs text-[#66705f] hover:text-[#20372e]"
                   >
                     Cancel
                   </button>

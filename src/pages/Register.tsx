@@ -101,7 +101,7 @@ export const Register: React.FC = () => {
       <div className="w-full max-w-lg space-y-6">
         <div className="text-center space-y-2 flex flex-col items-center">
           <Link to="/login" className="inline-flex items-center justify-center mb-1 group" title="Return to Login">
-            <div className="p-3 bg-white rounded-2xl border border-slate-200/80 shadow-md group-hover:border-blue-400 group-hover:shadow-lg transition-all">
+            <div className="p-3 bg-white rounded-lg border border-slate-200/80 shadow-md group-hover:border-brand-400 group-hover:shadow-lg transition-all">
               <img
                 src="/rvce-logo.png"
                 alt="R.V. College of Engineering Logo"
@@ -109,55 +109,55 @@ export const Register: React.FC = () => {
               />
             </div>
           </Link>
-          <h1 className="text-2xl font-black text-slate-900 tracking-tight">Create University Account</h1>
+          <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">Create University Account</h1>
           <p className="text-xs text-slate-500 font-medium">
             Join the verified interdisciplinary campus network at R.V College of Engineering
           </p>
         </div>
 
         {/* Portal-Specific Registration Pathways */}
-        <div className="p-4 rounded-3xl bg-white border border-slate-200 shadow-xs space-y-2.5">
+        <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs space-y-2.5">
           <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
             Select Your Academic Role
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <Link
               to="/student/signup"
-              className="p-3 rounded-2xl bg-blue-50/70 border border-blue-200 hover:border-blue-400 text-center transition-all group"
+              className="p-3 rounded-lg bg-brand-50/70 border border-brand-200 hover:border-brand-400 text-center transition-all group"
             >
-              <div className="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center mx-auto mb-1 shadow-xs">
+              <div className="w-8 h-8 rounded-xl bg-brand-600 text-white flex items-center justify-center mx-auto mb-1 shadow-xs">
                 <GraduationCap size={16} />
               </div>
-              <p className="text-xs font-bold text-slate-900 group-hover:text-blue-700">Student</p>
+              <p className="text-xs font-bold text-slate-900 group-hover:text-brand-700">Student</p>
               <p className="text-[10px] text-slate-500">Projects & SOPs</p>
             </Link>
 
             <Link
               to="/faculty/signup"
-              className="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200 hover:border-emerald-500 text-center transition-all group"
+              className="p-3 rounded-lg bg-emerald-50/70 border border-emerald-200 hover:border-emerald-500 text-center transition-all group"
             >
               <div className="w-8 h-8 rounded-xl bg-emerald-700 text-white flex items-center justify-center mx-auto mb-1 shadow-xs">
                 <Briefcase size={16} />
               </div>
               <p className="text-xs font-bold text-slate-900 group-hover:text-emerald-700">Faculty</p>
-              <p className="text-[10px] text-slate-500">Research & Labs</p>
+              <p className="text-[10px] text-slate-500">Account access</p>
             </Link>
 
             <Link
               to="/institution/signup"
-              className="p-3 rounded-2xl bg-purple-50/70 border border-purple-200 hover:border-purple-500 text-center transition-all group"
+              className="p-3 rounded-lg bg-brand-50/70 border border-brand-200 hover:border-brand-500 text-center transition-all group"
             >
-              <div className="w-8 h-8 rounded-xl bg-purple-700 text-white flex items-center justify-center mx-auto mb-1 shadow-xs">
+              <div className="w-8 h-8 rounded-xl bg-brand-700 text-white flex items-center justify-center mx-auto mb-1 shadow-xs">
                 <Landmark size={16} />
               </div>
-              <p className="text-xs font-bold text-slate-900 group-hover:text-purple-700">College Head</p>
-              <p className="text-[10px] text-slate-500">Governance</p>
+              <p className="text-xs font-bold text-slate-900 group-hover:text-brand-700">College Head</p>
+              <p className="text-[10px] text-slate-500">Account access</p>
             </Link>
           </div>
         </div>
 
         {/* Form Container */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-xs space-y-4">
+        <div className="p-6 sm:p-8 rounded-xl bg-white border border-slate-200 shadow-xs space-y-4">
           <h2 className="text-base font-bold text-slate-900">Student Quick Registration</h2>
 
           {error && (
@@ -178,7 +178,7 @@ export const Register: React.FC = () => {
                   onClick={() => handleDegreeLevelChange('UG')}
                   className={`flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg font-bold text-xs transition-all ${
                     degreeLevel === 'UG'
-                      ? 'bg-white text-blue-600 shadow-xs'
+                      ? 'bg-white text-brand-600 shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -190,7 +190,7 @@ export const Register: React.FC = () => {
                   onClick={() => handleDegreeLevelChange('PG')}
                   className={`flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg font-bold text-xs transition-all ${
                     degreeLevel === 'PG'
-                      ? 'bg-white text-blue-600 shadow-xs'
+                      ? 'bg-white text-brand-600 shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -208,7 +208,7 @@ export const Register: React.FC = () => {
               <select
                 value={program}
                 onChange={(e) => handleProgramChange(e.target.value)}
-                className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600/30"
+                className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600/30"
               >
                 {availablePrograms.map((p) => (
                   <option key={p.id} value={p.name}>
@@ -228,7 +228,7 @@ export const Register: React.FC = () => {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Akash Bhagoji"
-                className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600/30 text-slate-800"
+                className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 text-slate-800"
               />
             </div>
 
@@ -242,7 +242,7 @@ export const Register: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="student@rvce.edu.in"
-                className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600/30 text-slate-800"
+                className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 text-slate-800"
               />
             </div>
 
@@ -256,7 +256,7 @@ export const Register: React.FC = () => {
                 value={studentId}
                 onChange={(e) => setStudentId(e.target.value.toUpperCase())}
                 placeholder={degreeLevel === 'UG' ? '1RV21CS089' : '1RV23SCS01'}
-                className="w-full px-3.5 py-2 text-sm font-mono uppercase bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600/30 text-slate-800"
+                className="w-full px-3.5 py-2 text-sm font-mono uppercase bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 text-slate-800"
               />
             </div>
 
@@ -269,7 +269,7 @@ export const Register: React.FC = () => {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600/30 text-slate-800"
+                className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 text-slate-800"
               />
             </div>
 
@@ -329,7 +329,7 @@ export const Register: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-2.5 text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 disabled:opacity-50 rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>{loading ? 'Creating...' : 'Create Student Profile'}</span>
               <ArrowRight size={16} />
@@ -338,7 +338,7 @@ export const Register: React.FC = () => {
 
           <div className="pt-2 text-center text-xs text-slate-500">
             Already verified?{' '}
-            <Link to="/login" className="font-bold text-blue-600 hover:text-blue-700">
+            <Link to="/login" className="font-bold text-brand-600 hover:text-brand-700">
               Sign In
             </Link>
           </div>

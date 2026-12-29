@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   Megaphone,
   Plus,
@@ -110,7 +110,8 @@ export default function AnnouncementManagement() {
   const [toDate, setToDate] = useState('');
 
   // Modals
-  const [showEditor, setShowEditor] = useState(false);
+  const [searchParams] = useSearchParams();
+  const [showEditor, setShowEditor] = useState(() => searchParams.get('create') === '1');
   const [editingItem, setEditingItem] = useState<Announcement | null>(null);
   const [viewingItem, setViewingItem] = useState<Announcement | null>(null);
   const [previewMode, setPreviewMode] = useState(false);
@@ -317,11 +318,11 @@ export default function AnnouncementManagement() {
 
   if (!authority?.canAccessManagement) {
     return (
-      <div className="max-w-xl mx-auto my-12 bg-white/60 backdrop-blur-xl rounded-3xl border border-rose-200 p-8 text-center space-y-4 shadow-md">
-        <div className="w-14 h-14 mx-auto rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center">
+      <div className="max-w-xl mx-auto my-12 bg-white/60  rounded-xl border border-rose-200 p-8 text-center space-y-4 shadow-md">
+        <div className="w-14 h-14 mx-auto rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center">
           <Lock size={26} />
         </div>
-        <h1 className="text-xl font-black text-slate-900">Publisher Authorization Required</h1>
+        <h1 className="text-xl font-semibold text-slate-900">Publisher Authorization Required</h1>
         <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
           Only verified RVCE officials with active announcement publishing permissions (Principal,
           Deans, Registrar, Examination Controller, authorized HODs, or College Admin) can access
@@ -329,7 +330,7 @@ export default function AnnouncementManagement() {
         </p>
         <Link
           to="/announcements"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F214D] text-white text-xs font-extrabold hover:bg-blue-800 transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-900 text-white text-xs font-semibold hover:bg-brand-800 transition-colors"
         >
           <Megaphone size={14} />
           Go to Official Announcements Feed
@@ -356,20 +357,20 @@ export default function AnnouncementManagement() {
   return (
     <div id="announcement-management-page" className="space-y-6 pb-12">
       {/* Header */}
-      <div className="bg-gradient-to-r from-[#0F214D] via-[#1E3A8A] to-[#1D4ED8] rounded-3xl p-6 sm:p-8 text-white shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+      <div className="bg-brand-900 rounded-xl p-6 sm:p-8 text-white shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div className="flex items-start gap-4">
-          <div className="p-2.5 rounded-2xl bg-white/95 shadow-md shrink-0">
+          <div className="p-2.5 rounded-lg bg-white shadow-md shrink-0">
             <img src="/rvce-logo.png" alt="RVCE Logo" className="w-11 h-11 object-contain" />
           </div>
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/15 border border-white/25 text-[11px] font-extrabold uppercase tracking-wider text-blue-100 mb-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/15 border border-white/25 text-[11px] font-semibold uppercase tracking-wider text-brand-100 mb-2">
               <ShieldCheck size={13} className="text-emerald-300" />
               <span>Authorized Authority: {authority.designation}</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
               Announcement Management
             </h1>
-            <p className="text-xs sm:text-sm text-blue-100/95 font-medium mt-1">
+            <p className="text-xs sm:text-sm text-brand-100/95 font-medium mt-1">
               Draft, schedule, publish, and monitor official R.V. College of Engineering circulars and student acknowledgements.
             </p>
           </div>
@@ -378,7 +379,7 @@ export default function AnnouncementManagement() {
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <Link
             to="/announcements"
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold transition-colors"
           >
             <Eye size={14} />
             Student View
@@ -390,7 +391,7 @@ export default function AnnouncementManagement() {
                 setEditingItem(null);
                 setShowEditor(true);
               }}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-2xl bg-white hover:bg-blue-50 text-[#0F214D] text-xs sm:text-sm font-black shadow-md transition-all hover:-translate-y-0.5"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-white hover:bg-brand-50 text-[#0F214D] text-xs sm:text-sm font-semibold shadow-md transition-all "
             >
               <Plus size={16} />
               + Create Announcement
@@ -402,7 +403,7 @@ export default function AnnouncementManagement() {
       {/* Feedback Toast */}
       {notice && (
         <div
-          className={`p-3.5 rounded-2xl border text-xs font-bold flex items-center gap-2 ${
+          className={`p-3.5 rounded-lg border text-xs font-bold flex items-center gap-2 ${
             notice.type === 'success'
               ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
               : 'bg-rose-50 border-rose-200 text-rose-900'
@@ -422,18 +423,18 @@ export default function AnnouncementManagement() {
         {[
           { label: 'Total Announcements', value: summary.total, accent: 'text-slate-900', bg: 'bg-white/60 border-white/50' },
           { label: 'Published', value: summary.published, accent: 'text-emerald-700', bg: 'bg-emerald-50/70 border-emerald-200/70' },
-          { label: 'Scheduled', value: summary.scheduled, accent: 'text-indigo-700', bg: 'bg-indigo-50/70 border-indigo-200/70' },
+          { label: 'Scheduled', value: summary.scheduled, accent: 'text-brand-700', bg: 'bg-brand-50/70 border-brand-200/70' },
           { label: 'Drafts', value: summary.drafts, accent: 'text-slate-700', bg: 'bg-slate-100/80 border-slate-200' },
           { label: 'Expired', value: summary.expired, accent: 'text-amber-800', bg: 'bg-amber-50/70 border-amber-200/70' },
         ].map((card) => (
           <div
             key={card.label}
-            className={`rounded-2xl border p-4 backdrop-blur-xl shadow-xs ${card.bg}`}
+            className={`rounded-lg border p-4  shadow-xs ${card.bg}`}
           >
-            <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
               {card.label}
             </p>
-            <p className={`text-2xl sm:text-3xl font-black mt-1 ${card.accent}`}>{card.value}</p>
+            <p className={`text-2xl sm:text-3xl font-semibold mt-1 ${card.accent}`}>{card.value}</p>
           </div>
         ))}
       </div>
@@ -443,9 +444,9 @@ export default function AnnouncementManagement() {
         <button
           type="button"
           onClick={() => setActiveTab('ANNOUNCEMENTS')}
-          className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${
+          className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
             activeTab === 'ANNOUNCEMENTS'
-              ? 'bg-[#0F214D] text-white shadow-sm'
+              ? 'bg-brand-900 text-white shadow-sm'
               : 'bg-white/60 text-slate-700 border border-slate-200 hover:bg-white'
           }`}
         >
@@ -457,9 +458,9 @@ export default function AnnouncementManagement() {
           <button
             type="button"
             onClick={() => setActiveTab('PUBLISHERS')}
-            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${
+            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
               activeTab === 'PUBLISHERS'
-                ? 'bg-[#0F214D] text-white shadow-sm'
+                ? 'bg-brand-900 text-white shadow-sm'
                 : 'bg-white/60 text-slate-700 border border-slate-200 hover:bg-white'
             }`}
           >
@@ -473,7 +474,7 @@ export default function AnnouncementManagement() {
       {activeTab === 'ANNOUNCEMENTS' && (
         <div className="space-y-4">
           {/* Filters */}
-          <div className="bg-white/55 backdrop-blur-xl rounded-3xl border border-white/50 p-4 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="bg-white/55  rounded-xl border border-white/50 p-4 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div className="relative lg:col-span-2">
               <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
@@ -592,14 +593,14 @@ export default function AnnouncementManagement() {
           </div>
 
           {/* Table */}
-          <div className="bg-white/70 backdrop-blur-xl rounded-3xl border border-white/50 shadow-sm overflow-hidden">
+          <div className="bg-white/70  rounded-xl border border-white/50 shadow-sm overflow-hidden">
             {loading ? (
               <div className="p-12 text-center text-xs font-bold text-slate-500">
                 Loading announcements register...
               </div>
             ) : items.length === 0 ? (
               <div className="p-12 text-center space-y-2">
-                <p className="text-sm font-extrabold text-slate-800">No announcements found</p>
+                <p className="text-sm font-semibold text-slate-800">No announcements found</p>
                 <p className="text-xs text-slate-500">
                   Adjust your filters or click "+ Create Announcement" to issue a new circular.
                 </p>
@@ -625,12 +626,12 @@ export default function AnnouncementManagement() {
                       (ann.publisherId === user?.id || canEditAny || canManagePublishers);
 
                     return (
-                      <div key={ann.id} className="p-4 space-y-3 bg-white/80">
+                      <div key={ann.id} className="p-4 space-y-3 bg-white">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${sBadge.className}`}>
+                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${sBadge.className}`}>
                             {sBadge.label}
                           </span>
-                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${pBadge.className}`}>
+                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${pBadge.className}`}>
                             {pBadge.label}
                           </span>
                           <span className="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 font-bold text-[10px]">
@@ -640,7 +641,7 @@ export default function AnnouncementManagement() {
                         </div>
 
                         <div>
-                          <p className="text-sm font-black text-slate-900 leading-snug">{ann.title}</p>
+                          <p className="text-sm font-semibold text-slate-900 leading-snug">{ann.title}</p>
                           <p className="text-[11px] font-semibold text-slate-600 mt-1">
                             {ann.publisherDesignation} • {formatAudienceSummary(ann)}
                           </p>
@@ -648,7 +649,7 @@ export default function AnnouncementManagement() {
                             {formatISTDateTime(ann.publishedAt || ann.publishAt || ann.createdAt)}
                           </p>
                           {ann.stats && ann.status === 'PUBLISHED' && (
-                            <p className="text-[11px] font-bold text-blue-700 mt-1">
+                            <p className="text-[11px] font-bold text-brand-700 mt-1">
                               Read {ann.stats.readCount}/{ann.stats.totalTargeted} ({ann.stats.readPercentage}%)
                               {ann.requiresAcknowledgement
                                 ? ` • Ack ${ann.stats.acknowledgedCount}/${ann.stats.totalTargeted}`
@@ -693,7 +694,7 @@ export default function AnnouncementManagement() {
                             <button
                               type="button"
                               onClick={() => setAnalyticsItem(ann)}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-bold"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-brand-50 text-brand-800 border border-brand-200 text-xs font-bold"
                             >
                               <BarChart3 size={13} /> Analytics
                             </button>
@@ -725,7 +726,7 @@ export default function AnnouncementManagement() {
                 {/* Desktop Register Table */}
                 <div className="hidden lg:block overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50/90 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-600 font-extrabold">
+                  <thead className="bg-slate-50/90 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-600 font-semibold">
                     <tr>
                       <th className="px-4 py-3.5">Title</th>
                       <th className="px-3 py-3.5">Category</th>
@@ -755,11 +756,11 @@ export default function AnnouncementManagement() {
                         (ann.publisherId === user?.id || canEditAny || canManagePublishers);
 
                       return (
-                        <tr key={ann.id} className="hover:bg-blue-50/35 transition-colors">
+                        <tr key={ann.id} className="hover:bg-brand-50/35 transition-colors">
                           <td className="px-4 py-3.5 max-w-[240px]">
                             <div className="flex items-center gap-1.5">
                               {ann.isPinned && <Pin size={12} className="text-amber-600 shrink-0" />}
-                              <p className="font-extrabold text-slate-900 truncate">{ann.title}</p>
+                              <p className="font-semibold text-slate-900 truncate">{ann.title}</p>
                             </div>
                             {ann.stats && ann.status === 'PUBLISHED' && (
                               <p className="text-[10px] text-slate-500 font-semibold mt-0.5">
@@ -777,7 +778,7 @@ export default function AnnouncementManagement() {
                           </td>
                           <td className="px-3 py-3.5 whitespace-nowrap">
                             <span
-                              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${pBadge.className}`}
+                              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border ${pBadge.className}`}
                             >
                               {pBadge.label}
                             </span>
@@ -800,7 +801,7 @@ export default function AnnouncementManagement() {
                           </td>
                           <td className="px-3 py-3.5 whitespace-nowrap">
                             <span
-                              className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${sBadge.className}`}
+                              className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${sBadge.className}`}
                             >
                               {sBadge.label}
                             </span>
@@ -814,7 +815,7 @@ export default function AnnouncementManagement() {
                                   setPreviewMode(ann.status === 'DRAFT' || ann.status === 'SCHEDULED');
                                   setViewingItem(ann);
                                 }}
-                                className="p-1.5 rounded-lg bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800"
+                                className="p-1.5 rounded-lg bg-slate-100 hover:bg-brand-100 text-slate-700 hover:text-brand-800"
                               >
                                 <Eye size={14} />
                               </button>
@@ -849,7 +850,7 @@ export default function AnnouncementManagement() {
                                   type="button"
                                   title="View Analytics"
                                   onClick={() => setAnalyticsItem(ann)}
-                                  className="p-1.5 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-800"
+                                  className="p-1.5 rounded-lg bg-brand-100 hover:bg-brand-200 text-brand-800"
                                 >
                                   <BarChart3 size={14} />
                                 </button>
@@ -923,10 +924,10 @@ export default function AnnouncementManagement() {
           {/* Grant / Update Publisher Form */}
           <form
             onSubmit={handleGrantPublisher}
-            className="lg:col-span-5 bg-white/70 backdrop-blur-xl rounded-3xl border border-white/50 p-6 shadow-sm space-y-4 h-fit"
+            className="lg:col-span-5 bg-white/70  rounded-xl border border-white/50 p-6 shadow-sm space-y-4 h-fit"
           >
-            <h2 className="text-base font-black text-slate-900 flex items-center gap-2">
-              <UserPlus size={18} className="text-blue-600" />
+            <h2 className="text-base font-semibold text-slate-900 flex items-center gap-2">
+              <UserPlus size={18} className="text-brand-600" />
               Grant or Update Publisher Authority
             </h2>
 
@@ -978,7 +979,7 @@ export default function AnnouncementManagement() {
                       type="checkbox"
                       checked={grantPermissions.includes(perm)}
                       onChange={() => toggleGrantPerm(perm)}
-                      className="rounded text-blue-600"
+                      className="rounded text-brand-600"
                     />
                     <span className="truncate">{PERMISSION_LABELS[perm]}</span>
                   </label>
@@ -1007,7 +1008,7 @@ export default function AnnouncementManagement() {
                         }
                         className={`px-2 py-1 rounded-lg text-[10px] font-bold border ${
                           active
-                            ? 'bg-blue-600 text-white border-blue-600'
+                            ? 'bg-brand-600 text-white border-brand-600'
                             : 'bg-white text-slate-700 border-slate-300'
                         }`}
                       >
@@ -1035,7 +1036,7 @@ export default function AnnouncementManagement() {
             <button
               type="submit"
               disabled={savingPublisher}
-              className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold transition-colors shadow-sm disabled:opacity-50"
+              className="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition-colors shadow-sm disabled:opacity-50"
             >
               {savingPublisher ? 'Saving...' : 'Save Publisher Authority'}
             </button>
@@ -1043,8 +1044,8 @@ export default function AnnouncementManagement() {
 
           {/* Active Publishers + Permission Audit Log */}
           <div className="lg:col-span-7 space-y-5">
-            <div className="bg-white/70 backdrop-blur-xl rounded-3xl border border-white/50 p-6 shadow-sm space-y-3">
-              <h2 className="text-base font-black text-slate-900">
+            <div className="bg-white/70  rounded-xl border border-white/50 p-6 shadow-sm space-y-3">
+              <h2 className="text-base font-semibold text-slate-900">
                 Active Institutional Publishers
               </h2>
               {pubLoading ? (
@@ -1054,14 +1055,14 @@ export default function AnnouncementManagement() {
                   {(pubData?.publishers || []).map((rec) => (
                     <div
                       key={rec.id}
-                      className="p-4 rounded-2xl bg-white border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      className="p-4 rounded-lg bg-white border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     >
                       <div className="space-y-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <p className="text-xs font-black text-slate-900">
+                          <p className="text-xs font-semibold text-slate-900">
                             {rec.user?.name || rec.userId}
                           </p>
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-50 text-blue-800 border border-blue-200">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-brand-50 text-brand-800 border border-brand-200">
                             {rec.designation}
                           </span>
                           <span
@@ -1099,9 +1100,9 @@ export default function AnnouncementManagement() {
             </div>
 
             {/* Permission Audit Trail */}
-            <div className="bg-white/70 backdrop-blur-xl rounded-3xl border border-white/50 p-6 shadow-sm space-y-3">
-              <h3 className="text-xs font-black uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-                <History size={14} className="text-indigo-600" />
+            <div className="bg-white/70  rounded-xl border border-white/50 p-6 shadow-sm space-y-3">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                <History size={14} className="text-brand-600" />
                 Permission Audit Trail
               </h3>
               {(pubData?.auditLogs || []).length === 0 ? (
@@ -1114,7 +1115,7 @@ export default function AnnouncementManagement() {
                       className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2 text-xs"
                     >
                       <div>
-                        <span className="font-extrabold text-slate-900">{log.action}</span>
+                        <span className="font-semibold text-slate-900">{log.action}</span>
                         <span className="text-slate-600"> by {log.actorName || log.actorId}</span>
                       </div>
                       <span className="text-[10px] font-mono text-slate-500 shrink-0">
@@ -1130,7 +1131,7 @@ export default function AnnouncementManagement() {
       )}
 
       {/* Create / Edit Modal */}
-      {showEditor && authority && (
+      {showEditor && authority && (editingItem || canCreate) && (
         <AnnouncementEditorModal
           authority={authority}
           initialAnnouncement={editingItem}
@@ -1167,12 +1168,12 @@ export default function AnnouncementManagement() {
       {/* Cancel Confirmation Modal */}
       {cancelTarget && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/55 "
           role="alertdialog"
           aria-modal="true"
         >
-          <div className="bg-white rounded-3xl border border-rose-200 shadow-2xl max-w-md w-full p-6 space-y-4">
-            <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
+          <div className="bg-white rounded-xl border border-rose-200 shadow-2xl max-w-md w-full p-6 space-y-4">
+            <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2">
               <Ban size={18} className="text-rose-600" />
               Cancel Official Announcement
             </h3>
@@ -1207,7 +1208,7 @@ export default function AnnouncementManagement() {
               <button
                 type="button"
                 onClick={handleConfirmCancel}
-                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold"
+                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold"
               >
                 Confirm Cancellation
               </button>
@@ -1219,12 +1220,12 @@ export default function AnnouncementManagement() {
       {/* Archive Confirmation Modal */}
       {archiveTarget && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/55 "
           role="alertdialog"
           aria-modal="true"
         >
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full p-6 space-y-4">
-            <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
+          <div className="bg-white rounded-xl border border-slate-200 shadow-2xl max-w-md w-full p-6 space-y-4">
+            <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2">
               <Archive size={18} className="text-slate-700" />
               Archive Official Announcement
             </h3>
@@ -1243,7 +1244,7 @@ export default function AnnouncementManagement() {
               <button
                 type="button"
                 onClick={handleConfirmArchive}
-                className="px-4 py-2 rounded-xl bg-[#0F214D] hover:bg-blue-800 text-white text-xs font-extrabold"
+                className="px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs font-semibold"
               >
                 Archive Notice
               </button>

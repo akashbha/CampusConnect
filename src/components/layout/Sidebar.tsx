@@ -6,7 +6,8 @@ import {
   FolderGit2, 
   MessageSquare, 
   Bell, 
-  Settings, 
+  Settings,
+  UserPlus,
   User,
   LogOut,
   X,
@@ -77,6 +78,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
     if (isAdmin) {
       return [
         { icon: Building2, label: 'Institution Governance', path: '/institution/dashboard' },
+        { icon: UserPlus, label: 'Invite Faculty', path: '/institution/invite' },
         { icon: SlidersHorizontal, label: 'Announcement Management', path: '/announcements/manage' },
         { icon: Megaphone, label: 'Official Announcements', path: '/announcements' },
         { icon: ClipboardCheck, label: 'Counselling Allocation', path: '/institution/counselling' },
@@ -92,6 +94,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
     // Default Student
     return [
       { icon: Home, label: 'Student Dashboard', path: '/student/dashboard' },
+      { icon: Home, label: 'Campus life', path: '/campus' },
       { icon: Megaphone, label: 'Official Announcements', path: '/announcements' },
       { icon: UserCheck, label: 'My Counsellor', path: '/student/counsellor' },
       { icon: Search, label: 'Discover Teammates', path: '/discover' },
@@ -110,22 +113,22 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
       return {
         label: 'Faculty Portal',
         color: 'bg-emerald-500/15 text-emerald-800 border-emerald-400/30',
-        activeClass: 'bg-emerald-500/15 text-emerald-800 border border-emerald-400/30 backdrop-blur-md shadow-xs',
+        activeClass: 'bg-emerald-500/15 text-emerald-800 border border-emerald-400/30  shadow-xs',
         icon: BookOpen,
       };
     }
     if (isAdmin) {
       return {
         label: 'Institution Portal',
-        color: 'bg-purple-500/15 text-purple-800 border-purple-400/30',
-        activeClass: 'bg-purple-500/15 text-purple-800 border border-purple-400/30 backdrop-blur-md shadow-xs',
+        color: 'bg-brand-500/15 text-brand-800 border-brand-400/30',
+        activeClass: 'bg-brand-500/15 text-brand-800 border border-brand-400/30  shadow-xs',
         icon: Building2,
       };
     }
     return {
       label: 'Student Portal',
-      color: 'bg-blue-500/15 text-blue-800 border-blue-400/30',
-      activeClass: 'bg-blue-500/15 text-blue-800 border border-blue-400/30 backdrop-blur-md shadow-xs',
+      color: 'bg-brand-500/15 text-brand-800 border-brand-400/30',
+      activeClass: 'bg-brand-500/15 text-brand-800 border border-brand-400/30  shadow-xs',
       icon: GraduationCap,
     };
   };
@@ -135,14 +138,14 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   return (
     <>
       <div 
-        className={`fixed inset-0 bg-slate-900/30 backdrop-blur-sm z-20 transition-opacity md:hidden ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+        className={`fixed inset-0 bg-slate-900/30  z-20 transition-opacity md:hidden ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
         onClick={onClose}
       />
       
-      <div className={`fixed md:static inset-y-0 left-0 z-40 md:z-30 w-[82vw] max-w-72 md:w-64 bg-white/95 md:bg-white/15 backdrop-blur-xl border-r border-white/25 shadow-[0_8px_32px_0_rgba(0,0,0,0.12)] md:shadow-[0_8px_32px_0_rgba(0,0,0,0.06)] transform transition-transform duration-300 ease-in-out flex flex-col pb-safe md:pb-0 ${isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}`}>
+      <div className={`campus-sidebar fixed md:static inset-y-0 left-0 z-40 md:z-30 w-[82vw] max-w-72 md:w-64 bg-white md:bg-white/15  border-r border-white/25 shadow-sm md:shadow-sm transform transition-transform duration-300 ease-in-out flex flex-col pb-safe md:pb-0 ${isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}`}>
         <div className="h-16 flex items-center justify-between px-4 border-b border-white/20 shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="p-1 rounded-xl bg-white/40 backdrop-blur-md border border-white/40 shadow-xs">
+            <div className="p-1 rounded-xl bg-white/40  border border-white/40 shadow-xs">
               <img
                 src="/rvce-logo.png"
                 alt="RVCE Logo"
@@ -150,8 +153,8 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
               />
             </div>
             <div>
-              <span className="text-sm font-extrabold tracking-tight text-slate-900 block leading-none">Campus Connect</span>
-              <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-lg border inline-block mt-1 backdrop-blur-xs ${portal.color}`}>
+              <span className="text-sm font-semibold tracking-tight text-slate-900 block leading-none">Campus Connect</span>
+              <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-lg border inline-block mt-1  ${portal.color}`}>
                 {portal.label}
               </span>
             </div>

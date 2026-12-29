@@ -92,7 +92,7 @@ export default function ProfessorSignup() {
     <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
       <div className="sm:mx-auto sm:w-full sm:max-w-lg text-center mb-6 flex flex-col items-center">
         <Link to="/login" className="inline-flex items-center justify-center mb-4 group" title="Return to Login">
-          <div className="p-3 bg-white rounded-2xl border border-slate-200/80 shadow-md group-hover:border-emerald-400 group-hover:shadow-lg transition-all">
+          <div className="p-3 bg-white rounded-lg border border-slate-200/80 shadow-md group-hover:border-emerald-400 group-hover:shadow-lg transition-all">
             <img
               src="/rvce-logo.png"
               alt="R.V. College of Engineering Logo"
@@ -104,7 +104,7 @@ export default function ProfessorSignup() {
           <BookOpen className="w-3.5 h-3.5 text-emerald-600" />
           R.V. College of Engineering • Faculty Portal
         </div>
-        <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
           Join as Faculty Mentor
         </h2>
         <p className="mt-1 text-sm text-slate-600">
@@ -113,9 +113,9 @@ export default function ProfessorSignup() {
       </div>
 
       <div className="sm:mx-auto sm:w-full sm:max-w-lg">
-        <div className="bg-white py-8 px-6 sm:px-8 shadow-xl shadow-slate-200/50 rounded-3xl border border-slate-100">
+        <div className="bg-white py-8 px-6 sm:px-8 shadow-xl shadow-slate-200/50 rounded-xl border border-slate-100">
           {error && (
-            <div className="mb-5 bg-red-50 text-red-700 p-3.5 rounded-2xl text-xs font-semibold border border-red-100 flex items-center gap-2">
+            <div className="mb-5 bg-red-50 text-red-700 p-3.5 rounded-lg text-xs font-semibold border border-red-100 flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
               <span>{error}</span>
             </div>

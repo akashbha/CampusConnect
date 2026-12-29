@@ -34,11 +34,11 @@ export const MatchScoreDetailsModal: React.FC<MatchScoreDetailsModalProps> = ({
   return (
     <div
       id="match-details-modal-backdrop"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60  animate-in fade-in"
     >
       <div
         id="match-details-modal"
-        className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden"
+        className="relative w-full max-w-lg bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden"
       >
         <div className="flex items-center justify-between p-6 border-b border-slate-100 bg-slate-50/50">
           <div className="flex items-center gap-3">
@@ -47,7 +47,7 @@ export const MatchScoreDetailsModal: React.FC<MatchScoreDetailsModalProps> = ({
               name={candidateUser.name}
               role={candidateUser.role}
               id={candidateUser.id}
-              className="w-12 h-12 rounded-2xl"
+              className="w-12 h-12 rounded-lg"
             />
             <div>
               <div className="flex items-center gap-2">
@@ -70,16 +70,16 @@ export const MatchScoreDetailsModal: React.FC<MatchScoreDetailsModalProps> = ({
 
         <div className="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
           {/* Main Compatibility Score Banner */}
-          <div className="p-5 rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-between shadow-sm">
+          <div className="p-5 rounded-xl bg-brand-600 to-brand-700 text-white flex items-center justify-between shadow-sm">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-blue-50 text-xs font-semibold mb-1">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-brand-50 text-xs font-semibold mb-1">
                 <Sparkles size={13} className="text-amber-300" />
                 Interdisciplinary Synergy Engine
               </div>
-              <h4 className="text-2xl font-black">{score}% Match</h4>
-              <p className="text-xs text-blue-100 mt-0.5">High cross-department collaboration potential</p>
+              <h4 className="text-2xl font-semibold">{score}% Match</h4>
+              <p className="text-xs text-brand-100 mt-0.5">High cross-department collaboration potential</p>
             </div>
-            <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center border border-white/20">
+            <div className="w-16 h-16 rounded-lg bg-white/10 flex items-center justify-center border border-white/20">
               <Award size={32} className="text-amber-300" />
             </div>
           </div>
@@ -93,7 +93,7 @@ export const MatchScoreDetailsModal: React.FC<MatchScoreDetailsModalProps> = ({
               {matchResult?.reasons?.map((reason, idx) => (
                 <div
                   key={idx}
-                  className="flex items-start gap-2.5 p-3 rounded-2xl bg-slate-50 border border-slate-100 text-xs text-slate-700"
+                  className="flex items-start gap-2.5 p-3 rounded-lg bg-slate-50 border border-slate-100 text-xs text-slate-700"
                 >
                   <CheckCircle2 size={16} className="text-emerald-600 shrink-0 mt-0.5" />
                   <span className="font-medium">{reason}</span>
@@ -115,7 +115,7 @@ export const MatchScoreDetailsModal: React.FC<MatchScoreDetailsModalProps> = ({
                 </div>
                 <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
                   <div
-                    className="h-full bg-blue-600 rounded-full"
+                    className="h-full bg-brand-600 rounded-full"
                     style={{ width: `${(breakdown.skillCompatibility / 35) * 100}%` }}
                   />
                 </div>
@@ -128,7 +128,7 @@ export const MatchScoreDetailsModal: React.FC<MatchScoreDetailsModalProps> = ({
                 </div>
                 <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
                   <div
-                    className="h-full bg-indigo-600 rounded-full"
+                    className="h-full bg-brand-600 rounded-full"
                     style={{ width: `${(breakdown.projectAlignment / 25) * 100}%` }}
                   />
                 </div>
@@ -141,7 +141,7 @@ export const MatchScoreDetailsModal: React.FC<MatchScoreDetailsModalProps> = ({
                 </div>
                 <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
                   <div
-                    className="h-full bg-purple-600 rounded-full"
+                    className="h-full bg-brand-600 rounded-full"
                     style={{ width: `${(breakdown.crossDepartmentDiversity / 10) * 100}%` }}
                   />
                 </div>
@@ -190,7 +190,7 @@ export const MatchScoreDetailsModal: React.FC<MatchScoreDetailsModalProps> = ({
                 onClose();
                 onExpressInterest?.();
               }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-xs"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-xl shadow-xs"
             >
               <span>Express Interest</span>
               <ChevronRight size={16} />

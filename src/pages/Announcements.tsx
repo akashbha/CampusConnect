@@ -222,36 +222,36 @@ export default function Announcements() {
   return (
     <div id="official-announcements-page" className="space-y-6 pb-12">
       {/* Official RVCE Header Banner */}
-      <div className="bg-gradient-to-r from-[#0F214D] via-[#1E3A8A] to-[#2563EB] rounded-3xl p-6 sm:p-8 text-white shadow-[0_12px_36px_rgba(15,33,77,0.22)] relative overflow-hidden">
+      <div className="bg-brand-900 rounded-xl p-6 sm:p-8 text-white shadow-sm relative overflow-hidden">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="flex items-start gap-4">
-            <div className="p-2.5 rounded-2xl bg-white/95 shadow-md shrink-0">
+            <div className="p-2.5 rounded-lg bg-white shadow-md shrink-0">
               <img src="/rvce-logo.png" alt="RVCE Logo" className="w-11 h-11 object-contain" />
             </div>
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/15 border border-white/25 text-[11px] font-extrabold uppercase tracking-wider text-blue-100 mb-2">
+              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/15 border border-white/25 text-[11px] font-semibold uppercase tracking-wider text-brand-100 mb-2">
                 <ShieldCheck size={13} className="text-emerald-300" />
                 <span>R.V. College of Engineering • Official Circulars</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-black tracking-tight flex items-center gap-2.5">
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight flex items-center gap-2.5">
                 <Megaphone size={26} className="text-amber-300 shrink-0" />
                 <span>Official Announcements</span>
               </h1>
-              <p className="text-xs sm:text-sm text-blue-100/95 font-medium mt-1 max-w-2xl">
+              <p className="text-xs sm:text-sm text-brand-100/95 font-medium mt-1 max-w-2xl">
                 Verified notices, holiday circulars, examination updates, and academic directives published by authorized RVCE university authorities.
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <div className="px-4 py-2.5 rounded-2xl bg-white/15 border border-white/20 backdrop-blur-md text-center min-w-[92px]">
-              <p className="text-xl font-black leading-none">{summary.unreadCount}</p>
-              <p className="text-[10px] font-bold uppercase tracking-wider text-blue-100 mt-1">
+            <div className="px-4 py-2.5 rounded-lg bg-white/15 border border-white/20  text-center min-w-[92px]">
+              <p className="text-xl font-semibold leading-none">{summary.unreadCount}</p>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-brand-100 mt-1">
                 Unread
               </p>
             </div>
-            <div className="px-4 py-2.5 rounded-2xl bg-amber-500/25 border border-amber-300/35 backdrop-blur-md text-center min-w-[116px]">
-              <p className="text-xl font-black leading-none">{summary.pendingAcknowledgementCount}</p>
+            <div className="px-4 py-2.5 rounded-lg bg-amber-500/25 border border-amber-300/35  text-center min-w-[116px]">
+              <p className="text-xl font-semibold leading-none">{summary.pendingAcknowledgementCount}</p>
               <p className="text-[10px] font-bold uppercase tracking-wider text-amber-100 mt-1">
                 Action Required
               </p>
@@ -259,7 +259,7 @@ export default function Announcements() {
             {canManage && (
               <Link
                 to="/announcements/manage"
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-white hover:bg-blue-50 text-[#0F214D] text-xs font-extrabold shadow-md transition-all hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-white hover:bg-brand-50 text-[#0F214D] text-xs font-semibold shadow-md transition-all "
               >
                 <SlidersHorizontal size={14} />
                 <span>Announcement Management</span>
@@ -271,14 +271,14 @@ export default function Announcements() {
 
       {/* Feedback Banner */}
       {toastMsg && (
-        <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold flex items-center gap-2 shadow-xs">
+        <div className="p-3.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold flex items-center gap-2 shadow-xs">
           <CheckCircle2 size={15} className="text-emerald-600" />
           <span>{toastMsg}</span>
         </div>
       )}
 
       {/* Filters & View Tabs */}
-      <div className="bg-white/45 backdrop-blur-xl rounded-3xl border border-white/45 p-4 sm:p-5 shadow-xs space-y-4">
+      <div className="bg-white/45  rounded-xl border border-white/45 p-4 sm:p-5 shadow-xs space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
             {(
@@ -296,9 +296,9 @@ export default function Announcements() {
                   setViewMode(tab.id);
                   setPage(1);
                 }}
-                className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all ${
+                className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                   viewMode === tab.id
-                    ? 'bg-[#0F214D] text-white shadow-sm'
+                    ? 'bg-brand-900 text-white shadow-sm'
                     : 'bg-white/60 text-slate-700 hover:bg-white border border-slate-200/70'
                 }`}
               >
@@ -319,7 +319,7 @@ export default function Announcements() {
                 setPage(1);
               }}
               placeholder="Search notices, publisher, keywords..."
-              className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-white/80 border border-slate-200 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/35"
+              className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500/35"
             />
           </div>
 
@@ -329,7 +329,7 @@ export default function Announcements() {
               setCategory(e.target.value);
               setPage(1);
             }}
-            className="px-3.5 py-2 rounded-xl bg-white/80 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/35"
+            className="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/35"
           >
             <option value="ALL">All Categories</option>
             {OFFICIAL_ANNOUNCEMENT_CATEGORIES.map((cat) => (
@@ -345,7 +345,7 @@ export default function Announcements() {
               setPriority(e.target.value);
               setPage(1);
             }}
-            className="px-3.5 py-2 rounded-xl bg-white/80 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/35"
+            className="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/35"
           >
             <option value="ALL">All Priority Levels</option>
             <option value="URGENT">Urgent Only</option>
@@ -361,9 +361,9 @@ export default function Announcements() {
           Loading official RVCE announcements...
         </div>
       ) : items.length === 0 ? (
-        <div className="bg-white/45 backdrop-blur-xl rounded-3xl border border-white/45 p-12 text-center space-y-2">
+        <div className="bg-white/45  rounded-xl border border-white/45 p-12 text-center space-y-2">
           <Megaphone size={32} className="mx-auto text-slate-400" />
-          <p className="text-sm font-extrabold text-slate-800">No announcements match this filter</p>
+          <p className="text-sm font-semibold text-slate-800">No announcements match this filter</p>
           <p className="text-xs text-slate-500 font-medium">
             Official institutional circulars published for your audience will appear here automatically.
           </p>
@@ -380,10 +380,10 @@ export default function Announcements() {
             return (
               <article
                 key={ann.id}
-                className={`bg-white/60 hover:bg-white/80 backdrop-blur-xl rounded-3xl border p-5 sm:p-6 shadow-[0_8px_28px_rgba(15,23,42,0.06)] transition-all ${
+                className={`bg-white/60 hover:bg-white  rounded-xl border p-5 sm:p-6 shadow-sm transition-all ${
                   !ann.isRead
-                    ? 'border-blue-400/60 ring-1 ring-blue-500/15'
-                    : 'border-white/50 hover:border-blue-200'
+                    ? 'border-brand-400/60 ring-1 ring-brand-500/15'
+                    : 'border-white/50 hover:border-brand-200'
                 }`}
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
@@ -391,12 +391,12 @@ export default function Announcements() {
                     {/* Top Metadata Pills */}
                     <div className="flex flex-wrap items-center gap-2">
                       {!ann.isRead && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-extrabold uppercase tracking-wider">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-brand-600 text-white text-[10px] font-semibold uppercase tracking-wider">
                           Unread
                         </span>
                       )}
                       <span
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${pBadge.className}`}
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${pBadge.className}`}
                       >
                         <span className={`w-1.5 h-1.5 rounded-full ${pBadge.dotClass}`} />
                         {pBadge.label}
@@ -410,16 +410,16 @@ export default function Announcements() {
                         </span>
                       )}
                       {isCancelled && (
-                        <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${sBadge.className}`}>
+                        <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${sBadge.className}`}>
                           <Ban size={11} /> Cancelled
                         </span>
                       )}
                       {ann.requiresAcknowledgement && ann.status === 'PUBLISHED' && (
                         <span
-                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${
+                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
                             ann.isAcknowledged
                               ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                              : 'bg-purple-50 text-purple-800 border-purple-200'
+                              : 'bg-brand-50 text-brand-800 border-brand-200'
                           }`}
                         >
                           {ann.isAcknowledged ? (
@@ -438,7 +438,7 @@ export default function Announcements() {
                     {/* Title */}
                     <h2
                       onClick={() => openAnnouncement(ann)}
-                      className={`text-lg sm:text-xl font-black text-slate-900 hover:text-blue-700 cursor-pointer leading-snug ${
+                      className={`text-lg sm:text-xl font-semibold text-slate-900 hover:text-brand-700 cursor-pointer leading-snug ${
                         isCancelled ? 'line-through opacity-70' : ''
                       }`}
                     >
@@ -453,7 +453,7 @@ export default function Announcements() {
                     {/* Publisher & Institutional Identity */}
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-[11px] text-slate-600 font-semibold">
                       <span className="inline-flex items-center gap-1.5 text-slate-800 font-bold">
-                        <ShieldCheck size={13} className="text-blue-600 shrink-0" />
+                        <ShieldCheck size={13} className="text-brand-600 shrink-0" />
                         {ann.publisherDesignation}, R.V. College of Engineering
                       </span>
                       <span className="inline-flex items-center gap-1">
@@ -462,7 +462,7 @@ export default function Announcements() {
                       </span>
                       <span>Audience: {formatAudienceSummary(ann)}</span>
                       {ann.attachments && ann.attachments.length > 0 && (
-                        <span className="inline-flex items-center gap-1 text-blue-700 font-bold">
+                        <span className="inline-flex items-center gap-1 text-brand-700 font-bold">
                           <Paperclip size={12} />
                           {ann.attachments.length} Circular File{ann.attachments.length > 1 ? 's' : ''}
                         </span>
@@ -477,7 +477,7 @@ export default function Announcements() {
                     <button
                       type="button"
                       onClick={() => openAnnouncement(ann)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0F214D] hover:bg-blue-800 text-white text-xs font-extrabold transition-colors shadow-xs"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs font-semibold transition-colors shadow-xs"
                     >
                       <ExternalLink size={13} />
                       View Full Announcement
@@ -487,7 +487,7 @@ export default function Announcements() {
                       <button
                         type="button"
                         onClick={() => downloadAttachment(firstAttachment)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-blue-50 text-blue-800 border border-blue-200 text-xs font-bold transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-brand-50 text-brand-800 border border-brand-200 text-xs font-bold transition-colors"
                       >
                         <Download size={13} />
                         Download Circular
@@ -514,7 +514,7 @@ export default function Announcements() {
                         type="button"
                         disabled={acknowledgingId === ann.id}
                         onClick={() => handleAcknowledge(ann.id)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition-all shadow-xs hover:-translate-y-0.5 disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-all shadow-xs  disabled:opacity-50"
                       >
                         <CheckCircle2 size={14} />
                         {acknowledgingId === ann.id

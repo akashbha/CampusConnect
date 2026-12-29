@@ -70,19 +70,19 @@ export const AnnouncementAnalyticsModal: React.FC<AnnouncementAnalyticsModalProp
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/50  animate-in fade-in"
       role="dialog"
       aria-modal="true"
       aria-label="Announcement Analytics"
     >
-      <div className="bg-white/95 backdrop-blur-2xl rounded-t-3xl sm:rounded-3xl border border-white/50 shadow-2xl max-w-3xl w-full max-h-[94dvh] sm:max-h-[90dvh] flex flex-col overflow-hidden">
+      <div className="bg-white  rounded-t-3xl sm:rounded-xl border border-white/50 shadow-2xl max-w-3xl w-full max-h-[94dvh] sm:max-h-[90dvh] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="px-6 py-4 bg-gradient-to-r from-slate-900 to-indigo-900 text-white flex items-center justify-between gap-4 shrink-0">
+        <div className="px-6 py-4 bg-slate-900 to-brand-900 text-white flex items-center justify-between gap-4 shrink-0">
           <div className="min-w-0">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-blue-200 flex items-center gap-1.5">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-brand-200 flex items-center gap-1.5">
               <BarChart3 size={13} /> Read &amp; Acknowledgement Analytics
             </p>
-            <h2 className="text-base sm:text-lg font-black truncate mt-0.5">{announcement.title}</h2>
+            <h2 className="text-base sm:text-lg font-semibold truncate mt-0.5">{announcement.title}</h2>
           </div>
           <button
             type="button"
@@ -101,7 +101,7 @@ export const AnnouncementAnalyticsModal: React.FC<AnnouncementAnalyticsModalProp
               Loading institutional reach and acknowledgement analytics...
             </div>
           ) : error || !data ? (
-            <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold flex items-center gap-2">
+            <div className="p-4 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold flex items-center gap-2">
               <AlertCircle size={16} />
               <span>{error || 'Analytics unavailable.'}</span>
             </div>
@@ -109,45 +109,45 @@ export const AnnouncementAnalyticsModal: React.FC<AnnouncementAnalyticsModalProp
             <>
               {/* Key KPI Cards */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <div className="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
                   <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-500">
-                    <Users size={13} className="text-blue-600" />
+                    <Users size={13} className="text-brand-600" />
                     Targeted
                   </div>
-                  <p className="text-2xl font-black text-slate-900 mt-1">{data.totalTargeted}</p>
+                  <p className="text-2xl font-semibold text-slate-900 mt-1">{data.totalTargeted}</p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-blue-50/70 border border-blue-200/70">
-                  <div className="flex items-center gap-1.5 text-[11px] font-bold text-blue-700">
+                <div className="p-4 rounded-lg bg-brand-50/70 border border-brand-200/70">
+                  <div className="flex items-center gap-1.5 text-[11px] font-bold text-brand-700">
                     <Eye size={13} />
                     Viewed ({data.readPercentage}%)
                   </div>
-                  <p className="text-2xl font-black text-blue-950 mt-1">{data.readCount}</p>
+                  <p className="text-2xl font-semibold text-brand-950 mt-1">{data.readCount}</p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/70">
+                <div className="p-4 rounded-lg bg-emerald-50/70 border border-emerald-200/70">
                   <div className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-700">
                     <CheckCircle2 size={13} />
                     Acknowledged ({data.acknowledgementPercentage}%)
                   </div>
-                  <p className="text-2xl font-black text-emerald-950 mt-1">
+                  <p className="text-2xl font-semibold text-emerald-950 mt-1">
                     {data.acknowledgedCount}
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/70">
+                <div className="p-4 rounded-lg bg-amber-50/70 border border-amber-200/70">
                   <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-800">
                     <Clock size={13} />
                     Pending Ack
                   </div>
-                  <p className="text-2xl font-black text-amber-950 mt-1">
+                  <p className="text-2xl font-semibold text-amber-950 mt-1">
                     {data.unacknowledgedCount}
                   </p>
                 </div>
               </div>
 
               {/* Visual Progress Bars */}
-              <div className="p-4 rounded-2xl bg-white border border-slate-200/80 space-y-3">
+              <div className="p-4 rounded-lg bg-white border border-slate-200/80 space-y-3">
                 <div>
                   <div className="flex justify-between text-xs font-bold text-slate-700 mb-1">
                     <span>Read Coverage</span>
@@ -157,7 +157,7 @@ export const AnnouncementAnalyticsModal: React.FC<AnnouncementAnalyticsModalProp
                   </div>
                   <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-blue-600 rounded-full transition-all"
+                      className="h-full bg-brand-600 rounded-full transition-all"
                       style={{ width: `${data.readPercentage}%` }}
                     />
                   </div>
@@ -185,10 +185,10 @@ export const AnnouncementAnalyticsModal: React.FC<AnnouncementAnalyticsModalProp
               {/* Department Breakdown */}
               {data.departmentBreakdown.length > 0 && (
                 <div className="space-y-2.5">
-                  <h3 className="text-xs font-black uppercase tracking-wider text-slate-600">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-600">
                     Aggregated Department Reach
                   </h3>
-                  <div className="overflow-x-auto rounded-2xl border border-slate-200">
+                  <div className="overflow-x-auto rounded-lg border border-slate-200">
                     <table className="w-full text-left text-xs">
                       <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
                         <tr>
@@ -207,7 +207,7 @@ export const AnnouncementAnalyticsModal: React.FC<AnnouncementAnalyticsModalProp
                             <td className="px-4 py-2.5 text-right font-bold text-slate-700">
                               {row.targeted}
                             </td>
-                            <td className="px-4 py-2.5 text-right font-bold text-blue-700">
+                            <td className="px-4 py-2.5 text-right font-bold text-brand-700">
                               {row.read}
                             </td>
                             <td className="px-4 py-2.5 text-right font-bold text-emerald-700">
@@ -223,8 +223,8 @@ export const AnnouncementAnalyticsModal: React.FC<AnnouncementAnalyticsModalProp
 
               {/* Audit Trail */}
               <div className="space-y-2.5">
-                <h3 className="text-xs font-black uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-                  <History size={13} className="text-indigo-600" />
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                  <History size={13} className="text-brand-600" />
                   Official Audit Trail
                 </h3>
                 {data.auditLogs.length === 0 ? (
@@ -237,7 +237,7 @@ export const AnnouncementAnalyticsModal: React.FC<AnnouncementAnalyticsModalProp
                         className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs"
                       >
                         <div>
-                          <span className="font-extrabold text-slate-900">{log.action}</span>
+                          <span className="font-semibold text-slate-900">{log.action}</span>
                           <span className="text-slate-600"> by {log.actorName || log.actorId}</span>
                           {log.reason && (
                             <p className="text-[11px] text-amber-800 font-medium mt-0.5">

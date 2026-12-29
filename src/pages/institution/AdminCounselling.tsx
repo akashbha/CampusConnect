@@ -227,7 +227,7 @@ export default function AdminCounselling() {
 
   if (loading && !analytics) {
     return (
-      <div className="p-12 text-center bg-white/25 backdrop-blur-xl rounded-3xl border border-white/30 text-sm font-bold text-slate-600">
+      <div className="p-12 text-center bg-white/25  rounded-xl border border-white/30 text-sm font-bold text-slate-600">
         Loading Institutional Counselling Allocation & Analytics...
       </div>
     );
@@ -236,17 +236,17 @@ export default function AdminCounselling() {
   return (
     <div className="space-y-8 pb-12">
       {/* Header Hero Banner */}
-      <div className="bg-gradient-to-r from-purple-950/90 via-indigo-950/90 to-slate-900/90 backdrop-blur-2xl border border-white/25 rounded-3xl p-6 sm:p-8 text-white shadow-[0_8px_32px_0_rgba(15,23,42,0.25)]">
+      <div className="bg-brand-950 via-brand-950/90 to-slate-900/90  border border-white/25 rounded-xl p-6 sm:p-8 text-white shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 border border-purple-400/30 text-purple-200 text-xs font-extrabold uppercase tracking-wider mb-3">
-              <Building2 className="w-3.5 h-3.5 text-purple-300" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/20 border border-brand-400/30 text-brand-200 text-xs font-semibold uppercase tracking-wider mb-3">
+              <Building2 className="w-3.5 h-3.5 text-brand-300" />
               <span>College Admin Portal • Counselling Governance</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
               Faculty Counselling Allocation & Campus Analytics
             </h1>
-            <p className="text-purple-100/85 text-xs sm:text-sm mt-1.5 max-w-2xl font-medium">
+            <p className="text-brand-100/85 text-xs sm:text-sm mt-1.5 max-w-2xl font-medium">
               Allocate ~{analytics?.maxStudentsPerProfessor || 15} students per professor individually, in bulk, or via automatic load-balanced distribution. Monitor campus-wide session completion and follow-up compliance.
             </p>
           </div>
@@ -256,7 +256,7 @@ export default function AdminCounselling() {
               type="button"
               onClick={handleAutoDistribute}
               disabled={autoDistributing || (analytics?.unassignedStudentsCount || 0) === 0}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-400 hover:to-indigo-500 text-white text-xs sm:text-sm font-extrabold shadow-lg transition-all hover:-translate-y-0.5 disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-500 to-brand-600 hover:from-brand-400 hover:to-brand-500 text-white text-xs sm:text-sm font-semibold shadow-lg transition-all  disabled:opacity-50"
             >
               <Sparkles className="w-4 h-4 text-amber-300" />
               <span>
@@ -270,43 +270,43 @@ export default function AdminCounselling() {
 
         {/* 6 Key Institutional Counselling KPIs */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-7 pt-6 border-t border-white/15 text-xs">
-          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3.5 border border-white/15">
-            <span className="text-purple-200/80 font-bold block">Participating Faculty</span>
-            <p className="text-2xl font-black text-white mt-1">
+          <div className="bg-white/10  rounded-lg p-3.5 border border-white/15">
+            <span className="text-brand-200/80 font-bold block">Participating Faculty</span>
+            <p className="text-2xl font-semibold text-white mt-1">
               {analytics?.totalProfessorsParticipating || 0}{' '}
-              <span className="text-xs font-normal text-purple-200">/ {analytics?.totalFacultyCount || 3}</span>
+              <span className="text-xs font-normal text-brand-200">/ {analytics?.totalFacultyCount || 3}</span>
             </p>
           </div>
 
-          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3.5 border border-white/15">
+          <div className="bg-white/10  rounded-lg p-3.5 border border-white/15">
             <span className="text-emerald-200/80 font-bold block">Assigned Students</span>
-            <p className="text-2xl font-black text-emerald-300 mt-1">{analytics?.assignedStudentsCount || 0}</p>
+            <p className="text-2xl font-semibold text-emerald-300 mt-1">{analytics?.assignedStudentsCount || 0}</p>
           </div>
 
-          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3.5 border border-white/15">
+          <div className="bg-white/10  rounded-lg p-3.5 border border-white/15">
             <span className="text-amber-200/80 font-bold block">Unassigned Students</span>
-            <p className="text-2xl font-black text-amber-300 mt-1">{analytics?.unassignedStudentsCount || 0}</p>
+            <p className="text-2xl font-semibold text-amber-300 mt-1">{analytics?.unassignedStudentsCount || 0}</p>
           </div>
 
-          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3.5 border border-white/15">
-            <span className="text-blue-200/80 font-bold block">Available Capacity</span>
-            <p className="text-2xl font-black text-blue-300 mt-1">
+          <div className="bg-white/10  rounded-lg p-3.5 border border-white/15">
+            <span className="text-brand-200/80 font-bold block">Available Capacity</span>
+            <p className="text-2xl font-semibold text-brand-300 mt-1">
               {analytics?.availableCapacity || 0}{' '}
               <span className="text-[11px] font-normal">slots</span>
             </p>
           </div>
 
-          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3.5 border border-white/15">
-            <span className="text-purple-200/80 font-bold block">Sessions (Done / Pend)</span>
-            <p className="text-2xl font-black text-white mt-1">
+          <div className="bg-white/10  rounded-lg p-3.5 border border-white/15">
+            <span className="text-brand-200/80 font-bold block">Sessions (Done / Pend)</span>
+            <p className="text-2xl font-semibold text-white mt-1">
               {analytics?.completedSessionsCount || 0}{' '}
               <span className="text-xs text-amber-300">/ {analytics?.pendingSessionsCount || 0}</span>
             </p>
           </div>
 
-          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3.5 border border-white/15">
+          <div className="bg-white/10  rounded-lg p-3.5 border border-white/15">
             <span className="text-rose-200/80 font-bold block">Overdue Follow-Ups</span>
-            <p className="text-2xl font-black text-rose-300 mt-1">{analytics?.overdueFollowUpsCount || 0}</p>
+            <p className="text-2xl font-semibold text-rose-300 mt-1">{analytics?.overdueFollowUpsCount || 0}</p>
           </div>
         </div>
       </div>
@@ -314,7 +314,7 @@ export default function AdminCounselling() {
       {/* Notice Toast */}
       {notice && (
         <div
-          className={`p-4 rounded-2xl border backdrop-blur-xl flex items-center justify-between text-xs sm:text-sm font-bold shadow-md ${
+          className={`p-4 rounded-lg border  flex items-center justify-between text-xs sm:text-sm font-bold shadow-md ${
             notice.type === 'success'
               ? 'bg-emerald-500/15 border-emerald-400/30 text-emerald-950'
               : 'bg-rose-500/15 border-rose-400/30 text-rose-950'
@@ -331,12 +331,12 @@ export default function AdminCounselling() {
       )}
 
       {/* Navigation Tabs */}
-      <div className="flex bg-white/25 backdrop-blur-xl p-1.5 rounded-2xl border border-white/35 space-x-2 overflow-x-auto shadow-xs">
+      <div className="flex bg-white/25  p-1.5 rounded-lg border border-white/35 space-x-2 overflow-x-auto shadow-xs">
         <button
           type="button"
           onClick={() => setActiveTab('ALLOCATION')}
-          className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center gap-2 whitespace-nowrap ${
-            activeTab === 'ALLOCATION' ? 'bg-purple-600 text-white shadow-sm' : 'text-slate-700 hover:bg-white/40'
+          className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 whitespace-nowrap ${
+            activeTab === 'ALLOCATION' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-700 hover:bg-white/40'
           }`}
         >
           <Users className="w-4 h-4" />
@@ -346,8 +346,8 @@ export default function AdminCounselling() {
         <button
           type="button"
           onClick={() => setActiveTab('ANALYTICS')}
-          className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center gap-2 whitespace-nowrap ${
-            activeTab === 'ANALYTICS' ? 'bg-purple-600 text-white shadow-sm' : 'text-slate-700 hover:bg-white/40'
+          className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 whitespace-nowrap ${
+            activeTab === 'ANALYTICS' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-700 hover:bg-white/40'
           }`}
         >
           <BarChart3 className="w-4 h-4" />
@@ -357,8 +357,8 @@ export default function AdminCounselling() {
         <button
           type="button"
           onClick={() => setActiveTab('HISTORY')}
-          className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center gap-2 whitespace-nowrap ${
-            activeTab === 'HISTORY' ? 'bg-purple-600 text-white shadow-sm' : 'text-slate-700 hover:bg-white/40'
+          className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 whitespace-nowrap ${
+            activeTab === 'HISTORY' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-700 hover:bg-white/40'
           }`}
         >
           <History className="w-4 h-4" />
@@ -370,29 +370,29 @@ export default function AdminCounselling() {
       {activeTab === 'ALLOCATION' && (
         <div className="space-y-7">
           {/* Professor Capacity Cards + Max Limit Config */}
-          <div className="bg-white/25 backdrop-blur-xl rounded-3xl border border-white/35 p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] space-y-5">
+          <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-lg font-black text-slate-900">Faculty Counsellor Capacity & Cohort Load</h2>
+                <h2 className="text-lg font-semibold text-slate-900">Faculty Counsellor Capacity & Cohort Load</h2>
                 <p className="text-xs text-slate-600 font-medium">
                   Default maximum allocation is {analytics?.maxStudentsPerProfessor || 15} students per professor
                 </p>
               </div>
 
               <form onSubmit={handleSaveMaxCapacity} className="flex items-center gap-2">
-                <label className="text-xs font-extrabold text-slate-700">Max Students / Professor:</label>
+                <label className="text-xs font-semibold text-slate-700">Max Students / Professor:</label>
                 <input
                   type="number"
                   min="1"
                   max="50"
                   value={maxPerProfInput}
                   onChange={(e) => setMaxPerProfInput(Number(e.target.value))}
-                  className="w-16 px-2.5 py-1.5 rounded-xl bg-white/65 border border-white/50 text-xs font-black text-slate-900 text-center"
+                  className="w-16 px-2.5 py-1.5 rounded-xl bg-white/65 border border-white/50 text-xs font-semibold text-slate-900 text-center"
                 />
                 <button
                   type="submit"
                   disabled={savingConfig}
-                  className="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold"
+                  className="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-semibold"
                 >
                   Update Cap
                 </button>
@@ -406,7 +406,7 @@ export default function AdminCounselling() {
                 return (
                   <div
                     key={prof.id}
-                    className="p-4 rounded-2xl bg-white/40 border border-white/45 space-y-3 shadow-2xs"
+                    className="p-4 rounded-lg bg-white/40 border border-white/45 space-y-3 shadow-2xs"
                   >
                     <div className="flex items-center gap-3">
                       <UserAvatar
@@ -414,12 +414,12 @@ export default function AdminCounselling() {
                         name={prof.name}
                         role={prof.role}
                         id={prof.id}
-                        className="w-11 h-11 rounded-2xl border border-white/40"
+                        className="w-11 h-11 rounded-lg border border-white/40"
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-black text-slate-900 truncate">{prof.name}</p>
+                        <p className="text-sm font-semibold text-slate-900 truncate">{prof.name}</p>
                         <p className="text-[11px] text-slate-600 font-semibold truncate">{prof.department}</p>
-                        <p className="text-[10px] font-mono text-purple-800 font-bold">{prof.facultyId}</p>
+                        <p className="text-[10px] font-mono text-brand-800 font-bold">{prof.facultyId}</p>
                       </div>
                     </div>
 
@@ -428,7 +428,7 @@ export default function AdminCounselling() {
                         <span className="text-slate-700">
                           Assigned: <strong className="text-slate-900">{prof.assignedCount}</strong> / {prof.maxCapacity}
                         </span>
-                        <span className={isFull ? 'text-rose-700 font-black' : 'text-emerald-700 font-black'}>
+                        <span className={isFull ? 'text-rose-700 font-semibold' : 'text-emerald-700 font-semibold'}>
                           {prof.availableSlots} slots available
                         </span>
                       </div>
@@ -448,10 +448,10 @@ export default function AdminCounselling() {
           </div>
 
           {/* Bulk & Individual Student Assignment Workspace */}
-          <div className="bg-white/25 backdrop-blur-xl rounded-3xl border border-white/35 p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] space-y-5">
+          <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-5">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-white/25">
               <div>
-                <h3 className="text-lg font-black text-slate-900">
+                <h3 className="text-lg font-semibold text-slate-900">
                   Individual & Bulk Student Counselling Assignment
                 </h3>
                 <p className="text-xs text-slate-600 font-medium">
@@ -460,8 +460,8 @@ export default function AdminCounselling() {
               </div>
 
               {/* Bulk Assignment Action Bar */}
-              <div className="flex flex-wrap items-center gap-2.5 bg-purple-500/10 border border-purple-400/30 p-3 rounded-2xl">
-                <span className="text-xs font-black text-purple-950 px-2">
+              <div className="flex flex-wrap items-center gap-2.5 bg-brand-500/10 border border-brand-400/30 p-3 rounded-lg">
+                <span className="text-xs font-semibold text-brand-950 px-2">
                   {selectedStudentIds.length} Selected
                 </span>
                 <select
@@ -479,7 +479,7 @@ export default function AdminCounselling() {
                   type="button"
                   disabled={selectedStudentIds.length === 0 || submittingBulk}
                   onClick={() => handleBulkOrIndividualAssign()}
-                  className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold shadow-xs disabled:opacity-50"
+                  className="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-xs disabled:opacity-50"
                 >
                   {submittingBulk ? 'Assigning...' : `Assign Selected (${selectedStudentIds.length})`}
                 </button>
@@ -519,7 +519,7 @@ export default function AdminCounselling() {
                     key={mode}
                     type="button"
                     onClick={() => setAllocationFilter(mode)}
-                    className={`flex-1 py-2 rounded-xl text-[11px] font-extrabold transition-all ${
+                    className={`flex-1 py-2 rounded-xl text-[11px] font-semibold transition-all ${
                       allocationFilter === mode
                         ? 'bg-slate-900 text-white'
                         : 'bg-white/40 text-slate-700 hover:bg-white/60 border border-white/40'
@@ -532,10 +532,10 @@ export default function AdminCounselling() {
             </div>
 
             {/* Students Allocation Table */}
-            <div className="overflow-x-auto rounded-2xl border border-white/40 bg-white/30">
+            <div className="overflow-x-auto rounded-lg border border-white/40 bg-white/30">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-white/40 bg-white/40 text-slate-700 font-black uppercase text-[10px] tracking-wider">
+                  <tr className="border-b border-white/40 bg-white/40 text-slate-700 font-semibold uppercase text-[10px] tracking-wider">
                     <th className="py-3 px-4 w-10">
                       <input
                         type="checkbox"
@@ -544,7 +544,7 @@ export default function AdminCounselling() {
                           filteredStudents.every((s) => selectedStudentIds.includes(s.id))
                         }
                         onChange={toggleSelectAllFiltered}
-                        className="w-4 h-4 rounded border-slate-300 text-purple-600"
+                        className="w-4 h-4 rounded border-slate-300 text-brand-600"
                       />
                     </th>
                     <th className="py-3 px-4">Student & USN</th>
@@ -560,14 +560,14 @@ export default function AdminCounselling() {
                     return (
                       <tr
                         key={stu.id}
-                        className={`hover:bg-white/45 transition-colors ${isSelected ? 'bg-purple-500/10' : ''}`}
+                        className={`hover:bg-white/45 transition-colors ${isSelected ? 'bg-brand-500/10' : ''}`}
                       >
                         <td className="py-3 px-4">
                           <input
                             type="checkbox"
                             checked={isSelected}
                             onChange={() => toggleSelectStudent(stu.id)}
-                            className="w-4 h-4 rounded border-slate-300 text-purple-600"
+                            className="w-4 h-4 rounded border-slate-300 text-brand-600"
                           />
                         </td>
                         <td className="py-3 px-4">
@@ -580,8 +580,8 @@ export default function AdminCounselling() {
                               className="w-8 h-8 rounded-xl"
                             />
                             <div>
-                              <p className="font-black text-slate-900">{stu.name}</p>
-                              <span className="font-mono text-[10px] font-bold text-blue-800">
+                              <p className="font-semibold text-slate-900">{stu.name}</p>
+                              <span className="font-mono text-[10px] font-bold text-brand-800">
                                 {stu.usn || stu.studentId}
                               </span>
                             </div>
@@ -594,7 +594,7 @@ export default function AdminCounselling() {
                           </p>
                         </td>
                         <td className="py-3 px-4">
-                          <span className="font-black text-slate-900">{stu.cgpa?.toFixed(2) || '8.50'} CGPA</span>
+                          <span className="font-semibold text-slate-900">{stu.cgpa?.toFixed(2) || '8.50'} CGPA</span>
                           <span className="mx-1.5 text-slate-400">•</span>
                           <span
                             className={`font-bold ${
@@ -611,7 +611,7 @@ export default function AdminCounselling() {
                               {stu.assignedProfessorName}
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-500/20 text-amber-950 border border-amber-400/40 font-black">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-500/20 text-amber-950 border border-amber-400/40 font-semibold">
                               Unassigned
                             </span>
                           )}
@@ -626,16 +626,16 @@ export default function AdminCounselling() {
                                 setTransferNewProfId(otherProf?.id || professors[0]?.id || '');
                                 setTransferReason('');
                               }}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white/60 hover:bg-white text-slate-800 border border-white/50 font-extrabold text-[11px] shadow-2xs"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white/60 hover:bg-white text-slate-800 border border-white/50 font-semibold text-[11px] shadow-2xs"
                             >
-                              <ArrowRightLeft className="w-3 h-3 text-purple-600" />
+                              <ArrowRightLeft className="w-3 h-3 text-brand-600" />
                               <span>Transfer</span>
                             </button>
                           ) : (
                             <button
                               type="button"
                               onClick={() => handleBulkOrIndividualAssign([stu.id], targetProfessorId)}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-[11px] shadow-2xs"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-[11px] shadow-2xs"
                             >
                               <UserPlus className="w-3 h-3" />
                               <span>Assign to Selected Prof</span>
@@ -656,11 +656,11 @@ export default function AdminCounselling() {
       {activeTab === 'ANALYTICS' && (
         <div className="space-y-7">
           {/* Privacy Governance Banner */}
-          <div className="p-4 rounded-2xl bg-slate-900/90 text-white border border-white/20 flex items-center justify-between gap-4 text-xs">
+          <div className="p-4 rounded-lg bg-slate-900/90 text-white border border-white/20 flex items-center justify-between gap-4 text-xs">
             <div className="flex items-center gap-3">
               <Lock className="w-5 h-5 text-amber-400 shrink-0" />
               <div>
-                <span className="font-black text-amber-300 uppercase tracking-wider block text-[10px]">
+                <span className="font-semibold text-amber-300 uppercase tracking-wider block text-[10px]">
                   Confidentiality & Role-Based Access Governance
                 </span>
                 <p className="text-slate-200 font-medium">
@@ -671,14 +671,14 @@ export default function AdminCounselling() {
           </div>
 
           {/* Professor-wise Session & Follow-up Performance */}
-          <div className="bg-white/25 backdrop-blur-xl rounded-3xl border border-white/35 p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] space-y-4">
-            <h3 className="text-lg font-black text-slate-900">
+          <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-4">
+            <h3 className="text-lg font-semibold text-slate-900">
               Faculty Counsellor Cohort & Session Analytics
             </h3>
-            <div className="overflow-x-auto rounded-2xl border border-white/40 bg-white/35">
+            <div className="overflow-x-auto rounded-lg border border-white/40 bg-white/35">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-white/40 bg-white/40 text-slate-700 font-black uppercase text-[10px] tracking-wider">
+                  <tr className="border-b border-white/40 bg-white/40 text-slate-700 font-semibold uppercase text-[10px] tracking-wider">
                     <th className="py-3 px-4">Professor</th>
                     <th className="py-3 px-4">Department</th>
                     <th className="py-3 px-4">Assigned Students</th>
@@ -691,19 +691,19 @@ export default function AdminCounselling() {
                 <tbody className="divide-y divide-white/25">
                   {(analytics?.professorBreakdown || []).map((pb: any) => (
                     <tr key={pb.professorId} className="hover:bg-white/45">
-                      <td className="py-3.5 px-4 font-black text-slate-900">{pb.professorName}</td>
+                      <td className="py-3.5 px-4 font-semibold text-slate-900">{pb.professorName}</td>
                       <td className="py-3.5 px-4 font-semibold text-slate-700">{pb.department}</td>
                       <td className="py-3.5 px-4">
-                        <span className="font-black text-purple-900 bg-purple-500/15 px-2.5 py-0.5 rounded-full">
+                        <span className="font-semibold text-brand-900 bg-brand-500/15 px-2.5 py-0.5 rounded-full">
                           {pb.assignedCount} / {pb.maxCapacity}
                         </span>
                       </td>
                       <td className="py-3.5 px-4 font-bold text-emerald-700">{pb.availableSlots}</td>
-                      <td className="py-3.5 px-4 font-black text-slate-900">{pb.completedSessions}</td>
+                      <td className="py-3.5 px-4 font-semibold text-slate-900">{pb.completedSessions}</td>
                       <td className="py-3.5 px-4 font-bold text-amber-700">{pb.pendingSessions}</td>
                       <td className="py-3.5 px-4">
                         {pb.followUpNeededCount > 0 ? (
-                          <span className="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-900 font-black">
+                          <span className="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-900 font-semibold">
                             {pb.followUpNeededCount} Flagged
                           </span>
                         ) : (
@@ -718,8 +718,8 @@ export default function AdminCounselling() {
           </div>
 
           {/* Department-Wise Allocation Statistics */}
-          <div className="bg-white/25 backdrop-blur-xl rounded-3xl border border-white/35 p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] space-y-4">
-            <h3 className="text-lg font-black text-slate-900">Department-Wise Counselling Allocation Statistics</h3>
+          <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-4">
+            <h3 className="text-lg font-semibold text-slate-900">Department-Wise Counselling Allocation Statistics</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {(analytics?.departmentStats || []).map((ds: any) => {
                 const cov =
@@ -727,26 +727,26 @@ export default function AdminCounselling() {
                 return (
                   <div
                     key={ds.department}
-                    className="p-4 rounded-2xl bg-white/40 border border-white/45 space-y-2.5"
+                    className="p-4 rounded-lg bg-white/40 border border-white/45 space-y-2.5"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-sm font-black text-slate-900">{ds.department}</span>
-                      <span className="text-xs font-black text-purple-800 bg-purple-500/15 px-2 py-0.5 rounded-lg">
+                      <span className="text-sm font-semibold text-slate-900">{ds.department}</span>
+                      <span className="text-xs font-semibold text-brand-800 bg-brand-500/15 px-2 py-0.5 rounded-lg">
                         {cov}% Allocated
                       </span>
                     </div>
                     <div className="grid grid-cols-3 gap-2 text-center text-[11px] bg-white/40 p-2.5 rounded-xl">
                       <div>
                         <span className="text-slate-500 font-bold block">Total</span>
-                        <span className="font-black text-slate-900">{ds.totalStudents}</span>
+                        <span className="font-semibold text-slate-900">{ds.totalStudents}</span>
                       </div>
                       <div>
                         <span className="text-slate-500 font-bold block">Assigned</span>
-                        <span className="font-black text-emerald-700">{ds.assignedStudents}</span>
+                        <span className="font-semibold text-emerald-700">{ds.assignedStudents}</span>
                       </div>
                       <div>
                         <span className="text-slate-500 font-bold block">Unassigned</span>
-                        <span className="font-black text-amber-700">{ds.unassignedStudents}</span>
+                        <span className="font-semibold text-amber-700">{ds.unassignedStudents}</span>
                       </div>
                     </div>
                     <p className="text-[11px] text-slate-600 font-semibold">
@@ -764,17 +764,17 @@ export default function AdminCounselling() {
       {activeTab === 'HISTORY' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
           {/* Assignment & Transfer History */}
-          <div className="bg-white/25 backdrop-blur-xl rounded-3xl border border-white/35 p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] space-y-4">
-            <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
-              <History className="w-5 h-5 text-purple-600" />
+          <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-4">
+            <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2">
+              <History className="w-5 h-5 text-brand-600" />
               <span>Student Assignment & Transfer History</span>
             </h3>
             <div className="space-y-3 max-h-[540px] overflow-y-auto pr-1">
               {(analytics?.recentAssignmentHistory || []).map((h: CounsellingAssignmentHistoryEntry) => (
-                <div key={h.id} className="p-3.5 rounded-2xl bg-white/40 border border-white/45 text-xs space-y-1">
+                <div key={h.id} className="p-3.5 rounded-lg bg-white/40 border border-white/45 text-xs space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="font-black text-slate-900">{h.studentName || h.studentId}</span>
-                    <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-purple-500/15 text-purple-900">
+                    <span className="font-semibold text-slate-900">{h.studentName || h.studentId}</span>
+                    <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-md bg-brand-500/15 text-brand-900">
                       {h.action}
                     </span>
                   </div>
@@ -793,16 +793,16 @@ export default function AdminCounselling() {
           </div>
 
           {/* Sensitive Record Access & Modification Audit Trail */}
-          <div className="bg-white/25 backdrop-blur-xl rounded-3xl border border-white/35 p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] space-y-4">
-            <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
+          <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-4">
+            <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2">
               <ShieldCheck className="w-5 h-5 text-emerald-600" />
               <span>Sensitive Record Security Audit Trail</span>
             </h3>
             <div className="space-y-3 max-h-[540px] overflow-y-auto pr-1">
               {auditLogs.map((log) => (
-                <div key={log.id} className="p-3.5 rounded-2xl bg-white/40 border border-white/45 text-xs space-y-1">
+                <div key={log.id} className="p-3.5 rounded-lg bg-white/40 border border-white/45 text-xs space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] font-black text-slate-900 bg-white/70 px-2 py-0.5 rounded-md">
+                    <span className="font-mono text-[10px] font-semibold text-slate-900 bg-white/70 px-2 py-0.5 rounded-md">
                       {log.action}
                     </span>
                     <span className="text-[10px] text-slate-500 font-semibold">
@@ -822,18 +822,18 @@ export default function AdminCounselling() {
 
       {/* TRANSFER STUDENT MODAL */}
       {transferStudent && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-          <div className="bg-white/95 backdrop-blur-2xl border border-white/50 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60  p-4">
+          <div className="bg-white  border border-white/50 rounded-xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-              <h3 className="text-base font-black text-slate-900">Transfer Student Between Professors</h3>
+              <h3 className="text-base font-semibold text-slate-900">Transfer Student Between Professors</h3>
               <button type="button" onClick={() => setTransferStudent(null)} className="text-slate-500">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleConfirmTransfer} className="space-y-4 text-xs">
-              <div className="p-3.5 rounded-2xl bg-slate-100 border border-slate-200 space-y-1">
-                <p className="font-black text-slate-900">
+              <div className="p-3.5 rounded-lg bg-slate-100 border border-slate-200 space-y-1">
+                <p className="font-semibold text-slate-900">
                   {transferStudent.name} ({transferStudent.usn})
                 </p>
                 <p className="text-slate-600">
@@ -842,7 +842,7 @@ export default function AdminCounselling() {
               </div>
 
               <div>
-                <label className="block font-black text-slate-700 uppercase mb-1.5">
+                <label className="block font-semibold text-slate-700 uppercase mb-1.5">
                   New Faculty Counsellor
                 </label>
                 <select
@@ -862,7 +862,7 @@ export default function AdminCounselling() {
               </div>
 
               <div>
-                <label className="block font-black text-slate-700 uppercase mb-1.5">
+                <label className="block font-semibold text-slate-700 uppercase mb-1.5">
                   Reason for Transfer (Recorded in Assignment History)
                 </label>
                 <textarea
@@ -886,7 +886,7 @@ export default function AdminCounselling() {
                 <button
                   type="submit"
                   disabled={submittingTransfer}
-                  className="px-5 py-2 rounded-xl font-extrabold text-white bg-purple-600 hover:bg-purple-700"
+                  className="px-5 py-2 rounded-xl font-semibold text-white bg-brand-600 hover:bg-brand-700"
                 >
                   {submittingTransfer ? 'Transferring...' : 'Confirm Transfer'}
                 </button>

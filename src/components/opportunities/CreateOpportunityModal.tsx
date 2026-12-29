@@ -105,26 +105,26 @@ export const CreateOpportunityModal: React.FC<CreateOpportunityModalProps> = ({ 
   return (
     <div
       id="create-opportunity-modal-backdrop"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs animate-in fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50  animate-in fade-in"
     >
       <div
         id="create-opportunity-modal"
-        className="relative w-full max-w-xl bg-white rounded-xl shadow-xl border border-[#E2E8F0] overflow-hidden"
+        className="relative w-full max-w-xl bg-white rounded-xl shadow-xl border border-[#d5d9cc] overflow-hidden"
       >
-        <div className="flex items-center justify-between p-5 border-b border-[#E2E8F0] bg-white">
+        <div className="flex items-center justify-between p-5 border-b border-[#d5d9cc] bg-white">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center border border-blue-100">
+            <div className="w-9 h-9 rounded-lg bg-[#edf0e6] text-[#365c47] flex items-center justify-center border border-brand-100">
               <FolderPlus size={20} />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-[#0F172A]">Post an Interdisciplinary Opportunity</h3>
-              <p className="text-xs text-[#64748B]">Recruit skilled co-creators across university departments</p>
+              <h3 className="text-sm font-bold text-[#20372e]">Post an Interdisciplinary Opportunity</h3>
+              <p className="text-xs text-[#66705f]">Recruit skilled co-creators across university departments</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-[#64748B] hover:text-[#0F172A] rounded-md hover:bg-slate-100 transition-colors"
+            className="p-1.5 text-[#66705f] hover:text-[#20372e] rounded-md hover:bg-slate-100 transition-colors"
           >
             <X size={18} />
           </button>
@@ -149,7 +149,7 @@ export const CreateOpportunityModal: React.FC<CreateOpportunityModalProps> = ({ 
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Autonomous Solar Rover for Soil Nutrient Mapping"
-              className="w-full px-3 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B]"
+              className="w-full px-3 py-2 text-xs sm:text-sm bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:outline-none focus:border-[#365c47] text-[#314638]"
             />
           </div>
 
@@ -162,7 +162,7 @@ export const CreateOpportunityModal: React.FC<CreateOpportunityModalProps> = ({ 
                 id="new-opportunity-category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-3 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B]"
+                className="w-full px-3 py-2 text-xs sm:text-sm bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:outline-none focus:border-[#365c47] text-[#314638]"
               >
                 {CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -183,7 +183,7 @@ export const CreateOpportunityModal: React.FC<CreateOpportunityModalProps> = ({ 
                 max={12}
                 value={teamSize}
                 onChange={(e) => setTeamSize(Number(e.target.value))}
-                className="w-full px-3 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B]"
+                className="w-full px-3 py-2 text-xs sm:text-sm bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:outline-none focus:border-[#365c47] text-[#314638]"
               />
             </div>
           </div>
@@ -198,7 +198,7 @@ export const CreateOpportunityModal: React.FC<CreateOpportunityModalProps> = ({ 
                 id="new-opportunity-status"
                 value={status}
                 onChange={(e) => setStatus(e.target.value as Opportunity['status'])}
-                className="w-full px-3 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B]"
+                className="w-full px-3 py-2 text-xs sm:text-sm bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:outline-none focus:border-[#365c47] text-[#314638]"
               >
                 <option value="PLANNING">Planning</option>
                 <option value="RECRUITING">Recruiting</option>
@@ -218,7 +218,7 @@ export const CreateOpportunityModal: React.FC<CreateOpportunityModalProps> = ({ 
                 max={100}
                 value={progress}
                 onChange={(e) => setProgress(Math.min(100, Math.max(0, Number(e.target.value))))}
-                className="w-full px-3 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B]"
+                className="w-full px-3 py-2 text-xs sm:text-sm bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:outline-none focus:border-[#365c47] text-[#314638]"
               />
             </div>
 
@@ -232,7 +232,7 @@ export const CreateOpportunityModal: React.FC<CreateOpportunityModalProps> = ({ 
                 value={currentMilestone}
                 onChange={(e) => setCurrentMilestone(e.target.value)}
                 placeholder="e.g. Ideation & UI Specs"
-                className="w-full px-3 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B]"
+                className="w-full px-3 py-2 text-xs sm:text-sm bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:outline-none focus:border-[#365c47] text-[#314638]"
               />
             </div>
           </div>
@@ -249,7 +249,7 @@ export const CreateOpportunityModal: React.FC<CreateOpportunityModalProps> = ({ 
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="What problem are you solving? What departments are you looking to partner with?"
-              className="w-full px-3 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B] resize-none"
+              className="w-full px-3 py-2 text-xs sm:text-sm bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:outline-none focus:border-[#365c47] text-[#314638] resize-none"
             />
           </div>
 
@@ -265,12 +265,12 @@ export const CreateOpportunityModal: React.FC<CreateOpportunityModalProps> = ({ 
                 onChange={(e) => setSkillInput(e.target.value)}
                 onKeyDown={handleAddSkill}
                 placeholder="e.g. Figma, Embedded C, Marketing, PyTorch"
-                className="flex-1 px-3 py-1.5 text-xs bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B]"
+                className="flex-1 px-3 py-1.5 text-xs bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:outline-none focus:border-[#365c47] text-[#314638]"
               />
               <button
                 type="button"
                 onClick={handleAddSkill}
-                className="px-3 py-1.5 text-xs font-medium bg-[#F8FAFC] hover:bg-slate-100 text-[#1E293B] border border-[#E2E8F0] rounded-md transition-colors shadow-sm"
+                className="px-3 py-1.5 text-xs font-medium bg-[#f6f4ed] hover:bg-slate-100 text-[#314638] border border-[#d5d9cc] rounded-md transition-colors shadow-sm"
               >
                 Add Skill
               </button>
@@ -279,13 +279,13 @@ export const CreateOpportunityModal: React.FC<CreateOpportunityModalProps> = ({ 
               {requiredSkills.map((s) => (
                 <span
                   key={s}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-[#EFF6FF] text-[#2563EB] border border-blue-200"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-[#edf0e6] text-[#365c47] border border-brand-200"
                 >
                   {s}
                   <button
                     type="button"
                     onClick={() => handleRemoveSkill(s)}
-                    className="hover:text-blue-900"
+                    className="hover:text-brand-900"
                   >
                     <X size={12} />
                   </button>
@@ -306,12 +306,12 @@ export const CreateOpportunityModal: React.FC<CreateOpportunityModalProps> = ({ 
                 onChange={(e) => setTagInput(e.target.value)}
                 onKeyDown={handleAddTag}
                 placeholder="e.g. Hackathon, CleanTech, FormulaSAE"
-                className="flex-1 px-3 py-1.5 text-xs bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B]"
+                className="flex-1 px-3 py-1.5 text-xs bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:outline-none focus:border-[#365c47] text-[#314638]"
               />
               <button
                 type="button"
                 onClick={handleAddTag}
-                className="px-3 py-1.5 text-xs font-medium bg-[#F8FAFC] hover:bg-slate-100 text-[#1E293B] border border-[#E2E8F0] rounded-md transition-colors shadow-sm"
+                className="px-3 py-1.5 text-xs font-medium bg-[#f6f4ed] hover:bg-slate-100 text-[#314638] border border-[#d5d9cc] rounded-md transition-colors shadow-sm"
               >
                 Add Tag
               </button>
@@ -320,10 +320,10 @@ export const CreateOpportunityModal: React.FC<CreateOpportunityModalProps> = ({ 
               {tags.map((t) => (
                 <span
                   key={t}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-[#F8FAFC] text-[#475569] border border-[#E2E8F0]"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-[#f6f4ed] text-[#475569] border border-[#d5d9cc]"
                 >
                   #{t}
-                  <button type="button" onClick={() => handleRemoveTag(t)} className="hover:text-[#0F172A]">
+                  <button type="button" onClick={() => handleRemoveTag(t)} className="hover:text-[#20372e]">
                     <X size={12} />
                   </button>
                 </span>
@@ -343,7 +343,7 @@ export const CreateOpportunityModal: React.FC<CreateOpportunityModalProps> = ({ 
               id="submit-create-opportunity-btn"
               type="submit"
               disabled={isSubmitting}
-              className="px-4 py-2 text-xs font-medium text-white bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-50 rounded-md shadow-sm transition-colors"
+              className="px-4 py-2 text-xs font-medium text-white bg-[#365c47] hover:bg-[#20372e] disabled:opacity-50 rounded-md shadow-sm transition-colors"
             >
               {isSubmitting ? 'Publishing...' : 'Publish Opportunity'}
             </button>

@@ -57,7 +57,7 @@ export const OpportunityLifecycleStepper: React.FC<OpportunityLifecycleStepperPr
           Opportunity Lifecycle Phase
         </span>
         {isEditable && (
-          <span className="text-[11px] text-[#2563EB] font-medium">
+          <span className="text-[11px] text-[#365c47] font-medium">
             (Click any phase to update status)
           </span>
         )}
@@ -82,17 +82,17 @@ export const OpportunityLifecycleStepper: React.FC<OpportunityLifecycleStepperPr
               }}
               className={`p-2.5 rounded-lg border text-left transition-all relative ${
                 isCurrent
-                  ? 'bg-[#EFF6FF] border-[#2563EB] ring-1 ring-[#2563EB]/30'
+                  ? 'bg-[#edf0e6] border-[#365c47] ring-1 ring-[#365c47]/30'
                   : isCompleted
                   ? 'bg-white border-[#CBD5E1] hover:border-slate-400'
-                  : 'bg-[#F8FAFC] border-[#E2E8F0] opacity-75'
+                  : 'bg-[#f6f4ed] border-[#d5d9cc] opacity-75'
               } ${isEditable ? 'cursor-pointer hover:shadow-xs' : 'cursor-default'}`}
             >
               <div className="flex items-center justify-between mb-1.5">
                 <div
                   className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
                     isCurrent
-                      ? 'bg-[#2563EB] text-white'
+                      ? 'bg-[#365c47] text-white'
                       : isCompleted
                       ? 'bg-emerald-600 text-white'
                       : 'bg-slate-200 text-slate-500'
@@ -105,7 +105,7 @@ export const OpportunityLifecycleStepper: React.FC<OpportunityLifecycleStepperPr
                   size={14}
                   className={
                     isCurrent
-                      ? 'text-[#2563EB]'
+                      ? 'text-[#365c47]'
                       : isCompleted
                       ? 'text-emerald-600'
                       : 'text-slate-400'
@@ -113,11 +113,11 @@ export const OpportunityLifecycleStepper: React.FC<OpportunityLifecycleStepperPr
                 />
               </div>
 
-              <div className="font-bold text-xs text-[#0F172A]">{stage.label}</div>
-              <div className="text-[10px] text-[#64748B] truncate">{stage.sublabel}</div>
+              <div className="font-bold text-xs text-[#20372e]">{stage.label}</div>
+              <div className="text-[10px] text-[#66705f] truncate">{stage.sublabel}</div>
 
               {isCurrent && (
-                <span className="inline-block mt-1 text-[9px] font-bold px-1.5 py-0.2 rounded bg-blue-100 text-blue-800 uppercase tracking-wider">
+                <span className="inline-block mt-1 text-[9px] font-bold px-1.5 py-0.2 rounded bg-brand-100 text-brand-800 uppercase tracking-wider">
                   Current Phase
                 </span>
               )}

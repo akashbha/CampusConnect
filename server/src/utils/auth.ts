@@ -4,8 +4,17 @@ import { Request, Response, NextFunction } from 'express';
 import { db } from '../db/store';
 import { User, AuthTokens, UserRole } from '../../../src/shared/types';
 
-const ACCESS_SECRET = process.env.JWT_ACCESS_SECRET || 'campus_connect_access_jwt_secret_key_2026';
-const REFRESH_SECRET = process.env.JWT_REFRESH_SECRET || 'campus_connect_refresh_jwt_secret_key_2026';
+const requireSecret = (name: 'JWT_ACCESS_SECRET' | 'JWT_REFRESH_SECRET', developmentFallback: string) => {
+  const configured = process.env[name];
+  if (configured && configured.length >= 32) return configured;
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error(name + ' must be set to at least 32 characters in production.');
+  }
+  return developmentFallback;
+};
+
+const ACCESS_SECRET = requireSecret('JWT_ACCESS_SECRET', 'campus_connect_access_jwt_secret_key_2026');
+const REFRESH_SECRET = requireSecret('JWT_REFRESH_SECRET', 'campus_connect_refresh_jwt_secret_key_2026');
 
 export interface AuthenticatedRequest extends Request {
   user?: User;
@@ -20,14 +29,14 @@ export function comparePassword(password: string, hash: string): boolean {
 }
 
 export function generateTokens(userId: string): AuthTokens {
-  const accessToken = jwt.sign({ userId }, ACCESS_SECRET, { expiresIn: '15m' });
-  const refreshToken = jwt.sign({ userId }, REFRESH_SECRET, { expiresIn: '7d' });
+  const accessToken = jwt.sign({ userId, version: (db.getUserById(userId) as any)?.sessionVersion || 0 }, ACCESS_SECRET, { expiresIn: '15m' });
+  const refreshToken = jwt.sign({ userId, version: (db.getUserById(userId) as any)?.sessionVersion || 0 }, REFRESH_SECRET, { expiresIn: '7d' });
   return { accessToken, refreshToken };
 }
 
 export function verifyAccessToken(token: string): { userId: string } | null {
   try {
-    return jwt.verify(token, ACCESS_SECRET) as { userId: string };
+    return validateSession(jwt.verify(token, ACCESS_SECRET));
   } catch {
     return null;
   }
@@ -35,7 +44,7 @@ export function verifyAccessToken(token: string): { userId: string } | null {
 
 export function verifyRefreshToken(token: string): { userId: string } | null {
   try {
-    return jwt.verify(token, REFRESH_SECRET) as { userId: string };
+    return validateSession(jwt.verify(token, REFRESH_SECRET));
   } catch {
     return null;
   }
@@ -110,3 +119,8 @@ export const requireCollegeAdmin = requireRoles('COLLEGE_ADMIN', 'ADMIN');
 export const requireFaculty = requireRoles('FACULTY', 'PROFESSOR', 'COLLEGE_ADMIN', 'ADMIN');
 export const requireStudent = requireRoles('STUDENT');
 
+
+function validateSession(payload: any): { userId: string } | null {
+  const user = db.getUserById(payload.userId) as any;
+  return user && user.status !== 'SUSPENDED' && (payload.version || 0) === (user.sessionVersion || 0) ? payload : null;
+}

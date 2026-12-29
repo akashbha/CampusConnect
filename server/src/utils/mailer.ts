@@ -15,18 +15,11 @@ export async function sendEmail({ to, subject, text, html }: { to: string, subje
         },
       });
     } else {
-      // Fallback to Ethereal Email for testing
-      const testAccount = await nodemailer.createTestAccount();
-      transporter = nodemailer.createTransport({
-        host: 'smtp.ethereal.email',
-        port: 587,
-        secure: false,
-        auth: {
-          user: testAccount.user,
-          pass: testAccount.pass,
-        },
-      });
-      console.log('No SMTP config found. Using Ethereal Email for testing.');
+      if (process.env.NODE_ENV !== 'production') {
+        console.info('SMTP is not configured. Email delivery skipped in development.');
+      }
+      return null;
+
     }
   }
 
@@ -39,9 +32,7 @@ export async function sendEmail({ to, subject, text, html }: { to: string, subje
   });
 
   console.log(`✉️ Email sent: ${info.messageId}`);
-  if (info.messageId && !process.env.SMTP_HOST) {
-    console.log(`✉️ Preview URL: ${nodemailer.getTestMessageUrl(info)}`);
-  }
+
   
   return info;
 }

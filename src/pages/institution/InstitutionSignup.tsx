@@ -80,7 +80,7 @@ export default function InstitutionSignup() {
     <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
       <div className="sm:mx-auto sm:w-full sm:max-w-lg text-center mb-6 flex flex-col items-center">
         <Link to="/login" className="inline-flex items-center justify-center mb-4 group" title="Return to Login">
-          <div className="p-3 bg-white rounded-2xl border border-slate-200/80 shadow-md group-hover:border-purple-400 group-hover:shadow-lg transition-all">
+          <div className="p-3 bg-white rounded-lg border border-slate-200/80 shadow-md group-hover:border-brand-400 group-hover:shadow-lg transition-all">
             <img
               src="/rvce-logo.png"
               alt="R.V. College of Engineering Logo"
@@ -88,11 +88,11 @@ export default function InstitutionSignup() {
             />
           </div>
         </Link>
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-xs font-bold uppercase tracking-wider mb-2">
-          <Building2 className="w-3.5 h-3.5 text-purple-600" />
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-100 text-brand-800 rounded-full text-xs font-bold uppercase tracking-wider mb-2">
+          <Building2 className="w-3.5 h-3.5 text-brand-600" />
           R.V. College of Engineering • Institution Portal
         </div>
-        <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
           Setup Institutional Seat
         </h2>
         <p className="mt-1 text-sm text-slate-600">
@@ -101,9 +101,9 @@ export default function InstitutionSignup() {
       </div>
 
       <div className="sm:mx-auto sm:w-full sm:max-w-lg">
-        <div className="bg-white py-8 px-6 sm:px-8 shadow-xl shadow-slate-200/50 rounded-3xl border border-slate-100">
+        <div className="bg-white py-8 px-6 sm:px-8 shadow-xl shadow-slate-200/50 rounded-xl border border-slate-100">
           {error && (
-            <div className="mb-5 bg-red-50 text-red-700 p-3.5 rounded-2xl text-xs font-semibold border border-red-100 flex items-center gap-2">
+            <div className="mb-5 bg-red-50 text-red-700 p-3.5 rounded-lg text-xs font-semibold border border-red-100 flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
               <span>{error}</span>
             </div>
@@ -123,7 +123,7 @@ export default function InstitutionSignup() {
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="block w-full pl-10 pr-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
+                  className="block w-full pl-10 pr-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   placeholder="e.g. Dr. K. S. Geetha"
                 />
               </div>
@@ -134,7 +134,7 @@ export default function InstitutionSignup() {
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
                   Administrator Email
                 </label>
-                <span className="text-[11px] font-semibold text-purple-600">@rvce.edu.in</span>
+                <span className="text-[11px] font-semibold text-brand-600">@rvce.edu.in</span>
               </div>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
@@ -145,7 +145,7 @@ export default function InstitutionSignup() {
                   required
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="block w-full pl-10 pr-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
+                  className="block w-full pl-10 pr-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   placeholder="principal.admin@rvce.edu.in"
                 />
               </div>
@@ -160,7 +160,7 @@ export default function InstitutionSignup() {
                   type="text"
                   value={formData.officeTitle}
                   onChange={(e) => setFormData({ ...formData, officeTitle: e.target.value })}
-                  className="block w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
+                  className="block w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"
                 />
               </div>
 
@@ -187,7 +187,7 @@ export default function InstitutionSignup() {
                   required
                   value={formData.password}
                   onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                  className="block w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
+                  className="block w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   placeholder="Min 6 characters"
                 />
               </div>
@@ -201,7 +201,7 @@ export default function InstitutionSignup() {
                   required
                   value={formData.confirmPassword}
                   onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                  className="block w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
+                  className="block w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   placeholder="Repeat password"
                 />
               </div>
@@ -210,7 +210,7 @@ export default function InstitutionSignup() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full mt-3 py-3 px-4 rounded-xl text-sm font-bold text-white bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition-all shadow-md shadow-purple-500/20 disabled:opacity-60 flex items-center justify-center gap-2"
+              className="w-full mt-3 py-3 px-4 rounded-xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-all shadow-md shadow-brand-500/20 disabled:opacity-60 flex items-center justify-center gap-2"
             >
               {loading ? (
                 <>
@@ -229,7 +229,7 @@ export default function InstitutionSignup() {
           <div className="mt-6 pt-5 border-t border-slate-100 text-center">
             <p className="text-xs text-slate-600">
               Already configured?{' '}
-              <Link to="/institution/login" className="font-bold text-purple-600 hover:underline">
+              <Link to="/institution/login" className="font-bold text-brand-600 hover:underline">
                 Sign in to Institution Portal
               </Link>
             </p>

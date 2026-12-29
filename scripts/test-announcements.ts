@@ -66,6 +66,45 @@ async function runTests() {
     const unauthFacultyToken = await loginAs(baseUrl, 'sunita.raman@apex.edu', 'Faculty@123');
     const studentToken = await loginAs(baseUrl, 'akashbhagoji90163@gmail.com', 'Student@123');
 
+    await check('Shared demo password cannot bypass stored password verification', async () => {
+      const result = await reqJson(baseUrl, '/auth/login', {
+        method: 'POST',
+        body: { email: 'principal@apex.edu', password: 'password' },
+      });
+      assert.equal(result.status, 401);
+    });
+
+    await check('Public registration rejects privileged roles', async () => {
+      for (const role of ['ADMIN', 'COLLEGE_ADMIN', 'FACULTY']) {
+        const result = await reqJson(baseUrl, '/auth/register', {
+          method: 'POST',
+          body: { name: 'Regression Test', email: 'regression@rvce.edu.in', password: 'TestPassword!123', department: 'CSE', role },
+        });
+        assert.equal(result.status, 403);
+        assert.equal(result.body.error.code, 'ROLE_REQUIRES_APPROVAL');
+      }
+    });
+
+    await check('New student stays pending until an administrator verifies them', async () => {
+      const email = 'pending-check@rvce.edu.in';
+      const registration = await reqJson(baseUrl, '/auth/register', {
+        method: 'POST',
+        body: { name: 'Pending Check', email, password: 'StrongPassword!2026', department: 'CSE', usn: '1RV26CS999', role: 'STUDENT' },
+      });
+      assert.equal(registration.status, 201);
+      assert.equal(registration.body.data.user.verified, false);
+      assert.equal(registration.body.data.user.verificationStatus, 'PENDING');
+
+      const denied = await reqJson(baseUrl, '/auth/verify-email', { method: 'POST', body: { email } });
+      assert.equal(denied.status, 401);
+
+      const approved = await reqJson(baseUrl, '/auth/verify-email', {
+        method: 'POST', token: principalToken, body: { email },
+      });
+      assert.equal(approved.status, 200);
+      assert.equal(db.getUserByEmail(email)?.verified, true);
+    });
+
     // Create a temporary foreign-institution user directly in store for cross-institution isolation test
     const nowIso = new Date().toISOString();
     db.createUser({

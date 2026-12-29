@@ -97,16 +97,16 @@ export const Dashboard: React.FC = () => {
   return (
     <div id="student-dashboard-page" className="space-y-6 animate-in fade-in duration-300">
       {/* Executive Welcome Card */}
-      <div className="rounded-xl bg-white border border-[#E2E8F0] p-6 md:p-8 text-[#0F172A] shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+      <div className="rounded-xl bg-white border border-[#d5d9cc] p-6 md:p-8 text-[#20372e] shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#EFF6FF] text-[#2563EB] border border-blue-200/60 text-xs font-semibold">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#edf0e6] text-[#365c47] border border-brand-200/60 text-xs font-semibold">
             <ShieldCheck size={14} />
             <span>R.V College of Engineering Student Collaboration Network</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#20372e]">
             {greeting}, {user?.name.split(' ')[0] || 'Student'}
           </h1>
-          <p className="text-sm text-[#64748B] leading-relaxed">
+          <p className="text-sm text-[#66705f] leading-relaxed">
             Ready to collaborate across departments? Connect with students in design, engineering, and business through verified university trust.
           </p>
         </div>
@@ -117,16 +117,16 @@ export const Dashboard: React.FC = () => {
             id="dashboard-find-collaborators-btn"
             type="button"
             onClick={() => navigate('/discover')}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border border-[#E2E8F0] text-[#1E293B] rounded-md hover:bg-[#F8FAFC] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border border-[#d5d9cc] text-[#314638] rounded-md hover:bg-[#f6f4ed] transition-colors cursor-pointer"
           >
-            <Compass size={16} className="text-[#2563EB]" />
+            <Compass size={16} className="text-[#365c47]" />
             Find Collaborators
           </button>
           <button
             id="dashboard-post-project-btn"
             type="button"
             onClick={() => setCreateProjectOpen(true)}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium bg-[#2563EB] text-white rounded-md shadow-sm hover:bg-[#1D4ED8] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium bg-[#365c47] text-white rounded-md shadow-sm hover:bg-[#20372e] transition-colors cursor-pointer"
           >
             <Plus size={16} />
             Post a Project
@@ -135,7 +135,7 @@ export const Dashboard: React.FC = () => {
             id="dashboard-view-requests-btn"
             type="button"
             onClick={() => navigate('/requests')}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border border-[#E2E8F0] text-[#64748B] rounded-md hover:bg-[#F8FAFC] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border border-[#d5d9cc] text-[#66705f] rounded-md hover:bg-[#f6f4ed] transition-colors cursor-pointer"
           >
             <GitPullRequest size={16} />
             Requests {pendingRequests.length > 0 && `(${pendingRequests.length})`}
@@ -145,7 +145,7 @@ export const Dashboard: React.FC = () => {
 
       {/* Research Fellowship Highlight Banner for Students */}
       {researchOpps.length > 0 && (
-        <div className="p-4 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-4 rounded-xl bg-emerald-50 to-teal-50 border border-emerald-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-emerald-600 text-white shadow-xs shrink-0">
               <Briefcase size={20} />
@@ -175,90 +175,90 @@ export const Dashboard: React.FC = () => {
       {/* Overview Metric Widgets */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {/* Profile Completion */}
-        <div className="p-5 rounded-xl bg-white border border-[#E2E8F0] shadow-sm flex flex-col justify-between">
+        <div className="p-5 rounded-xl bg-white border border-[#d5d9cc] shadow-sm flex flex-col justify-between">
           <div>
-            <div className="text-xs font-semibold text-[#64748B] uppercase tracking-wider mb-2 flex items-center justify-between">
+            <div className="text-xs font-semibold text-[#66705f] uppercase tracking-wider mb-2 flex items-center justify-between">
               <span>Profile Trust</span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] font-bold border border-blue-200/60">
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#edf0e6] text-[#365c47] font-bold border border-brand-200/60">
                 Verified
               </span>
             </div>
-            <div className="text-2xl font-bold text-[#0F172A]">100%</div>
+            <div className="text-2xl font-bold text-[#20372e]">100%</div>
             <div className="mt-2 text-xs text-[#10B981] font-medium">
               Institutional USN linked: {user?.studentId || user?.usn || '1AP22CS045'}
             </div>
-            <p className="text-xs text-[#64748B] mt-0.5">
+            <p className="text-xs text-[#66705f] mt-0.5">
               Verified campus peer status
             </p>
           </div>
           <div className="mt-4 pt-3 border-t border-[#F1F5F9]">
-            <Link to={`/profile/${user?.id}`} className="text-xs font-semibold text-[#2563EB] hover:underline inline-flex items-center gap-1">
+            <Link to={`/profile/${user?.id}`} className="text-xs font-semibold text-[#365c47] hover:underline inline-flex items-center gap-1">
               View student profile <ArrowRight size={12} />
             </Link>
           </div>
         </div>
 
         {/* Collaboration Requests Widget */}
-        <div className="p-5 rounded-xl bg-white border border-[#E2E8F0] shadow-sm flex flex-col justify-between">
+        <div className="p-5 rounded-xl bg-white border border-[#d5d9cc] shadow-sm flex flex-col justify-between">
           <div>
-            <div className="text-xs font-semibold text-[#64748B] uppercase tracking-wider mb-2 flex items-center justify-between">
+            <div className="text-xs font-semibold text-[#66705f] uppercase tracking-wider mb-2 flex items-center justify-between">
               <span>Collab Requests</span>
-              <GitPullRequest size={16} className="text-[#64748B]" />
+              <GitPullRequest size={16} className="text-[#66705f]" />
             </div>
-            <div className="text-2xl font-bold text-[#0F172A]">{pendingRequests.length}</div>
+            <div className="text-2xl font-bold text-[#20372e]">{pendingRequests.length}</div>
             <div className="mt-2 text-xs text-[#F59E0B] font-medium">
               {pendingRequests.length} pending review
             </div>
-            <p className="text-xs text-[#64748B] mt-0.5">
+            <p className="text-xs text-[#66705f] mt-0.5">
               {requests.filter((r) => r.status === 'ACCEPTED').length} active partnerships
             </p>
           </div>
           <div className="mt-4 pt-3 border-t border-[#F1F5F9]">
-            <Link to="/requests" className="text-xs font-semibold text-[#2563EB] hover:underline inline-flex items-center gap-1">
+            <Link to="/requests" className="text-xs font-semibold text-[#365c47] hover:underline inline-flex items-center gap-1">
               Review incoming requests <ArrowRight size={12} />
             </Link>
           </div>
         </div>
 
         {/* Open Projects */}
-        <div className="p-5 rounded-xl bg-white border border-[#E2E8F0] shadow-sm flex flex-col justify-between">
+        <div className="p-5 rounded-xl bg-white border border-[#d5d9cc] shadow-sm flex flex-col justify-between">
           <div>
-            <div className="text-xs font-semibold text-[#64748B] uppercase tracking-wider mb-2 flex items-center justify-between">
+            <div className="text-xs font-semibold text-[#66705f] uppercase tracking-wider mb-2 flex items-center justify-between">
               <span>Active Projects</span>
-              <FolderGit2 size={16} className="text-[#64748B]" />
+              <FolderGit2 size={16} className="text-[#66705f]" />
             </div>
-            <div className="text-2xl font-bold text-[#0F172A]">{projects.length}</div>
-            <div className="mt-2 text-xs text-[#64748B] font-medium">
+            <div className="text-2xl font-bold text-[#20372e]">{projects.length}</div>
+            <div className="mt-2 text-xs text-[#66705f] font-medium">
               Open across campus
             </div>
-            <p className="text-xs text-[#64748B] mt-0.5">
+            <p className="text-xs text-[#66705f] mt-0.5">
               Seeking cross-department peers
             </p>
           </div>
           <div className="mt-4 pt-3 border-t border-[#F1F5F9]">
-            <Link to="/opportunities" className="text-xs font-semibold text-[#2563EB] hover:underline inline-flex items-center gap-1">
+            <Link to="/opportunities" className="text-xs font-semibold text-[#365c47] hover:underline inline-flex items-center gap-1">
               Browse project board <ArrowRight size={12} />
             </Link>
           </div>
         </div>
 
         {/* Campus Reputation */}
-        <div className="p-5 rounded-xl bg-white border border-[#E2E8F0] shadow-sm flex flex-col justify-between">
+        <div className="p-5 rounded-xl bg-white border border-[#d5d9cc] shadow-sm flex flex-col justify-between">
           <div>
-            <div className="text-xs font-semibold text-[#64748B] uppercase tracking-wider mb-2 flex items-center justify-between">
+            <div className="text-xs font-semibold text-[#66705f] uppercase tracking-wider mb-2 flex items-center justify-between">
               <span>Campus Rating</span>
               <Star size={15} className="text-[#F59E0B] fill-[#F59E0B]" />
             </div>
-            <div className="text-2xl font-bold text-[#0F172A]">{user?.stats?.rating || 5.0} <span className="text-xs font-normal text-[#64748B]">/ 5.0</span></div>
+            <div className="text-2xl font-bold text-[#20372e]">{user?.stats?.rating || 5.0} <span className="text-xs font-normal text-[#66705f]">/ 5.0</span></div>
             <div className="mt-2 text-xs text-[#10B981] font-medium">
               Excellent track record
             </div>
-            <p className="text-xs text-[#64748B] mt-0.5">
+            <p className="text-xs text-[#66705f] mt-0.5">
               Based on {user?.stats?.reviewCount || 6} peer evaluations
             </p>
           </div>
           <div className="mt-4 pt-3 border-t border-[#F1F5F9]">
-            <Link to={`/profile/${user?.id}#reviews`} className="text-xs font-semibold text-[#2563EB] hover:underline inline-flex items-center gap-1">
+            <Link to={`/profile/${user?.id}#reviews`} className="text-xs font-semibold text-[#365c47] hover:underline inline-flex items-center gap-1">
               Read peer reviews <ArrowRight size={12} />
             </Link>
           </div>
@@ -269,15 +269,15 @@ export const Dashboard: React.FC = () => {
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-bold text-[#0F172A] tracking-tight flex items-center gap-2">
-              <Sparkles className="text-[#2563EB]" size={18} />
+            <h2 className="text-lg font-bold text-[#20372e] tracking-tight flex items-center gap-2">
+              <Sparkles className="text-[#365c47]" size={18} />
               Recommended Cross-Department Collaborators
             </h2>
-            <p className="text-xs text-[#64748B]">
+            <p className="text-xs text-[#66705f]">
               Ranked via weighted skill complementarity, shared interests, and academic synergy
             </p>
           </div>
-          <Link to="/discover" className="text-xs font-semibold text-[#2563EB] hover:underline inline-flex items-center gap-1">
+          <Link to="/discover" className="text-xs font-semibold text-[#365c47] hover:underline inline-flex items-center gap-1">
             Explore directory <ArrowRight size={14} />
           </Link>
         </div>
@@ -289,7 +289,7 @@ export const Dashboard: React.FC = () => {
             return (
               <div
                 key={candidate.id}
-                className="p-5 rounded-xl bg-white border border-[#E2E8F0] hover:border-slate-300 shadow-sm transition-all flex flex-col justify-between"
+                className="p-5 rounded-xl bg-white border border-[#d5d9cc] hover:border-slate-300 shadow-sm transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
@@ -306,17 +306,17 @@ export const Dashboard: React.FC = () => {
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <h3 className="text-sm font-bold text-[#0F172A] hover:text-[#2563EB]">
+                          <h3 className="text-sm font-bold text-[#20372e] hover:text-[#365c47]">
                             <Link to={`/profile/${candidate.id}`}>{candidate.name}</Link>
                           </h3>
                           <TrustBadge verified={candidate.verified} />
                         </div>
-                        <p className="text-xs text-[#64748B]">
+                        <p className="text-xs text-[#66705f]">
                           {candidate.department} • {candidate.year}
                         </p>
                         <div className="flex items-center gap-1 text-[11px] text-[#F59E0B] mt-0.5">
                           <Star size={12} className="fill-[#F59E0B]" />
-                          <span className="font-semibold text-[#0F172A]">{candidate.stats?.rating || 5.0}</span>
+                          <span className="font-semibold text-[#20372e]">{candidate.stats?.rating || 5.0}</span>
                           <span className="text-[#94A3B8]">({candidate.stats?.reviewCount || 0} reviews)</span>
                         </div>
                       </div>
@@ -356,7 +356,7 @@ export const Dashboard: React.FC = () => {
                 <div className="mt-4 pt-3 border-t border-[#F1F5F9] flex items-center justify-between">
                   <span
                     className={`inline-flex items-center gap-1.5 text-[11px] font-medium ${
-                      candidate.availability === 'AVAILABLE' ? 'text-[#10B981]' : 'text-[#64748B]'
+                      candidate.availability === 'AVAILABLE' ? 'text-[#10B981]' : 'text-[#66705f]'
                     }`}
                   >
                     <span
@@ -373,7 +373,7 @@ export const Dashboard: React.FC = () => {
                       setSelectedCandidate(candidate);
                       setInterestModalOpen(true);
                     }}
-                    className="px-3 py-1.5 text-xs font-semibold rounded-md bg-[#EFF6FF] text-[#2563EB] hover:bg-[#DBEAFE] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-1.5 text-xs font-semibold rounded-md bg-[#edf0e6] text-[#365c47] hover:bg-[#DBEAFE] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     Express Interest <ArrowRight size={13} />
                   </button>
@@ -390,13 +390,13 @@ export const Dashboard: React.FC = () => {
         <div className="lg:col-span-2 space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-base font-bold text-[#0F172A] tracking-tight flex items-center gap-2">
-                <FolderGit2 className="text-[#2563EB]" size={18} />
+              <h2 className="text-base font-bold text-[#20372e] tracking-tight flex items-center gap-2">
+                <FolderGit2 className="text-[#365c47]" size={18} />
                 Active Campus Projects Seeking Teammates
               </h2>
-              <p className="text-xs text-[#64748B]">Cross-department initiatives recruiting specific skills</p>
+              <p className="text-xs text-[#66705f]">Cross-department initiatives recruiting specific skills</p>
             </div>
-            <Link to="/opportunities" className="text-xs font-semibold text-[#2563EB] hover:underline inline-flex items-center gap-1">
+            <Link to="/opportunities" className="text-xs font-semibold text-[#365c47] hover:underline inline-flex items-center gap-1">
               View all
             </Link>
           </div>
@@ -405,27 +405,27 @@ export const Dashboard: React.FC = () => {
             {projects.map((proj) => (
               <div
                 key={proj.id}
-                className="p-5 rounded-xl bg-white border border-[#E2E8F0] shadow-sm hover:border-slate-300 transition-all flex flex-col justify-between space-y-3"
+                className="p-5 rounded-xl bg-white border border-[#d5d9cc] shadow-sm hover:border-slate-300 transition-all flex flex-col justify-between space-y-3"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-brand-50 text-brand-700">
                           {proj.category}
                         </span>
                         <OpportunityStatusBadge status={proj.status} />
                       </div>
-                      <h3 className="text-sm font-bold text-[#0F172A] mt-1.5 hover:text-[#2563EB]">
+                      <h3 className="text-sm font-bold text-[#20372e] mt-1.5 hover:text-[#365c47]">
                         <Link to={`/opportunities/${proj.id}`}>{proj.title}</Link>
                       </h3>
-                      <p className="text-xs text-[#64748B] mt-0.5">
+                      <p className="text-xs text-[#66705f] mt-0.5">
                         Created by <span className="font-semibold text-slate-800">{proj.ownerName}</span> ({proj.ownerDepartment})
                       </p>
                     </div>
 
                     <div className="text-right shrink-0">
-                      <span className="text-xs font-medium text-[#64748B]">
+                      <span className="text-xs font-medium text-[#66705f]">
                         {proj.members.length}/{proj.openSpots + proj.members.length} members
                       </span>
                     </div>
@@ -445,7 +445,7 @@ export const Dashboard: React.FC = () => {
                     {proj.requiredSkills.slice(0, 3).map((sk) => (
                       <span
                         key={sk}
-                        className="px-2 py-0.5 text-[10px] font-semibold rounded bg-[#F8FAFC] text-[#475569] border border-[#E2E8F0]"
+                        className="px-2 py-0.5 text-[10px] font-semibold rounded bg-[#f6f4ed] text-[#475569] border border-[#d5d9cc]"
                       >
                         {sk}
                       </span>
@@ -454,7 +454,7 @@ export const Dashboard: React.FC = () => {
 
                   <Link
                     to={`/opportunities/${proj.id}`}
-                    className="text-xs font-semibold text-[#2563EB] hover:underline inline-flex items-center gap-1"
+                    className="text-xs font-semibold text-[#365c47] hover:underline inline-flex items-center gap-1"
                   >
                     View details <ArrowRight size={13} />
                   </Link>
@@ -467,11 +467,11 @@ export const Dashboard: React.FC = () => {
         {/* Right Col: Events & Announcements */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-[#0F172A] tracking-tight flex items-center gap-2">
-              <Calendar className="text-[#2563EB]" size={18} />
+            <h2 className="text-base font-bold text-[#20372e] tracking-tight flex items-center gap-2">
+              <Calendar className="text-[#365c47]" size={18} />
               Campus Hackathons & Mixers
             </h2>
-            <Link to="/events" className="text-xs font-semibold text-[#2563EB] hover:underline inline-flex items-center gap-1">
+            <Link to="/events" className="text-xs font-semibold text-[#365c47] hover:underline inline-flex items-center gap-1">
               View all
             </Link>
           </div>
@@ -480,28 +480,28 @@ export const Dashboard: React.FC = () => {
             {events.map((ev) => (
               <div
                 key={ev.id}
-                className="p-4 rounded-xl bg-white border border-[#E2E8F0] shadow-sm flex flex-col gap-2.5"
+                className="p-4 rounded-xl bg-white border border-[#d5d9cc] shadow-sm flex flex-col gap-2.5"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-purple-50 text-purple-700">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-brand-50 text-brand-700">
                     {ev.category}
                   </span>
                   <span className="text-[11px] text-[#94A3B8]">
                     {new Date(ev.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
                   </span>
                 </div>
-                <h4 className="text-xs font-bold text-[#0F172A] line-clamp-2 hover:text-[#2563EB]">
+                <h4 className="text-xs font-bold text-[#20372e] line-clamp-2 hover:text-[#365c47]">
                   <Link to={`/events/${ev.id}`}>{ev.title}</Link>
                 </h4>
-                <p className="text-[11px] text-[#64748B] flex items-center gap-1">
+                <p className="text-[11px] text-[#66705f] flex items-center gap-1">
                   <Clock size={12} />
                   <span>{ev.location.split(',')[0]}</span>
                 </p>
                 <div className="pt-2 border-t border-[#F1F5F9] flex items-center justify-between">
-                  <span className="text-[11px] text-[#64748B]">{ev.participantsCount} attending</span>
+                  <span className="text-[11px] text-[#66705f]">{ev.participantsCount} attending</span>
                   <Link
                     to={`/events/${ev.id}`}
-                    className="text-xs font-semibold text-[#2563EB] hover:underline inline-flex items-center gap-1"
+                    className="text-xs font-semibold text-[#365c47] hover:underline inline-flex items-center gap-1"
                   >
                     Details <ArrowRight size={12} />
                   </Link>

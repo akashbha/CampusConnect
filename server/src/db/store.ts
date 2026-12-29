@@ -1,3 +1,4 @@
+import { readDatabase, writeDatabase } from './sqlite';
 import bcryptjs from 'bcryptjs';
 import fs from 'fs';
 import path from 'path';
@@ -63,7 +64,10 @@ interface StoreData {
   announcementAuditLogs?: AnnouncementAuditLog[];
 }
 
-const DATA_FILE = path.join(process.cwd(), '.campus_connect_data.json');
+if (process.env.NODE_ENV === 'production' && !process.env.CAMPUS_CONNECT_DATA_FILE && !process.env.CAMPUS_CONNECT_DATABASE) {
+  throw new Error('CAMPUS_CONNECT_DATA_FILE is required in production.');
+}
+const DATA_FILE = path.resolve(process.env.CAMPUS_CONNECT_DATA_FILE || path.join(process.cwd(), '.campus_connect_data.json'));
 
 class DatabaseStore {
   private data: StoreData;
@@ -72,9 +76,11 @@ class DatabaseStore {
   constructor() {
     this.data = this.loadInitialData();
     this.isReady = true;
-    this.seedRVCE();
-    this.seedCounsellingModule();
-    this.seedOfficialAnnouncementsModule();
+    if (process.env.NODE_ENV !== 'production') {
+      this.seedRVCE();
+      this.seedCounsellingModule();
+      this.seedOfficialAnnouncementsModule();
+    }
   }
 
   
@@ -341,18 +347,22 @@ class DatabaseStore {
     this.saveData();
   }
 
-  public saveData() { fs.writeFileSync(DATA_FILE, JSON.stringify(this.data, null, 2)); }
+  public saveData() { this.persist(); }
+  public reload() { this.data = readDatabase() || this.data; }
   private loadInitialData(): StoreData {
+    const existing = readDatabase();
+    if (existing) return existing;
     const seed = this.generateSeedData();
     try {
       if (fs.existsSync(DATA_FILE)) {
         const raw = fs.readFileSync(DATA_FILE, 'utf-8');
         const parsed = JSON.parse(raw);
         if (parsed.users && parsed.projects) {
+          if (process.env.NODE_ENV === 'production') { this.persist(parsed); return parsed; }
           let modified = false;
 
           // Merge newly seeded faculty and principal users if missing or update credentials
-          seed.users.forEach((seedUser) => {
+          if (process.env.NODE_ENV !== 'production') seed.users.forEach((seedUser) => {
             const existingIdx = parsed.users.findIndex((u: any) => u.id === seedUser.id || u.email === seedUser.email);
             if (existingIdx === -1) {
               parsed.users.push(seedUser);
@@ -464,20 +474,19 @@ class DatabaseStore {
 
         }
       }
-    } catch {
-      // Fallback to fresh seed
+    } catch (error) {
+      if (fs.existsSync(DATA_FILE)) throw error;
+    }
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('Production data file is missing. Configure CAMPUS_CONNECT_DATA_FILE with a provisioned data store.');
     }
     this.persist(seed);
     return seed;
   }
 
   private persist(dataToSave?: StoreData) {
-    try {
-      const target = dataToSave || this.data;
-      fs.writeFileSync(DATA_FILE, JSON.stringify(target, null, 2), 'utf-8');
-    } catch (e) {
-      console.error('Failed to persist database to file:', e);
-    }
+    try { writeDatabase(dataToSave || this.data); }
+    catch (error) { this.data = readDatabase() || this.data; throw error; }
   }
 
   public resetSeed() {

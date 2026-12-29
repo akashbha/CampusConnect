@@ -26,9 +26,9 @@ export const getStatusConfig = (status: OpportunityStatus | string) => {
     case 'OPEN':
       return {
         label: 'Recruiting',
-        color: 'text-[#2563EB] bg-[#EFF6FF] border-[#BFDBFE]',
-        dotColor: 'bg-[#2563EB]',
-        barColor: 'bg-[#2563EB]',
+        color: 'text-[#365c47] bg-[#edf0e6] border-[#BFDBFE]',
+        dotColor: 'bg-[#365c47]',
+        barColor: 'bg-[#365c47]',
         Icon: UserPlus,
         description: 'Actively reviewing applicant inquiries',
       };
@@ -53,18 +53,18 @@ export const getStatusConfig = (status: OpportunityStatus | string) => {
     case 'CLOSED':
       return {
         label: 'Closed',
-        color: 'text-[#64748B] bg-[#F8FAFC] border-[#E2E8F0]',
-        dotColor: 'bg-[#64748B]',
-        barColor: 'bg-[#64748B]',
+        color: 'text-[#66705f] bg-[#f6f4ed] border-[#d5d9cc]',
+        dotColor: 'bg-[#66705f]',
+        barColor: 'bg-[#66705f]',
         Icon: Archive,
         description: 'Archived opportunity cycle',
       };
     default:
       return {
         label: status || 'Recruiting',
-        color: 'text-[#2563EB] bg-[#EFF6FF] border-[#BFDBFE]',
-        dotColor: 'bg-[#2563EB]',
-        barColor: 'bg-[#2563EB]',
+        color: 'text-[#365c47] bg-[#edf0e6] border-[#BFDBFE]',
+        dotColor: 'bg-[#365c47]',
+        barColor: 'bg-[#365c47]',
         Icon: UserPlus,
         description: 'Active opportunity listing',
       };

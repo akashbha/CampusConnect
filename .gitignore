@@ -4,5 +4,11 @@ dist/
 coverage/
 .DS_Store
 *.log
+.campus_connect_data.json.bak
+.campus_connect_data.json.tmp
 .env*
 !.env.example
+
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

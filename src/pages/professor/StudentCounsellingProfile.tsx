@@ -329,7 +329,7 @@ export default function StudentCounsellingProfile() {
 
   if (loading) {
     return (
-      <div className="p-12 text-center bg-white/25 backdrop-blur-xl rounded-3xl border border-white/30 text-sm font-bold text-slate-600">
+      <div className="p-12 text-center bg-white/25  rounded-xl border border-white/30 text-sm font-bold text-slate-600">
         Loading student counselling profile...
       </div>
     );
@@ -337,13 +337,13 @@ export default function StudentCounsellingProfile() {
 
   if (accessError || !student) {
     return (
-      <div className="p-10 max-w-xl mx-auto text-center bg-rose-500/10 backdrop-blur-xl rounded-3xl border border-rose-400/30 space-y-4">
+      <div className="p-10 max-w-xl mx-auto text-center bg-rose-500/10  rounded-xl border border-rose-400/30 space-y-4">
         <ShieldAlert className="w-12 h-12 text-rose-600 mx-auto" />
-        <h2 className="text-xl font-black text-slate-900">Restricted Counselling Record</h2>
+        <h2 className="text-xl font-semibold text-slate-900">Restricted Counselling Record</h2>
         <p className="text-xs sm:text-sm text-slate-700 font-medium">{accessError}</p>
         <Link
           to="/professor/counselling"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to My Counselling Students</span>
@@ -364,7 +364,7 @@ export default function StudentCounsellingProfile() {
       <div className="flex items-center justify-between flex-wrap gap-3">
         <Link
           to="/professor/counselling"
-          className="inline-flex items-center gap-2 text-xs font-extrabold text-slate-700 hover:text-emerald-700 bg-white/30 backdrop-blur-md px-3.5 py-2 rounded-xl border border-white/35 transition-all"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 hover:text-emerald-700 bg-white/30  px-3.5 py-2 rounded-xl border border-white/35 transition-all"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to My Counselling Students</span>
@@ -379,7 +379,7 @@ export default function StudentCounsellingProfile() {
       {/* Toast Notice */}
       {notice && (
         <div
-          className={`p-4 rounded-2xl border backdrop-blur-xl flex items-center justify-between text-xs sm:text-sm font-bold shadow-md ${
+          className={`p-4 rounded-lg border  flex items-center justify-between text-xs sm:text-sm font-bold shadow-md ${
             notice.type === 'success'
               ? 'bg-emerald-500/15 border-emerald-400/30 text-emerald-950'
               : 'bg-rose-500/15 border-rose-400/30 text-rose-950'
@@ -396,7 +396,7 @@ export default function StudentCounsellingProfile() {
       )}
 
       {/* Student Profile Header Banner */}
-      <div className="bg-gradient-to-r from-slate-900/90 via-emerald-950/90 to-teal-950/90 backdrop-blur-2xl border border-white/25 rounded-3xl p-6 sm:p-8 text-white shadow-[0_8px_32px_0_rgba(15,23,42,0.22)]">
+      <div className="bg-slate-900 via-emerald-950/90 to-teal-950/90  border border-white/25 rounded-xl p-6 sm:p-8 text-white shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-start gap-4">
             <UserAvatar
@@ -404,32 +404,32 @@ export default function StudentCounsellingProfile() {
               name={student.name}
               role={student.role}
               id={student.id}
-              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border border-white/30 shadow-md shrink-0"
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg border border-white/30 shadow-md shrink-0"
             />
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                <span className="bg-emerald-500/25 text-emerald-200 border border-emerald-400/30 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">
+                <span className="bg-emerald-500/25 text-emerald-200 border border-emerald-400/30 text-[11px] font-semibold px-2.5 py-0.5 rounded-full uppercase">
                   USN: {student.usn || student.studentId}
                 </span>
                 <span
-                  className={`text-[11px] font-black px-2.5 py-0.5 rounded-full uppercase border ${
+                  className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full uppercase border ${
                     progress?.academicStanding === 'EXCELLENT'
                       ? 'bg-emerald-500/25 text-emerald-200 border-emerald-400/40'
                       : progress?.academicStanding === 'WARNING' || progress?.academicStanding === 'PROBATION'
                       ? 'bg-amber-500/25 text-amber-200 border-amber-400/40'
-                      : 'bg-blue-500/25 text-blue-200 border-blue-400/40'
+                      : 'bg-brand-500/25 text-brand-200 border-brand-400/40'
                   }`}
                 >
                   {progress?.academicStanding || 'GOOD'} STANDING
                 </span>
                 {progress?.requiresFollowUp && (
-                  <span className="bg-rose-500/30 text-rose-200 border border-rose-400/40 text-[11px] font-black px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                  <span className="bg-rose-500/30 text-rose-200 border border-rose-400/40 text-[11px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1">
                     <AlertTriangle className="w-3 h-3" /> Follow-Up Required
                   </span>
                 )}
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-black tracking-tight">{student.name}</h1>
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">{student.name}</h1>
               <p className="text-emerald-100/85 text-xs sm:text-sm font-medium mt-1">
                 {student.program || student.department} • Year {student.year || 3}, Semester {student.semester || 5} •{' '}
                 {student.email}
@@ -442,7 +442,7 @@ export default function StudentCounsellingProfile() {
             <button
               type="button"
               onClick={openNewSessionModal}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-extrabold shadow-md transition-all"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-semibold shadow-md transition-all"
             >
               <Calendar className="w-4 h-4" />
               <span>Schedule Session</span>
@@ -468,41 +468,41 @@ export default function StudentCounsellingProfile() {
 
         {/* Key Student Monitoring Metrics Bar */}
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-6 pt-6 border-t border-white/15 text-xs">
-          <div className="bg-white/10 rounded-2xl p-3.5 border border-white/15">
+          <div className="bg-white/10 rounded-lg p-3.5 border border-white/15">
             <span className="text-emerald-200/80 font-bold">Cumulative CGPA</span>
-            <p className="text-xl font-black text-white mt-0.5">{progress?.cgpa?.toFixed(2) || '8.50'} / 10</p>
+            <p className="text-xl font-semibold text-white mt-0.5">{progress?.cgpa?.toFixed(2) || '8.50'} / 10</p>
           </div>
-          <div className="bg-white/10 rounded-2xl p-3.5 border border-white/15">
+          <div className="bg-white/10 rounded-lg p-3.5 border border-white/15">
             <span className="text-emerald-200/80 font-bold">Attendance</span>
             <p
-              className={`text-xl font-black mt-0.5 ${
+              className={`text-xl font-semibold mt-0.5 ${
                 (progress?.attendancePercentage || 85) < 75 ? 'text-rose-300' : 'text-emerald-300'
               }`}
             >
               {progress?.attendancePercentage || 85}%
             </p>
           </div>
-          <div className="bg-white/10 rounded-2xl p-3.5 border border-white/15">
+          <div className="bg-white/10 rounded-lg p-3.5 border border-white/15">
             <span className="text-emerald-200/80 font-bold">Active Backlogs</span>
-            <p className="text-xl font-black text-white mt-0.5">{progress?.activeBacklogs || 0}</p>
+            <p className="text-xl font-semibold text-white mt-0.5">{progress?.activeBacklogs || 0}</p>
           </div>
-          <div className="bg-white/10 rounded-2xl p-3.5 border border-white/15">
+          <div className="bg-white/10 rounded-lg p-3.5 border border-white/15">
             <span className="text-emerald-200/80 font-bold">Last Counselling</span>
-            <p className="text-sm font-black text-white mt-1">{progress?.lastCounsellingDate || 'None'}</p>
+            <p className="text-sm font-semibold text-white mt-1">{progress?.lastCounsellingDate || 'None'}</p>
           </div>
-          <div className="bg-white/10 rounded-2xl p-3.5 border border-white/15 col-span-2 sm:col-span-1">
+          <div className="bg-white/10 rounded-lg p-3.5 border border-white/15 col-span-2 sm:col-span-1">
             <span className="text-emerald-200/80 font-bold">Next Follow-Up</span>
-            <p className="text-sm font-black text-amber-300 mt-1">{progress?.nextFollowUpDate || 'Unscheduled'}</p>
+            <p className="text-sm font-semibold text-amber-300 mt-1">{progress?.nextFollowUpDate || 'Unscheduled'}</p>
           </div>
         </div>
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex bg-white/25 backdrop-blur-xl p-1.5 rounded-2xl border border-white/35 space-x-2 overflow-x-auto shadow-xs">
+      <div className="flex bg-white/25  p-1.5 rounded-lg border border-white/35 space-x-2 overflow-x-auto shadow-xs">
         <button
           type="button"
           onClick={() => setActiveTab('OVERVIEW')}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap ${
+          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
             activeTab === 'OVERVIEW' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-700 hover:bg-white/40'
           }`}
         >
@@ -511,7 +511,7 @@ export default function StudentCounsellingProfile() {
         <button
           type="button"
           onClick={() => setActiveTab('SESSIONS')}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap flex items-center gap-1.5 ${
+          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 ${
             activeTab === 'SESSIONS' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-700 hover:bg-white/40'
           }`}
         >
@@ -521,7 +521,7 @@ export default function StudentCounsellingProfile() {
         <button
           type="button"
           onClick={() => setActiveTab('ACTION_ITEMS')}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap flex items-center gap-1.5 ${
+          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 ${
             activeTab === 'ACTION_ITEMS' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-700 hover:bg-white/40'
           }`}
         >
@@ -531,7 +531,7 @@ export default function StudentCounsellingProfile() {
         <button
           type="button"
           onClick={() => setActiveTab('CONCERNS')}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap flex items-center gap-1.5 ${
+          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 ${
             activeTab === 'CONCERNS' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-700 hover:bg-white/40'
           }`}
         >
@@ -541,7 +541,7 @@ export default function StudentCounsellingProfile() {
         <button
           type="button"
           onClick={() => setActiveTab('CONFIDENTIAL')}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap flex items-center gap-1.5 ${
+          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 ${
             activeTab === 'CONFIDENTIAL' ? 'bg-slate-900 text-amber-300 shadow-sm' : 'text-slate-800 hover:bg-white/40'
           }`}
         >
@@ -555,10 +555,10 @@ export default function StudentCounsellingProfile() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
           <div className="lg:col-span-2 space-y-7">
             {/* Academic Performance & Semester SGPA Progression */}
-            <div className="bg-white/25 backdrop-blur-xl rounded-3xl border border-white/35 p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)]">
+            <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h3 className="text-base font-black text-slate-900">Academic Performance & Semester SGPAs</h3>
+                  <h3 className="text-base font-semibold text-slate-900">Academic Performance & Semester SGPAs</h3>
                   <p className="text-xs text-slate-600 font-medium">
                     Verified VTU semester grade progression and credit completion
                   </p>
@@ -566,17 +566,17 @@ export default function StudentCounsellingProfile() {
                 <button
                   type="button"
                   onClick={() => setShowMetricsModal(true)}
-                  className="text-xs font-extrabold text-emerald-700 hover:underline flex items-center gap-1"
+                  className="text-xs font-semibold text-emerald-700 hover:underline flex items-center gap-1"
                 >
                   <Edit3 className="w-3.5 h-3.5" /> Update Academic Status
                 </button>
               </div>
 
               {progress?.followUpReason && (
-                <div className="mb-4 p-3.5 rounded-2xl bg-amber-500/15 border border-amber-400/35 text-xs font-bold text-amber-950 flex items-start gap-2.5">
+                <div className="mb-4 p-3.5 rounded-lg bg-amber-500/15 border border-amber-400/35 text-xs font-bold text-amber-950 flex items-start gap-2.5">
                   <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                   <div>
-                    <span className="uppercase text-[10px] tracking-wider block font-black text-amber-800">
+                    <span className="uppercase text-[10px] tracking-wider block font-semibold text-amber-800">
                       Active Follow-Up Alert
                     </span>
                     {progress.followUpReason}
@@ -588,10 +588,10 @@ export default function StudentCounsellingProfile() {
                 {(progress?.semesterSGPAs || []).map((sem) => (
                   <div
                     key={sem.semester}
-                    className="p-3.5 rounded-2xl bg-white/40 border border-white/45 text-center shadow-2xs"
+                    className="p-3.5 rounded-lg bg-white/40 border border-white/45 text-center shadow-2xs"
                   >
                     <span className="text-[11px] font-bold text-slate-600 uppercase">Semester {sem.semester}</span>
-                    <p className="text-xl font-black text-slate-900 mt-1">{sem.sgpa.toFixed(2)}</p>
+                    <p className="text-xl font-semibold text-slate-900 mt-1">{sem.sgpa.toFixed(2)}</p>
                     <p className="text-[10px] font-semibold text-slate-600 mt-0.5">
                       {sem.creditsEarned} Credits • {sem.backlogs > 0 ? `${sem.backlogs} Backlog` : 'Passed'}
                     </p>
@@ -601,16 +601,16 @@ export default function StudentCounsellingProfile() {
             </div>
 
             {/* Subject-Wise Attendance Breakdown */}
-            <div className="bg-white/25 backdrop-blur-xl rounded-3xl border border-white/35 p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)]">
+            <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h3 className="text-base font-black text-slate-900">Subject-Wise Attendance Breakdown</h3>
+                  <h3 className="text-base font-semibold text-slate-900">Subject-Wise Attendance Breakdown</h3>
                   <p className="text-xs text-slate-600 font-medium">
                     Minimum 75% required for VTU semester examination eligibility (85% recommended)
                   </p>
                 </div>
                 <span
-                  className={`px-3 py-1 rounded-full text-xs font-black border ${
+                  className={`px-3 py-1 rounded-full text-xs font-semibold border ${
                     (progress?.attendancePercentage || 85) < 75
                       ? 'bg-rose-500/15 text-rose-900 border-rose-400/30'
                       : 'bg-emerald-500/15 text-emerald-900 border-emerald-400/30'
@@ -626,11 +626,11 @@ export default function StudentCounsellingProfile() {
                   return (
                     <div
                       key={sub.courseCode}
-                      className="p-3.5 rounded-2xl bg-white/35 border border-white/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      className="p-3.5 rounded-lg bg-white/35 border border-white/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     >
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs font-black text-slate-900 bg-white/60 px-2 py-0.5 rounded-md border border-white/50">
+                          <span className="font-mono text-xs font-semibold text-slate-900 bg-white/60 px-2 py-0.5 rounded-md border border-white/50">
                             {sub.courseCode}
                           </span>
                           <span className="text-xs sm:text-sm font-bold text-slate-900">{sub.courseName}</span>
@@ -650,7 +650,7 @@ export default function StudentCounsellingProfile() {
                           />
                         </div>
                         <span
-                          className={`text-xs font-black w-10 text-right ${
+                          className={`text-xs font-semibold w-10 text-right ${
                             isLow ? 'text-rose-700' : 'text-slate-900'
                           }`}
                         >
@@ -664,15 +664,15 @@ export default function StudentCounsellingProfile() {
             </div>
 
             {/* Projects & Academic Achievements */}
-            <div className="bg-white/25 backdrop-blur-xl rounded-3xl border border-white/35 p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] space-y-5">
+            <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-5">
               <div className="flex items-center gap-2">
-                <FolderGit2 className="w-5 h-5 text-indigo-600" />
-                <h3 className="text-base font-black text-slate-900">Projects, Portfolio & Achievements</h3>
+                <FolderGit2 className="w-5 h-5 text-brand-600" />
+                <h3 className="text-base font-semibold text-slate-900">Projects, Portfolio & Achievements</h3>
               </div>
 
               {/* Achievements */}
               <div>
-                <h4 className="text-xs font-black uppercase tracking-wider text-slate-600 mb-2.5">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2.5">
                   Notable Academic & Co-Curricular Achievements
                 </h4>
                 <div className="space-y-2">
@@ -691,15 +691,15 @@ export default function StudentCounsellingProfile() {
               {/* Active Campus Connect Projects */}
               {projects.length > 0 && (
                 <div>
-                  <h4 className="text-xs font-black uppercase tracking-wider text-slate-600 mb-2.5">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2.5">
                     Campus Connect Collaborative Projects ({projects.length})
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {projects.map((proj) => (
-                      <div key={proj.id} className="p-3.5 rounded-2xl bg-white/35 border border-white/40">
+                      <div key={proj.id} className="p-3.5 rounded-lg bg-white/35 border border-white/40">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-black text-slate-900 truncate">{proj.title}</span>
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-900">
+                          <span className="text-xs font-semibold text-slate-900 truncate">{proj.title}</span>
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-500/15 text-brand-900">
                             {proj.status}
                           </span>
                         </div>
@@ -715,17 +715,17 @@ export default function StudentCounsellingProfile() {
           {/* Right Column: Career Goals, Skills & Interests */}
           <div className="space-y-7">
             {/* Career Goals */}
-            <div className="bg-white/25 backdrop-blur-xl rounded-3xl border border-white/35 p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] space-y-4">
+            <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-4">
               <div className="flex items-center gap-2">
                 <Briefcase className="w-5 h-5 text-emerald-600" />
-                <h3 className="text-base font-black text-slate-900">Career Goals & Trajectory</h3>
+                <h3 className="text-base font-semibold text-slate-900">Career Goals & Trajectory</h3>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/30">
-                <span className="text-[10px] font-black uppercase tracking-wider text-emerald-800 block">
+              <div className="p-3.5 rounded-lg bg-emerald-500/10 border border-emerald-400/30">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-800 block">
                   Primary Career Track
                 </span>
-                <p className="text-sm font-black text-slate-900 mt-0.5">
+                <p className="text-sm font-semibold text-slate-900 mt-0.5">
                   {progress?.careerGoals?.primaryTrack || 'Placement / Industry'}
                 </p>
               </div>
@@ -733,7 +733,7 @@ export default function StudentCounsellingProfile() {
               <div>
                 <div className="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
                   <span>Career Readiness Progress</span>
-                  <span className="font-black text-emerald-700">
+                  <span className="font-semibold text-emerald-700">
                     {progress?.careerGoals?.preparationProgress || 70}%
                   </span>
                 </div>
@@ -746,7 +746,7 @@ export default function StudentCounsellingProfile() {
               </div>
 
               <div>
-                <span className="text-xs font-black text-slate-700 block mb-1.5">Target Roles</span>
+                <span className="text-xs font-semibold text-slate-700 block mb-1.5">Target Roles</span>
                 <div className="flex flex-wrap gap-1.5">
                   {(progress?.careerGoals?.targetRoles || []).map((role) => (
                     <span
@@ -760,14 +760,14 @@ export default function StudentCounsellingProfile() {
               </div>
 
               <div>
-                <span className="text-xs font-black text-slate-700 block mb-1.5">
+                <span className="text-xs font-semibold text-slate-700 block mb-1.5">
                   Target Companies / Universities
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {(progress?.careerGoals?.targetCompaniesOrUniversities || []).map((org) => (
                     <span
                       key={org}
-                      className="px-2.5 py-1 rounded-lg bg-blue-500/15 border border-blue-400/30 text-xs font-bold text-blue-950"
+                      className="px-2.5 py-1 rounded-lg bg-brand-500/15 border border-brand-400/30 text-xs font-bold text-brand-950"
                     >
                       {org}
                     </span>
@@ -777,13 +777,13 @@ export default function StudentCounsellingProfile() {
 
               <div className="space-y-2 pt-2 border-t border-white/25 text-xs">
                 <div>
-                  <span className="font-black text-slate-800 block">Short-Term Goal:</span>
+                  <span className="font-semibold text-slate-800 block">Short-Term Goal:</span>
                   <p className="text-slate-700 font-medium mt-0.5">
                     {progress?.careerGoals?.shortTermGoal || 'Not specified'}
                   </p>
                 </div>
                 <div>
-                  <span className="font-black text-slate-800 block">Long-Term Goal:</span>
+                  <span className="font-semibold text-slate-800 block">Long-Term Goal:</span>
                   <p className="text-slate-700 font-medium mt-0.5">
                     {progress?.careerGoals?.longTermGoal || 'Not specified'}
                   </p>
@@ -792,8 +792,8 @@ export default function StudentCounsellingProfile() {
             </div>
 
             {/* Verified Skills & Interests */}
-            <div className="bg-white/25 backdrop-blur-xl rounded-3xl border border-white/35 p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] space-y-4">
-              <h3 className="text-base font-black text-slate-900">Skills & Research Interests</h3>
+            <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-4">
+              <h3 className="text-base font-semibold text-slate-900">Skills & Research Interests</h3>
               <div>
                 <span className="text-xs font-bold text-slate-600 block mb-2">Technical Skills</span>
                 <div className="flex flex-wrap gap-1.5">
@@ -830,10 +830,10 @@ export default function StudentCounsellingProfile() {
 
       {/* TAB 2: COUNSELLING SESSION HISTORY */}
       {activeTab === 'SESSIONS' && (
-        <div className="bg-white/25 backdrop-blur-xl rounded-3xl border border-white/35 p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] space-y-5">
+        <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h3 className="text-lg font-black text-slate-900">Chronological Counselling Session History</h3>
+              <h3 className="text-lg font-semibold text-slate-900">Chronological Counselling Session History</h3>
               <p className="text-xs text-slate-600 font-medium">
                 Schedule sessions, record permitted meeting summaries, and set next follow-up dates
               </p>
@@ -844,7 +844,7 @@ export default function StudentCounsellingProfile() {
                   key={st}
                   type="button"
                   onClick={() => setSessionFilter(st)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                     sessionFilter === st
                       ? 'bg-emerald-600 text-white'
                       : 'bg-white/40 text-slate-700 hover:bg-white/60 border border-white/40'
@@ -856,7 +856,7 @@ export default function StudentCounsellingProfile() {
               <button
                 type="button"
                 onClick={openNewSessionModal}
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-semibold"
               >
                 <Plus className="w-3.5 h-3.5" /> New Session
               </button>
@@ -872,11 +872,11 @@ export default function StudentCounsellingProfile() {
               {filteredSessions.map((sess) => (
                 <div
                   key={sess.id}
-                  className="p-5 rounded-2xl bg-white/40 border border-white/45 space-y-3 shadow-xs"
+                  className="p-5 rounded-lg bg-white/40 border border-white/45 space-y-3 shadow-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <span className="px-3 py-1 rounded-xl bg-emerald-500/15 text-emerald-950 border border-emerald-400/30 text-xs font-black">
+                      <span className="px-3 py-1 rounded-xl bg-emerald-500/15 text-emerald-950 border border-emerald-400/30 text-xs font-semibold">
                         {sess.sessionType}
                       </span>
                       <span className="text-xs font-bold text-slate-700">
@@ -886,7 +886,7 @@ export default function StudentCounsellingProfile() {
 
                     <div className="flex items-center gap-2">
                       <span
-                        className={`text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full border ${
+                        className={`text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full border ${
                           sess.status === 'COMPLETED'
                             ? 'bg-emerald-500/15 text-emerald-900 border-emerald-400/30'
                             : sess.status === 'CANCELLED'
@@ -899,7 +899,7 @@ export default function StudentCounsellingProfile() {
                       <button
                         type="button"
                         onClick={() => openEditSessionModal(sess)}
-                        className="px-3 py-1 rounded-xl bg-white/60 hover:bg-white text-slate-800 border border-white/50 text-xs font-extrabold flex items-center gap-1"
+                        className="px-3 py-1 rounded-xl bg-white/60 hover:bg-white text-slate-800 border border-white/50 text-xs font-semibold flex items-center gap-1"
                       >
                         <Edit3 className="w-3 h-3" />
                         <span>{sess.status === 'COMPLETED' ? 'Edit Summary / Notes' : 'Record Summary / Update'}</span>
@@ -909,14 +909,14 @@ export default function StudentCounsellingProfile() {
 
                   {sess.agenda && (
                     <div className="text-xs text-slate-700">
-                      <span className="font-black text-slate-900">Agenda: </span>
+                      <span className="font-semibold text-slate-900">Agenda: </span>
                       {sess.agenda}
                     </div>
                   )}
 
                   {sess.summary && (
                     <div className="p-3.5 rounded-xl bg-white/60 border border-white/50 text-xs space-y-1">
-                      <span className="font-black text-emerald-900 block uppercase text-[10px] tracking-wider">
+                      <span className="font-semibold text-emerald-900 block uppercase text-[10px] tracking-wider">
                         Permitted Meeting Summary (Shared with Student)
                       </span>
                       <p className="text-slate-800 font-medium leading-relaxed">{sess.summary}</p>
@@ -925,7 +925,7 @@ export default function StudentCounsellingProfile() {
 
                   {sess.confidentialNotes && (
                     <div className="p-3.5 rounded-xl bg-slate-900/90 text-amber-100 border border-amber-400/30 text-xs space-y-1">
-                      <span className="font-black text-amber-300 flex items-center gap-1.5 uppercase text-[10px] tracking-wider">
+                      <span className="font-semibold text-amber-300 flex items-center gap-1.5 uppercase text-[10px] tracking-wider">
                         <Lock className="w-3 h-3" /> Confidential Faculty Note (Strictly Hidden from Student)
                       </span>
                       <p className="font-medium leading-relaxed">{sess.confidentialNotes}</p>
@@ -955,10 +955,10 @@ export default function StudentCounsellingProfile() {
 
       {/* TAB 3: FOLLOW-UP ACTION ITEMS */}
       {activeTab === 'ACTION_ITEMS' && (
-        <div className="bg-white/25 backdrop-blur-xl rounded-3xl border border-white/35 p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] space-y-5">
+        <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-5">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-lg font-black text-slate-900">Student Follow-Up Action Items</h3>
+              <h3 className="text-lg font-semibold text-slate-900">Student Follow-Up Action Items</h3>
               <p className="text-xs text-slate-600 font-medium">
                 Assign measurable goals, set deadlines, and track completion progress
               </p>
@@ -966,7 +966,7 @@ export default function StudentCounsellingProfile() {
             <button
               type="button"
               onClick={() => setShowActionItemModal(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs"
             >
               <Plus className="w-4 h-4" /> Add Action Item
             </button>
@@ -981,19 +981,19 @@ export default function StudentCounsellingProfile() {
               {actionItems.map((item) => (
                 <div
                   key={item.id}
-                  className="p-4 rounded-2xl bg-white/40 border border-white/45 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="p-4 rounded-lg bg-white/40 border border-white/45 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-xs font-black text-slate-900">{item.title}</span>
+                      <span className="text-xs font-semibold text-slate-900">{item.title}</span>
                       <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/60 text-slate-800 border border-white/40">
                         {item.category}
                       </span>
                       <span
-                        className={`text-[10px] font-black px-2 py-0.5 rounded-full uppercase ${
+                        className={`text-[10px] font-semibold px-2 py-0.5 rounded-full uppercase ${
                           item.priority === 'HIGH'
                             ? 'bg-rose-500/15 text-rose-900'
-                            : 'bg-blue-500/15 text-blue-900'
+                            : 'bg-brand-500/15 text-brand-900'
                         }`}
                       >
                         {item.priority} Priority
@@ -1012,7 +1012,7 @@ export default function StudentCounsellingProfile() {
                     <select
                       value={item.status}
                       onChange={(e) => handleUpdateActionItemStatus(item.id, e.target.value as any)}
-                      className="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white/70 border border-white/50 text-slate-900"
+                      className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/70 border border-white/50 text-slate-900"
                     >
                       <option value="PENDING">PENDING</option>
                       <option value="IN_PROGRESS">IN PROGRESS</option>
@@ -1029,9 +1029,9 @@ export default function StudentCounsellingProfile() {
 
       {/* TAB 4: STUDENT-RAISED CONCERNS */}
       {activeTab === 'CONCERNS' && (
-        <div className="bg-white/25 backdrop-blur-xl rounded-3xl border border-white/35 p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] space-y-5">
+        <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-5">
           <div>
-            <h3 className="text-lg font-black text-slate-900">Student-Raised Concerns & Assistance Requests</h3>
+            <h3 className="text-lg font-semibold text-slate-900">Student-Raised Concerns & Assistance Requests</h3>
             <p className="text-xs text-slate-600 font-medium">
               Review academic, attendance, research, or personal support requests submitted by {student.name}
             </p>
@@ -1044,15 +1044,15 @@ export default function StudentCounsellingProfile() {
           ) : (
             <div className="space-y-4">
               {concerns.map((conc) => (
-                <div key={conc.id} className="p-5 rounded-2xl bg-white/40 border border-white/45 space-y-3">
+                <div key={conc.id} className="p-5 rounded-lg bg-white/40 border border-white/45 space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-purple-500/15 text-purple-900 border border-purple-400/30">
+                        <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-md bg-brand-500/15 text-brand-900 border border-brand-400/30">
                           {conc.category}
                         </span>
                         <span
-                          className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-md ${
+                          className={`text-[10px] font-semibold uppercase px-2 py-0.5 rounded-md ${
                             conc.priority === 'URGENT' || conc.priority === 'HIGH'
                               ? 'bg-rose-500/15 text-rose-900'
                               : 'bg-amber-500/15 text-amber-900'
@@ -1064,15 +1064,15 @@ export default function StudentCounsellingProfile() {
                           {new Date(conc.createdAt).toLocaleDateString()}
                         </span>
                       </div>
-                      <h4 className="text-sm font-black text-slate-900 mt-1.5">{conc.subject}</h4>
+                      <h4 className="text-sm font-semibold text-slate-900 mt-1.5">{conc.subject}</h4>
                     </div>
 
                     <span
-                      className={`text-[10px] font-black uppercase px-2.5 py-1 rounded-full border ${
+                      className={`text-[10px] font-semibold uppercase px-2.5 py-1 rounded-full border ${
                         conc.status === 'RESOLVED'
                           ? 'bg-emerald-500/15 text-emerald-900 border-emerald-400/30'
                           : conc.status === 'IN_PROGRESS'
-                          ? 'bg-blue-500/15 text-blue-900 border-blue-400/30'
+                          ? 'bg-brand-500/15 text-brand-900 border-brand-400/30'
                           : 'bg-amber-500/15 text-amber-900 border-amber-400/30'
                       }`}
                     >
@@ -1084,7 +1084,7 @@ export default function StudentCounsellingProfile() {
 
                   {conc.professorResponse && (
                     <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30 text-xs">
-                      <span className="font-black text-emerald-900 block mb-0.5">Your Official Counsellor Response:</span>
+                      <span className="font-semibold text-emerald-900 block mb-0.5">Your Official Counsellor Response:</span>
                       <p className="text-slate-800 font-medium">{conc.professorResponse}</p>
                     </div>
                   )}
@@ -1118,7 +1118,7 @@ export default function StudentCounsellingProfile() {
                           <button
                             type="button"
                             onClick={() => handleRespondConcern(conc.id)}
-                            className="px-4 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold"
+                            className="px-4 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold"
                           >
                             Save Response
                           </button>
@@ -1134,7 +1134,7 @@ export default function StudentCounsellingProfile() {
                           setConcernResponseText(conc.professorResponse || '');
                           setConcernStatusChoice('RESOLVED');
                         }}
-                        className="text-xs font-extrabold text-emerald-700 hover:underline"
+                        className="text-xs font-semibold text-emerald-700 hover:underline"
                       >
                         {conc.professorResponse ? 'Update Counsellor Response' : 'Respond to Student Concern →'}
                       </button>
@@ -1149,17 +1149,17 @@ export default function StudentCounsellingProfile() {
 
       {/* TAB 5: CONFIDENTIAL COUNSELLING NOTES (STRICTLY RESTRICTED) */}
       {activeTab === 'CONFIDENTIAL' && (
-        <div className="bg-slate-900/95 backdrop-blur-2xl rounded-3xl border border-amber-400/35 p-6 sm:p-8 text-white shadow-2xl space-y-6">
+        <div className="bg-slate-900/95  rounded-xl border border-amber-400/35 p-6 sm:p-8 text-white shadow-2xl space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/15">
             <div className="flex items-start gap-3.5">
-              <div className="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0">
+              <div className="w-11 h-11 rounded-lg bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0">
                 <Lock className="w-5 h-5" />
               </div>
               <div>
-                <div className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-amber-300 bg-amber-500/20 px-2.5 py-0.5 rounded-full border border-amber-400/30 mb-1">
+                <div className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-amber-300 bg-amber-500/20 px-2.5 py-0.5 rounded-full border border-amber-400/30 mb-1">
                   Restricted Faculty-Only Vault • Audit Logged
                 </div>
-                <h3 className="text-lg font-black text-white">
+                <h3 className="text-lg font-semibold text-white">
                   Confidential Counselling Notes & Sensitive Assessment
                 </h3>
                 <p className="text-xs text-slate-300 font-medium mt-0.5">
@@ -1170,7 +1170,7 @@ export default function StudentCounsellingProfile() {
           </div>
 
           <div className="space-y-3">
-            <label className="block text-xs font-black uppercase tracking-wider text-amber-300">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-amber-300">
               Overall Confidential Faculty Assessment for {student.name} ({student.usn})
             </label>
             <textarea
@@ -1178,14 +1178,14 @@ export default function StudentCounsellingProfile() {
               value={confidentialText}
               onChange={(e) => setConfidentialText(e.target.value)}
               placeholder="Record private mentoring observations, personal/health context, or scholarship/recommendation assessments..."
-              className="w-full p-4 rounded-2xl bg-white/10 border border-white/20 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 font-medium leading-relaxed"
+              className="w-full p-4 rounded-lg bg-white/10 border border-white/20 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 font-medium leading-relaxed"
             />
             <div className="flex justify-end">
               <button
                 type="button"
                 onClick={handleSaveConfidentialAssessment}
                 disabled={savingConfidential}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition-all shadow-lg"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold transition-all shadow-lg"
               >
                 <Save className="w-4 h-4" />
                 <span>{savingConfidential ? 'Encrypting & Saving...' : 'Save Confidential Assessment'}</span>
@@ -1194,7 +1194,7 @@ export default function StudentCounsellingProfile() {
           </div>
 
           <div className="pt-5 border-t border-white/15 space-y-3">
-            <h4 className="text-xs font-black uppercase tracking-wider text-slate-300">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
               Session-Level Confidential Notes
             </h4>
             {sessions.filter((s) => s.confidentialNotes).length === 0 ? (
@@ -1204,7 +1204,7 @@ export default function StudentCounsellingProfile() {
                 {sessions
                   .filter((s) => s.confidentialNotes)
                   .map((s) => (
-                    <div key={s.id} className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
+                    <div key={s.id} className="p-4 rounded-lg bg-white/5 border border-white/10 space-y-1">
                       <div className="flex items-center justify-between text-xs text-amber-300 font-bold">
                         <span>
                           {s.sessionType} ({s.date})
@@ -1228,10 +1228,10 @@ export default function StudentCounsellingProfile() {
 
       {/* MODAL 1: SCHEDULE OR UPDATE COUNSELLING SESSION */}
       {showSessionModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto">
-          <div className="bg-white/95 backdrop-blur-2xl border border-white/50 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-4 my-8">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60  p-4 overflow-y-auto">
+          <div className="bg-white  border border-white/50 rounded-xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-4 my-8">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-              <h3 className="text-lg font-black text-slate-900">
+              <h3 className="text-lg font-semibold text-slate-900">
                 {editingSession ? 'Update Counselling Session & Summary' : `Schedule Session with ${student.name}`}
               </h3>
               <button type="button" onClick={() => setShowSessionModal(false)} className="text-slate-500">
@@ -1242,7 +1242,7 @@ export default function StudentCounsellingProfile() {
             <form onSubmit={handleSaveSession} className="space-y-3.5 text-xs">
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block font-black text-slate-700 uppercase mb-1">Date</label>
+                  <label className="block font-semibold text-slate-700 uppercase mb-1">Date</label>
                   <input
                     type="date"
                     required
@@ -1252,7 +1252,7 @@ export default function StudentCounsellingProfile() {
                   />
                 </div>
                 <div>
-                  <label className="block font-black text-slate-700 uppercase mb-1">Time</label>
+                  <label className="block font-semibold text-slate-700 uppercase mb-1">Time</label>
                   <input
                     type="time"
                     required
@@ -1262,7 +1262,7 @@ export default function StudentCounsellingProfile() {
                   />
                 </div>
                 <div>
-                  <label className="block font-black text-slate-700 uppercase mb-1">Session Status</label>
+                  <label className="block font-semibold text-slate-700 uppercase mb-1">Session Status</label>
                   <select
                     value={sessionForm.status}
                     onChange={(e) => setSessionForm({ ...sessionForm, status: e.target.value as any })}
@@ -1277,7 +1277,7 @@ export default function StudentCounsellingProfile() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-black text-slate-700 uppercase mb-1">Session Type</label>
+                  <label className="block font-semibold text-slate-700 uppercase mb-1">Session Type</label>
                   <select
                     value={sessionForm.sessionType}
                     onChange={(e) => setSessionForm({ ...sessionForm, sessionType: e.target.value as any })}
@@ -1291,7 +1291,7 @@ export default function StudentCounsellingProfile() {
                   </select>
                 </div>
                 <div>
-                  <label className="block font-black text-slate-700 uppercase mb-1">Mode</label>
+                  <label className="block font-semibold text-slate-700 uppercase mb-1">Mode</label>
                   <select
                     value={sessionForm.mode}
                     onChange={(e) => setSessionForm({ ...sessionForm, mode: e.target.value as any })}
@@ -1307,7 +1307,7 @@ export default function StudentCounsellingProfile() {
               </div>
 
               <div>
-                <label className="block font-black text-slate-700 uppercase mb-1">Agenda</label>
+                <label className="block font-semibold text-slate-700 uppercase mb-1">Agenda</label>
                 <input
                   type="text"
                   value={sessionForm.agenda}
@@ -1318,7 +1318,7 @@ export default function StudentCounsellingProfile() {
               </div>
 
               <div>
-                <label className="block font-black text-emerald-800 uppercase mb-1">
+                <label className="block font-semibold text-emerald-800 uppercase mb-1">
                   Permitted Meeting Summary (Visible to Student)
                 </label>
                 <textarea
@@ -1331,7 +1331,7 @@ export default function StudentCounsellingProfile() {
               </div>
 
               <div>
-                <label className="flex items-center gap-1.5 font-black text-amber-900 uppercase mb-1">
+                <label className="flex items-center gap-1.5 font-semibold text-amber-900 uppercase mb-1">
                   <Lock className="w-3.5 h-3.5 text-amber-600" />
                   <span>Confidential Faculty Notes (Restricted • Hidden from Student)</span>
                 </label>
@@ -1346,7 +1346,7 @@ export default function StudentCounsellingProfile() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-black text-slate-700 uppercase mb-1">Follow-Up Requirements</label>
+                  <label className="block font-semibold text-slate-700 uppercase mb-1">Follow-Up Requirements</label>
                   <input
                     type="text"
                     value={sessionForm.followUpRequirements}
@@ -1356,7 +1356,7 @@ export default function StudentCounsellingProfile() {
                   />
                 </div>
                 <div>
-                  <label className="block font-black text-slate-700 uppercase mb-1">Next Follow-Up Date</label>
+                  <label className="block font-semibold text-slate-700 uppercase mb-1">Next Follow-Up Date</label>
                   <input
                     type="date"
                     value={sessionForm.nextMeetingDate}
@@ -1376,7 +1376,7 @@ export default function StudentCounsellingProfile() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl font-extrabold text-white bg-emerald-600 hover:bg-emerald-700 shadow-md"
+                  className="px-5 py-2 rounded-xl font-semibold text-white bg-emerald-600 hover:bg-emerald-700 shadow-md"
                 >
                   Save Session Record
                 </button>
@@ -1388,17 +1388,17 @@ export default function StudentCounsellingProfile() {
 
       {/* MODAL 2: ADD FOLLOW-UP ACTION ITEM */}
       {showActionItemModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-          <div className="bg-white/95 backdrop-blur-2xl border border-white/50 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60  p-4">
+          <div className="bg-white  border border-white/50 rounded-xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-              <h3 className="text-base font-black text-slate-900">Assign Follow-Up Action Item</h3>
+              <h3 className="text-base font-semibold text-slate-900">Assign Follow-Up Action Item</h3>
               <button type="button" onClick={() => setShowActionItemModal(false)} className="text-slate-500">
                 <X className="w-5 h-5" />
               </button>
             </div>
             <form onSubmit={handleCreateActionItem} className="space-y-3.5 text-xs">
               <div>
-                <label className="block font-black text-slate-700 uppercase mb-1">Action Item Title</label>
+                <label className="block font-semibold text-slate-700 uppercase mb-1">Action Item Title</label>
                 <input
                   type="text"
                   required
@@ -1409,7 +1409,7 @@ export default function StudentCounsellingProfile() {
                 />
               </div>
               <div>
-                <label className="block font-black text-slate-700 uppercase mb-1">Description / Instructions</label>
+                <label className="block font-semibold text-slate-700 uppercase mb-1">Description / Instructions</label>
                 <textarea
                   rows={3}
                   value={actionItemForm.description}
@@ -1420,7 +1420,7 @@ export default function StudentCounsellingProfile() {
               </div>
               <div className="grid grid-cols-3 gap-2.5">
                 <div>
-                  <label className="block font-black text-slate-700 uppercase mb-1">Category</label>
+                  <label className="block font-semibold text-slate-700 uppercase mb-1">Category</label>
                   <select
                     value={actionItemForm.category}
                     onChange={(e) => setActionItemForm({ ...actionItemForm, category: e.target.value as any })}
@@ -1435,7 +1435,7 @@ export default function StudentCounsellingProfile() {
                   </select>
                 </div>
                 <div>
-                  <label className="block font-black text-slate-700 uppercase mb-1">Priority</label>
+                  <label className="block font-semibold text-slate-700 uppercase mb-1">Priority</label>
                   <select
                     value={actionItemForm.priority}
                     onChange={(e) => setActionItemForm({ ...actionItemForm, priority: e.target.value as any })}
@@ -1447,7 +1447,7 @@ export default function StudentCounsellingProfile() {
                   </select>
                 </div>
                 <div>
-                  <label className="block font-black text-slate-700 uppercase mb-1">Deadline</label>
+                  <label className="block font-semibold text-slate-700 uppercase mb-1">Deadline</label>
                   <input
                     type="date"
                     required
@@ -1467,7 +1467,7 @@ export default function StudentCounsellingProfile() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl font-extrabold text-white bg-emerald-600 hover:bg-emerald-700"
+                  className="px-5 py-2 rounded-xl font-semibold text-white bg-emerald-600 hover:bg-emerald-700"
                 >
                   Assign Task
                 </button>
@@ -1479,10 +1479,10 @@ export default function StudentCounsellingProfile() {
 
       {/* MODAL 3: UPDATE ACADEMIC & ATTENDANCE METRICS */}
       {showMetricsModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-          <div className="bg-white/95 backdrop-blur-2xl border border-white/50 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60  p-4">
+          <div className="bg-white  border border-white/50 rounded-xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-              <h3 className="text-base font-black text-slate-900">Update Academic & Monitoring Status</h3>
+              <h3 className="text-base font-semibold text-slate-900">Update Academic & Monitoring Status</h3>
               <button type="button" onClick={() => setShowMetricsModal(false)} className="text-slate-500">
                 <X className="w-5 h-5" />
               </button>
@@ -1490,7 +1490,7 @@ export default function StudentCounsellingProfile() {
             <form onSubmit={handleSaveMetrics} className="space-y-3.5 text-xs">
               <div className="grid grid-cols-3 gap-2.5">
                 <div>
-                  <label className="block font-black text-slate-700 uppercase mb-1">CGPA</label>
+                  <label className="block font-semibold text-slate-700 uppercase mb-1">CGPA</label>
                   <input
                     type="number"
                     step="0.01"
@@ -1502,7 +1502,7 @@ export default function StudentCounsellingProfile() {
                   />
                 </div>
                 <div>
-                  <label className="block font-black text-slate-700 uppercase mb-1">Attendance %</label>
+                  <label className="block font-semibold text-slate-700 uppercase mb-1">Attendance %</label>
                   <input
                     type="number"
                     min="0"
@@ -1513,7 +1513,7 @@ export default function StudentCounsellingProfile() {
                   />
                 </div>
                 <div>
-                  <label className="block font-black text-slate-700 uppercase mb-1">Backlogs</label>
+                  <label className="block font-semibold text-slate-700 uppercase mb-1">Backlogs</label>
                   <input
                     type="number"
                     min="0"
@@ -1527,7 +1527,7 @@ export default function StudentCounsellingProfile() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-black text-slate-700 uppercase mb-1">Academic Standing</label>
+                  <label className="block font-semibold text-slate-700 uppercase mb-1">Academic Standing</label>
                   <select
                     value={metricsForm.academicStanding}
                     onChange={(e) => setMetricsForm({ ...metricsForm, academicStanding: e.target.value as any })}
@@ -1540,7 +1540,7 @@ export default function StudentCounsellingProfile() {
                   </select>
                 </div>
                 <div>
-                  <label className="block font-black text-slate-700 uppercase mb-1">Next Follow-Up Date</label>
+                  <label className="block font-semibold text-slate-700 uppercase mb-1">Next Follow-Up Date</label>
                   <input
                     type="date"
                     value={metricsForm.nextFollowUpDate}
@@ -1564,7 +1564,7 @@ export default function StudentCounsellingProfile() {
               </div>
 
               <div>
-                <label className="block font-black text-slate-700 uppercase mb-1">Follow-Up Reason / Alert Note</label>
+                <label className="block font-semibold text-slate-700 uppercase mb-1">Follow-Up Reason / Alert Note</label>
                 <textarea
                   rows={2}
                   value={metricsForm.followUpReason}
@@ -1584,7 +1584,7 @@ export default function StudentCounsellingProfile() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl font-extrabold text-white bg-emerald-600 hover:bg-emerald-700"
+                  className="px-5 py-2 rounded-xl font-semibold text-white bg-emerald-600 hover:bg-emerald-700"
                 >
                   Save Metrics
                 </button>

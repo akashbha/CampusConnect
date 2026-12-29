@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { randomBytes, createHash } from 'node:crypto';
+import express from 'express';
+const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'campus-accounts-'));
+process.env.CAMPUS_CONNECT_DATABASE = path.join(folder, 'test.sqlite');
+process.env.CAMPUS_CONNECT_DATA_FILE = path.join(folder, 'original.json');
+fs.copyFileSync('.campus_connect_data.json', process.env.CAMPUS_CONNECT_DATA_FILE);
+const original = fs.readFileSync(process.env.CAMPUS_CONNECT_DATA_FILE, 'utf8');
+delete process.env.SMTP_HOST;
+const { db } = await import('../server/src/db/store');
+const { sql, readDatabase } = await import('../server/src/db/sqlite');
+const { generateTokens, verifyAccessToken, verifyRefreshToken, comparePassword } = await import('../server/src/utils/auth');
+const { createAccountsRouter } = await import('../server/src/routes/accounts');
+const app = express(); app.use(express.json()); app.use(createAccountsRouter());
+const server = app.listen(0, '127.0.0.1');
+await new Promise<void>(resolve => server.once('listening', resolve));
+const base = `http://127.0.0.1:${(server.address() as any).port}`;
+const post = async (route: string, body: any, token?: string) => {
+  const response = await fetch(base + route, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify(body) });
+  return { status: response.status, body: await response.json() };
+};
+const link = (kind: string, email: string, payload: any, expires = Date.now() + 60000) => {
+  const token = randomBytes(32).toString('hex');
+  sql.prepare('INSERT INTO account_links(hash,kind,email,payload,expires) VALUES(?,?,?,?,?)').run(createHash('sha256').update(token).digest('hex'), kind, email, JSON.stringify(payload), expires);
+  return token;
+};
+try {
+  assert.equal(fs.readFileSync(process.env.CAMPUS_CONNECT_DATA_FILE, 'utf8'), original);
+  assert.equal(readDatabase().users.length, db.getUsers().length);
+  assert.equal((sql.prepare('PRAGMA integrity_check').get() as any).integrity_check, 'ok');
+  console.log('PASS migration preserves JSON, records persist, SQLite integrity');
+  const student = db.getUsers().find(user => user.role === 'STUDENT')!;
+  const admin = db.getUsers().find(user => user.role === 'COLLEGE_ADMIN')!;
+  const old = generateTokens(student.id);
+  assert.equal((await post('/institution/faculty-invites', {}, old.accessToken)).status, 403);
+  assert.equal((await post('/auth/recovery', { email: student.email })).status, 503);
+  const reset = link('reset', student.email.toLowerCase(), { userId: student.id });
+  assert.equal((await post('/auth/account-link', { token: reset, password: 'short' })).status, 400);
+  assert.equal((await post('/auth/account-link', { token: reset, password: 'NewPassword!2026' })).status, 200);
+  assert.ok(comparePassword('NewPassword!2026', (db.getUserById(student.id) as any).passwordHash));
+  assert.equal(verifyAccessToken(old.accessToken), null); assert.equal(verifyRefreshToken(old.refreshToken), null);
+  assert.equal((await post('/auth/account-link', { token: reset, password: 'AnotherPassword2026!' })).status, 400);
+  console.log('PASS recovery validation, reset, replay rejection, session invalidation');
+  const expired = link('reset', student.email, { userId: student.id }, Date.now() - 1);
+  assert.equal((await post('/auth/account-link', { token: expired, password: 'NewPassword!2026' })).status, 400);
+  const invite = link('invite', 'invited@rvce.edu.in', { name: 'Invited Faculty', department: 'CSE', institutionId: admin.institutionId, invitedBy: admin.id });
+  assert.equal((await post('/auth/account-link', { token: invite, password: 'FacultyUnique2026!' })).status, 200);
+  assert.equal(db.getUserByEmail('invited@rvce.edu.in')?.role, 'FACULTY');
+  assert.equal(db.getUserByEmail('invited@rvce.edu.in')?.institutionId, admin.institutionId);
+  assert.equal((await post('/auth/account-link', { token: invite, password: 'FacultyUnique2026!' })).status, 400);
+  console.log('PASS expired links, faculty activation, institution assignment, single use');
+  assert.equal(readDatabase().users.length, db.getUsers().length);
+  console.log('All account and database checks passed.');
+} finally { await new Promise<void>(resolve => server.close(() => resolve())); sql.close(); fs.rmSync(folder, { recursive: true, force: true }); }

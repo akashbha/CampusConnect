@@ -93,8 +93,8 @@ export default function DemoLogin() {
     <div className="min-h-screen relative overflow-hidden bg-slate-900/5 py-12 px-4 sm:px-6 lg:px-8">
       {/* Ambient Aurora Gradient Orbs for Frosted Glass Depth */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
-        <div className="absolute top-10 left-10 w-96 h-96 rounded-full bg-blue-500/20 blur-[120px]" />
-        <div className="absolute top-1/3 right-10 w-[30rem] h-[30rem] rounded-full bg-indigo-500/20 blur-[130px]" />
+        <div className="absolute top-10 left-10 w-96 h-96 rounded-full bg-brand-500/20 blur-[120px]" />
+        <div className="absolute top-1/3 right-10 w-[30rem] h-[30rem] rounded-full bg-brand-500/20 blur-[130px]" />
         <div className="absolute bottom-10 left-1/3 w-[32rem] h-[32rem] rounded-full bg-emerald-500/15 blur-[120px]" />
       </div>
 
@@ -102,7 +102,7 @@ export default function DemoLogin() {
         {/* Header */}
         <div className="text-center mb-10 flex flex-col items-center">
           <Link to="/login" className="inline-flex items-center justify-center mb-4 group" title="Return to Portal Selection">
-            <div className="p-3 bg-white/30 backdrop-blur-xl rounded-3xl border border-white/40 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] group-hover:scale-105 group-hover:bg-white/40 transition-all flex items-center justify-center">
+            <div className="p-3 bg-white/30  rounded-xl border border-white/40 shadow-sm group-hover:scale-105 group-hover:bg-white/40 transition-all flex items-center justify-center">
               <img
                 src="/rvce-logo.png"
                 alt="R.V. College of Engineering Logo"
@@ -110,11 +110,11 @@ export default function DemoLogin() {
               />
             </div>
           </Link>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/25 backdrop-blur-md border border-white/35 text-blue-900 text-xs font-bold uppercase tracking-wider mb-4 shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/25  border border-white/35 text-brand-900 text-xs font-bold uppercase tracking-wider mb-4 shadow-xs">
+            <Sparkles className="w-3.5 h-3.5 text-brand-600" />
             Testing Sandbox & Role Portals
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
+          <h1 className="text-3xl sm:text-5xl font-semibold text-slate-900 tracking-tight">
             Campus Connect Demo Access
           </h1>
           <p className="mt-3 text-base sm:text-lg text-slate-700 font-medium max-w-2xl mx-auto">
@@ -124,40 +124,40 @@ export default function DemoLogin() {
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
               to="/student/login"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/30 hover:bg-white/50 backdrop-blur-md border border-white/35 text-sm font-bold text-slate-800 shadow-xs transition-all hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/30 hover:bg-white/50  border border-white/35 text-sm font-bold text-slate-800 shadow-xs transition-all "
             >
-              <GraduationCap className="w-4 h-4 text-blue-600" />
+              <GraduationCap className="w-4 h-4 text-brand-600" />
               Student Portal Login
             </Link>
             <Link
               to="/professor/login"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/30 hover:bg-white/50 backdrop-blur-md border border-white/35 text-sm font-bold text-slate-800 shadow-xs transition-all hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/30 hover:bg-white/50  border border-white/35 text-sm font-bold text-slate-800 shadow-xs transition-all "
             >
               <BookOpen className="w-4 h-4 text-emerald-600" />
               Professor Portal Login
             </Link>
             <Link
               to="/institution/login"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/30 hover:bg-white/50 backdrop-blur-md border border-white/35 text-sm font-bold text-slate-800 shadow-xs transition-all hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/30 hover:bg-white/50  border border-white/35 text-sm font-bold text-slate-800 shadow-xs transition-all "
             >
-              <Building2 className="w-4 h-4 text-purple-600" />
+              <Building2 className="w-4 h-4 text-brand-600" />
               Institution Portal Login
             </Link>
           </div>
         </div>
 
         {/* Global credentials notice */}
-        <div className="bg-white/25 backdrop-blur-xl border border-white/30 rounded-3xl p-5 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] mb-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="bg-white/25  border border-white/30 rounded-xl p-5 shadow-sm mb-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-2xl bg-blue-500/15 text-blue-700 border border-blue-400/30 backdrop-blur-md flex items-center justify-center shrink-0 shadow-xs">
+            <div className="w-10 h-10 rounded-lg bg-brand-500/15 text-brand-700 border border-brand-400/30  flex items-center justify-center shrink-0 shadow-xs">
               <Shield className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-sm font-black text-slate-900">Standard Test Password for All Accounts</p>
+              <p className="text-sm font-semibold text-slate-900">Standard Test Password for All Accounts</p>
               <p className="text-xs text-slate-600 font-medium">Every seeded profile is protected with this institutional sandbox credential.</p>
             </div>
           </div>
-          <div className="flex items-center gap-2 bg-white/40 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/40 font-mono text-sm text-slate-900 font-bold shadow-inner">
+          <div className="flex items-center gap-2 bg-white/40  px-4 py-2 rounded-lg border border-white/40 font-mono text-sm text-slate-900 font-bold shadow-inner">
             <span>Student@123</span>
             <button
               onClick={() => handleCopy('Student@123', 'pwd_shared')}
@@ -171,16 +171,16 @@ export default function DemoLogin() {
 
         {/* Status Toast */}
         {statusMessage && (
-          <div className="mb-6 p-4 rounded-2xl bg-blue-500/15 backdrop-blur-md text-blue-900 border border-blue-400/30 text-sm font-bold shadow-xs animate-pulse flex items-center justify-between">
+          <div className="mb-6 p-4 rounded-lg bg-brand-500/15  text-brand-900 border border-brand-400/30 text-sm font-bold shadow-xs animate-pulse flex items-center justify-between">
             <span>{statusMessage}</span>
           </div>
         )}
 
         {/* Frosted Glass Role Filter Tabs */}
-        <div className="flex bg-white/20 backdrop-blur-xl p-1.5 rounded-2xl border border-white/30 mb-8 space-x-2 overflow-x-auto shadow-xs">
+        <div className="flex bg-white/20  p-1.5 rounded-lg border border-white/30 mb-8 space-x-2 overflow-x-auto shadow-xs">
           <button
             onClick={() => setActiveTab('ALL')}
-            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap ${
+            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
               activeTab === 'ALL'
                 ? 'bg-slate-900 text-white shadow-md'
                 : 'text-slate-700 hover:bg-white/30'
@@ -190,9 +190,9 @@ export default function DemoLogin() {
           </button>
           <button
             onClick={() => setActiveTab('STUDENT')}
-            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 transition-all whitespace-nowrap ${
+            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all whitespace-nowrap ${
               activeTab === 'STUDENT'
-                ? 'bg-blue-600 text-white shadow-md shadow-blue-500/30'
+                ? 'bg-brand-600 text-white shadow-md shadow-brand-500/30'
                 : 'text-slate-700 hover:bg-white/30'
             }`}
           >
@@ -201,7 +201,7 @@ export default function DemoLogin() {
           </button>
           <button
             onClick={() => setActiveTab('FACULTY')}
-            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 transition-all whitespace-nowrap ${
+            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all whitespace-nowrap ${
               activeTab === 'FACULTY'
                 ? 'bg-emerald-600 text-white shadow-md shadow-emerald-500/30'
                 : 'text-slate-700 hover:bg-white/30'
@@ -212,9 +212,9 @@ export default function DemoLogin() {
           </button>
           <button
             onClick={() => setActiveTab('COLLEGE_ADMIN')}
-            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 transition-all whitespace-nowrap ${
+            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all whitespace-nowrap ${
               activeTab === 'COLLEGE_ADMIN'
-                ? 'bg-purple-600 text-white shadow-md shadow-purple-500/30'
+                ? 'bg-brand-600 text-white shadow-md shadow-brand-500/30'
                 : 'text-slate-700 hover:bg-white/30'
             }`}
           >
@@ -231,10 +231,10 @@ export default function DemoLogin() {
             const isAdmin = account.role === 'COLLEGE_ADMIN' || account.role === 'ADMIN';
 
             const roleBadgeStyle = isStudent
-              ? 'bg-blue-500/15 text-blue-900 border-blue-400/30'
+              ? 'bg-brand-500/15 text-brand-900 border-brand-400/30'
               : isFaculty
               ? 'bg-emerald-500/15 text-emerald-900 border-emerald-400/30'
-              : 'bg-purple-500/15 text-purple-900 border-purple-400/30';
+              : 'bg-brand-500/15 text-brand-900 border-brand-400/30';
 
             const portalLabel = isStudent
               ? 'Student Portal (/student/dashboard)'
@@ -245,12 +245,12 @@ export default function DemoLogin() {
             return (
               <div
                 key={account.id}
-                className="bg-white/25 hover:bg-white/35 backdrop-blur-xl border border-white/30 hover:border-white/50 rounded-3xl p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.1)] hover:shadow-[0_16px_40px_0_rgba(0,0,0,0.16)] flex flex-col justify-between relative overflow-hidden transition-all duration-300 hover:-translate-y-1"
+                className="bg-white/25 hover:bg-white/35  border border-white/30 hover:border-white/50 rounded-xl p-6 shadow-sm hover:shadow-sm flex flex-col justify-between relative overflow-hidden transition-all duration-300 "
               >
                 {/* Header ribbon indicator */}
                 <div
                   className={`absolute top-0 left-0 right-0 h-1.5 ${
-                    isStudent ? 'bg-blue-600' : isFaculty ? 'bg-emerald-600' : 'bg-purple-600'
+                    isStudent ? 'bg-brand-600' : isFaculty ? 'bg-emerald-600' : 'bg-brand-600'
                   }`}
                 />
 
@@ -262,12 +262,12 @@ export default function DemoLogin() {
                         name={account.name}
                         role={account.role}
                         id={account.id}
-                        className="w-12 h-12 rounded-2xl border border-white/40 shadow-xs"
+                        className="w-12 h-12 rounded-lg border border-white/40 shadow-xs"
                       />
                       <div>
                         <div className="flex items-center gap-2">
-                          <h3 className="text-base font-black text-slate-900">{account.name}</h3>
-                          <span className={`text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-full border backdrop-blur-xs ${roleBadgeStyle}`}>
+                          <h3 className="text-base font-semibold text-slate-900">{account.name}</h3>
+                          <span className={`text-[10px] uppercase font-semibold px-2 py-0.5 rounded-full border  ${roleBadgeStyle}`}>
                             {account.role}
                           </span>
                         </div>
@@ -279,7 +279,7 @@ export default function DemoLogin() {
                   </div>
 
                   {/* Frosted Glass Account detail meta */}
-                  <div className="bg-white/30 backdrop-blur-md rounded-2xl p-4 space-y-2 border border-white/35 text-xs text-slate-700 font-medium mb-5 shadow-inner">
+                  <div className="bg-white/30  rounded-lg p-4 space-y-2 border border-white/35 text-xs text-slate-700 font-medium mb-5 shadow-inner">
                     <div className="flex items-center justify-between">
                       <span className="text-slate-500 font-semibold">Email / Username:</span>
                       <div className="flex items-center gap-1.5 font-mono text-slate-900 font-bold">
@@ -301,7 +301,7 @@ export default function DemoLogin() {
                     {isStudent && (account.usn || account.studentId) && (
                       <div className="flex items-center justify-between">
                         <span className="text-slate-500 font-semibold">RVCE VTU USN:</span>
-                        <span className="font-mono font-black text-blue-800 bg-blue-500/15 px-2 py-0.5 rounded-lg border border-blue-400/30">
+                        <span className="font-mono font-semibold text-brand-800 bg-brand-500/15 px-2 py-0.5 rounded-lg border border-brand-400/30">
                           {account.usn || account.studentId}
                         </span>
                       </div>
@@ -310,7 +310,7 @@ export default function DemoLogin() {
                     {isFaculty && account.facultyId && (
                       <div className="flex items-center justify-between">
                         <span className="text-slate-500 font-semibold">Faculty ID:</span>
-                        <span className="font-mono font-black text-emerald-800 bg-emerald-500/15 px-2 py-0.5 rounded-lg border border-emerald-400/30">
+                        <span className="font-mono font-semibold text-emerald-800 bg-emerald-500/15 px-2 py-0.5 rounded-lg border border-emerald-400/30">
                           {account.facultyId}
                         </span>
                       </div>
@@ -362,12 +362,12 @@ export default function DemoLogin() {
                   <button
                     onClick={() => handle1ClickLogin(account)}
                     disabled={signingInId === account.id}
-                    className={`w-full py-2.5 px-4 rounded-xl text-sm font-extrabold text-white shadow-md flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5 ${
+                    className={`w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white shadow-md flex items-center justify-center gap-2 transition-all  ${
                       isStudent
-                        ? 'bg-blue-600 hover:bg-blue-700 shadow-blue-500/25'
+                        ? 'bg-brand-600 hover:bg-brand-700 shadow-brand-500/25'
                         : isFaculty
                         ? 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-500/25'
-                        : 'bg-purple-600 hover:bg-purple-700 shadow-purple-500/25'
+                        : 'bg-brand-600 hover:bg-brand-700 shadow-brand-500/25'
                     } disabled:opacity-50`}
                   >
                     {signingInId === account.id ? (
@@ -393,7 +393,7 @@ export default function DemoLogin() {
           <p>Academic collaboration platform for R.V. College of Engineering (RVCE).</p>
           <p className="mt-1">
             Need to register a brand new user?{' '}
-            <Link to="/student/signup" className="text-blue-700 hover:underline font-bold">
+            <Link to="/student/signup" className="text-brand-700 hover:underline font-bold">
               Student Registration
             </Link>{' '}
             •{' '}
@@ -401,7 +401,7 @@ export default function DemoLogin() {
               Faculty Registration
             </Link>{' '}
             •{' '}
-            <Link to="/institution/signup" className="text-purple-700 hover:underline font-bold">
+            <Link to="/institution/signup" className="text-brand-700 hover:underline font-bold">
               Institution Setup
             </Link>
           </p>

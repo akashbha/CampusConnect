@@ -255,7 +255,7 @@ export default function MyCounsellor() {
 
   if (loading) {
     return (
-      <div className="p-12 text-center bg-white/25 backdrop-blur-xl rounded-3xl border border-white/30 text-sm font-bold text-slate-600">
+      <div className="p-12 text-center bg-white/25  rounded-xl border border-white/30 text-sm font-bold text-slate-600">
         Loading your Faculty Counsellor portal...
       </div>
     );
@@ -264,15 +264,15 @@ export default function MyCounsellor() {
   return (
     <div className="space-y-8 pb-12">
       {/* Assigned Counsellor Hero Card */}
-      <div className="bg-gradient-to-r from-blue-950/90 via-indigo-900/85 to-slate-900/90 backdrop-blur-2xl border border-white/25 rounded-3xl p-6 sm:p-8 text-white shadow-[0_8px_32px_0_rgba(15,23,42,0.22)]">
+      <div className="bg-brand-950 via-brand-900/85 to-slate-900/90  border border-white/25 rounded-xl p-6 sm:p-8 text-white shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-extrabold uppercase tracking-wider mb-3">
-              <GraduationCap className="w-3.5 h-3.5 text-blue-300" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/20 border border-brand-400/30 text-brand-200 text-xs font-semibold uppercase tracking-wider mb-3">
+              <GraduationCap className="w-3.5 h-3.5 text-brand-300" />
               <span>Student Academic Mentoring & Guidance</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">My Faculty Counsellor</h1>
-            <p className="text-blue-100/85 text-xs sm:text-sm mt-1 max-w-2xl font-medium">
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">My Faculty Counsellor</h1>
+            <p className="text-brand-100/85 text-xs sm:text-sm mt-1 max-w-2xl font-medium">
               Connect with your assigned faculty mentor for academic reviews, attendance guidance, research mentorship, and career planning.
             </p>
           </div>
@@ -282,7 +282,7 @@ export default function MyCounsellor() {
               <button
                 type="button"
                 onClick={() => setShowRequestModal(true)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs sm:text-sm font-extrabold shadow-md transition-all hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-400 text-white text-xs sm:text-sm font-semibold shadow-md transition-all "
               >
                 <Calendar className="w-4 h-4" />
                 <span>Request Appointment</span>
@@ -308,23 +308,23 @@ export default function MyCounsellor() {
                 name={counsellor.name}
                 role={counsellor.role}
                 id={counsellor.id}
-                className="w-16 h-16 rounded-2xl border border-white/30 shadow-md shrink-0"
+                className="w-16 h-16 rounded-lg border border-white/30 shadow-md shrink-0"
               />
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h2 className="text-lg sm:text-xl font-black text-white">{counsellor.name}</h2>
+                  <h2 className="text-lg sm:text-xl font-semibold text-white">{counsellor.name}</h2>
                   {counsellor.facultyId && (
                     <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/30">
                       {counsellor.facultyId}
                     </span>
                   )}
                 </div>
-                <p className="text-xs sm:text-sm text-blue-200 font-semibold mt-0.5">
+                <p className="text-xs sm:text-sm text-brand-200 font-semibold mt-0.5">
                   {counsellor.designation || 'Faculty Counsellor'} • {counsellor.department}
                 </p>
-                <div className="flex flex-wrap items-center gap-4 mt-2 text-xs text-blue-100/90">
+                <div className="flex flex-wrap items-center gap-4 mt-2 text-xs text-brand-100/90">
                   <span className="flex items-center gap-1.5">
-                    <Mail className="w-3.5 h-3.5 text-blue-300" />
+                    <Mail className="w-3.5 h-3.5 text-brand-300" />
                     {counsellor.email}
                   </span>
                   {counsellor.officeHours && (
@@ -338,17 +338,17 @@ export default function MyCounsellor() {
             </div>
 
             <div className="grid grid-cols-3 gap-3 text-xs shrink-0">
-              <div className="bg-white/10 rounded-2xl p-3 border border-white/15 text-center">
-                <span className="text-blue-200/80 font-bold block">My CGPA</span>
-                <span className="text-lg font-black text-white">{progress?.cgpa?.toFixed(2) || user?.gpa || '8.80'}</span>
+              <div className="bg-white/10 rounded-lg p-3 border border-white/15 text-center">
+                <span className="text-brand-200/80 font-bold block">My CGPA</span>
+                <span className="text-lg font-semibold text-white">{progress?.cgpa?.toFixed(2) || user?.gpa || '8.80'}</span>
               </div>
-              <div className="bg-white/10 rounded-2xl p-3 border border-white/15 text-center">
-                <span className="text-blue-200/80 font-bold block">Attendance</span>
-                <span className="text-lg font-black text-emerald-300">{progress?.attendancePercentage || 88}%</span>
+              <div className="bg-white/10 rounded-lg p-3 border border-white/15 text-center">
+                <span className="text-brand-200/80 font-bold block">Attendance</span>
+                <span className="text-lg font-semibold text-emerald-300">{progress?.attendancePercentage || 88}%</span>
               </div>
-              <div className="bg-white/10 rounded-2xl p-3 border border-white/15 text-center">
-                <span className="text-blue-200/80 font-bold block">Next Follow-Up</span>
-                <span className="text-xs font-black text-amber-300 block mt-1">
+              <div className="bg-white/10 rounded-lg p-3 border border-white/15 text-center">
+                <span className="text-brand-200/80 font-bold block">Next Follow-Up</span>
+                <span className="text-xs font-semibold text-amber-300 block mt-1">
                   {progress?.nextFollowUpDate || 'Flexible'}
                 </span>
               </div>
@@ -367,7 +367,7 @@ export default function MyCounsellor() {
       {/* Toast Notice */}
       {notice && (
         <div
-          className={`p-4 rounded-2xl border backdrop-blur-xl flex items-center justify-between text-xs sm:text-sm font-bold shadow-md ${
+          className={`p-4 rounded-lg border  flex items-center justify-between text-xs sm:text-sm font-bold shadow-md ${
             notice.type === 'success'
               ? 'bg-emerald-500/15 border-emerald-400/30 text-emerald-950'
               : 'bg-rose-500/15 border-rose-400/30 text-rose-950'
@@ -384,12 +384,12 @@ export default function MyCounsellor() {
       )}
 
       {/* Navigation Tabs */}
-      <div className="flex bg-white/25 backdrop-blur-xl p-1.5 rounded-2xl border border-white/35 space-x-2 overflow-x-auto shadow-xs">
+      <div className="flex bg-white/25  p-1.5 rounded-lg border border-white/35 space-x-2 overflow-x-auto shadow-xs">
         <button
           type="button"
           onClick={() => setActiveTab('OVERVIEW')}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap ${
-            activeTab === 'OVERVIEW' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-700 hover:bg-white/40'
+          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
+            activeTab === 'OVERVIEW' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-700 hover:bg-white/40'
           }`}
         >
           Dashboard Overview
@@ -397,8 +397,8 @@ export default function MyCounsellor() {
         <button
           type="button"
           onClick={() => setActiveTab('APPOINTMENTS')}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap flex items-center gap-1.5 ${
-            activeTab === 'APPOINTMENTS' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-700 hover:bg-white/40'
+          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 ${
+            activeTab === 'APPOINTMENTS' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-700 hover:bg-white/40'
           }`}
         >
           <Calendar className="w-4 h-4" />
@@ -407,8 +407,8 @@ export default function MyCounsellor() {
         <button
           type="button"
           onClick={() => setActiveTab('ACTION_ITEMS')}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap flex items-center gap-1.5 ${
-            activeTab === 'ACTION_ITEMS' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-700 hover:bg-white/40'
+          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 ${
+            activeTab === 'ACTION_ITEMS' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-700 hover:bg-white/40'
           }`}
         >
           <ClipboardList className="w-4 h-4" />
@@ -417,8 +417,8 @@ export default function MyCounsellor() {
         <button
           type="button"
           onClick={() => setActiveTab('CONCERNS')}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap flex items-center gap-1.5 ${
-            activeTab === 'CONCERNS' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-700 hover:bg-white/40'
+          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 ${
+            activeTab === 'CONCERNS' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-700 hover:bg-white/40'
           }`}
         >
           <MessageSquareWarning className="w-4 h-4" />
@@ -427,8 +427,8 @@ export default function MyCounsellor() {
         <button
           type="button"
           onClick={() => setActiveTab('GOALS')}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap flex items-center gap-1.5 ${
-            activeTab === 'GOALS' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-700 hover:bg-white/40'
+          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 ${
+            activeTab === 'GOALS' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-700 hover:bg-white/40'
           }`}
         >
           <Briefcase className="w-4 h-4" />
@@ -441,16 +441,16 @@ export default function MyCounsellor() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
           <div className="lg:col-span-2 space-y-6">
             {/* Upcoming Appointments */}
-            <div className="bg-white/25 backdrop-blur-xl rounded-3xl border border-white/35 p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] space-y-4">
+            <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
-                  <Calendar className="w-5 h-5 text-blue-600" />
+                <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2">
+                  <Calendar className="w-5 h-5 text-brand-600" />
                   <span>Upcoming Counselling Appointments</span>
                 </h3>
                 <button
                   type="button"
                   onClick={() => setShowRequestModal(true)}
-                  className="text-xs font-extrabold text-blue-700 hover:underline"
+                  className="text-xs font-semibold text-brand-700 hover:underline"
                 >
                   + Request Appointment
                 </button>
@@ -465,14 +465,14 @@ export default function MyCounsellor() {
                   {upcomingAppointments.map((sess) => (
                     <div
                       key={sess.id}
-                      className="p-4 rounded-2xl bg-white/40 border border-white/45 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      className="p-4 rounded-lg bg-white/40 border border-white/45 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     >
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="px-2.5 py-0.5 rounded-lg bg-blue-500/15 text-blue-950 text-xs font-black">
+                          <span className="px-2.5 py-0.5 rounded-lg bg-brand-500/15 text-brand-950 text-xs font-semibold">
                             {sess.sessionType}
                           </span>
-                          <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-900 border border-amber-400/30">
+                          <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-900 border border-amber-400/30">
                             {sess.status === 'REQUESTED' ? 'Awaiting Faculty Confirmation' : 'Confirmed'}
                           </span>
                         </div>
@@ -496,16 +496,16 @@ export default function MyCounsellor() {
             </div>
 
             {/* Permitted Action Items */}
-            <div className="bg-white/25 backdrop-blur-xl rounded-3xl border border-white/35 p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] space-y-4">
+            <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
-                  <ClipboardList className="w-5 h-5 text-purple-600" />
+                <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2">
+                  <ClipboardList className="w-5 h-5 text-brand-600" />
                   <span>My Follow-Up Action Items</span>
                 </h3>
                 <button
                   type="button"
                   onClick={() => setActiveTab('ACTION_ITEMS')}
-                  className="text-xs font-extrabold text-blue-700 hover:underline"
+                  className="text-xs font-semibold text-brand-700 hover:underline"
                 >
                   Manage All →
                 </button>
@@ -520,12 +520,12 @@ export default function MyCounsellor() {
                   {actionItems.map((item) => (
                     <div
                       key={item.id}
-                      className="p-4 rounded-2xl bg-white/40 border border-white/45 space-y-2"
+                      className="p-4 rounded-lg bg-white/40 border border-white/45 space-y-2"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-black text-slate-900">{item.title}</span>
+                        <span className="text-xs font-semibold text-slate-900">{item.title}</span>
                         <span
-                          className={`text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full border ${
+                          className={`text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full border ${
                             item.status === 'COMPLETED'
                               ? 'bg-emerald-500/15 text-emerald-900 border-emerald-400/30'
                               : 'bg-amber-500/15 text-amber-900 border-amber-400/30'
@@ -545,7 +545,7 @@ export default function MyCounsellor() {
                             setActionProgressNote(item.studentProgressNote || '');
                             setActionStatusChoice(item.status === 'OVERDUE' ? 'IN_PROGRESS' : item.status);
                           }}
-                          className="text-blue-700 font-extrabold hover:underline"
+                          className="text-brand-700 font-semibold hover:underline"
                         >
                           Update Progress →
                         </button>
@@ -559,16 +559,16 @@ export default function MyCounsellor() {
 
           {/* Right Column: Attendance & Career Readiness Summary */}
           <div className="space-y-6">
-            <div className="bg-white/25 backdrop-blur-xl rounded-3xl border border-white/35 p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] space-y-4">
-              <h3 className="text-base font-black text-slate-900">Academic & Attendance Snapshot</h3>
+            <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-4">
+              <h3 className="text-base font-semibold text-slate-900">Academic & Attendance Snapshot</h3>
               <div className="space-y-2.5">
                 {(progress?.subjectAttendance || []).map((sub) => (
-                  <div key={sub.courseCode} className="p-3 rounded-2xl bg-white/35 border border-white/40 text-xs">
+                  <div key={sub.courseCode} className="p-3 rounded-lg bg-white/35 border border-white/40 text-xs">
                     <div className="flex items-center justify-between font-bold text-slate-900">
                       <span>
                         {sub.courseCode} • {sub.courseName}
                       </span>
-                      <span className={sub.percentage < 75 ? 'text-rose-700 font-black' : 'text-emerald-700 font-black'}>
+                      <span className={sub.percentage < 75 ? 'text-rose-700 font-semibold' : 'text-emerald-700 font-semibold'}>
                         {sub.percentage}%
                       </span>
                     </div>
@@ -583,18 +583,18 @@ export default function MyCounsellor() {
               </div>
             </div>
 
-            <div className="bg-white/25 backdrop-blur-xl rounded-3xl border border-white/35 p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] space-y-3">
+            <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-base font-black text-slate-900">My Career Goal Track</h3>
+                <h3 className="text-base font-semibold text-slate-900">My Career Goal Track</h3>
                 <button
                   type="button"
                   onClick={() => setActiveTab('GOALS')}
-                  className="text-xs font-extrabold text-blue-700 hover:underline"
+                  className="text-xs font-semibold text-brand-700 hover:underline"
                 >
                   Edit
                 </button>
               </div>
-              <p className="text-xs font-extrabold text-blue-900 bg-blue-500/15 px-3 py-1.5 rounded-xl border border-blue-400/30">
+              <p className="text-xs font-semibold text-brand-900 bg-brand-500/15 px-3 py-1.5 rounded-xl border border-brand-400/30">
                 {progress?.careerGoals?.primaryTrack || 'Placement / Industry'}
               </p>
               <p className="text-xs text-slate-700 font-medium">
@@ -607,7 +607,7 @@ export default function MyCounsellor() {
                 </div>
                 <div className="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-blue-600 rounded-full"
+                    className="h-full bg-brand-600 rounded-full"
                     style={{ width: `${progress?.careerGoals?.preparationProgress || 75}%` }}
                   />
                 </div>
@@ -619,10 +619,10 @@ export default function MyCounsellor() {
 
       {/* TAB 2: APPOINTMENTS & PERMITTED SUMMARIES */}
       {activeTab === 'APPOINTMENTS' && (
-        <div className="bg-white/25 backdrop-blur-xl rounded-3xl border border-white/35 p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] space-y-5">
+        <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-5">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-lg font-black text-slate-900">My Counselling Sessions & Permitted Summaries</h3>
+              <h3 className="text-lg font-semibold text-slate-900">My Counselling Sessions & Permitted Summaries</h3>
               <p className="text-xs text-slate-600 font-medium">
                 Chronological history of your counselling sessions and guidance notes
               </p>
@@ -630,7 +630,7 @@ export default function MyCounsellor() {
             <button
               type="button"
               onClick={() => setShowRequestModal(true)}
-              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold"
+              className="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold"
             >
               + Request Appointment
             </button>
@@ -641,10 +641,10 @@ export default function MyCounsellor() {
           ) : (
             <div className="space-y-4">
               {sessions.map((sess) => (
-                <div key={sess.id} className="p-5 rounded-2xl bg-white/40 border border-white/45 space-y-3">
+                <div key={sess.id} className="p-5 rounded-lg bg-white/40 border border-white/45 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="px-3 py-1 rounded-xl bg-blue-500/15 text-blue-950 text-xs font-black">
+                      <span className="px-3 py-1 rounded-xl bg-brand-500/15 text-brand-950 text-xs font-semibold">
                         {sess.sessionType}
                       </span>
                       <span className="text-xs font-bold text-slate-700">
@@ -652,7 +652,7 @@ export default function MyCounsellor() {
                       </span>
                     </div>
                     <span
-                      className={`text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full border ${
+                      className={`text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full border ${
                         sess.status === 'COMPLETED'
                           ? 'bg-emerald-500/15 text-emerald-900 border-emerald-400/30'
                           : sess.status === 'CANCELLED'
@@ -672,7 +672,7 @@ export default function MyCounsellor() {
 
                   {sess.summary && (
                     <div className="p-3.5 rounded-xl bg-white/65 border border-white/50 text-xs space-y-1">
-                      <span className="font-black text-blue-900 uppercase text-[10px] tracking-wider block">
+                      <span className="font-semibold text-brand-900 uppercase text-[10px] tracking-wider block">
                         Counsellor Meeting Summary
                       </span>
                       <p className="text-slate-800 font-medium leading-relaxed">{sess.summary}</p>
@@ -693,20 +693,20 @@ export default function MyCounsellor() {
 
       {/* TAB 3: ACTION ITEMS */}
       {activeTab === 'ACTION_ITEMS' && (
-        <div className="bg-white/25 backdrop-blur-xl rounded-3xl border border-white/35 p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] space-y-4">
-          <h3 className="text-lg font-black text-slate-900">Permitted Action Items & Deliverables</h3>
+        <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-4">
+          <h3 className="text-lg font-semibold text-slate-900">Permitted Action Items & Deliverables</h3>
           {actionItems.length === 0 ? (
             <p className="text-xs text-slate-600 py-8 text-center">No action items assigned yet.</p>
           ) : (
             <div className="space-y-4">
               {actionItems.map((item) => (
-                <div key={item.id} className="p-5 rounded-2xl bg-white/40 border border-white/45 space-y-3">
+                <div key={item.id} className="p-5 rounded-lg bg-white/40 border border-white/45 space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <div>
-                      <span className="text-sm font-black text-slate-900">{item.title}</span>
+                      <span className="text-sm font-semibold text-slate-900">{item.title}</span>
                       <p className="text-xs text-slate-600 mt-0.5">{item.description}</p>
                     </div>
-                    <span className="text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-blue-500/15 text-blue-900 border border-blue-400/30">
+                    <span className="text-[10px] font-semibold uppercase px-2.5 py-1 rounded-full bg-brand-500/15 text-brand-900 border border-brand-400/30">
                       {item.status}
                     </span>
                   </div>
@@ -747,7 +747,7 @@ export default function MyCounsellor() {
                           <button
                             type="button"
                             onClick={() => handleSaveActionItemUpdate(item.id)}
-                            className="px-4 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-extrabold"
+                            className="px-4 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-semibold"
                           >
                             Save Update
                           </button>
@@ -764,7 +764,7 @@ export default function MyCounsellor() {
                           setActionProgressNote(item.studentProgressNote || '');
                           setActionStatusChoice(item.status === 'OVERDUE' ? 'IN_PROGRESS' : item.status);
                         }}
-                        className="font-extrabold text-blue-700 hover:underline"
+                        className="font-semibold text-brand-700 hover:underline"
                       >
                         Update My Progress →
                       </button>
@@ -779,10 +779,10 @@ export default function MyCounsellor() {
 
       {/* TAB 4: STUDENT CONCERNS */}
       {activeTab === 'CONCERNS' && (
-        <div className="bg-white/25 backdrop-blur-xl rounded-3xl border border-white/35 p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] space-y-5">
+        <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-5">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-lg font-black text-slate-900">My Submitted Concerns & Requests for Assistance</h3>
+              <h3 className="text-lg font-semibold text-slate-900">My Submitted Concerns & Requests for Assistance</h3>
               <p className="text-xs text-slate-600 font-medium">
                 Submit academic, attendance, research, or personal support requests directly to your counsellor
               </p>
@@ -790,7 +790,7 @@ export default function MyCounsellor() {
             <button
               type="button"
               onClick={() => setShowConcernModal(true)}
-              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold"
+              className="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold"
             >
               + Submit New Concern
             </button>
@@ -801,17 +801,17 @@ export default function MyCounsellor() {
           ) : (
             <div className="space-y-4">
               {concerns.map((conc) => (
-                <div key={conc.id} className="p-5 rounded-2xl bg-white/40 border border-white/45 space-y-2.5">
+                <div key={conc.id} className="p-5 rounded-lg bg-white/40 border border-white/45 space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-black text-slate-900">{conc.subject}</span>
-                    <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-900 border border-blue-400/30">
+                    <span className="text-sm font-semibold text-slate-900">{conc.subject}</span>
+                    <span className="text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full bg-brand-500/15 text-brand-900 border border-brand-400/30">
                       {conc.status}
                     </span>
                   </div>
                   <p className="text-xs text-slate-700">{conc.description}</p>
                   {conc.professorResponse && (
                     <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30 text-xs">
-                      <span className="font-black text-emerald-900 block mb-0.5">
+                      <span className="font-semibold text-emerald-900 block mb-0.5">
                         Counsellor Response ({conc.professorName}):
                       </span>
                       <p className="text-slate-800 font-medium">{conc.professorResponse}</p>
@@ -826,15 +826,15 @@ export default function MyCounsellor() {
 
       {/* TAB 5: PERSONAL CAREER GOALS */}
       {activeTab === 'GOALS' && (
-        <div className="bg-white/25 backdrop-blur-xl rounded-3xl border border-white/35 p-6 sm:p-8 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] max-w-2xl">
-          <h3 className="text-lg font-black text-slate-900 mb-1">Track Personal Career Goals & Readiness</h3>
+        <div className="bg-white/25  rounded-xl border border-white/35 p-6 sm:p-8 shadow-sm max-w-2xl">
+          <h3 className="text-lg font-semibold text-slate-900 mb-1">Track Personal Career Goals & Readiness</h3>
           <p className="text-xs text-slate-600 font-medium mb-6">
             Keep your career roadmap updated so your faculty counsellor can guide you with relevant referrals, research credits, and mock interviews.
           </p>
 
           <form onSubmit={handleSaveCareerGoals} className="space-y-4 text-xs">
             <div>
-              <label className="block font-black text-slate-700 uppercase mb-1.5">Primary Career Track</label>
+              <label className="block font-semibold text-slate-700 uppercase mb-1.5">Primary Career Track</label>
               <select
                 value={goalsForm.primaryTrack}
                 onChange={(e) => setGoalsForm({ ...goalsForm, primaryTrack: e.target.value as any })}
@@ -848,7 +848,7 @@ export default function MyCounsellor() {
             </div>
 
             <div>
-              <label className="block font-black text-slate-700 uppercase mb-1.5">
+              <label className="block font-semibold text-slate-700 uppercase mb-1.5">
                 Target Roles (comma-separated)
               </label>
               <input
@@ -861,7 +861,7 @@ export default function MyCounsellor() {
             </div>
 
             <div>
-              <label className="block font-black text-slate-700 uppercase mb-1.5">
+              <label className="block font-semibold text-slate-700 uppercase mb-1.5">
                 Target Companies or Universities (comma-separated)
               </label>
               <input
@@ -874,7 +874,7 @@ export default function MyCounsellor() {
             </div>
 
             <div>
-              <label className="block font-black text-slate-700 uppercase mb-1.5">Short-Term Academic Goal</label>
+              <label className="block font-semibold text-slate-700 uppercase mb-1.5">Short-Term Academic Goal</label>
               <textarea
                 rows={2}
                 value={goalsForm.shortTermGoal}
@@ -884,7 +884,7 @@ export default function MyCounsellor() {
             </div>
 
             <div>
-              <label className="block font-black text-slate-700 uppercase mb-1.5">Long-Term Career Goal</label>
+              <label className="block font-semibold text-slate-700 uppercase mb-1.5">Long-Term Career Goal</label>
               <textarea
                 rows={2}
                 value={goalsForm.longTermGoal}
@@ -894,7 +894,7 @@ export default function MyCounsellor() {
             </div>
 
             <div>
-              <label className="block font-black text-slate-700 uppercase mb-1.5">
+              <label className="block font-semibold text-slate-700 uppercase mb-1.5">
                 Self-Assessed Preparation Progress ({goalsForm.preparationProgress}%)
               </label>
               <input
@@ -903,14 +903,14 @@ export default function MyCounsellor() {
                 max="100"
                 value={goalsForm.preparationProgress}
                 onChange={(e) => setGoalsForm({ ...goalsForm, preparationProgress: Number(e.target.value) })}
-                className="w-full accent-blue-600"
+                className="w-full accent-brand-600"
               />
             </div>
 
             <button
               type="submit"
               disabled={savingGoals}
-              className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold shadow-md"
+              className="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-md"
             >
               {savingGoals ? 'Saving...' : 'Save Career Goals'}
             </button>
@@ -920,10 +920,10 @@ export default function MyCounsellor() {
 
       {/* MODAL 1: REQUEST COUNSELLING APPOINTMENT */}
       {showRequestModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-          <div className="bg-white/95 backdrop-blur-2xl border border-white/50 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60  p-4">
+          <div className="bg-white  border border-white/50 rounded-xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-              <h3 className="text-base font-black text-slate-900">Request Counselling Appointment</h3>
+              <h3 className="text-base font-semibold text-slate-900">Request Counselling Appointment</h3>
               <button type="button" onClick={() => setShowRequestModal(false)} className="text-slate-500">
                 <X className="w-5 h-5" />
               </button>
@@ -931,7 +931,7 @@ export default function MyCounsellor() {
             <form onSubmit={handleRequestAppointment} className="space-y-3.5 text-xs">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-black text-slate-700 uppercase mb-1">Preferred Date</label>
+                  <label className="block font-semibold text-slate-700 uppercase mb-1">Preferred Date</label>
                   <input
                     type="date"
                     required
@@ -941,7 +941,7 @@ export default function MyCounsellor() {
                   />
                 </div>
                 <div>
-                  <label className="block font-black text-slate-700 uppercase mb-1">Preferred Time</label>
+                  <label className="block font-semibold text-slate-700 uppercase mb-1">Preferred Time</label>
                   <input
                     type="time"
                     required
@@ -954,7 +954,7 @@ export default function MyCounsellor() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-black text-slate-700 uppercase mb-1">Session Type</label>
+                  <label className="block font-semibold text-slate-700 uppercase mb-1">Session Type</label>
                   <select
                     value={appointmentForm.sessionType}
                     onChange={(e) => setAppointmentForm({ ...appointmentForm, sessionType: e.target.value as any })}
@@ -968,7 +968,7 @@ export default function MyCounsellor() {
                   </select>
                 </div>
                 <div>
-                  <label className="block font-black text-slate-700 uppercase mb-1">Mode</label>
+                  <label className="block font-semibold text-slate-700 uppercase mb-1">Mode</label>
                   <select
                     value={appointmentForm.mode}
                     onChange={(e) => setAppointmentForm({ ...appointmentForm, mode: e.target.value as any })}
@@ -984,7 +984,7 @@ export default function MyCounsellor() {
               </div>
 
               <div>
-                <label className="block font-black text-slate-700 uppercase mb-1">Agenda / Reason for Meeting</label>
+                <label className="block font-semibold text-slate-700 uppercase mb-1">Agenda / Reason for Meeting</label>
                 <textarea
                   rows={3}
                   required
@@ -1006,7 +1006,7 @@ export default function MyCounsellor() {
                 <button
                   type="submit"
                   disabled={submittingAppt}
-                  className="px-5 py-2 rounded-xl font-extrabold text-white bg-blue-600 hover:bg-blue-700"
+                  className="px-5 py-2 rounded-xl font-semibold text-white bg-brand-600 hover:bg-brand-700"
                 >
                   {submittingAppt ? 'Sending...' : 'Send Request'}
                 </button>
@@ -1018,10 +1018,10 @@ export default function MyCounsellor() {
 
       {/* MODAL 2: SUBMIT CONCERN */}
       {showConcernModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-          <div className="bg-white/95 backdrop-blur-2xl border border-white/50 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60  p-4">
+          <div className="bg-white  border border-white/50 rounded-xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-              <h3 className="text-base font-black text-slate-900">Submit Concern or Request Assistance</h3>
+              <h3 className="text-base font-semibold text-slate-900">Submit Concern or Request Assistance</h3>
               <button type="button" onClick={() => setShowConcernModal(false)} className="text-slate-500">
                 <X className="w-5 h-5" />
               </button>
@@ -1029,7 +1029,7 @@ export default function MyCounsellor() {
             <form onSubmit={handleSubmitConcern} className="space-y-3.5 text-xs">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-black text-slate-700 uppercase mb-1">Category</label>
+                  <label className="block font-semibold text-slate-700 uppercase mb-1">Category</label>
                   <select
                     value={concernForm.category}
                     onChange={(e) => setConcernForm({ ...concernForm, category: e.target.value as any })}
@@ -1043,7 +1043,7 @@ export default function MyCounsellor() {
                   </select>
                 </div>
                 <div>
-                  <label className="block font-black text-slate-700 uppercase mb-1">Priority</label>
+                  <label className="block font-semibold text-slate-700 uppercase mb-1">Priority</label>
                   <select
                     value={concernForm.priority}
                     onChange={(e) => setConcernForm({ ...concernForm, priority: e.target.value as any })}
@@ -1058,7 +1058,7 @@ export default function MyCounsellor() {
               </div>
 
               <div>
-                <label className="block font-black text-slate-700 uppercase mb-1">Subject</label>
+                <label className="block font-semibold text-slate-700 uppercase mb-1">Subject</label>
                 <input
                   type="text"
                   required
@@ -1070,7 +1070,7 @@ export default function MyCounsellor() {
               </div>
 
               <div>
-                <label className="block font-black text-slate-700 uppercase mb-1">Detailed Description</label>
+                <label className="block font-semibold text-slate-700 uppercase mb-1">Detailed Description</label>
                 <textarea
                   rows={4}
                   required
@@ -1092,7 +1092,7 @@ export default function MyCounsellor() {
                 <button
                   type="submit"
                   disabled={submittingConcern}
-                  className="px-5 py-2 rounded-xl font-extrabold text-white bg-blue-600 hover:bg-blue-700"
+                  className="px-5 py-2 rounded-xl font-semibold text-white bg-brand-600 hover:bg-brand-700"
                 >
                   {submittingConcern ? 'Submitting...' : 'Submit Concern'}
                 </button>

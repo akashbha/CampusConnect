@@ -2,6 +2,7 @@ import { Server, Socket } from 'socket.io';
 import { db } from '../db/store';
 import { verifyAccessToken } from '../utils/auth';
 import { Message, Notification } from '../../../src/shared/types';
+import { imageAttachment } from '../../../src/shared/media';
 
 // Map of userId -> Set of socket IDs
 const onlineUsers = new Map<string, Set<string>>();
@@ -106,7 +107,18 @@ export function setupSockets(io: Server) {
         content: string;
         attachments?: any[];
       }) => {
-        if (!content && (!attachments || attachments.length === 0)) return;
+        if (typeof content !== 'string' || content.length > 2000 || !content.trim()) return;
+        if (attachments !== undefined && (
+          !Array.isArray(attachments) || attachments.length > 1 ||
+          attachments.some((attachment) => !attachment || typeof attachment.name !== 'string' ||
+            attachment.name.length > 255 || typeof attachment.type !== 'string' ||
+            !['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(attachment.type) ||
+            typeof attachment.url !== 'string' || !attachment.url.startsWith('data:') ||
+            !imageAttachment(attachment.url))
+        )) {
+          socket.emit('error', { message: 'Choose a supported photo smaller than 1.4 MB.' });
+          return;
+        }
 
         const conv = db.getConversationById(conversationId);
         if (!conv || !conv.participants.includes(userId)) {

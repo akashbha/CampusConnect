@@ -1,3 +1,6 @@
+import { MediaPicker } from '../components/common/MediaPicker';
+import { imageAttachment, commonsGif } from '../shared/media';
+import type { MessageAttachment } from '../shared/types';
 import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import {
@@ -38,6 +41,8 @@ export const Messages: React.FC = () => {
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [selectedConversation, setSelectedConversation] = useState<Conversation | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
+  const [media,setMedia]=useState<MessageAttachment|null>(null);
+  useEffect(()=>setMedia(null),[selectedConversation?.id]);
   const [inputText, setInputText] = useState('');
   const [loading, setLoading] = useState(true);
 
@@ -105,9 +110,10 @@ export const Messages: React.FC = () => {
 
   const handleSend = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!inputText.trim() || !selectedConversation) return;
+    if ((!inputText.trim() && !media) || !selectedConversation) return;
 
-    sendMessage(selectedConversation.id, inputText.trim());
+    sendMessage(selectedConversation.id, inputText.trim() || 'Photo', media?[media]:undefined);
+    setMedia(null);
     stopTyping(selectedConversation.id);
     setInputText('');
   };
@@ -136,32 +142,32 @@ export const Messages: React.FC = () => {
     <div id="messages-page" className="h-[calc(100dvh-11.5rem)] md:h-[calc(100dvh-8.5rem)] flex flex-col animate-in fade-in">
       <div className="flex items-center justify-between pb-3">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight flex items-center gap-2">
-            <MessageSquare size={20} className="text-[#2563EB]" />
+          <h1 className="text-xl sm:text-2xl font-bold text-[#20372e] tracking-tight flex items-center gap-2">
+            <MessageSquare size={20} className="text-[#365c47]" />
             Team Collaboration Messages
           </h1>
-          <p className="text-xs text-[#64748B] mt-0.5">
+          <p className="text-xs text-[#66705f] mt-0.5">
             Secure, verified chat rooms enabled through accepted collaboration requests.
           </p>
         </div>
       </div>
 
-      <div className="flex-1 flex bg-white rounded-xl border border-[#E2E8F0] shadow-sm overflow-hidden">
+      <div className="flex-1 flex bg-white rounded-xl border border-[#d5d9cc] shadow-sm overflow-hidden">
         {/* Conversations List (Sidebar) */}
         <div
-          className={`w-full sm:w-80 md:w-96 border-r border-[#E2E8F0] flex flex-col bg-[#F8FAFC] ${
+          className={`w-full sm:w-80 md:w-96 border-r border-[#d5d9cc] flex flex-col bg-[#f6f4ed] ${
             selectedConversation ? 'hidden sm:flex' : 'flex'
           }`}
         >
-          <div className="p-3.5 border-b border-[#E2E8F0]">
-            <h3 className="text-xs font-semibold text-[#64748B] uppercase tracking-wider">
+          <div className="p-3.5 border-b border-[#d5d9cc]">
+            <h3 className="text-xs font-semibold text-[#66705f] uppercase tracking-wider">
               Active Collaboration Rooms ({conversations.length})
             </h3>
           </div>
 
           <div className="flex-1 overflow-y-auto divide-y divide-[#F1F5F9]">
             {conversations.length === 0 ? (
-              <div className="p-8 text-center text-xs text-[#64748B] space-y-2">
+              <div className="p-8 text-center text-xs text-[#66705f] space-y-2">
                 <Users size={32} className="mx-auto text-slate-300" />
                 <p>No conversations yet.</p>
                 <p className="text-[11px] text-[#94A3B8]">
@@ -183,7 +189,7 @@ export const Messages: React.FC = () => {
                       setSearchParams({ c: conv.id });
                     }}
                     className={`w-full p-3.5 flex items-start gap-3 text-left transition-colors ${
-                      isSelected ? 'bg-[#EFF6FF] border-l-2 border-[#2563EB]' : 'hover:bg-white'
+                      isSelected ? 'bg-[#edf0e6] border-l-2 border-[#365c47]' : 'hover:bg-white'
                     }`}
                   >
                     <div className="relative shrink-0">
@@ -199,7 +205,7 @@ export const Messages: React.FC = () => {
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between">
-                        <p className="text-xs font-bold text-[#0F172A] truncate flex items-center gap-1">
+                        <p className="text-xs font-bold text-[#20372e] truncate flex items-center gap-1">
                           {other?.name || 'Collaborator'}
                         </p>
                         {conv.lastMessageAt && (
@@ -212,7 +218,7 @@ export const Messages: React.FC = () => {
                         )}
                       </div>
 
-                      <p className="text-[11px] text-[#64748B] truncate">
+                      <p className="text-[11px] text-[#66705f] truncate">
                         {other?.department} • {conv.project?.title || 'Interdisciplinary Project'}
                       </p>
 
@@ -231,7 +237,7 @@ export const Messages: React.FC = () => {
         {selectedConversation && otherUser ? (
           <div className="flex-1 flex flex-col bg-white">
             {/* Chat header */}
-            <div className="p-3 sm:p-3.5 border-b border-[#E2E8F0] flex items-center justify-between gap-2 bg-[#F8FAFC]">
+            <div className="p-3 sm:p-3.5 border-b border-[#d5d9cc] flex items-center justify-between gap-2 bg-[#f6f4ed]">
               <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
                 <button
                   type="button"
@@ -240,7 +246,7 @@ export const Messages: React.FC = () => {
                     setSearchParams({});
                   }}
                   aria-label="Back to conversations"
-                  className="p-2 -ml-1 text-[#64748B] hover:bg-slate-200/70 rounded-xl sm:hidden shrink-0"
+                  className="p-2 -ml-1 text-[#66705f] hover:bg-slate-200/70 rounded-xl sm:hidden shrink-0"
                 >
                   <ArrowLeft size={18} />
                 </button>
@@ -260,13 +266,13 @@ export const Messages: React.FC = () => {
                   <div className="flex items-center gap-1.5">
                     <Link
                       to={`/profile/${otherUser.id}`}
-                      className="text-sm font-bold text-[#0F172A] hover:text-[#2563EB] transition-colors truncate"
+                      className="text-sm font-bold text-[#20372e] hover:text-[#365c47] transition-colors truncate"
                     >
                       {otherUser.name}
                     </Link>
                     <TrustBadge size="sm" showLabel={false} />
                   </div>
-                  <p className="text-[11px] text-[#64748B] truncate">
+                  <p className="text-[11px] text-[#66705f] truncate">
                     {otherUser.department} • {selectedConversation.project?.title || 'Cross-Department Collaboration'}
                     {isOtherOnline ? ' • Active now' : ' • Offline'}
                   </p>
@@ -275,21 +281,21 @@ export const Messages: React.FC = () => {
 
               <Link
                 to={`/profile/${otherUser.id}`}
-                className="text-xs font-medium text-[#2563EB] hover:underline hidden sm:inline-block"
+                className="text-xs font-medium text-[#365c47] hover:underline hidden sm:inline-block"
               >
                 View Profile
               </Link>
             </div>
 
             {/* Messages Scroll Area */}
-            <div className="flex-1 p-4 sm:p-6 overflow-y-auto space-y-3.5 bg-[#F8FAFC]">
+            <div className="flex-1 p-4 sm:p-6 overflow-y-auto space-y-3.5 bg-[#f6f4ed]">
               {/* Trust disclaimer banner */}
-              <div className="p-3 rounded-md bg-white border border-[#E2E8F0] text-center text-xs text-[#64748B] max-w-md mx-auto space-y-1 shadow-sm">
-                <p className="font-semibold text-[#0F172A] flex items-center justify-center gap-1">
-                  <ShieldCheck size={14} className="text-[#2563EB]" />
+              <div className="p-3 rounded-md bg-white border border-[#d5d9cc] text-center text-xs text-[#66705f] max-w-md mx-auto space-y-1 shadow-sm">
+                <p className="font-semibold text-[#20372e] flex items-center justify-center gap-1">
+                  <ShieldCheck size={14} className="text-[#365c47]" />
                   Verified Student Collaboration Room
                 </p>
-                <p className="text-[11px] text-[#64748B]">
+                <p className="text-[11px] text-[#66705f]">
                   Respect university community guidelines. Academic integrity and mutual accountability are expected.
                 </p>
               </div>
@@ -304,11 +310,12 @@ export const Messages: React.FC = () => {
                     <div
                       className={`max-w-[80%] sm:max-w-md p-3 rounded-lg text-xs sm:text-sm leading-relaxed shadow-sm ${
                         isMe
-                          ? 'bg-[#2563EB] text-white rounded-br-xs'
-                          : 'bg-white text-[#1E293B] border border-[#E2E8F0] rounded-bl-xs'
+                          ? 'bg-[#365c47] text-white rounded-br-xs'
+                          : 'bg-white text-[#314638] border border-[#d5d9cc] rounded-bl-xs'
                       }`}
                     >
-                      <p>{msg.content}</p>
+                      {msg.attachments?.filter(a=>imageAttachment(a.url)).map((a,i)=><figure key={i}><img alt={a.name} className="max-h-64 max-w-full rounded-lg" src={a.url}/>{commonsGif(a.url)&&<a href={'https://commons.wikimedia.org/wiki/File:'+a.url.split('/').pop()} target="_blank" rel="noreferrer">Source and license</a>}</figure>)}
+                      {['celebrate','wow','nice'].includes(msg.content.replace(/^gif:/,'')) && msg.content.startsWith('gif:') ? <img width="160" height="92" alt={msg.content.slice(4)+' reaction'} src={'/reactions/'+msg.content.slice(4)+'.gif'}/> : (msg.content !== 'Photo' || !msg.attachments?.length) && <p>{msg.content}</p>}
                     </div>
 
                     <div className="flex items-center gap-1 mt-1 text-[10px] text-[#94A3B8] px-1">
@@ -321,7 +328,7 @@ export const Messages: React.FC = () => {
                       {isMe && (
                         <CheckCheck
                           size={12}
-                          className={msg.read ? 'text-[#2563EB]' : 'text-slate-400'}
+                          className={msg.read ? 'text-[#365c47]' : 'text-slate-400'}
                         />
                       )}
                     </div>
@@ -331,7 +338,7 @@ export const Messages: React.FC = () => {
 
               {/* Typing indicator */}
               {typingUsers.length > 0 && (
-                <div className="flex items-center gap-2 text-xs text-[#64748B] italic px-2">
+                <div className="flex items-center gap-2 text-xs text-[#66705f] italic px-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce" />
                   <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce [animation-delay:0.2s]" />
                   <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce [animation-delay:0.4s]" />
@@ -342,10 +349,10 @@ export const Messages: React.FC = () => {
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Input Bar */}
+            <div className="flex flex-wrap items-center gap-2 px-4">{['🔥','🎉','❤️','👏'].map(emoji=><button key={emoji} aria-label={'Add '+emoji} onClick={()=>setInputText(text=>text+emoji)}>{emoji}</button>)}<MediaPicker value={media} onChange={setMedia}/></div>
             <form
               onSubmit={handleSend}
-              className="p-3 sm:p-3.5 border-t border-[#E2E8F0] flex items-center gap-2 bg-white"
+              className="p-3 sm:p-3.5 border-t border-[#d5d9cc] flex items-center gap-2 bg-white"
             >
               <input
                 id="chat-message-input"
@@ -353,14 +360,14 @@ export const Messages: React.FC = () => {
                 value={inputText}
                 onChange={handleInputChange}
                 placeholder={`Message ${otherUser.name.split(' ')[0]} in team room...`}
-                className="flex-1 px-3.5 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#2563EB] text-[#1E293B] placeholder:text-slate-400"
+                className="flex-1 px-3.5 py-2 text-xs sm:text-sm bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:outline-none focus:border-[#365c47] text-[#314638] placeholder:text-slate-400"
               />
 
               <button
                 id="chat-send-btn"
                 type="submit"
-                disabled={!inputText.trim()}
-                className="p-2 rounded-md bg-[#2563EB] text-white hover:bg-[#1D4ED8] disabled:opacity-40 disabled:hover:bg-[#2563EB] transition-colors shadow-sm"
+                disabled={!inputText.trim() && !media}
+                className="p-2 rounded-md bg-[#365c47] text-white hover:bg-[#20372e] disabled:opacity-40 disabled:hover:bg-[#365c47] transition-colors shadow-sm"
               >
                 <Send size={16} />
               </button>
@@ -369,8 +376,8 @@ export const Messages: React.FC = () => {
         ) : (
           <div className="hidden sm:flex flex-1 flex-col items-center justify-center p-8 text-center text-slate-400">
             <MessageSquare size={44} className="text-slate-300 mb-3" />
-            <h3 className="text-base font-bold text-[#0F172A]">Select a team room</h3>
-            <p className="text-xs text-[#64748B] max-w-sm mt-1">
+            <h3 className="text-base font-bold text-[#20372e]">Select a team room</h3>
+            <p className="text-xs text-[#66705f] max-w-sm mt-1">
               Conversations are enabled as soon as mutual collaboration requests are accepted.
             </p>
           </div>

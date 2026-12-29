@@ -1,46 +1,57 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import Campus from './pages/Campus';
+import AccountAccess from './pages/AccountAccess';
+import React, { Suspense, lazy } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, Link } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { SocketProvider } from './contexts/SocketContext';
 import { AppLayout } from './components/layout/AppLayout';
 
-import { Dashboard } from './pages/Dashboard';
-import { Discover } from './pages/Discover';
-import { Profile } from './pages/Profile';
-import { Opportunities } from './pages/Opportunities';
-import { Requests } from './pages/Requests';
-import { Messages } from './pages/Messages';
-import { Events } from './pages/Events';
-import { Notifications } from './pages/Notifications';
-import Announcements from './pages/Announcements';
-import AnnouncementManagement from './pages/AnnouncementManagement';
-import { Admin } from './pages/Admin';
-import { Settings } from './pages/Settings';
-import Landing from './pages/Landing';
-import Login from './pages/Login';
-import DemoLogin from './pages/DemoLogin';
-import { Register } from './pages/Register';
-import { NotFound } from './pages/NotFound';
+const Dashboard = lazy(() => import('./pages/Dashboard').then((module) => ({ default: module.Dashboard })));
+const Discover = lazy(() => import('./pages/Discover').then((module) => ({ default: module.Discover })));
+const Profile = lazy(() => import('./pages/Profile').then((module) => ({ default: module.Profile })));
+const Opportunities = lazy(() => import('./pages/Opportunities').then((module) => ({ default: module.Opportunities })));
+const Requests = lazy(() => import('./pages/Requests').then((module) => ({ default: module.Requests })));
+const Messages = lazy(() => import('./pages/Messages').then((module) => ({ default: module.Messages })));
+const Events = lazy(() => import('./pages/Events').then((module) => ({ default: module.Events })));
+const Notifications = lazy(() => import('./pages/Notifications').then((module) => ({ default: module.Notifications })));
+const Announcements = lazy(() => import('./pages/Announcements'));
+const AnnouncementManagement = lazy(() => import('./pages/AnnouncementManagement'));
+const Admin = lazy(() => import('./pages/Admin').then((module) => ({ default: module.Admin })));
+const Settings = lazy(() => import('./pages/Settings').then((module) => ({ default: module.Settings })));
+const Landing = lazy(() => import('./pages/Landing'));
+const Login = lazy(() => import('./pages/Login'));
+const DemoLogin = lazy(() => import('./pages/DemoLogin'));
+const Register = lazy(() => import('./pages/Register').then((module) => ({ default: module.Register })));
+const NotFound = lazy(() => import('./pages/NotFound').then((module) => ({ default: module.NotFound })));
 
 // Portal-specific pages
-import StudentLogin from './pages/student/StudentLogin';
-import StudentSignup from './pages/student/StudentSignup';
-import StudentOnboarding from './pages/student/StudentOnboarding';
-import StudentDashboard from './pages/student/StudentDashboard';
-import MyCounsellor from './pages/student/MyCounsellor';
+const StudentLogin = lazy(() => import('./pages/student/StudentLogin'));
+const StudentSignup = lazy(() => import('./pages/student/StudentSignup'));
+const StudentOnboarding = lazy(() => import('./pages/student/StudentOnboarding'));
+const StudentDashboard = lazy(() => import('./pages/student/StudentDashboard'));
+const MyCounsellor = lazy(() => import('./pages/student/MyCounsellor'));
 
-import ProfessorLogin from './pages/professor/ProfessorLogin';
-import ProfessorSignup from './pages/professor/ProfessorSignup';
-import ProfessorOnboarding from './pages/professor/ProfessorOnboarding';
-import ProfessorDashboard from './pages/professor/ProfessorDashboard';
-import MyCounsellingStudents from './pages/professor/MyCounsellingStudents';
-import StudentCounsellingProfile from './pages/professor/StudentCounsellingProfile';
+const ProfessorLogin = lazy(() => import('./pages/professor/ProfessorLogin'));
+const ProfessorOnboarding = lazy(() => import('./pages/professor/ProfessorOnboarding'));
+const ProfessorDashboard = lazy(() => import('./pages/professor/ProfessorDashboard'));
+const MyCounsellingStudents = lazy(() => import('./pages/professor/MyCounsellingStudents'));
+const StudentCounsellingProfile = lazy(() => import('./pages/professor/StudentCounsellingProfile'));
 
-import InstitutionLogin from './pages/institution/InstitutionLogin';
-import InstitutionSignup from './pages/institution/InstitutionSignup';
-import InstitutionSetup from './pages/institution/InstitutionSetup';
-import InstitutionDashboard from './pages/institution/InstitutionDashboard';
-import AdminCounselling from './pages/institution/AdminCounselling';
+const InstitutionLogin = lazy(() => import('./pages/institution/InstitutionLogin'));
+const InstitutionSetup = lazy(() => import('./pages/institution/InstitutionSetup'));
+const InstitutionDashboard = lazy(() => import('./pages/institution/InstitutionDashboard'));
+const AdminCounselling = lazy(() => import('./pages/institution/AdminCounselling'));
+
+const ProvisionedAccountNotice: React.FC<{ role: 'Faculty' | 'Institution administrator' }> = ({ role }) => (
+  <main className="min-h-screen bg-slate-50 px-4 flex items-center justify-center">
+    <div className="max-w-md w-full rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+      <p className="text-sm font-semibold text-emerald-700">Campus Connect</p>
+      <h1 className="mt-3 text-2xl font-semibold text-slate-900">{role} accounts are set up by the college</h1>
+      <p className="mt-3 text-sm leading-6 text-slate-600">Contact your institution administrator to request access. Once your account is ready, sign in through your portal.</p>
+      <Link className="mt-6 inline-flex rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white" to={role === 'Faculty' ? '/professor/login' : '/institution/login'}>Back to sign in</Link>
+    </div>
+  </main>
+);
 
 // Role-based Router Dispatcher
 const RoleBasedDashboard: React.FC = () => {
@@ -127,14 +138,19 @@ export default function App() {
     <BrowserRouter>
       <AuthProvider>
         <SocketProvider>
+          <Suspense fallback={<div className="min-h-screen bg-slate-50 flex items-center justify-center text-slate-700">Loading Campus Connect…</div>}>
           <Routes>
+            <Route path="/account-access" element={<AccountAccess />} />
+            <Route path="/recover-account" element={<AccountAccess />} />
+            <Route path="/institution/invite" element={<RoleProtectedRoute allowedRoles={['ADMIN', 'COLLEGE_ADMIN']}><AccountAccess invite /></RoleProtectedRoute>} />
             {/* Public & Hub Routes */}
             <Route path="/" element={<Landing />} />
             <Route path="/login" element={<Login />} />
-            <Route path="/demo-login" element={<DemoLogin />} />
+            <Route path="/demo-login" element={import.meta.env.DEV ? <DemoLogin /> : <Navigate to="/login" replace />} />
             <Route path="/register" element={<Register />} />
 
             {/* STUDENT PORTAL ROUTES */}
+            <Route path="/campus" element={<ProtectedRoute><Campus /></ProtectedRoute>} />
             <Route path="/student/login" element={<StudentLogin />} />
             <Route path="/student/signup" element={<StudentSignup />} />
             <Route
@@ -149,8 +165,8 @@ export default function App() {
             {/* PROFESSOR / FACULTY PORTAL ROUTES */}
             <Route path="/professor/login" element={<ProfessorLogin />} />
             <Route path="/faculty/login" element={<ProfessorLogin />} />
-            <Route path="/professor/signup" element={<ProfessorSignup />} />
-            <Route path="/faculty/signup" element={<ProfessorSignup />} />
+            <Route path="/professor/signup" element={<ProvisionedAccountNotice role="Faculty" />} />
+            <Route path="/faculty/signup" element={<ProvisionedAccountNotice role="Faculty" />} />
             <Route
               path="/professor/onboarding"
               element={
@@ -170,7 +186,7 @@ export default function App() {
 
             {/* INSTITUTION / COLLEGE ADMIN PORTAL ROUTES */}
             <Route path="/institution/login" element={<InstitutionLogin />} />
-            <Route path="/institution/signup" element={<InstitutionSignup />} />
+            <Route path="/institution/signup" element={<ProvisionedAccountNotice role="Institution administrator" />} />
             <Route
               path="/institution/setup"
               element={
@@ -299,6 +315,7 @@ export default function App() {
               <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>
+          </Suspense>
         </SocketProvider>
       </AuthProvider>
     </BrowserRouter>

@@ -33,6 +33,7 @@ export default function ProfessorDashboard() {
   const [applications, setApplications] = useState<CollaborationRequest[]>([]);
   const [candidateStudents, setCandidateStudents] = useState<User[]>([]);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
+  const [problem, setProblem] = useState('');
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<'APPLICATIONS' | 'PROJECTS' | 'DISCOVER' | 'CIRCULARS'>('APPLICATIONS');
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -58,15 +59,18 @@ export default function ProfessorDashboard() {
         api.get<User[]>('/users?role=STUDENT'),
         api.get<Announcement[]>('/announcements'),
       ]);
+      const failed = [projRes, reqRes, userRes, annRes].find((response) => !response.success);
+      setProblem(failed ? 'Some dashboard data could not be loaded.' : '');
+
 
       if (projRes.success && projRes.data) {
-        setProjects(projRes.data);
+        setProjects(projRes.data.filter((project) => project.creatorId === user?.id));
       }
       if (reqRes.success && reqRes.data) {
-        setApplications(reqRes.data);
+        setApplications(reqRes.data.filter((request) => request.receiverId === user?.id));
       }
       if (userRes.success && userRes.data) {
-        setCandidateStudents(userRes.data.slice(0, 6));
+        setCandidateStudents(userRes.data.filter((candidate) => candidate.role === 'STUDENT').slice(0, 6));
       }
       if (annRes.success && annRes.data) {
         setAnnouncements(annRes.data);
@@ -80,11 +84,16 @@ export default function ProfessorDashboard() {
 
   useEffect(() => {
     fetchData();
-  }, []);
+  }, [user?.id]);
 
   const handleApplicationAction = async (requestId: string, status: 'ACCEPTED' | 'REJECTED') => {
     try {
       const res = await api.put(`/requests/${requestId}`, { status });
+      if (!res.success) {
+        setProblem(res.error?.message || 'The action could not be completed. Please try again.');
+        return;
+      }
+      setProblem('');
       if (res.success) {
         setApplications(
           applications.map((a) => (a.id === requestId ? { ...a, status } : a))
@@ -111,6 +120,11 @@ export default function ProfessorDashboard() {
         currentMilestone: newProject.currentMilestone,
         creatorRole: 'FACULTY',
       });
+      if (!res.success) {
+        setProblem(res.error?.message || 'The action could not be completed. Please try again.');
+        return;
+      }
+      setProblem('');
 
       if (res.success && res.data) {
         setProjects([res.data, ...projects]);
@@ -136,16 +150,20 @@ export default function ProfessorDashboard() {
 
   return (
     <div className="space-y-8 pb-12">
+      {problem && !showCreateModal && <div role="alert" className="flex flex-wrap items-center gap-3 border border-amber-300 bg-amber-50 p-3 text-sm text-slate-900">
+        {problem}
+        <button type="button" className="underline" onClick={() => window.location.reload()}>Reload dashboard</button>
+      </div>}
       {/* Faculty Hero Banner */}
-      <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-950 rounded-3xl p-6 sm:p-8 text-white relative overflow-hidden shadow-xl shadow-emerald-950/10">
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="bg-emerald-950 via-emerald-900 to-teal-950 rounded-xl p-6 sm:p-8 text-white relative overflow-hidden shadow-xl shadow-emerald-950/10">
+        <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-6">
           <div className="flex items-start gap-4">
             <UserAvatar
               src={user?.avatar}
               name={user?.name}
               role={user?.role}
               id={user?.id}
-              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl shrink-0"
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg shrink-0"
             />
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-1.5">
@@ -158,7 +176,7 @@ export default function ProfessorDashboard() {
                   </span>
                 )}
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
                 {user?.name}
               </h1>
               <p className="text-emerald-100/80 text-xs sm:text-sm mt-1 max-w-xl">
@@ -170,7 +188,7 @@ export default function ProfessorDashboard() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               to="/professor/counselling"
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold rounded-xl transition-all shadow-md"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-semibold rounded-xl transition-all shadow-md"
             >
               <Users className="w-4 h-4" />
               <span>My Counselling Students</span>
@@ -205,7 +223,7 @@ export default function ProfessorDashboard() {
           <div className="bg-white/5 rounded-xl p-3 border border-white/10">
             <p className="text-emerald-200/70 font-medium">Student Collaborators</p>
             <p className="text-emerald-300 font-bold mt-0.5 text-base">
-              {applications.filter((a) => a.status === 'ACCEPTED').length + 6}
+              {new Set(applications.filter((a) => a.status === 'ACCEPTED').map((a) => a.senderId)).size}
             </p>
           </div>
           <div className="bg-white/5 rounded-xl p-3 border border-white/10">
@@ -219,7 +237,7 @@ export default function ProfessorDashboard() {
       </div>
 
       {actionNotice && (
-        <div className="p-4 rounded-2xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold flex items-center gap-2 shadow-sm animate-pulse">
+        <div className="p-4 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold flex items-center gap-2 shadow-sm animate-pulse">
           <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
           <span>{actionNotice}</span>
         </div>
@@ -275,7 +293,7 @@ export default function ProfessorDashboard() {
 
       {/* Tab 1: Student Applications */}
       {activeTab === 'APPLICATIONS' && (
-        <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+        <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
           <div className="flex items-center justify-between mb-5">
             <div>
               <h2 className="text-lg font-bold text-slate-900">Student Applications to Supervised Projects</h2>
@@ -293,7 +311,7 @@ export default function ProfessorDashboard() {
               {applications.map((app) => (
                 <div
                   key={app.id}
-                  className="p-4 rounded-2xl border border-slate-200 hover:border-slate-300 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4"
+                  className="p-4 rounded-lg border border-slate-200 hover:border-slate-300 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4"
                 >
                   <div>
                     <div className="flex items-center gap-2 mb-1">
@@ -369,7 +387,7 @@ export default function ProfessorDashboard() {
             {projects.map((proj) => (
               <div
                 key={proj.id}
-                className="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3 flex flex-col justify-between"
+                className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-2">
@@ -380,7 +398,7 @@ export default function ProfessorDashboard() {
                     {proj.description}
                   </p>
                   <OpportunityProgressBar
-                    progress={proj.progressPercentage || 50}
+                    progress={proj.progressPercentage ?? proj.progress ?? 0}
                     milestone={proj.currentMilestone || 'Under Supervision'}
                     compact
                   />
@@ -406,7 +424,7 @@ export default function ProfessorDashboard() {
 
       {/* Tab 3: Discover Students */}
       {activeTab === 'DISCOVER' && (
-        <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+        <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
           <div className="flex items-center justify-between mb-5">
             <div>
               <h2 className="text-lg font-bold text-slate-900">Skill-Based Student Discovery</h2>
@@ -421,7 +439,7 @@ export default function ProfessorDashboard() {
             {candidateStudents.map((stud) => (
               <div
                 key={stud.id}
-                className="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:shadow-md transition-all flex flex-col justify-between"
+                className="p-4 rounded-lg border border-slate-200 bg-slate-50/50 hover:bg-white hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center gap-3 mb-2.5">
@@ -465,13 +483,13 @@ export default function ProfessorDashboard() {
 
       {/* Tab 4: College Circulars & Administrative Directives */}
       {activeTab === 'CIRCULARS' && (
-        <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-lg font-bold text-slate-900">Institutional Circulars & Grant Directives</h2>
               <p className="text-xs text-slate-500">Official communications from Office of Principal & Academic Deans</p>
             </div>
-            <span className="text-xs font-semibold bg-purple-50 text-purple-700 px-3 py-1 rounded-full border border-purple-200">
+            <span className="text-xs font-semibold bg-brand-50 text-brand-700 px-3 py-1 rounded-full border border-brand-200">
               VTU & RVCE Autonomous Body
             </span>
           </div>
@@ -480,7 +498,7 @@ export default function ProfessorDashboard() {
             {announcements.map((ann) => (
               <div
                 key={ann.id}
-                className={`p-5 rounded-2xl border transition-all ${
+                className={`p-5 rounded-lg border transition-all ${
                   ann.pinned
                     ? 'border-amber-300 bg-amber-50/20 shadow-xs'
                     : 'border-slate-200 bg-slate-50/50'
@@ -488,11 +506,11 @@ export default function ProfessorDashboard() {
               >
                 <div className="flex flex-wrap items-center gap-2 mb-2">
                   {ann.pinned && (
-                    <span className="bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase flex items-center gap-1">
+                    <span className="bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-semibold px-2 py-0.5 rounded-full uppercase flex items-center gap-1">
                       <Pin className="w-3 h-3 fill-amber-700" /> Pinned
                     </span>
                   )}
-                  <span className="bg-purple-100 text-purple-800 text-[10px] font-bold px-2 py-0.5 rounded-md uppercase">
+                  <span className="bg-brand-100 text-brand-800 text-[10px] font-bold px-2 py-0.5 rounded-md uppercase">
                     {ann.category}
                   </span>
                   <span className="text-[11px] text-slate-400">
@@ -519,8 +537,8 @@ export default function ProfessorDashboard() {
 
       {/* Modal: Create Research Opportunity */}
       {showCreateModal && (
-        <div className="fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-xl w-full p-6 sm:p-8 relative">
+        <div className="fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4 ">
+          <div className="bg-white rounded-xl border border-slate-200 shadow-2xl max-w-xl w-full p-6 sm:p-8 relative">
             <div className="flex items-center justify-between mb-5">
               <div className="flex items-center gap-2.5">
                 <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
@@ -540,6 +558,7 @@ export default function ProfessorDashboard() {
             </div>
 
             <form onSubmit={handleCreateProject} className="space-y-4">
+              {problem && <p role="alert" className="text-sm text-red-800">{problem}</p>}
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                   Project Title

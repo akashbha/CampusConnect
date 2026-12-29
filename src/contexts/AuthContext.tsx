@@ -114,7 +114,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [demoAccounts, setDemoAccounts] = useState<DemoAccount[]>(DEFAULT_DEMO_ACCOUNTS);
+  const [demoAccounts, setDemoAccounts] = useState<DemoAccount[]>(import.meta.env.DEV ? DEFAULT_DEMO_ACCOUNTS : []);
 
   const fetchDemoAccounts = async () => {
     const res = await api.get<DemoAccount[]>('/auth/demo-accounts');
@@ -124,10 +124,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const refreshUser = async () => {
-    if (!api.getAccessToken()) {
-      setIsLoading(false);
-      return;
-    }
     try {
       const res = await api.get<User>('/auth/me');
       if (res.success && res.data) {
@@ -144,25 +140,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   useEffect(() => {
-    fetchDemoAccounts();
-    const token = api.getAccessToken();
-    if (!token) {
-      // Default auto-login to Akash Bhagoji (Student) for instant demo responsiveness
-      api.post<AuthResponse>('/auth/login', {
-        email: 'akashbhagoji90163@gmail.com',
-        password: 'Student@123',
-      }).then((res) => {
-        if (res.success && res.data) {
-          api.setTokens(res.data.tokens);
-          setUser(res.data.user);
-        }
-        setIsLoading(false);
-      }).catch(() => {
-        setIsLoading(false);
-      });
-    } else {
-      refreshUser();
-    }
+    if (import.meta.env.DEV) fetchDemoAccounts();
+    refreshUser();
   }, []);
 
   const login = async (
@@ -193,7 +172,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (res.success && res.data) {
       api.setTokens(res.data.tokens);
       setUser(res.data.user);
-      fetchDemoAccounts();
+      if (import.meta.env.DEV) fetchDemoAccounts();
       return { success: true };
     }
     return { success: false, error: res.error?.message || 'Registration failed' };

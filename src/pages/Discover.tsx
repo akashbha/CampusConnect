@@ -128,11 +128,11 @@ export const Discover: React.FC = () => {
     <div id="discover-page" className="space-y-6 animate-in fade-in">
       {/* Header */}
       <div>
-        <div className="flex items-center gap-2 text-xs font-black text-blue-700 uppercase tracking-wider mb-1">
+        <div className="flex items-center gap-2 text-xs font-semibold text-brand-700 uppercase tracking-wider mb-1">
           <Compass size={14} />
           <span>Interdisciplinary Student Directory</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
           Discover Students Across Departments
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 font-medium max-w-2xl mt-1">
@@ -141,7 +141,7 @@ export const Discover: React.FC = () => {
       </div>
 
       {/* Frosted Glass Filter and Search Bar */}
-      <div className="p-6 rounded-3xl bg-white/25 hover:bg-white/30 backdrop-blur-xl border border-white/30 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] space-y-4 transition-all">
+      <div className="p-6 rounded-xl bg-white/25 hover:bg-white/30  border border-white/30 shadow-sm space-y-4 transition-all">
         {/* Search input */}
         <div className="relative">
           <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
@@ -154,7 +154,7 @@ export const Discover: React.FC = () => {
               setSearchParams(e.target.value ? { search: e.target.value } : {});
             }}
             placeholder="Search by student name, technical skill (e.g. Figma, Python), or department..."
-            className="w-full pl-10 pr-4 py-2.5 text-sm bg-white/40 focus:bg-white/70 backdrop-blur-md border border-white/35 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 text-slate-900 placeholder:text-slate-500 font-semibold shadow-inner transition-all"
+            className="w-full pl-10 pr-4 py-2.5 text-sm bg-white/40 focus:bg-white/70  border border-white/35 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500/50 text-slate-900 placeholder:text-slate-500 font-semibold shadow-inner transition-all"
           />
           {query && (
             <button
@@ -173,14 +173,14 @@ export const Discover: React.FC = () => {
         {/* Dropdowns Row */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div>
-            <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
               Department
             </label>
             <select
               id="filter-department-select"
               value={department}
               onChange={(e) => setDepartment(e.target.value)}
-              className="w-full px-3 py-2 text-xs font-bold bg-white/40 focus:bg-white/70 backdrop-blur-md border border-white/35 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/40 text-slate-800"
+              className="w-full px-3 py-2 text-xs font-bold bg-white/40 focus:bg-white/70  border border-white/35 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/40 text-slate-800"
             >
               {DEPARTMENTS.map((d) => (
                 <option key={d} value={d}>
@@ -191,14 +191,14 @@ export const Discover: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
               Academic Year
             </label>
             <select
               id="filter-year-select"
               value={year}
               onChange={(e) => setYear(e.target.value)}
-              className="w-full px-3 py-2 text-xs font-bold bg-white/40 focus:bg-white/70 backdrop-blur-md border border-white/35 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/40 text-slate-800"
+              className="w-full px-3 py-2 text-xs font-bold bg-white/40 focus:bg-white/70  border border-white/35 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/40 text-slate-800"
             >
               {YEARS.map((y) => (
                 <option key={y} value={y}>
@@ -209,14 +209,14 @@ export const Discover: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
               Availability
             </label>
             <select
               id="filter-availability-select"
               value={availability}
               onChange={(e) => setAvailability(e.target.value)}
-              className="w-full px-3 py-2 text-xs font-bold bg-white/40 focus:bg-white/70 backdrop-blur-md border border-white/35 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/40 text-slate-800"
+              className="w-full px-3 py-2 text-xs font-bold bg-white/40 focus:bg-white/70  border border-white/35 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/40 text-slate-800"
             >
               {AVAILABILITIES.map((a) => (
                 <option key={a} value={a}>
@@ -227,14 +227,14 @@ export const Discover: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
               Sort By
             </label>
             <select
               id="filter-sort-select"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="w-full px-3 py-2 text-xs font-bold bg-white/40 focus:bg-white/70 backdrop-blur-md border border-white/35 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/40 text-slate-800"
+              className="w-full px-3 py-2 text-xs font-bold bg-white/40 focus:bg-white/70  border border-white/35 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/40 text-slate-800"
             >
               <option value="match">Highest Match Score</option>
               <option value="rating">Highest Campus Rating</option>
@@ -246,15 +246,15 @@ export const Discover: React.FC = () => {
 
         {/* Quick Skill Filter Pills */}
         <div className="pt-3 border-t border-white/20 flex items-center gap-1.5 overflow-x-auto pb-1">
-          <span className="text-xs font-black text-slate-600 uppercase tracking-wider shrink-0 mr-1">
+          <span className="text-xs font-semibold text-slate-600 uppercase tracking-wider shrink-0 mr-1">
             Skills:
           </span>
           <button
             type="button"
             onClick={() => setSelectedSkillFilter(null)}
-            className={`px-3 py-1 rounded-xl text-xs font-extrabold transition-all shrink-0 ${
+            className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all shrink-0 ${
               selectedSkillFilter === null
-                ? 'bg-blue-600 text-white shadow-xs'
+                ? 'bg-brand-600 text-white shadow-xs'
                 : 'bg-white/30 text-slate-700 hover:bg-white/50 border border-white/35'
             }`}
           >
@@ -265,9 +265,9 @@ export const Discover: React.FC = () => {
               key={s}
               type="button"
               onClick={() => setSelectedSkillFilter(selectedSkillFilter === s ? null : s)}
-              className={`px-3 py-1 rounded-xl text-xs font-extrabold transition-all shrink-0 ${
+              className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all shrink-0 ${
                 selectedSkillFilter === s
-                  ? 'bg-blue-600 text-white shadow-xs'
+                  ? 'bg-brand-600 text-white shadow-xs'
                   : 'bg-white/30 text-slate-700 hover:bg-white/50 border border-white/35'
               }`}
             >
@@ -291,7 +291,7 @@ export const Discover: React.FC = () => {
               setSelectedSkillFilter(null);
               setSearchParams({});
             }}
-            className="text-blue-700 hover:text-blue-800 hover:underline font-extrabold"
+            className="text-brand-700 hover:text-brand-800 hover:underline font-semibold"
           >
             Reset all filters
           </button>
@@ -300,9 +300,9 @@ export const Discover: React.FC = () => {
 
       {/* Students Frosted Glass Grid */}
       {filteredStudents.length === 0 ? (
-        <div className="p-12 text-center bg-white/25 backdrop-blur-xl rounded-3xl border border-white/30 space-y-3 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)]">
+        <div className="p-12 text-center bg-white/25  rounded-xl border border-white/30 space-y-3 shadow-sm">
           <Users size={36} className="mx-auto text-slate-400" />
-          <h3 className="text-base font-black text-slate-900">No students matched your criteria</h3>
+          <h3 className="text-base font-semibold text-slate-900">No students matched your criteria</h3>
           <p className="text-xs text-slate-600 font-medium max-w-sm mx-auto">
             Try loosening your department or skill filters to find other collaborators across campus.
           </p>
@@ -316,7 +316,7 @@ export const Discover: React.FC = () => {
             return (
               <div
                 key={student.id}
-                className="p-6 rounded-3xl bg-white/25 hover:bg-white/35 backdrop-blur-xl border border-white/30 hover:border-white/50 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] hover:shadow-[0_16px_40px_0_rgba(0,0,0,0.14)] transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
+                className="p-6 rounded-xl bg-white/25 hover:bg-white/35  border border-white/30 hover:border-white/50 shadow-sm hover:shadow-sm transition-all duration-300  flex flex-col justify-between"
               >
                 <div>
                   {/* Top card header */}
@@ -329,14 +329,14 @@ export const Discover: React.FC = () => {
                           role={student.role}
                           id={student.id}
                           showBadge={isOnline}
-                          className="w-12 h-12 rounded-2xl border border-white/40 shadow-xs"
+                          className="w-12 h-12 rounded-lg border border-white/40 shadow-xs"
                         />
                       </div>
                       <div>
                         <div className="flex items-center gap-1.5 flex-wrap">
                           <Link
                             to={`/profile/${student.id}`}
-                            className="font-black text-slate-900 hover:text-blue-700 transition-colors text-sm sm:text-base leading-tight"
+                            className="font-semibold text-slate-900 hover:text-brand-700 transition-colors text-sm sm:text-base leading-tight"
                           >
                             {student.name}
                           </Link>
@@ -364,11 +364,11 @@ export const Discover: React.FC = () => {
                   {/* Availability Badge */}
                   <div className="mt-3 flex items-center gap-2">
                     <span
-                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider border backdrop-blur-xs ${
+                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider border  ${
                         student.availability === 'AVAILABLE'
                           ? 'bg-emerald-500/15 text-emerald-900 border-emerald-400/30'
                           : student.availability === 'OPEN_FOR_PROJECTS'
-                          ? 'bg-blue-500/15 text-blue-900 border-blue-400/30'
+                          ? 'bg-brand-500/15 text-brand-900 border-brand-400/30'
                           : 'bg-white/40 text-slate-700 border-white/30'
                       }`}
                     >
@@ -377,7 +377,7 @@ export const Discover: React.FC = () => {
                     <span className="text-xs text-slate-400">•</span>
                     <div className="flex items-center gap-1 text-xs text-slate-700 font-bold">
                       <Star size={12} className="text-amber-500 fill-amber-500" />
-                      <span className="font-black text-slate-900">{student.stats?.rating || 4.9}</span>
+                      <span className="font-semibold text-slate-900">{student.stats?.rating || 4.9}</span>
                       <span className="text-slate-500 font-medium">({student.stats?.reviewCount || 4})</span>
                     </div>
                   </div>
@@ -392,7 +392,7 @@ export const Discover: React.FC = () => {
                     {student.skills.slice(0, 4).map((s) => (
                       <span
                         key={s}
-                        className="text-[11px] px-2.5 py-0.5 rounded-lg bg-white/40 backdrop-blur-xs text-slate-800 font-bold border border-white/35 shadow-2xs"
+                        className="text-[11px] px-2.5 py-0.5 rounded-lg bg-white/40  text-slate-800 font-bold border border-white/35 shadow-2xs"
                       >
                         {s}
                       </span>
@@ -409,7 +409,7 @@ export const Discover: React.FC = () => {
                 <div className="mt-5 pt-3.5 border-t border-white/20 flex items-center justify-between gap-2.5">
                   <Link
                     to={`/profile/${student.id}`}
-                    className="flex-1 py-2 text-center text-xs font-bold text-slate-800 bg-white/30 hover:bg-white/50 backdrop-blur-md border border-white/35 rounded-xl transition-all shadow-xs"
+                    className="flex-1 py-2 text-center text-xs font-bold text-slate-800 bg-white/30 hover:bg-white/50  border border-white/35 rounded-xl transition-all shadow-xs"
                   >
                     View Profile
                   </Link>
@@ -419,7 +419,7 @@ export const Discover: React.FC = () => {
                       setSelectedCandidate(student);
                       setInterestModalOpen(true);
                     }}
-                    className="flex-1 py-2 text-center text-xs font-extrabold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-[0_4px_16px_rgba(37,99,235,0.35)] transition-all hover:-translate-y-0.5"
+                    className="flex-1 py-2 text-center text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-xl shadow-sm transition-all "
                   >
                     Express Interest
                   </button>
