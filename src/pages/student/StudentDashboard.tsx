@@ -26,6 +26,7 @@ import { User, Project, CollaborationRequest, Event, Announcement } from '../../
 import OpportunityStatusBadge from '../../components/opportunities/OpportunityStatusBadge';
 import OpportunityProgressBar from '../../components/opportunities/OpportunityProgressBar';
 import { UserAvatar } from '../../components/common/UserAvatar';
+import { StoriesTray, type CampusStory } from '../../components/campus/StoriesTray';
 
 export default function StudentDashboard() {
   const { user } = useAuth();
@@ -34,8 +35,23 @@ export default function StudentDashboard() {
   const [requests, setRequests] = useState<CollaborationRequest[]>([]);
   const [events, setEvents] = useState<Event[]>([]);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
+  const [stories, setStories] = useState<CampusStory[]>([]);
+  const [campusPeople, setCampusPeople] = useState<{ id: string; name: string }[]>([]);
   const [problem, setProblem] = useState('');
   const [loading, setLoading] = useState(true);
+
+  const loadStories = async () => {
+    const [campusRes, peopleRes] = await Promise.all([
+      api.get<CampusStory[]>('/campus'),
+      api.get<{ id: string; name: string }[]>('/campus/people'),
+    ]);
+    if (campusRes.success && campusRes.data) {
+      setStories(campusRes.data.filter((p) => p.kind === 'Story'));
+    }
+    if (peopleRes.success && peopleRes.data) {
+      setCampusPeople(peopleRes.data);
+    }
+  };
 
   useEffect(() => {
     const fetchData = async () => {
@@ -47,6 +63,7 @@ export default function StudentDashboard() {
           api.get<CollaborationRequest[]>('/requests'),
           api.get<Event[]>('/events'),
           api.get<Announcement[]>('/announcements'),
+          loadStories(),
         ]);
       const failed = [usersRes, projRes, reqRes, evRes, annRes].find((response) => !response.success);
       setProblem(failed ? 'Some dashboard data could not be loaded.' : '');
@@ -83,6 +100,39 @@ export default function StudentDashboard() {
 
     fetchData();
   }, [user?.id]);
+
+  const handlePublishStory = async (payload: {
+    title: string;
+    body: string;
+    mention: string;
+    media: string;
+  }) => {
+    const res = await api.post('/campus', {
+      kind: 'Story',
+      title: payload.title,
+      body: payload.body,
+      mention: payload.mention || undefined,
+      media: payload.media,
+    });
+    if (!res.success) {
+      setProblem(res.error?.message || 'Could not publish story.');
+      return false;
+    }
+    setProblem('');
+    await loadStories();
+    return true;
+  };
+
+  const handleStoryAction = async (id: string, action: string, value = '') => {
+    const res = await api.post(`/campus/${id}`, { action, value });
+    if (!res.success) {
+      setProblem(res.error?.message || 'Could not update story.');
+      return false;
+    }
+    setProblem('');
+    await loadStories();
+    return true;
+  };
 
   const handleAcceptRequest = async (requestId: string) => {
     try {
@@ -205,6 +255,28 @@ export default function StudentDashboard() {
             <p className="text-brand-200/90 font-bold">Pending Requests</p>
             <p className="text-white font-semibold mt-0.5 text-base">{requests.filter((r) => r.status === 'PENDING').length}</p>
           </div>
+        </div>
+      </div>
+
+      {/* Instagram-style Campus Stories directly on Student Home */}
+      <div className="space-y-2">
+        <StoriesTray
+          stories={stories}
+          currentUser={user}
+          people={campusPeople}
+          onPublishStory={handlePublishStory}
+          onReact={(id, emoji) => handleStoryAction(id, 'react', emoji)}
+          onShare={(id) => handleStoryAction(id, 'share')}
+          onDelete={(id) => handleStoryAction(id, 'delete')}
+        />
+        <div className="flex justify-end px-1">
+          <Link
+            to="/campus"
+            className="text-xs font-semibold text-brand-700 hover:text-brand-800 hover:underline flex items-center gap-1"
+          >
+            <span>Open Campus Life feed</span>
+            <ArrowRight className="w-3 h-3" />
+          </Link>
         </div>
       </div>
 
