@@ -93,11 +93,11 @@ async function runTests() {
     console.log('\nRunning Phase 1 & 2 Security + Regression Tests...\n');
 
     const admin = await loginAs(baseUrl, 'admin@campusconnect.edu', 'Admin@123');
-    const principal = await loginAs(baseUrl, 'principal@apex.edu', 'Principal@123');
-    const akash = await loginAs(baseUrl, 'demo.student@apex.edu', 'Student@123');
-    const priya = await loginAs(baseUrl, 'priya.sharma@apex.edu', 'Student@123');
-    const rahul = await loginAs(baseUrl, 'rahul.verma@apex.edu', 'Student@123');
-    const arjun = await loginAs(baseUrl, 'arjun.deshmukh@apex.edu', 'Student@123');
+    const principal = await loginAs(baseUrl, 'principal@rvce.edu.in', 'Principal@123');
+    const akash = await loginAs(baseUrl, 'demo.student@rvce.edu.in', 'Student@123');
+    const priya = await loginAs(baseUrl, 'priya.sharma@rvce.edu.in', 'Student@123');
+    const rahul = await loginAs(baseUrl, 'rahul.verma@rvce.edu.in', 'Student@123');
+    const arjun = await loginAs(baseUrl, 'arjun.deshmukh@rvce.edu.in', 'Student@123');
 
     await check('Socket.IO rejects unauthenticated userId spoofing (auth + query)', async () => {
       const failAuth = await new Promise<string>((resolve) => {

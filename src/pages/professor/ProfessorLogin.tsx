@@ -54,7 +54,7 @@ export default function ProfessorLogin() {
     (a) =>
       (a.role === 'FACULTY' || a.role === 'PROFESSOR') &&
       a.id !== 'usr_prof_dharani' &&
-      a.email.toLowerCase() !== 'hod.mca@apex.edu'
+      a.email.toLowerCase() !== 'hod.mca@rvce.edu.in'
   );
 
   return (
@@ -170,7 +170,7 @@ export default function ProfessorLogin() {
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
                   className="block w-full pl-10 pr-3.5 py-2.5 bg-white/40 focus:bg-white/70  border border-white/35 rounded-xl text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-transparent transition-all font-semibold text-slate-900 shadow-inner"
-                  placeholder="e.g. rajeshwar.rao@apex.edu or FAC-CSE-042"
+                  placeholder="e.g. rajeshwar.rao@rvce.edu.in or FAC-CSE-042"
                 />
               </div>
             </div>

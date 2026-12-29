@@ -3,7 +3,7 @@
     {
       "id": "usr_akash",
       "name": "Akash Bhagoji",
-      "email": "demo.student@apex.edu",
+      "email": "demo.student@rvce.edu.in",
       "studentId": "1RV21CS089",
       "department": "Computer Science",
       "year": 4,
@@ -47,7 +47,7 @@
         "rating": 4.9,
         "reviewCount": 6
       },
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "passwordHash": "$2b$10$mFbjO10LXWHJNKDX2/HEpe/RC1DsBw3aedb7xHmXyTxf9A8IBGazW",
       "usn": "1RV21CS089",
       "gpa": 9.15,
@@ -58,7 +58,7 @@
     {
       "id": "usr_priya",
       "name": "Priya Sharma",
-      "email": "priya.sharma@apex.edu",
+      "email": "priya.sharma@rvce.edu.in",
       "studentId": "1RV22DS014",
       "department": "Design",
       "year": 3,
@@ -98,7 +98,7 @@
         "rating": 5,
         "reviewCount": 8
       },
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "passwordHash": "$2b$10$mFbjO10LXWHJNKDX2/HEpe/RC1DsBw3aedb7xHmXyTxf9A8IBGazW",
       "usn": "1RV22DS014",
       "gpa": 9.42,
@@ -109,7 +109,7 @@
     {
       "id": "usr_rahul",
       "name": "Rahul Verma",
-      "email": "rahul.verma@apex.edu",
+      "email": "rahul.verma@rvce.edu.in",
       "studentId": "1RV21ME102",
       "department": "Mechanical",
       "year": 4,
@@ -151,7 +151,7 @@
         "rating": 4.8,
         "reviewCount": 5
       },
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "passwordHash": "$2b$10$mFbjO10LXWHJNKDX2/HEpe/RC1DsBw3aedb7xHmXyTxf9A8IBGazW",
       "usn": "1RV21ME102",
       "gpa": 8.65,
@@ -162,7 +162,7 @@
     {
       "id": "usr_ananya",
       "name": "Ananya Iyer",
-      "email": "ananya.iyer@apex.edu",
+      "email": "ananya.iyer@rvce.edu.in",
       "studentId": "1RV23MB033",
       "department": "MBA",
       "year": 2,
@@ -202,7 +202,7 @@
         "rating": 4.7,
         "reviewCount": 4
       },
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "passwordHash": "$2b$10$mFbjO10LXWHJNKDX2/HEpe/RC1DsBw3aedb7xHmXyTxf9A8IBGazW",
       "usn": "1RV23MB033",
       "gpa": 8.88,
@@ -213,7 +213,7 @@
     {
       "id": "usr_vivek",
       "name": "Vivek Patel",
-      "email": "vivek.patel@apex.edu",
+      "email": "vivek.patel@rvce.edu.in",
       "studentId": "1RV22EC077",
       "department": "ECE",
       "year": 3,
@@ -254,7 +254,7 @@
         "rating": 4.9,
         "reviewCount": 5
       },
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "passwordHash": "$2b$10$mFbjO10LXWHJNKDX2/HEpe/RC1DsBw3aedb7xHmXyTxf9A8IBGazW",
       "usn": "1RV22EC077",
       "gpa": 8.94,
@@ -265,7 +265,7 @@
     {
       "id": "usr_sneha",
       "name": "Sneha Kulkarni",
-      "email": "sneha.kulkarni@apex.edu",
+      "email": "sneha.kulkarni@rvce.edu.in",
       "studentId": "1RV22CS210",
       "department": "Computer Science",
       "year": 3,
@@ -306,7 +306,7 @@
         "rating": 4.8,
         "reviewCount": 4
       },
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "passwordHash": "$2b$10$mFbjO10LXWHJNKDX2/HEpe/RC1DsBw3aedb7xHmXyTxf9A8IBGazW",
       "usn": "1RV22CS210",
       "gpa": 9.08,
@@ -317,7 +317,7 @@
     {
       "id": "usr_arjun",
       "name": "Arjun Deshmukh",
-      "email": "arjun.deshmukh@apex.edu",
+      "email": "arjun.deshmukh@rvce.edu.in",
       "studentId": "1RV21CV045",
       "department": "Civil",
       "year": 4,
@@ -355,7 +355,7 @@
         "rating": 4.6,
         "reviewCount": 3
       },
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "passwordHash": "$2b$10$mFbjO10LXWHJNKDX2/HEpe/RC1DsBw3aedb7xHmXyTxf9A8IBGazW",
       "usn": "1RV21CV045",
       "gpa": 8.12,
@@ -366,7 +366,7 @@
     {
       "id": "usr_meera",
       "name": "Meera Nambiar",
-      "email": "meera.nambiar@apex.edu",
+      "email": "meera.nambiar@rvce.edu.in",
       "studentId": "1RV21BT019",
       "department": "Science",
       "year": 4,
@@ -407,7 +407,7 @@
         "rating": 4.9,
         "reviewCount": 4
       },
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "passwordHash": "$2b$10$mFbjO10LXWHJNKDX2/HEpe/RC1DsBw3aedb7xHmXyTxf9A8IBGazW",
       "usn": "1RV21BT019",
       "gpa": 9.35,
@@ -446,14 +446,14 @@
       "lastSeen": "2026-12-03T22:45:44.893Z",
       "createdAt": "2026-05-30T11:01:17.873Z",
       "updatedAt": "2026-12-03T22:45:44.893Z",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "passwordHash": "$2b$10$v4V0gkZFGUWU11B8kfhup.yUj.LUW7IUNU/Pf6P5D5CE3li1tF2Li"
     },
     {
       "id": "usr_prof_rao",
       "name": "Dr. Rajeshwar Rao",
-      "email": "rajeshwar.rao@apex.edu",
-      "institutionId": "inst_apex",
+      "email": "rajeshwar.rao@rvce.edu.in",
+      "institutionId": "inst_rvce",
       "facultyId": "FAC-CSE-042",
       "designation": "Faculty & Head of AI Research",
       "department": "Computer Science",
@@ -528,8 +528,8 @@
     {
       "id": "usr_prof_raman",
       "name": "Dr. Sunita Raman",
-      "email": "sunita.raman@apex.edu",
-      "institutionId": "inst_apex",
+      "email": "sunita.raman@rvce.edu.in",
+      "institutionId": "inst_rvce",
       "facultyId": "FAC-DES-018",
       "designation": "Associate Faculty of Design & HCI",
       "department": "Design",
@@ -588,14 +588,14 @@
     {
       "id": "usr_principal",
       "name": "Dr. H. V. Venkatesh",
-      "email": "principal@apex.edu",
-      "institutionId": "inst_apex",
+      "email": "principal@rvce.edu.in",
+      "institutionId": "inst_rvce",
       "facultyId": "PRIN-ADM-001",
       "designation": "Principal & College Head",
       "department": "Academic Administration",
       "year": 4,
       "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=DrVenkateshPrincipal&backgroundColor=c0aede",
-      "bio": "Principal and Institutional Chief Executive at Apex Institute of Technology. Championing interdisciplinary engineering, student patent incubation, and industry-academic research ecosystems across all campus departments.",
+      "bio": "Principal and Institutional Chief Executive at R.V. College of Engineering. Championing interdisciplinary engineering, student patent incubation, and industry-academic research ecosystems across all campus departments.",
       "skills": [
         "Institutional Governance",
         "Academic Accreditation",
@@ -609,10 +609,10 @@
         "Campus Innovation",
         "Industry Partnerships"
       ],
-      "institutionName": "Apex Institute of Technology",
-      "institutionEmail": "principal@apex.edu",
+      "institutionName": "R.V. College of Engineering",
+      "institutionEmail": "principal@rvce.edu.in",
       "principalName": "Dr. H. V. Venkatesh",
-      "institutionAddress": "Apex Knowledge Enclave, Tech Corridor, Bangalore 560059",
+      "institutionAddress": "Mysore Road, RV Vidyaniketan Post, Bengaluru 560059",
       "languages": [
         "English",
         "Kannada",
@@ -631,7 +631,7 @@
     {
       "id": "usr_1790243419438_usse",
       "name": "Akash",
-      "email": "student.peer@apex.edu",
+      "email": "student.peer@rvce.edu.in",
       "institutionId": "inst_rvce",
       "studentId": "1RV25MC006",
       "usn": "1RV25MC006",
@@ -681,7 +681,7 @@
     {
       "id": "usr_prof_dharani",
       "name": "Dr. Andhe Dharani",
-      "email": "hod.mca@apex.edu",
+      "email": "hod.mca@rvce.edu.in",
       "institutionId": "inst_rvce",
       "facultyId": "FAC-RV-MCA-001",
       "designation": "Professor & Director, MCA",
@@ -752,7 +752,7 @@
       "id": "usr_stu_rohan",
       "name": "Rohan Nadkarni",
       "email": "rohan.nadkarni@rvce.edu.in",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "1RV21CS104",
       "usn": "1RV21CS104",
       "degreeLevel": "UG",
@@ -798,7 +798,7 @@
       "id": "usr_stu_kavya",
       "name": "Kavya Hegde",
       "email": "kavya.hegde@rvce.edu.in",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "1RV22CS056",
       "usn": "1RV22CS056",
       "degreeLevel": "UG",
@@ -844,7 +844,7 @@
       "id": "usr_stu_aditya",
       "name": "Aditya Kulkarni",
       "email": "aditya.k@rvce.edu.in",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "1RV22CS018",
       "usn": "1RV22CS018",
       "degreeLevel": "UG",
@@ -890,7 +890,7 @@
       "id": "usr_stu_nikhil",
       "name": "Nikhil Gowda",
       "email": "nikhil.gowda@rvce.edu.in",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "1RV23CS091",
       "usn": "1RV23CS091",
       "degreeLevel": "UG",
@@ -936,7 +936,7 @@
       "id": "usr_stu_shreya",
       "name": "Shreya Pai",
       "email": "shreya.pai@rvce.edu.in",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "1RV21CS142",
       "usn": "1RV21CS142",
       "degreeLevel": "UG",
@@ -982,7 +982,7 @@
       "id": "usr_stu_varun",
       "name": "Varun Bhat",
       "email": "varun.bhat@rvce.edu.in",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "1RV23CS115",
       "usn": "1RV23CS115",
       "degreeLevel": "UG",
@@ -1028,7 +1028,7 @@
       "id": "usr_stu_tanvi",
       "name": "Tanvi Joshi",
       "email": "tanvi.joshi@rvce.edu.in",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "1RV22CS167",
       "usn": "1RV22CS167",
       "degreeLevel": "UG",
@@ -1074,7 +1074,7 @@
       "id": "usr_stu_prateek",
       "name": "Prateek Shetty",
       "email": "prateek.shetty@rvce.edu.in",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "1RV21CS129",
       "usn": "1RV21CS129",
       "degreeLevel": "UG",
@@ -1120,7 +1120,7 @@
       "id": "usr_stu_ishita",
       "name": "Ishita Menon",
       "email": "ishita.menon@rvce.edu.in",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "1RV23CS044",
       "usn": "1RV23CS044",
       "degreeLevel": "UG",
@@ -1166,7 +1166,7 @@
       "id": "usr_stu_siddharth",
       "name": "Siddharth Nair",
       "email": "siddharth.nair@rvce.edu.in",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "1RV22CS188",
       "usn": "1RV22CS188",
       "degreeLevel": "UG",
@@ -1212,7 +1212,7 @@
       "id": "usr_stu_kiran",
       "name": "Kiran Kumar R",
       "email": "kirankumar.mca@rvce.edu.in",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "1RV23MC012",
       "usn": "1RV23MC012",
       "degreeLevel": "PG",
@@ -1259,7 +1259,7 @@
       "id": "usr_stu_deepika",
       "name": "Deepika Murthy",
       "email": "deepika.mca@rvce.edu.in",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "1RV23MC027",
       "usn": "1RV23MC027",
       "degreeLevel": "PG",
@@ -1306,7 +1306,7 @@
       "id": "usr_stu_harish",
       "name": "Harish V",
       "email": "harish.mca@rvce.edu.in",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "1RV24MC008",
       "usn": "1RV24MC008",
       "degreeLevel": "PG",
@@ -1352,7 +1352,7 @@
       "id": "usr_stu_pooja",
       "name": "Pooja Kamath",
       "email": "pooja.mca@rvce.edu.in",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "1RV23MC041",
       "usn": "1RV23MC041",
       "degreeLevel": "PG",
@@ -1398,7 +1398,7 @@
       "id": "usr_stu_manoj",
       "name": "Manoj Prabhakar",
       "email": "manoj.mca@rvce.edu.in",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "1RV24MC019",
       "usn": "1RV24MC019",
       "degreeLevel": "PG",
@@ -1444,7 +1444,7 @@
       "id": "usr_stu_divya",
       "name": "Divya Srinivas",
       "email": "divya.mca@rvce.edu.in",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "1RV23MC055",
       "usn": "1RV23MC055",
       "degreeLevel": "PG",
@@ -1490,7 +1490,7 @@
       "id": "usr_stu_ayush",
       "name": "Ayush Singhania",
       "email": "ayush.ece@rvce.edu.in",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "1RV22EC112",
       "usn": "1RV22EC112",
       "degreeLevel": "UG",
@@ -1536,7 +1536,7 @@
       "id": "usr_stu_neha",
       "name": "Neha Deshpande",
       "email": "neha.des@rvce.edu.in",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "1RV23DS029",
       "usn": "1RV23DS029",
       "degreeLevel": "UG",
@@ -1582,7 +1582,7 @@
       "id": "usr_stu_karthik",
       "name": "Karthik Reddy",
       "email": "karthik.mech@rvce.edu.in",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "1RV22ME064",
       "usn": "1RV22ME064",
       "degreeLevel": "UG",
@@ -1628,7 +1628,7 @@
       "id": "usr_stu_ritika",
       "name": "Ritika Agarwal",
       "email": "ritika.cse@rvce.edu.in",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "1RV23CS152",
       "usn": "1RV23CS152",
       "degreeLevel": "UG",
@@ -1710,7 +1710,7 @@
     {
       "id": "port_3",
       "ownerId": "usr_priya",
-      "title": "Apex Campus Transit UX Redesign",
+      "title": "RVCE Campus Transit UX Redesign",
       "description": "Comprehensive research and UI kit revamp for the campus shuttle app, reducing passenger arrival anxiety by 42%.",
       "technologies": [
         "Figma",
@@ -1790,7 +1790,7 @@
       ],
       "createdAt": "2026-08-24T11:01:18.062Z",
       "updatedAt": "2026-09-07T11:01:17.872Z",
-      "institutionId": "inst_apex"
+      "institutionId": "inst_rvce"
     },
     {
       "id": "proj_2",
@@ -1823,7 +1823,7 @@
       ],
       "createdAt": "2026-08-18T11:01:18.062Z",
       "updatedAt": "2026-09-07T11:01:17.872Z",
-      "institutionId": "inst_apex"
+      "institutionId": "inst_rvce"
     },
     {
       "id": "proj_3",
@@ -1855,7 +1855,7 @@
       ],
       "createdAt": "2026-08-28T11:01:18.062Z",
       "updatedAt": "2026-09-07T11:01:17.872Z",
-      "institutionId": "inst_apex"
+      "institutionId": "inst_rvce"
     },
     {
       "id": "proj_4",
@@ -1887,7 +1887,7 @@
       ],
       "createdAt": "2026-08-13T11:01:18.062Z",
       "updatedAt": "2026-09-07T11:01:17.872Z",
-      "institutionId": "inst_apex"
+      "institutionId": "inst_rvce"
     },
     {
       "id": "proj_5",
@@ -1919,7 +1919,7 @@
       ],
       "createdAt": "2026-08-30T11:01:18.062Z",
       "updatedAt": "2026-09-07T11:01:17.872Z",
-      "institutionId": "inst_apex"
+      "institutionId": "inst_rvce"
     },
     {
       "id": "proj_6",
@@ -1953,7 +1953,7 @@
       ],
       "createdAt": "2026-06-09T11:01:18.062Z",
       "updatedAt": "2026-09-07T11:01:17.872Z",
-      "institutionId": "inst_apex"
+      "institutionId": "inst_rvce"
     }
   ],
   "requests": [
@@ -2334,8 +2334,8 @@
       "banner": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80",
       "category": "Hackathon",
       "date": "2026-09-22T11:01:18.062Z",
-      "location": "Apex Innovation Complex, Central Atrium & Lab 4",
-      "registrationUrl": "https://ideathon2026.apex.edu",
+      "location": "RVCE Innovation Complex, Central Atrium & Lab 4",
+      "registrationUrl": "https://ideathon2026.rvce.edu.in",
       "departments": [
         "Computer Science",
         "Design",
@@ -2344,7 +2344,7 @@
         "ECE",
         "Civil"
       ],
-      "organizer": "Apex Entrepreneurship & Student Affairs Cell",
+      "organizer": "RVCE Entrepreneurship & Student Affairs Cell",
       "organizerId": "usr_admin",
       "participantsCount": 142,
       "createdAt": "2026-08-18T11:01:18.062Z",
@@ -2358,12 +2358,12 @@
       "category": "Workshop",
       "date": "2026-09-15T11:01:18.063Z",
       "location": "Design Studio 3B & Virtual Live Stream",
-      "registrationUrl": "https://design.apex.edu/workshops/figma-code",
+      "registrationUrl": "https://design.rvce.edu.in/workshops/figma-code",
       "departments": [
         "Design",
         "Computer Science"
       ],
-      "organizer": "Priya Sharma (Apex Design Guild)",
+      "organizer": "Priya Sharma (RVCE Design Guild)",
       "organizerId": "usr_priya",
       "participantsCount": 88,
       "createdAt": "2026-08-24T11:01:18.063Z",
@@ -2422,7 +2422,7 @@
         "Mechanical",
         "ECE"
       ],
-      "organizer": "Apex Incubator Cell",
+      "organizer": "RVCE Incubator Cell",
       "organizerId": "usr_ananya",
       "participantsCount": 95,
       "createdAt": "2026-08-28T11:01:18.063Z",
@@ -2531,7 +2531,7 @@
   "researchOpportunities": [
     {
       "id": "opp_1",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "title": "Edge-Adaptive Swarm Telemetry & Autonomy",
       "department": "Computer Science",
       "facultyId": "usr_prof_rao",
@@ -2559,7 +2559,7 @@
     },
     {
       "id": "opp_2",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "title": "Accessible Spatial Interfaces for Neurodivergent Learners",
       "department": "Design",
       "facultyId": "usr_prof_raman",
@@ -2587,7 +2587,7 @@
     },
     {
       "id": "opp_3",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "title": "Temporal Graph Neural Networks for Campus Microgrids",
       "department": "Computer Science",
       "facultyId": "usr_prof_rao",
@@ -2646,12 +2646,12 @@
   "researchApplications": [
     {
       "id": "app_1",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "opportunityId": "opp_1",
       "opportunityTitle": "Edge-Adaptive Swarm Telemetry & Autonomy",
       "studentId": "usr_akash",
       "studentName": "Akash Bhagoji",
-      "studentEmail": "demo.student@apex.edu",
+      "studentEmail": "demo.student@rvce.edu.in",
       "studentAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
       "studentDepartment": "Computer Science",
       "studentYear": 4,
@@ -2672,12 +2672,12 @@
     },
     {
       "id": "app_2",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "opportunityId": "opp_2",
       "opportunityTitle": "Accessible Spatial Interfaces for Neurodivergent Learners",
       "studentId": "usr_priya",
       "studentName": "Priya Sharma",
-      "studentEmail": "priya.sharma@apex.edu",
+      "studentEmail": "priya.sharma@rvce.edu.in",
       "studentAvatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
       "studentDepartment": "Design",
       "studentYear": 4,
@@ -2696,12 +2696,12 @@
     },
     {
       "id": "app_3",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "opportunityId": "opp_1",
       "opportunityTitle": "Edge-Adaptive Swarm Telemetry & Autonomy",
       "studentId": "usr_vivek",
       "studentName": "Vivek Patel",
-      "studentEmail": "vivek.patel@apex.edu",
+      "studentEmail": "vivek.patel@rvce.edu.in",
       "studentAvatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
       "studentDepartment": "ECE",
       "studentYear": 4,
@@ -2723,7 +2723,7 @@
     {
       "id": "ann_1",
       "institutionId": "inst_rvce",
-      "title": "Apex Interdisciplinary Innovation Grant 2026 Announced",
+      "title": "RVCE Interdisciplinary Innovation Grant 2026 Announced",
       "content": "The Office of the Principal has allocated ₹25 Lakhs for student-faculty collaborative projects bridging Computer Science, Design, and Hardware Engineering. Teams must have members from at least two separate academic departments to qualify for the seed grant.",
       "category": "Administrative Notice",
       "targetRole": "ALL",
@@ -2849,7 +2849,7 @@
       "name": "Computer Science & Engineering",
       "code": "CSE",
       "headName": "Dr. Rajeshwar Rao",
-      "headEmail": "rajeshwar.rao@apex.edu",
+      "headEmail": "rajeshwar.rao@rvce.edu.in",
       "studentCount": 480,
       "facultyCount": 36,
       "activeProjects": 28,
@@ -2868,7 +2868,7 @@
       "name": "Department of Design",
       "code": "DES",
       "headName": "Dr. Sunita Raman",
-      "headEmail": "sunita.raman@apex.edu",
+      "headEmail": "sunita.raman@rvce.edu.in",
       "studentCount": 160,
       "facultyCount": 14,
       "activeProjects": 15,
@@ -2886,7 +2886,7 @@
       "name": "Electronics & Communication Engineering",
       "code": "ECE",
       "headName": "Dr. K. M. Murthy",
-      "headEmail": "km.murthy@apex.edu",
+      "headEmail": "km.murthy@rvce.edu.in",
       "studentCount": 420,
       "facultyCount": 32,
       "activeProjects": 21,
@@ -2905,7 +2905,7 @@
       "name": "Department of Management Studies",
       "code": "MBA",
       "headName": "Dr. Anjali Mehta",
-      "headEmail": "anjali.mehta@apex.edu",
+      "headEmail": "anjali.mehta@rvce.edu.in",
       "studentCount": 200,
       "facultyCount": 16,
       "activeProjects": 12,
@@ -2919,11 +2919,11 @@
     },
     {
       "id": "dept_sci",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "name": "Bioinformatics & Computational Sciences",
       "code": "SCI",
       "headName": "Dr. P. K. Sundaram",
-      "headEmail": "pk.sundaram@apex.edu",
+      "headEmail": "pk.sundaram@rvce.edu.in",
       "studentCount": 140,
       "facultyCount": 14,
       "activeProjects": 9,
@@ -2941,7 +2941,7 @@
       "name": "Civil Engineering",
       "code": "CV",
       "headName": "Dr. R. S. Patil",
-      "headEmail": "rs.patil@apex.edu",
+      "headEmail": "rs.patil@rvce.edu.in",
       "studentCount": 260,
       "facultyCount": 22,
       "activeProjects": 12,
@@ -2959,7 +2959,7 @@
       "name": "Mechanical Engineering",
       "code": "ME",
       "headName": "Dr. V. K. Sharma",
-      "headEmail": "vk.sharma@apex.edu",
+      "headEmail": "vk.sharma@rvce.edu.in",
       "studentCount": 340,
       "facultyCount": 26,
       "activeProjects": 19,
@@ -2977,7 +2977,7 @@
       "name": "Information Science & Engineering",
       "code": "ISE",
       "headName": "Dr. B. M. Sagar",
-      "headEmail": "hod.cse@apex.edu",
+      "headEmail": "hod.cse@rvce.edu.in",
       "studentCount": 380,
       "facultyCount": 28,
       "activeProjects": 22,
@@ -2995,7 +2995,7 @@
       "name": "Artificial Intelligence & Machine Learning",
       "code": "AI&ML",
       "headName": "Dr. B. Sathish Babu",
-      "headEmail": "hod.ece@apex.edu",
+      "headEmail": "hod.ece@rvce.edu.in",
       "studentCount": 240,
       "facultyCount": 20,
       "activeProjects": 24,
@@ -3014,7 +3014,7 @@
       "name": "Electrical & Electronics Engineering",
       "code": "EEE",
       "headName": "Dr. S. G. Srivani",
-      "headEmail": "hod.me@apex.edu",
+      "headEmail": "hod.me@rvce.edu.in",
       "studentCount": 290,
       "facultyCount": 24,
       "activeProjects": 17,
@@ -3033,7 +3033,7 @@
       "name": "Biotechnology",
       "code": "BT",
       "headName": "Dr. Vidya Niranjan",
-      "headEmail": "hod.bt@apex.edu",
+      "headEmail": "hod.bt@rvce.edu.in",
       "studentCount": 210,
       "facultyCount": 18,
       "activeProjects": 15,
@@ -3051,7 +3051,7 @@
       "name": "Aerospace Engineering",
       "code": "AS",
       "headName": "Dr. Ravindra S. Kulkarni",
-      "headEmail": "hod.ete@apex.edu",
+      "headEmail": "hod.ete@rvce.edu.in",
       "studentCount": 180,
       "facultyCount": 16,
       "activeProjects": 14,
@@ -3069,7 +3069,7 @@
       "name": "Chemical Engineering",
       "code": "CH",
       "headName": "Dr. M. A. Lourdu Antony Raj",
-      "headEmail": "hod.as@apex.edu",
+      "headEmail": "hod.as@rvce.edu.in",
       "studentCount": 160,
       "facultyCount": 14,
       "activeProjects": 10,
@@ -3087,7 +3087,7 @@
       "name": "Industrial Engineering & Management",
       "code": "IEM",
       "headName": "Dr. C. K. Sridhar",
-      "headEmail": "hod.iem@apex.edu",
+      "headEmail": "hod.iem@rvce.edu.in",
       "studentCount": 210,
       "facultyCount": 18,
       "activeProjects": 13,
@@ -3105,7 +3105,7 @@
       "name": "Master of Computer Applications",
       "code": "MCA",
       "headName": "Dr. Andhe Dharani",
-      "headEmail": "hod.mca@apex.edu",
+      "headEmail": "hod.mca@rvce.edu.in",
       "studentCount": 240,
       "facultyCount": 20,
       "activeProjects": 16,
@@ -3713,7 +3713,7 @@
   "counsellingAssignments": [
     {
       "id": "casgn_usr_akash",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_akash",
       "professorId": "usr_prof_rao",
       "department": "Computer Science",
@@ -3740,7 +3740,7 @@
     },
     {
       "id": "casgn_usr_sneha",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_sneha",
       "professorId": "usr_prof_rao",
       "department": "Computer Science",
@@ -3767,7 +3767,7 @@
     },
     {
       "id": "casgn_usr_stu_rohan",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_rohan",
       "professorId": "usr_prof_rao",
       "department": "Computer Science",
@@ -3794,7 +3794,7 @@
     },
     {
       "id": "casgn_usr_stu_kavya",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_kavya",
       "professorId": "usr_prof_rao",
       "department": "Computer Science",
@@ -3821,7 +3821,7 @@
     },
     {
       "id": "casgn_usr_stu_aditya",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_aditya",
       "professorId": "usr_prof_rao",
       "department": "Computer Science",
@@ -3848,7 +3848,7 @@
     },
     {
       "id": "casgn_usr_stu_nikhil",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_nikhil",
       "professorId": "usr_prof_rao",
       "department": "Computer Science",
@@ -3875,7 +3875,7 @@
     },
     {
       "id": "casgn_usr_stu_shreya",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_shreya",
       "professorId": "usr_prof_rao",
       "department": "Computer Science",
@@ -3902,7 +3902,7 @@
     },
     {
       "id": "casgn_usr_stu_varun",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_varun",
       "professorId": "usr_prof_rao",
       "department": "Computer Science",
@@ -3929,7 +3929,7 @@
     },
     {
       "id": "casgn_usr_stu_tanvi",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_tanvi",
       "professorId": "usr_prof_rao",
       "department": "Computer Science",
@@ -3956,7 +3956,7 @@
     },
     {
       "id": "casgn_usr_stu_prateek",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_prateek",
       "professorId": "usr_prof_rao",
       "department": "Computer Science",
@@ -3983,7 +3983,7 @@
     },
     {
       "id": "casgn_usr_stu_ishita",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_ishita",
       "professorId": "usr_prof_rao",
       "department": "Computer Science",
@@ -4010,7 +4010,7 @@
     },
     {
       "id": "casgn_usr_stu_siddharth",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_siddharth",
       "professorId": "usr_prof_rao",
       "department": "Computer Science",
@@ -4037,7 +4037,7 @@
     },
     {
       "id": "casgn_usr_stu_kiran",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_kiran",
       "professorId": "usr_prof_dharani",
       "department": "Master of Computer Applications (MCA)",
@@ -4064,7 +4064,7 @@
     },
     {
       "id": "casgn_usr_stu_deepika",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_deepika",
       "professorId": "usr_prof_dharani",
       "department": "Master of Computer Applications (MCA)",
@@ -4091,7 +4091,7 @@
     },
     {
       "id": "casgn_usr_stu_harish",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_harish",
       "professorId": "usr_prof_dharani",
       "department": "Master of Computer Applications (MCA)",
@@ -4118,7 +4118,7 @@
     },
     {
       "id": "casgn_usr_stu_pooja",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_pooja",
       "professorId": "usr_prof_dharani",
       "department": "Master of Computer Applications (MCA)",
@@ -4145,7 +4145,7 @@
     },
     {
       "id": "casgn_usr_stu_manoj",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_manoj",
       "professorId": "usr_prof_dharani",
       "department": "Master of Computer Applications (MCA)",
@@ -4172,7 +4172,7 @@
     },
     {
       "id": "casgn_usr_stu_divya",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_divya",
       "professorId": "usr_prof_dharani",
       "department": "Master of Computer Applications (MCA)",
@@ -4199,7 +4199,7 @@
     },
     {
       "id": "casgn_usr_priya",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_priya",
       "professorId": "usr_prof_raman",
       "department": "Design",
@@ -4226,7 +4226,7 @@
     },
     {
       "id": "casgn_usr_rahul",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_rahul",
       "professorId": "usr_prof_raman",
       "department": "Mechanical",
@@ -4253,7 +4253,7 @@
     },
     {
       "id": "casgn_usr_ananya",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_ananya",
       "professorId": "usr_prof_raman",
       "department": "MBA",
@@ -4280,7 +4280,7 @@
     },
     {
       "id": "casgn_usr_vivek",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_vivek",
       "professorId": "usr_prof_raman",
       "department": "ECE",
@@ -4307,7 +4307,7 @@
     },
     {
       "id": "casgn_usr_meera",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_meera",
       "professorId": "usr_prof_raman",
       "department": "Science",
@@ -4334,7 +4334,7 @@
     },
     {
       "id": "casgn_usr_stu_ayush",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_ayush",
       "professorId": "usr_prof_rao",
       "department": "ECE",
@@ -4361,7 +4361,7 @@
     },
     {
       "id": "casgn_usr_arjun",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_arjun",
       "professorId": "usr_prof_rao",
       "department": "Civil",
@@ -4390,7 +4390,7 @@
   "studentProgress": [
     {
       "id": "sprog_usr_akash",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_akash",
       "cgpa": 9.15,
       "semesterSGPAs": [
@@ -4483,7 +4483,7 @@
     },
     {
       "id": "sprog_usr_priya",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_priya",
       "cgpa": 9.42,
       "semesterSGPAs": [
@@ -4574,7 +4574,7 @@
     },
     {
       "id": "sprog_usr_rahul",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_rahul",
       "cgpa": 8.65,
       "semesterSGPAs": [
@@ -4665,7 +4665,7 @@
     },
     {
       "id": "sprog_usr_ananya",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_ananya",
       "cgpa": 8.88,
       "semesterSGPAs": [
@@ -4756,7 +4756,7 @@
     },
     {
       "id": "sprog_usr_vivek",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_vivek",
       "cgpa": 8.94,
       "semesterSGPAs": [
@@ -4847,7 +4847,7 @@
     },
     {
       "id": "sprog_usr_sneha",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_sneha",
       "cgpa": 9.08,
       "semesterSGPAs": [
@@ -4939,7 +4939,7 @@
     },
     {
       "id": "sprog_usr_arjun",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_arjun",
       "cgpa": 8.12,
       "semesterSGPAs": [
@@ -5030,7 +5030,7 @@
     },
     {
       "id": "sprog_usr_meera",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_meera",
       "cgpa": 9.35,
       "semesterSGPAs": [
@@ -5121,7 +5121,7 @@
     },
     {
       "id": "sprog_usr_1790243419438_usse",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_1790243419438_usse",
       "cgpa": 8.6,
       "semesterSGPAs": [
@@ -5212,7 +5212,7 @@
     },
     {
       "id": "sprog_usr_stu_rohan",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_rohan",
       "cgpa": 7.45,
       "semesterSGPAs": [
@@ -5302,7 +5302,7 @@
     },
     {
       "id": "sprog_usr_stu_kavya",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_kavya",
       "cgpa": 9.28,
       "semesterSGPAs": [
@@ -5393,7 +5393,7 @@
     },
     {
       "id": "sprog_usr_stu_aditya",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_aditya",
       "cgpa": 6.82,
       "semesterSGPAs": [
@@ -5483,7 +5483,7 @@
     },
     {
       "id": "sprog_usr_stu_nikhil",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_nikhil",
       "cgpa": 8.54,
       "semesterSGPAs": [
@@ -5574,7 +5574,7 @@
     },
     {
       "id": "sprog_usr_stu_shreya",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_shreya",
       "cgpa": 8.95,
       "semesterSGPAs": [
@@ -5665,7 +5665,7 @@
     },
     {
       "id": "sprog_usr_stu_varun",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_varun",
       "cgpa": 7.18,
       "semesterSGPAs": [
@@ -5755,7 +5755,7 @@
     },
     {
       "id": "sprog_usr_stu_tanvi",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_tanvi",
       "cgpa": 8.76,
       "semesterSGPAs": [
@@ -5846,7 +5846,7 @@
     },
     {
       "id": "sprog_usr_stu_prateek",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_prateek",
       "cgpa": 8.34,
       "semesterSGPAs": [
@@ -5937,7 +5937,7 @@
     },
     {
       "id": "sprog_usr_stu_ishita",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_ishita",
       "cgpa": 9.51,
       "semesterSGPAs": [
@@ -6028,7 +6028,7 @@
     },
     {
       "id": "sprog_usr_stu_siddharth",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_siddharth",
       "cgpa": 6.45,
       "semesterSGPAs": [
@@ -6118,7 +6118,7 @@
     },
     {
       "id": "sprog_usr_stu_kiran",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_kiran",
       "cgpa": 8.92,
       "semesterSGPAs": [
@@ -6208,7 +6208,7 @@
     },
     {
       "id": "sprog_usr_stu_deepika",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_deepika",
       "cgpa": 9.34,
       "semesterSGPAs": [
@@ -6299,7 +6299,7 @@
     },
     {
       "id": "sprog_usr_stu_harish",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_harish",
       "cgpa": 7.25,
       "semesterSGPAs": [
@@ -6389,7 +6389,7 @@
     },
     {
       "id": "sprog_usr_stu_pooja",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_pooja",
       "cgpa": 8.68,
       "semesterSGPAs": [
@@ -6480,7 +6480,7 @@
     },
     {
       "id": "sprog_usr_stu_manoj",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_manoj",
       "cgpa": 6.95,
       "semesterSGPAs": [
@@ -6572,7 +6572,7 @@
     },
     {
       "id": "sprog_usr_stu_divya",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_divya",
       "cgpa": 9.12,
       "semesterSGPAs": [
@@ -6663,7 +6663,7 @@
     },
     {
       "id": "sprog_usr_stu_ayush",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_ayush",
       "cgpa": 8.48,
       "semesterSGPAs": [
@@ -6754,7 +6754,7 @@
     },
     {
       "id": "sprog_usr_stu_neha",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_neha",
       "cgpa": 9.05,
       "semesterSGPAs": [
@@ -6845,7 +6845,7 @@
     },
     {
       "id": "sprog_usr_stu_karthik",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_karthik",
       "cgpa": 7.88,
       "semesterSGPAs": [
@@ -6936,7 +6936,7 @@
     },
     {
       "id": "sprog_usr_stu_ritika",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_ritika",
       "cgpa": 8.82,
       "semesterSGPAs": [
@@ -7029,7 +7029,7 @@
   "counsellingSessions": [
     {
       "id": "csess_1",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "assignmentId": "casgn_usr_akash",
       "studentId": "usr_akash",
       "studentName": "Akash Bhagoji",
@@ -7058,7 +7058,7 @@
     },
     {
       "id": "csess_2",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "assignmentId": "casgn_usr_akash",
       "studentId": "usr_akash",
       "studentName": "Akash Bhagoji",
@@ -7083,7 +7083,7 @@
     },
     {
       "id": "csess_3",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "assignmentId": "casgn_usr_stu_rohan",
       "studentId": "usr_stu_rohan",
       "studentName": "Rohan Nadkarni",
@@ -7112,7 +7112,7 @@
     },
     {
       "id": "csess_4",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "assignmentId": "casgn_usr_stu_rohan",
       "studentId": "usr_stu_rohan",
       "studentName": "Rohan Nadkarni",
@@ -7137,7 +7137,7 @@
     },
     {
       "id": "csess_5",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "assignmentId": "casgn_usr_sneha",
       "studentId": "usr_sneha",
       "studentName": "Sneha Kulkarni",
@@ -7162,7 +7162,7 @@
     },
     {
       "id": "csess_6",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "assignmentId": "casgn_usr_stu_kiran",
       "studentId": "usr_stu_kiran",
       "studentName": "Kiran Kumar R",
@@ -7191,7 +7191,7 @@
     },
     {
       "id": "csess_7",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "assignmentId": "casgn_usr_priya",
       "studentId": "usr_priya",
       "studentName": "Priya Sharma",
@@ -7222,7 +7222,7 @@
   "counsellingConcerns": [
     {
       "id": "cconc_1",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_akash",
       "studentName": "Akash Bhagoji",
       "studentUsn": "1RV21CS089",
@@ -7240,7 +7240,7 @@
     },
     {
       "id": "cconc_2",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_rohan",
       "studentName": "Rohan Nadkarni",
       "studentUsn": "1RV21CS104",
@@ -7257,7 +7257,7 @@
     },
     {
       "id": "cconc_3",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_aditya",
       "studentName": "Aditya Kulkarni",
       "studentUsn": "1RV22CS018",
@@ -7274,7 +7274,7 @@
     },
     {
       "id": "cconc_4",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_harish",
       "studentName": "Harish V",
       "studentUsn": "1RV24MC008",
@@ -7294,7 +7294,7 @@
   "counsellingActionItems": [
     {
       "id": "cact_1",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_akash",
       "studentName": "Akash Bhagoji",
       "professorId": "usr_prof_rao",
@@ -7313,7 +7313,7 @@
     },
     {
       "id": "cact_2",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_akash",
       "studentName": "Akash Bhagoji",
       "professorId": "usr_prof_rao",
@@ -7333,7 +7333,7 @@
     },
     {
       "id": "cact_3",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_rohan",
       "studentName": "Rohan Nadkarni",
       "professorId": "usr_prof_rao",
@@ -7351,7 +7351,7 @@
     },
     {
       "id": "cact_4",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_aditya",
       "studentName": "Aditya Kulkarni",
       "professorId": "usr_prof_rao",
@@ -7367,7 +7367,7 @@
     },
     {
       "id": "cact_5",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "studentId": "usr_stu_kiran",
       "studentName": "Kiran Kumar R",
       "professorId": "usr_prof_dharani",
@@ -7392,7 +7392,7 @@
       "resourceType": "ASSIGNMENT",
       "details": "Assigned 1 student(s) to Dr. Rajeshwar Rao. Reason: Assigned via College Admin Counselling Allocation",
       "id": "caudit_1796337653345_5587",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "timestamp": "2026-12-03T22:40:53.345Z"
     },
     {
@@ -7406,7 +7406,7 @@
       "resourceId": "sprog_usr_ananya",
       "details": "Accessed full counselling profile & confidential notes for Ananya Iyer (1RV23MB033).",
       "id": "caudit_1796337428659_nkru",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "timestamp": "2026-12-03T22:37:08.659Z"
     },
     {
@@ -7420,7 +7420,7 @@
       "resourceId": "sprog_usr_ananya",
       "details": "Accessed full counselling profile & confidential notes for Ananya Iyer (1RV23MB033).",
       "id": "caudit_1796337428649_x2nl",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "timestamp": "2026-12-03T22:37:08.650Z"
     },
     {
@@ -7431,7 +7431,7 @@
       "resourceType": "ASSIGNMENT",
       "details": "Assigned 1 student(s) to Dr. Rajeshwar Rao. Reason: Assigned via College Admin Counselling Allocation",
       "id": "caudit_1794933061438_bxhi",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "timestamp": "2026-11-17T16:31:01.438Z"
     },
     {
@@ -7442,7 +7442,7 @@
       "resourceType": "ASSIGNMENT",
       "details": "Updated maximum student counselling allocation per professor to 15.",
       "id": "caudit_1794933049671_ijc1",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "timestamp": "2026-11-17T16:30:49.672Z"
     },
     {
@@ -7453,7 +7453,7 @@
       "resourceType": "ASSIGNMENT",
       "details": "Updated maximum student counselling allocation per professor to 15.",
       "id": "caudit_1794933049456_lagg",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "timestamp": "2026-11-17T16:30:49.457Z"
     },
     {
@@ -7464,7 +7464,7 @@
       "resourceType": "ASSIGNMENT",
       "details": "Updated maximum student counselling allocation per professor to 15.",
       "id": "caudit_1794933048800_0wo9",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "timestamp": "2026-11-17T16:30:48.801Z"
     },
     {
@@ -7478,7 +7478,7 @@
       "resourceId": "sprog_usr_stu_aditya",
       "details": "Accessed full counselling profile & confidential notes for Aditya Kulkarni (1RV22CS018).",
       "id": "caudit_1794392498878_e5x8",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "timestamp": "2026-11-11T10:21:38.878Z"
     },
     {
@@ -7492,7 +7492,7 @@
       "resourceId": "sprog_usr_stu_aditya",
       "details": "Accessed full counselling profile & confidential notes for Aditya Kulkarni (1RV22CS018).",
       "id": "caudit_1794392498872_gjj2",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "timestamp": "2026-11-11T10:21:38.872Z"
     },
     {
@@ -7506,7 +7506,7 @@
       "resourceId": "sprog_usr_rahul",
       "details": "Accessed full counselling profile & confidential notes for Rahul Verma (1RV21ME102).",
       "id": "caudit_1794377437520_oa2v",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "timestamp": "2026-11-11T06:10:37.520Z"
     },
     {
@@ -7520,12 +7520,12 @@
       "resourceId": "sprog_usr_rahul",
       "details": "Accessed full counselling profile & confidential notes for Rahul Verma (1RV21ME102).",
       "id": "caudit_1794377437512_8vjv",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "timestamp": "2026-11-11T06:10:37.512Z"
     },
     {
       "id": "caudit_1",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "actorId": "usr_principal",
       "actorName": "Dr. H. V. Venkatesh",
       "actorRole": "COLLEGE_ADMIN",
@@ -7536,7 +7536,7 @@
     },
     {
       "id": "caudit_2",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "actorId": "usr_prof_rao",
       "actorName": "Dr. Rajeshwar Rao",
       "actorRole": "FACULTY",
@@ -7550,7 +7550,7 @@
     },
     {
       "id": "caudit_3",
-      "institutionId": "inst_apex",
+      "institutionId": "inst_rvce",
       "actorId": "usr_prof_rao",
       "actorName": "Dr. Rajeshwar Rao",
       "actorRole": "FACULTY",

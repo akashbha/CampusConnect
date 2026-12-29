@@ -167,7 +167,7 @@ export default function InstitutionLogin() {
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
                   className="block w-full pl-10 pr-3.5 py-2.5 bg-white/40 focus:bg-white/70  border border-white/35 rounded-xl text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-transparent transition-all font-semibold text-slate-900 shadow-inner"
-                  placeholder="e.g. principal@apex.edu, PRIN-ADM-001, or principal@rvce.edu.in"
+                  placeholder="e.g. principal@rvce.edu.in or PRIN-ADM-001"
                 />
               </div>
             </div>

@@ -69,10 +69,10 @@ async function runTests() {
   try {
     console.log('\nRunning Full-Stack End-to-End Walkthrough Tests...\n');
 
-    const studentA = await loginAs(baseUrl, 'demo.student@apex.edu', 'Student@123');
-    const studentB = await loginAs(baseUrl, 'priya.sharma@apex.edu', 'Student@123');
-    const faculty = await loginAs(baseUrl, 'rajeshwar.rao@apex.edu', 'Faculty@123');
-    const principal = await loginAs(baseUrl, 'principal@apex.edu', 'Principal@123');
+    const studentA = await loginAs(baseUrl, 'demo.student@rvce.edu.in', 'Student@123');
+    const studentB = await loginAs(baseUrl, 'priya.sharma@rvce.edu.in', 'Student@123');
+    const faculty = await loginAs(baseUrl, 'rajeshwar.rao@rvce.edu.in', 'Faculty@123');
+    const principal = await loginAs(baseUrl, 'principal@rvce.edu.in', 'Principal@123');
     const admin = await loginAs(baseUrl, 'admin@campusconnect.edu', 'Admin@123');
 
     await check('Student portal API contracts (dashboard, discover, matches, events, profile, announcements, counsellor)', async () => {

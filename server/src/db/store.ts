@@ -149,7 +149,7 @@ class DatabaseStore {
         name: 'Computer Science & Engineering',
         code: 'CSE',
         headName: 'Dr. Rajeshwar Rao',
-        headEmail: 'rajeshwar.rao@apex.edu',
+        headEmail: 'rajeshwar.rao@rvce.edu.in',
         studentCount: 480,
         facultyCount: 36,
         activeProjects: 28,
@@ -162,7 +162,7 @@ class DatabaseStore {
         name: 'Information Science & Engineering',
         code: 'ISE',
         headName: 'Dr. B. M. Sagar',
-        headEmail: 'hod.cse@apex.edu',
+        headEmail: 'hod.cse@rvce.edu.in',
         studentCount: 380,
         facultyCount: 28,
         activeProjects: 22,
@@ -175,7 +175,7 @@ class DatabaseStore {
         name: 'Artificial Intelligence & Machine Learning',
         code: 'AI&ML',
         headName: 'Dr. B. Sathish Babu',
-        headEmail: 'hod.ece@apex.edu',
+        headEmail: 'hod.ece@rvce.edu.in',
         studentCount: 240,
         facultyCount: 20,
         activeProjects: 24,
@@ -188,7 +188,7 @@ class DatabaseStore {
         name: 'Electronics & Communication Engineering',
         code: 'ECE',
         headName: 'Dr. K. M. Murthy',
-        headEmail: 'km.murthy@apex.edu',
+        headEmail: 'km.murthy@rvce.edu.in',
         studentCount: 420,
         facultyCount: 32,
         activeProjects: 21,
@@ -201,7 +201,7 @@ class DatabaseStore {
         name: 'Electrical & Electronics Engineering',
         code: 'EEE',
         headName: 'Dr. S. G. Srivani',
-        headEmail: 'hod.me@apex.edu',
+        headEmail: 'hod.me@rvce.edu.in',
         studentCount: 290,
         facultyCount: 24,
         activeProjects: 17,
@@ -214,7 +214,7 @@ class DatabaseStore {
         name: 'Mechanical Engineering',
         code: 'ME',
         headName: 'Dr. V. K. Sharma',
-        headEmail: 'vk.sharma@apex.edu',
+        headEmail: 'vk.sharma@rvce.edu.in',
         studentCount: 340,
         facultyCount: 26,
         activeProjects: 19,
@@ -227,7 +227,7 @@ class DatabaseStore {
         name: 'Civil Engineering',
         code: 'CV',
         headName: 'Dr. R. S. Patil',
-        headEmail: 'rs.patil@apex.edu',
+        headEmail: 'rs.patil@rvce.edu.in',
         studentCount: 260,
         facultyCount: 22,
         activeProjects: 12,
@@ -240,7 +240,7 @@ class DatabaseStore {
         name: 'Biotechnology',
         code: 'BT',
         headName: 'Dr. Vidya Niranjan',
-        headEmail: 'hod.bt@apex.edu',
+        headEmail: 'hod.bt@rvce.edu.in',
         studentCount: 210,
         facultyCount: 18,
         activeProjects: 15,
@@ -253,7 +253,7 @@ class DatabaseStore {
         name: 'Aerospace Engineering',
         code: 'AS',
         headName: 'Dr. Ravindra S. Kulkarni',
-        headEmail: 'hod.ete@apex.edu',
+        headEmail: 'hod.ete@rvce.edu.in',
         studentCount: 180,
         facultyCount: 16,
         activeProjects: 14,
@@ -266,7 +266,7 @@ class DatabaseStore {
         name: 'Chemical Engineering',
         code: 'CH',
         headName: 'Dr. M. A. Lourdu Antony Raj',
-        headEmail: 'hod.as@apex.edu',
+        headEmail: 'hod.as@rvce.edu.in',
         studentCount: 160,
         facultyCount: 14,
         activeProjects: 10,
@@ -279,7 +279,7 @@ class DatabaseStore {
         name: 'Industrial Engineering & Management',
         code: 'IEM',
         headName: 'Dr. C. K. Sridhar',
-        headEmail: 'hod.iem@apex.edu',
+        headEmail: 'hod.iem@rvce.edu.in',
         studentCount: 210,
         facultyCount: 18,
         activeProjects: 13,
@@ -292,7 +292,7 @@ class DatabaseStore {
         name: 'Master of Computer Applications',
         code: 'MCA',
         headName: 'Dr. Andhe Dharani',
-        headEmail: 'hod.mca@apex.edu',
+        headEmail: 'hod.mca@rvce.edu.in',
         studentCount: 240,
         facultyCount: 20,
         activeProjects: 16,
@@ -305,7 +305,7 @@ class DatabaseStore {
         name: 'Department of Design',
         code: 'DES',
         headName: 'Dr. Sunita Raman',
-        headEmail: 'sunita.raman@apex.edu',
+        headEmail: 'sunita.raman@rvce.edu.in',
         studentCount: 160,
         facultyCount: 14,
         activeProjects: 15,
@@ -318,7 +318,7 @@ class DatabaseStore {
         name: 'Department of Management Studies',
         code: 'MBA',
         headName: 'Dr. Anjali Mehta',
-        headEmail: 'anjali.mehta@apex.edu',
+        headEmail: 'anjali.mehta@rvce.edu.in',
         studentCount: 200,
         facultyCount: 16,
         activeProjects: 12,
@@ -404,7 +404,7 @@ class DatabaseStore {
 
           parsed.users.forEach((u: any) => {
             if (!u.institutionId) {
-              u.institutionId = 'inst_apex';
+              u.institutionId = 'inst_rvce';
               modified = true;
             }
 
@@ -427,7 +427,7 @@ class DatabaseStore {
               modified = true;
             }
             if (!p.institutionId) {
-              p.institutionId = 'inst_apex';
+              p.institutionId = 'inst_rvce';
               modified = true;
             }
             if (typeof p.progress !== 'number') {
@@ -506,9 +506,9 @@ class DatabaseStore {
       {
         id: 'usr_akash',
         name: 'Akash Bhagoji',
-        email: 'demo.student@apex.edu',
+        email: 'demo.student@rvce.edu.in',
         
-        studentId: 'AIT-2024-MCA-089',
+        studentId: '1RV24MC089',
         department: 'Computer Science',
         year: 4,
         avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=AkashBhagoji&backgroundColor=b6e3f4&top=shortHairShortFlat&facialHair=beardLight&accessories=prescription02&clothing=hoodie&eyes=happy&mouth=smile',
@@ -537,9 +537,9 @@ class DatabaseStore {
       {
         id: 'usr_priya',
         name: 'Priya Sharma',
-        email: 'priya.sharma@apex.edu',
+        email: 'priya.sharma@rvce.edu.in',
         
-        studentId: 'AIT-2024-DES-014',
+        studentId: '1RV24DS014',
         department: 'Design',
         year: 3,
         avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=PriyaSharma&backgroundColor=ffd5dc&top=longHairStraight&clothing=overall&eyes=happy&mouth=smile&hairColor=auburn',
@@ -567,9 +567,9 @@ class DatabaseStore {
       {
         id: 'usr_rahul',
         name: 'Rahul Verma',
-        email: 'rahul.verma@apex.edu',
+        email: 'rahul.verma@rvce.edu.in',
         
-        studentId: 'AIT-2023-MEC-102',
+        studentId: '1RV23ME102',
         department: 'Mechanical',
         year: 4,
         avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=RahulVerma&backgroundColor=c0aede&top=shortHairDreads01&clothing=graphicShirt&eyes=wink&mouth=smile',
@@ -597,9 +597,9 @@ class DatabaseStore {
       {
         id: 'usr_ananya',
         name: 'Ananya Iyer',
-        email: 'ananya.iyer@apex.edu',
+        email: 'ananya.iyer@rvce.edu.in',
         
-        studentId: 'AIT-2024-MBA-033',
+        studentId: '1RV24MB033',
         department: 'MBA',
         year: 2,
         avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=AnanyaIyer&backgroundColor=ffdfbf&top=longHairBob&clothing=blazerAndShirt&eyes=happy&mouth=smile',
@@ -626,9 +626,9 @@ class DatabaseStore {
       {
         id: 'usr_vivek',
         name: 'Vivek Patel',
-        email: 'vivek.patel@apex.edu',
+        email: 'vivek.patel@rvce.edu.in',
         
-        studentId: 'AIT-2023-ECE-077',
+        studentId: '1RV23EC077',
         department: 'ECE',
         year: 3,
         avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=VivekPatel&backgroundColor=d1d4f9&top=shortHairFrizzle&accessories=round&clothing=hoodie&eyes=happy&mouth=smile',
@@ -655,9 +655,9 @@ class DatabaseStore {
       {
         id: 'usr_sneha',
         name: 'Sneha Kulkarni',
-        email: 'sneha.kulkarni@apex.edu',
+        email: 'sneha.kulkarni@rvce.edu.in',
         
-        studentId: 'AIT-2024-CSE-210',
+        studentId: '1RV24CS210',
         department: 'Computer Science',
         year: 3,
         avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=SnehaKulkarni&backgroundColor=ffd5dc&top=longHairCurly&clothing=collarAndSweater&eyes=happy&mouth=smile',
@@ -684,9 +684,9 @@ class DatabaseStore {
       {
         id: 'usr_arjun',
         name: 'Arjun Deshmukh',
-        email: 'arjun.deshmukh@apex.edu',
+        email: 'arjun.deshmukh@rvce.edu.in',
         
-        studentId: 'AIT-2023-CIV-045',
+        studentId: '1RV23CV045',
         department: 'Civil',
         year: 4,
         avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=ArjunDeshmukh&backgroundColor=b6e3f4&top=shortHairTheCaesar&clothing=sweater&eyes=happy&mouth=smile',
@@ -712,9 +712,9 @@ class DatabaseStore {
       {
         id: 'usr_meera',
         name: 'Meera Nambiar',
-        email: 'meera.nambiar@apex.edu',
+        email: 'meera.nambiar@rvce.edu.in',
         
-        studentId: 'AIT-2024-SCI-019',
+        studentId: '1RV24BT019',
         department: 'Science',
         year: 4,
         avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=MeeraNambiar&backgroundColor=c0aede&top=longHairStraight2&accessories=prescription01&clothing=blazerAndShirt&eyes=happy&mouth=smile',
@@ -763,9 +763,9 @@ class DatabaseStore {
       {
         id: 'usr_prof_rao',
         name: 'Dr. Rajeshwar Rao',
-        email: 'rajeshwar.rao@apex.edu',
+        email: 'rajeshwar.rao@rvce.edu.in',
         
-        institutionId: 'inst_apex',
+        institutionId: 'inst_rvce',
         facultyId: 'FAC-CSE-042',
         designation: 'Faculty & Head of AI Research',
         department: 'Computer Science',
@@ -798,9 +798,9 @@ class DatabaseStore {
       {
         id: 'usr_prof_raman',
         name: 'Dr. Sunita Raman',
-        email: 'sunita.raman@apex.edu',
+        email: 'sunita.raman@rvce.edu.in',
         
-        institutionId: 'inst_apex',
+        institutionId: 'inst_rvce',
         facultyId: 'FAC-DES-018',
         designation: 'Associate Faculty of Design & HCI',
         department: 'Design',
@@ -831,7 +831,7 @@ class DatabaseStore {
       {
         id: 'usr_prof_dharani',
         name: 'Dr. Andhe Dharani',
-        email: 'hod.mca@apex.edu',
+        email: 'hod.mca@rvce.edu.in',
         institutionId: 'inst_rvce',
         facultyId: 'FAC-RV-MCA-001',
         designation: 'Professor & Director, MCA',
@@ -865,21 +865,21 @@ class DatabaseStore {
       {
         id: 'usr_principal',
         name: 'Dr. H. V. Venkatesh',
-        email: 'principal@apex.edu',
+        email: 'principal@rvce.edu.in',
         
-        institutionId: 'inst_apex',
+        institutionId: 'inst_rvce',
         facultyId: 'PRIN-ADM-001',
         designation: 'Principal & College Head',
         department: 'Academic Administration',
         year: 4,
         avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=DrVenkateshPrincipal&backgroundColor=c0aede&top=shortHairSides&facialHair=mustacheMagnum&accessories=round&clothing=blazerAndShirt&eyes=happy&mouth=smile',
-        bio: 'Principal and Institutional Chief Executive at Apex Institute of Technology. Championing interdisciplinary engineering, student patent incubation, and industry-academic research ecosystems across all campus departments.',
+        bio: 'Principal and Institutional Chief Executive at R.V. College of Engineering. Championing interdisciplinary engineering, student patent incubation, and industry-academic research ecosystems across all campus departments.',
         skills: ['Institutional Governance', 'Academic Accreditation', 'Research Grants', 'Strategic Planning', 'Cross-Dept Synergy'],
         interests: ['Institutional Governance', 'Higher Education Policy', 'Campus Innovation', 'Industry Partnerships'],
-        institutionName: 'Apex Institute of Technology',
-        institutionEmail: 'principal@apex.edu',
+        institutionName: 'R.V. College of Engineering',
+        institutionEmail: 'principal@rvce.edu.in',
         principalName: 'Dr. H. V. Venkatesh',
-        institutionAddress: 'Apex Knowledge Enclave, Tech Corridor, Bangalore 560059',
+        institutionAddress: 'Mysore Road, RV Vidyaniketan Post, Bengaluru 560059',
         languages: ['English', 'Kannada', 'Hindi'],
         availability: 'AVAILABLE',
         verified: true,
@@ -896,7 +896,7 @@ class DatabaseStore {
     const facultyPasswordHash = bcryptjs.hashSync('Faculty@123', 10);
     const principalPasswordHash = bcryptjs.hashSync('Principal@123', 10);
     (users as any).forEach((u: any) => {
-      u.institutionId = u.institutionId || 'inst_apex';
+      u.institutionId = u.institutionId || 'inst_rvce';
       if (u.role === 'FACULTY') {
         u.passwordHash = facultyPasswordHash;
       } else if (u.role === 'COLLEGE_ADMIN') {
@@ -935,7 +935,7 @@ class DatabaseStore {
       {
         id: 'port_3',
         ownerId: 'usr_priya',
-        title: 'Apex Campus Transit UX Redesign',
+        title: 'RVCE Campus Transit UX Redesign',
         description: 'Comprehensive research and UI kit revamp for the campus shuttle app, reducing passenger arrival anxiety by 42%.',
         technologies: ['Figma', 'User Testing', 'Design Systems', 'Micro-interactions'],
         image: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=600&q=80',
@@ -1313,10 +1313,10 @@ class DatabaseStore {
         banner: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80',
         category: 'Hackathon',
         date: new Date(Date.now() + 15 * 86400000).toISOString(),
-        location: 'Apex Innovation Complex, Central Atrium & Lab 4',
-        registrationUrl: 'https://ideathon2026.apex.edu',
+        location: 'RVCE Innovation Complex, Central Atrium & Lab 4',
+        registrationUrl: 'https://ideathon2026.rvce.edu.in',
         departments: ['Computer Science', 'Design', 'Mechanical', 'MBA', 'ECE', 'Civil'],
-        organizer: 'Apex Entrepreneurship & Student Affairs Cell',
+        organizer: 'RVCE Entrepreneurship & Student Affairs Cell',
         organizerId: 'usr_admin',
         participantsCount: 142,
         createdAt: new Date(Date.now() - 20 * 86400000).toISOString(),
@@ -1330,9 +1330,9 @@ class DatabaseStore {
         category: 'Workshop',
         date: new Date(Date.now() + 8 * 86400000).toISOString(),
         location: 'Design Studio 3B & Virtual Live Stream',
-        registrationUrl: 'https://design.apex.edu/workshops/figma-code',
+        registrationUrl: 'https://design.rvce.edu.in/workshops/figma-code',
         departments: ['Design', 'Computer Science'],
-        organizer: 'Priya Sharma (Apex Design Guild)',
+        organizer: 'Priya Sharma (RVCE Design Guild)',
         organizerId: 'usr_priya',
         participantsCount: 88,
         createdAt: new Date(Date.now() - 14 * 86400000).toISOString(),
@@ -1377,7 +1377,7 @@ class DatabaseStore {
         date: new Date(Date.now() + 40 * 86400000).toISOString(),
         location: 'Management Studies Executive Hall',
         departments: ['MBA', 'Computer Science', 'Design', 'Mechanical', 'ECE'],
-        organizer: 'Apex Incubator Cell',
+        organizer: 'RVCE Incubator Cell',
         organizerId: 'usr_ananya',
         participantsCount: 95,
         createdAt: new Date(Date.now() - 10 * 86400000).toISOString(),
@@ -1469,7 +1469,7 @@ class DatabaseStore {
     const researchOpportunities: ResearchOpportunity[] = [
       {
         id: 'opp_1',
-        institutionId: 'inst_apex',
+        institutionId: 'inst_rvce',
         title: 'Edge-Adaptive Swarm Telemetry & Autonomy',
         department: 'Computer Science',
         facultyId: 'usr_prof_rao',
@@ -1491,7 +1491,7 @@ class DatabaseStore {
       },
       {
         id: 'opp_2',
-        institutionId: 'inst_apex',
+        institutionId: 'inst_rvce',
         title: 'Accessible Spatial Interfaces for Neurodivergent Learners',
         department: 'Design',
         facultyId: 'usr_prof_raman',
@@ -1513,7 +1513,7 @@ class DatabaseStore {
       },
       {
         id: 'opp_3',
-        institutionId: 'inst_apex',
+        institutionId: 'inst_rvce',
         title: 'Temporal Graph Neural Networks for Campus Microgrids',
         department: 'Computer Science',
         facultyId: 'usr_prof_rao',
@@ -1560,12 +1560,12 @@ class DatabaseStore {
     const researchApplications: ResearchApplication[] = [
       {
         id: 'app_1',
-        institutionId: 'inst_apex',
+        institutionId: 'inst_rvce',
         opportunityId: 'opp_1',
         opportunityTitle: 'Edge-Adaptive Swarm Telemetry & Autonomy',
         studentId: 'usr_akash',
         studentName: 'Akash Bhagoji',
-        studentEmail: 'demo.student@apex.edu',
+        studentEmail: 'demo.student@rvce.edu.in',
         studentAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
         studentDepartment: 'Computer Science',
         studentYear: 4,
@@ -1580,12 +1580,12 @@ class DatabaseStore {
       },
       {
         id: 'app_2',
-        institutionId: 'inst_apex',
+        institutionId: 'inst_rvce',
         opportunityId: 'opp_2',
         opportunityTitle: 'Accessible Spatial Interfaces for Neurodivergent Learners',
         studentId: 'usr_priya',
         studentName: 'Priya Sharma',
-        studentEmail: 'priya.sharma@apex.edu',
+        studentEmail: 'priya.sharma@rvce.edu.in',
         studentAvatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
         studentDepartment: 'Design',
         studentYear: 4,
@@ -1599,12 +1599,12 @@ class DatabaseStore {
       },
       {
         id: 'app_3',
-        institutionId: 'inst_apex',
+        institutionId: 'inst_rvce',
         opportunityId: 'opp_1',
         opportunityTitle: 'Edge-Adaptive Swarm Telemetry & Autonomy',
         studentId: 'usr_vivek',
         studentName: 'Vivek Patel',
-        studentEmail: 'vivek.patel@apex.edu',
+        studentEmail: 'vivek.patel@rvce.edu.in',
         studentAvatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
         studentDepartment: 'ECE',
         studentYear: 4,
@@ -1711,11 +1711,11 @@ class DatabaseStore {
     const departments: DepartmentInfo[] = [
       {
         id: 'dept_cse',
-        institutionId: 'inst_apex',
+        institutionId: 'inst_rvce',
         name: 'Computer Science & Engineering',
         code: 'CSE',
         headName: 'Dr. Rajeshwar Rao',
-        headEmail: 'rajeshwar.rao@apex.edu',
+        headEmail: 'rajeshwar.rao@rvce.edu.in',
         studentCount: 420,
         facultyCount: 28,
         activeProjects: 24,
@@ -1724,11 +1724,11 @@ class DatabaseStore {
       },
       {
         id: 'dept_des',
-        institutionId: 'inst_apex',
+        institutionId: 'inst_rvce',
         name: 'Department of Design',
         code: 'DES',
         headName: 'Dr. Sunita Raman',
-        headEmail: 'sunita.raman@apex.edu',
+        headEmail: 'sunita.raman@rvce.edu.in',
         studentCount: 160,
         facultyCount: 12,
         activeProjects: 14,
@@ -1737,11 +1737,11 @@ class DatabaseStore {
       },
       {
         id: 'dept_ece',
-        institutionId: 'inst_apex',
+        institutionId: 'inst_rvce',
         name: 'Electronics & Communication',
         code: 'ECE',
         headName: 'Dr. K. M. Murthy',
-        headEmail: 'km.murthy@apex.edu',
+        headEmail: 'km.murthy@rvce.edu.in',
         studentCount: 310,
         facultyCount: 22,
         activeProjects: 18,
@@ -1750,11 +1750,11 @@ class DatabaseStore {
       },
       {
         id: 'dept_mba',
-        institutionId: 'inst_apex',
+        institutionId: 'inst_rvce',
         name: 'Department of Management Studies',
         code: 'MBA',
         headName: 'Dr. Anjali Mehta',
-        headEmail: 'anjali.mehta@apex.edu',
+        headEmail: 'anjali.mehta@rvce.edu.in',
         studentCount: 190,
         facultyCount: 16,
         activeProjects: 11,
@@ -1763,11 +1763,11 @@ class DatabaseStore {
       },
       {
         id: 'dept_sci',
-        institutionId: 'inst_apex',
+        institutionId: 'inst_rvce',
         name: 'Bioinformatics & Computational Sciences',
         code: 'SCI',
         headName: 'Dr. P. K. Sundaram',
-        headEmail: 'pk.sundaram@apex.edu',
+        headEmail: 'pk.sundaram@rvce.edu.in',
         studentCount: 140,
         facultyCount: 14,
         activeProjects: 9,
@@ -1776,11 +1776,11 @@ class DatabaseStore {
       },
       {
         id: 'dept_civil',
-        institutionId: 'inst_apex',
+        institutionId: 'inst_rvce',
         name: 'Civil & Environmental Engineering',
         code: 'CIVIL',
         headName: 'Dr. R. S. Patil',
-        headEmail: 'rs.patil@apex.edu',
+        headEmail: 'rs.patil@rvce.edu.in',
         studentCount: 220,
         facultyCount: 18,
         activeProjects: 8,
@@ -1789,11 +1789,11 @@ class DatabaseStore {
       },
       {
         id: 'dept_mech',
-        institutionId: 'inst_apex',
+        institutionId: 'inst_rvce',
         name: 'Mechanical Engineering & Automation',
         code: 'MECH',
         headName: 'Dr. V. K. Sharma',
-        headEmail: 'vk.sharma@apex.edu',
+        headEmail: 'vk.sharma@rvce.edu.in',
         studentCount: 280,
         facultyCount: 20,
         activeProjects: 12,
@@ -2654,7 +2654,7 @@ class DatabaseStore {
           id: es.id!,
           name: es.name!,
           email: es.email!,
-          institutionId: 'inst_apex',
+          institutionId: 'inst_rvce',
           studentId: es.usn!,
           usn: es.usn!,
           degreeLevel: es.degreeLevel || 'UG',
@@ -2732,7 +2732,7 @@ class DatabaseStore {
         const assignedTime = new Date(Date.now() - daysAgo * 86400000).toISOString();
         assignments.push({
           id: `casgn_${studentId}`,
-          institutionId: 'inst_apex',
+          institutionId: 'inst_rvce',
           studentId,
           professorId: profId,
           department: stu.department,
@@ -2968,7 +2968,7 @@ class DatabaseStore {
         const deptPrefix = stu.department.substring(0, 2).toUpperCase();
         const progressRecord: StudentProgress = {
           id: `sprog_${stu.id}`,
-          institutionId: 'inst_apex',
+          institutionId: 'inst_rvce',
           studentId: stu.id,
           cgpa,
           semesterSGPAs: [
@@ -3019,7 +3019,7 @@ class DatabaseStore {
       this.data.counsellingSessions = [
         {
           id: 'csess_1',
-          institutionId: 'inst_apex',
+          institutionId: 'inst_rvce',
           assignmentId: 'casgn_usr_akash',
           studentId: 'usr_akash',
           studentName: 'Akash Bhagoji',
@@ -3048,7 +3048,7 @@ class DatabaseStore {
         },
         {
           id: 'csess_2',
-          institutionId: 'inst_apex',
+          institutionId: 'inst_rvce',
           assignmentId: 'casgn_usr_akash',
           studentId: 'usr_akash',
           studentName: 'Akash Bhagoji',
@@ -3073,7 +3073,7 @@ class DatabaseStore {
         },
         {
           id: 'csess_3',
-          institutionId: 'inst_apex',
+          institutionId: 'inst_rvce',
           assignmentId: 'casgn_usr_stu_rohan',
           studentId: 'usr_stu_rohan',
           studentName: 'Rohan Nadkarni',
@@ -3102,7 +3102,7 @@ class DatabaseStore {
         },
         {
           id: 'csess_4',
-          institutionId: 'inst_apex',
+          institutionId: 'inst_rvce',
           assignmentId: 'casgn_usr_stu_rohan',
           studentId: 'usr_stu_rohan',
           studentName: 'Rohan Nadkarni',
@@ -3127,7 +3127,7 @@ class DatabaseStore {
         },
         {
           id: 'csess_5',
-          institutionId: 'inst_apex',
+          institutionId: 'inst_rvce',
           assignmentId: 'casgn_usr_sneha',
           studentId: 'usr_sneha',
           studentName: 'Sneha Kulkarni',
@@ -3152,7 +3152,7 @@ class DatabaseStore {
         },
         {
           id: 'csess_6',
-          institutionId: 'inst_apex',
+          institutionId: 'inst_rvce',
           assignmentId: 'casgn_usr_stu_kiran',
           studentId: 'usr_stu_kiran',
           studentName: 'Kiran Kumar R',
@@ -3181,7 +3181,7 @@ class DatabaseStore {
         },
         {
           id: 'csess_7',
-          institutionId: 'inst_apex',
+          institutionId: 'inst_rvce',
           assignmentId: 'casgn_usr_priya',
           studentId: 'usr_priya',
           studentName: 'Priya Sharma',
@@ -3217,7 +3217,7 @@ class DatabaseStore {
       this.data.counsellingConcerns = [
         {
           id: 'cconc_1',
-          institutionId: 'inst_apex',
+          institutionId: 'inst_rvce',
           studentId: 'usr_akash',
           studentName: 'Akash Bhagoji',
           studentUsn: '1RV21CS089',
@@ -3235,7 +3235,7 @@ class DatabaseStore {
         },
         {
           id: 'cconc_2',
-          institutionId: 'inst_apex',
+          institutionId: 'inst_rvce',
           studentId: 'usr_stu_rohan',
           studentName: 'Rohan Nadkarni',
           studentUsn: '1RV21CS104',
@@ -3252,7 +3252,7 @@ class DatabaseStore {
         },
         {
           id: 'cconc_3',
-          institutionId: 'inst_apex',
+          institutionId: 'inst_rvce',
           studentId: 'usr_stu_aditya',
           studentName: 'Aditya Kulkarni',
           studentUsn: '1RV22CS018',
@@ -3269,7 +3269,7 @@ class DatabaseStore {
         },
         {
           id: 'cconc_4',
-          institutionId: 'inst_apex',
+          institutionId: 'inst_rvce',
           studentId: 'usr_stu_harish',
           studentName: 'Harish V',
           studentUsn: '1RV24MC008',
@@ -3294,7 +3294,7 @@ class DatabaseStore {
       this.data.counsellingActionItems = [
         {
           id: 'cact_1',
-          institutionId: 'inst_apex',
+          institutionId: 'inst_rvce',
           studentId: 'usr_akash',
           studentName: 'Akash Bhagoji',
           professorId: 'usr_prof_rao',
@@ -3313,7 +3313,7 @@ class DatabaseStore {
         },
         {
           id: 'cact_2',
-          institutionId: 'inst_apex',
+          institutionId: 'inst_rvce',
           studentId: 'usr_akash',
           studentName: 'Akash Bhagoji',
           professorId: 'usr_prof_rao',
@@ -3333,7 +3333,7 @@ class DatabaseStore {
         },
         {
           id: 'cact_3',
-          institutionId: 'inst_apex',
+          institutionId: 'inst_rvce',
           studentId: 'usr_stu_rohan',
           studentName: 'Rohan Nadkarni',
           professorId: 'usr_prof_rao',
@@ -3351,7 +3351,7 @@ class DatabaseStore {
         },
         {
           id: 'cact_4',
-          institutionId: 'inst_apex',
+          institutionId: 'inst_rvce',
           studentId: 'usr_stu_aditya',
           studentName: 'Aditya Kulkarni',
           professorId: 'usr_prof_rao',
@@ -3367,7 +3367,7 @@ class DatabaseStore {
         },
         {
           id: 'cact_5',
-          institutionId: 'inst_apex',
+          institutionId: 'inst_rvce',
           studentId: 'usr_stu_kiran',
           studentName: 'Kiran Kumar R',
           professorId: 'usr_prof_dharani',
@@ -3391,7 +3391,7 @@ class DatabaseStore {
       this.data.counsellingAuditLogs = [
         {
           id: 'caudit_1',
-          institutionId: 'inst_apex',
+          institutionId: 'inst_rvce',
           actorId: 'usr_principal',
           actorName: 'Dr. H. V. Venkatesh',
           actorRole: 'COLLEGE_ADMIN',
@@ -3402,7 +3402,7 @@ class DatabaseStore {
         },
         {
           id: 'caudit_2',
-          institutionId: 'inst_apex',
+          institutionId: 'inst_rvce',
           actorId: 'usr_prof_rao',
           actorName: 'Dr. Rajeshwar Rao',
           actorRole: 'FACULTY',
@@ -3416,7 +3416,7 @@ class DatabaseStore {
         },
         {
           id: 'caudit_3',
-          institutionId: 'inst_apex',
+          institutionId: 'inst_rvce',
           actorId: 'usr_prof_rao',
           actorName: 'Dr. Rajeshwar Rao',
           actorRole: 'FACULTY',
@@ -3453,7 +3453,7 @@ class DatabaseStore {
     const log: CounsellingAuditLog = {
       ...entry,
       id: `caudit_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-      institutionId: 'inst_apex',
+      institutionId: 'inst_rvce',
       timestamp: new Date().toISOString(),
     };
     this.data.counsellingAuditLogs.unshift(log);
@@ -3610,7 +3610,7 @@ class DatabaseStore {
 
         const newAsgn: CounsellingAssignment = {
           id: `casgn_${studentId}`,
-          institutionId: 'inst_apex',
+          institutionId: 'inst_rvce',
           studentId,
           professorId: prof.id,
           department: stu.department,
@@ -3650,7 +3650,7 @@ class DatabaseStore {
     const maxLimit = this.getMaxStudentsPerProfessor();
     const normInst = (id?: string) => {
       const v = (id || '').trim();
-      return !v || v === 'inst_apex' || v === 'inst_rvce_1' || v === 'inst_rvce' ? 'inst_rvce' : v;
+      return !v || v === 'inst_rvce' || v === 'inst_rvce_1' || v === 'inst_rvce' ? 'inst_rvce' : v;
     };
     const actorInst = normInst(actor.institutionId);
     const sameInst = (id?: string) => actor.role === 'ADMIN' || normInst(id) === actorInst;
@@ -3733,7 +3733,7 @@ class DatabaseStore {
       const stu = this.getUserById(studentId);
       const created: StudentProgress = {
         id: `sprog_${studentId}`,
-        institutionId: 'inst_apex',
+        institutionId: 'inst_rvce',
         studentId,
         cgpa: updates.cgpa ?? stu?.gpa ?? 8.0,
         semesterSGPAs: updates.semesterSGPAs || [],
@@ -4211,7 +4211,7 @@ class DatabaseStore {
         a.updatedAt = a.createdAt || new Date().toISOString();
         changed = true;
       }
-      if (!a.institutionId || a.institutionId === 'inst_apex' || a.institutionId === 'inst_rvce_1') {
+      if (!a.institutionId || a.institutionId === 'inst_rvce' || a.institutionId === 'inst_rvce_1') {
         a.institutionId = 'inst_rvce';
         changed = true;
       }

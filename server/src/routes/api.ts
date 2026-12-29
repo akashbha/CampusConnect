@@ -2172,7 +2172,7 @@ const REFRESH_COOKIE_OPTIONS = {
       name: name.trim(),
       code: code.trim().toUpperCase(),
       headName: headName.trim(),
-      headEmail: headEmail?.trim() || `${code.toLowerCase()}.head@apex.edu`,
+      headEmail: headEmail?.trim() || `${code.toLowerCase()}.head@rvce.edu.in`,
       studentCount: Number(studentCount) || 120,
       facultyCount: Number(facultyCount) || 10,
       activeProjects: 0,

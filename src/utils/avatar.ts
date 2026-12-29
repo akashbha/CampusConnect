@@ -15,42 +15,42 @@ export const PRESET_ANIMATED_AVATARS: Record<string, string> = {
   // Students
   usr_akash:
     'https://api.dicebear.com/7.x/avataaars/svg?seed=AkashBhagoji&backgroundColor=b6e3f4',
-  'demo.student@apex.edu':
+  'demo.student@rvce.edu.in':
     'https://api.dicebear.com/7.x/avataaars/svg?seed=AkashBhagoji&backgroundColor=b6e3f4',
 
   usr_priya:
     'https://api.dicebear.com/7.x/avataaars/svg?seed=PriyaSharma&backgroundColor=ffd5dc',
-  'priya.sharma@apex.edu':
+  'priya.sharma@rvce.edu.in':
     'https://api.dicebear.com/7.x/avataaars/svg?seed=PriyaSharma&backgroundColor=ffd5dc',
 
   usr_rahul:
     'https://api.dicebear.com/7.x/avataaars/svg?seed=RahulVerma&backgroundColor=c0aede',
-  'rahul.verma@apex.edu':
+  'rahul.verma@rvce.edu.in':
     'https://api.dicebear.com/7.x/avataaars/svg?seed=RahulVerma&backgroundColor=c0aede',
 
   usr_ananya:
     'https://api.dicebear.com/7.x/avataaars/svg?seed=AnanyaIyer&backgroundColor=ffdfbf',
-  'ananya.iyer@apex.edu':
+  'ananya.iyer@rvce.edu.in':
     'https://api.dicebear.com/7.x/avataaars/svg?seed=AnanyaIyer&backgroundColor=ffdfbf',
 
   usr_vivek:
     'https://api.dicebear.com/7.x/avataaars/svg?seed=VivekPatel&backgroundColor=d1d4f9',
-  'vivek.patel@apex.edu':
+  'vivek.patel@rvce.edu.in':
     'https://api.dicebear.com/7.x/avataaars/svg?seed=VivekPatel&backgroundColor=d1d4f9',
 
   usr_sneha:
     'https://api.dicebear.com/7.x/avataaars/svg?seed=SnehaKulkarni&backgroundColor=ffd5dc',
-  'sneha.kulkarni@apex.edu':
+  'sneha.kulkarni@rvce.edu.in':
     'https://api.dicebear.com/7.x/avataaars/svg?seed=SnehaKulkarni&backgroundColor=ffd5dc',
 
   usr_arjun:
     'https://api.dicebear.com/7.x/avataaars/svg?seed=ArjunDeshmukh&backgroundColor=b6e3f4',
-  'arjun.deshmukh@apex.edu':
+  'arjun.deshmukh@rvce.edu.in':
     'https://api.dicebear.com/7.x/avataaars/svg?seed=ArjunDeshmukh&backgroundColor=b6e3f4',
 
   usr_meera:
     'https://api.dicebear.com/7.x/avataaars/svg?seed=MeeraNambiar&backgroundColor=c0aede',
-  'meera.nambiar@apex.edu':
+  'meera.nambiar@rvce.edu.in':
     'https://api.dicebear.com/7.x/avataaars/svg?seed=MeeraNambiar&backgroundColor=c0aede',
 
   // Administration
@@ -62,29 +62,23 @@ export const PRESET_ANIMATED_AVATARS: Record<string, string> = {
   // Faculty / Professors
   usr_prof_rao:
     'https://api.dicebear.com/7.x/avataaars/svg?seed=DrRajeshwarRao&backgroundColor=d1d4f9',
-  'rajeshwar.rao@apex.edu':
-    'https://api.dicebear.com/7.x/avataaars/svg?seed=DrRajeshwarRao&backgroundColor=d1d4f9',
   'rajeshwar.rao@rvce.edu.in':
     'https://api.dicebear.com/7.x/avataaars/svg?seed=DrRajeshwarRao&backgroundColor=d1d4f9',
 
   usr_prof_raman:
-    'https://api.dicebear.com/7.x/avataaars/svg?seed=DrSunitaRaman&backgroundColor=ffdfbf',
-  'sunita.raman@apex.edu':
     'https://api.dicebear.com/7.x/avataaars/svg?seed=DrSunitaRaman&backgroundColor=ffdfbf',
   'sunita.raman@rvce.edu.in':
     'https://api.dicebear.com/7.x/avataaars/svg?seed=DrSunitaRaman&backgroundColor=ffdfbf',
 
   usr_prof_dharani:
     'https://api.dicebear.com/7.x/avataaars/svg?seed=DrAndheDharani&backgroundColor=b6e3f4',
-  'hod.mca@apex.edu':
+  'hod.mca@rvce.edu.in':
     'https://api.dicebear.com/7.x/avataaars/svg?seed=DrAndheDharani&backgroundColor=b6e3f4',
-  'hod.mca.alt@apex.edu':
+  'hod.mca.alt@rvce.edu.in':
     'https://api.dicebear.com/7.x/avataaars/svg?seed=DrAndheDharani&backgroundColor=b6e3f4',
 
   // Institution Head / Principal
   usr_principal:
-    'https://api.dicebear.com/7.x/avataaars/svg?seed=DrVenkateshPrincipal&backgroundColor=c0aede',
-  'principal@apex.edu':
     'https://api.dicebear.com/7.x/avataaars/svg?seed=DrVenkateshPrincipal&backgroundColor=c0aede',
   'principal@rvce.edu.in':
     'https://api.dicebear.com/7.x/avataaars/svg?seed=DrVenkateshPrincipal&backgroundColor=c0aede',

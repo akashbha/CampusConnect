@@ -11,7 +11,15 @@ const {campusRouter}=await import('../server/src/routes/campus');
 const app=express();app.use(express.json());app.use('/campus',campusRouter);
 const server=app.listen(0,'127.0.0.1');await new Promise(resolve=>server.once('listening',resolve));
 const users=db.getUsers().filter(u=>u.role==='STUDENT'&&u.status==='ACTIVE');
-const owner=users[0],peer=users.find(u=>u.id!==owner.id&&u.institutionId===owner.institutionId)!,outsider=users.find(u=>u.institutionId!==owner.institutionId)!;
+const owner=users[0],peer=users.find(u=>u.id!==owner.id&&u.institutionId===owner.institutionId)!;
+const outsider=db.createUser({
+ ...peer,
+ id:'usr_foreign_campus_test',
+ email:'outsider@foreign.edu',
+ institutionId:'inst_foreign_test',
+ usn:'1FR24CS001',
+ studentId:'1FR24CS001',
+});
 async function call(user:typeof owner,route:string,body?:object){
  const res=await fetch('http://127.0.0.1:'+(server.address() as any).port+'/campus'+route,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+generateTokens(user.id).accessToken,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});return {status:res.status,...await res.json()};
 }

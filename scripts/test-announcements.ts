@@ -64,16 +64,16 @@ async function runTests() {
     console.log('\nRunning Official Announcements & Circulars Integration Tests...\n');
 
     // Authenticate existing roles
-    const principalToken = await loginAs(baseUrl, 'principal@apex.edu', 'Principal@123');
-    const deanRaoToken = await loginAs(baseUrl, 'rajeshwar.rao@apex.edu', 'Faculty@123');
-    const hodDharaniToken = await loginAs(baseUrl, 'hod.mca@apex.edu', 'Faculty@123');
-    const unauthFacultyToken = await loginAs(baseUrl, 'sunita.raman@apex.edu', 'Faculty@123');
-    const studentToken = await loginAs(baseUrl, 'demo.student@apex.edu', 'Student@123');
+    const principalToken = await loginAs(baseUrl, 'principal@rvce.edu.in', 'Principal@123');
+    const deanRaoToken = await loginAs(baseUrl, 'rajeshwar.rao@rvce.edu.in', 'Faculty@123');
+    const hodDharaniToken = await loginAs(baseUrl, 'hod.mca@rvce.edu.in', 'Faculty@123');
+    const unauthFacultyToken = await loginAs(baseUrl, 'sunita.raman@rvce.edu.in', 'Faculty@123');
+    const studentToken = await loginAs(baseUrl, 'demo.student@rvce.edu.in', 'Student@123');
 
     await check('Shared demo password cannot bypass stored password verification', async () => {
       const result = await reqJson(baseUrl, '/auth/login', {
         method: 'POST',
-        body: { email: 'principal@apex.edu', password: 'password' },
+        body: { email: 'principal@rvce.edu.in', password: 'password' },
       });
       assert.equal(result.status, 401);
     });

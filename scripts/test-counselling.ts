@@ -64,10 +64,10 @@ async function runTests() {
   try {
     console.log('\nRunning Counselling & SQLite Diff Integrity Tests...\n');
 
-    const principal = await loginAs(baseUrl, 'principal@apex.edu', 'Principal@123');
-    const profRao = await loginAs(baseUrl, 'rajeshwar.rao@apex.edu', 'Faculty@123');
-    const profRaman = await loginAs(baseUrl, 'sunita.raman@apex.edu', 'Faculty@123');
-    const student = await loginAs(baseUrl, 'demo.student@apex.edu', 'Student@123');
+    const principal = await loginAs(baseUrl, 'principal@rvce.edu.in', 'Principal@123');
+    const profRao = await loginAs(baseUrl, 'rajeshwar.rao@rvce.edu.in', 'Faculty@123');
+    const profRaman = await loginAs(baseUrl, 'sunita.raman@rvce.edu.in', 'Faculty@123');
+    const student = await loginAs(baseUrl, 'demo.student@rvce.edu.in', 'Student@123');
 
     // Create foreign institution student for scoping tests
     const nowIso = new Date().toISOString();
