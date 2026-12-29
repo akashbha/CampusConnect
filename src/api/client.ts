@@ -1,4 +1,5 @@
-const API_BASE = '/api';
+const configuredApiOrigin = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+const API_BASE = configuredApiOrigin ? `${configuredApiOrigin}/api` : '/api';
 
 class ApiClient {
   private accessToken: string | null = null;

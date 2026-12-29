@@ -144,7 +144,9 @@ export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       return;
     }
 
-    const newSocket = io(window.location.origin, {
+    const configuredApiOrigin = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+    const newSocket = io(configuredApiOrigin || window.location.origin, {
+      withCredentials: true,
       auth: (cb) => {
         cb({ token: api.getAccessToken() });
       },
