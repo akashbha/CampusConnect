@@ -406,7 +406,7 @@ export const Admin: React.FC = () => {
                   <XAxis dataKey="name" tick={{ fontSize: 11 }} stroke="#64748b" />
                   <YAxis tick={{ fontSize: 11 }} stroke="#64748b" />
                   <Tooltip />
-                  <Bar dataKey="students" fill="#2563eb" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="students" fill="#365c47" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

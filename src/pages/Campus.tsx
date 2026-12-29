@@ -1,6 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Plus, Trash2 } from 'lucide-react';
+import {
+  ArrowLeft,
+  Bell,
+  MoreHorizontal,
+  Plus,
+  ShieldAlert,
+  Trash2,
+  UserX,
+  X,
+} from 'lucide-react';
 import { MediaPicker } from '../components/common/MediaPicker';
 import { UserAvatar } from '../components/common/UserAvatar';
 import { StoriesTray, type CampusStory } from '../components/campus/StoriesTray';
@@ -39,7 +48,10 @@ type Post = CampusStory & {
   verified: number;
 };
 
-const control = 'rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:border-brand-500 focus:outline-none';
+type UtilityDrawer = 'none' | 'digest' | 'blocks' | 'reports';
+
+const control =
+  'rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-brand-500 focus:outline-none';
 
 export default function Campus() {
   const [attachment, setAttachment] = useState<MessageAttachment | null>(null);
@@ -57,6 +69,11 @@ export default function Campus() {
   const [reports, setReports] = useState<{ post: string; title: string; reason: string }[]>([]);
   const [theme, setTheme] = useState('Ocean');
   const [tasks, setTasks] = useState<{ id: string; title: string; due: string; done: number }[]>([]);
+
+  const [composerOpen, setComposerOpen] = useState(false);
+  const [utilityPanel, setUtilityPanel] = useState<UtilityDrawer>('none');
+  const [menuPostId, setMenuPostId] = useState<string | null>(null);
+  const [reportReason, setReportReason] = useState('');
 
   const admin = ['ADMIN', 'COLLEGE_ADMIN'].includes(user?.role || '');
 
@@ -94,6 +111,19 @@ export default function Campus() {
     return () => clearInterval(timer);
   }, []);
 
+  // Close menus on Escape
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setComposerOpen(false);
+        setMenuPostId(null);
+        setUtilityPanel('none');
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   async function changeBlock(person: string, remove = false) {
     const r = await api.post('/campus/blocks', { person, remove });
     if (!r.success) {
@@ -101,6 +131,7 @@ export default function Campus() {
       return;
     }
     setRoom('');
+    setMenuPostId(null);
     await refreshControls();
     await load();
     setNotice(remove ? 'Member unblocked.' : 'Member blocked in Campus life.');
@@ -131,6 +162,7 @@ export default function Campus() {
       if (!r.success) throw Error(r.error?.message);
       form.reset();
       setAttachment(null);
+      setComposerOpen(false);
       setFilter(kind === 'Story' ? 'All' : kind);
       await load();
     } catch (err) {
@@ -175,6 +207,7 @@ export default function Campus() {
   }
 
   const stories = posts.filter((p) => p.kind === 'Story');
+  const digestPosts = posts.filter((p) => p.mentioned || p.mine || p.joined || p.owner === user?.id);
   const feedPosts = posts.filter((p) => {
     if (filter === 'All') return p.kind !== 'Story';
     if (filter === 'My achievements') return p.kind === 'Achievement' && p.owner === user?.id;
@@ -186,12 +219,15 @@ export default function Campus() {
     theme === 'Plum'
       ? 'from-fuchsia-950 via-purple-900 to-rose-900'
       : theme === 'Ocean'
-      ? 'from-brand-950 via-brand-800 to-cyan-900'
+      ? 'from-brand-950 via-brand-800 to-brand-900'
       : 'from-emerald-950 via-emerald-900 to-teal-900';
+
+  const toggleUtility = (panel: UtilityDrawer) =>
+    setUtilityPanel((current) => (current === panel ? 'none' : panel));
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-6 sm:p-8 space-y-5">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-3">
         <Link
           to="/dashboard"
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-slate-900"
@@ -199,24 +235,34 @@ export default function Campus() {
           <ArrowLeft className="h-4 w-4" />
           Dashboard
         </Link>
-        <select
-          aria-label="Campus theme"
-          className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700"
-          value={theme}
-          onChange={async (e) => {
-            const next = e.target.value;
-            const r = await api.post('/campus/preferences', { theme: next });
-            if (r.success) setTheme(next);
-          }}
-        >
-          {['Forest', 'Plum', 'Ocean'].map((t) => (
-            <option key={t}>{t}</option>
-          ))}
-        </select>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setComposerOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-brand-700"
+          >
+            <Plus className="h-4 w-4" />
+            New Post
+          </button>
+          <select
+            aria-label="Campus theme"
+            className="rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-semibold text-slate-700"
+            value={theme}
+            onChange={async (e) => {
+              const next = e.target.value;
+              const r = await api.post('/campus/preferences', { theme: next });
+              if (r.success) setTheme(next);
+            }}
+          >
+            {['Forest', 'Plum', 'Ocean'].map((t) => (
+              <option key={t}>{t}</option>
+            ))}
+          </select>
+        </div>
       </div>
 
       {/* Campus Header */}
-      <header className={`rounded-2xl bg-gradient-to-br ${headerBg} p-6 text-white shadow-sm`}>
+      <header className={`rounded-2xl bg-gradient-to-br ${headerBg} p-6 text-white`}>
         <h1 className="text-3xl font-bold tracking-tight">Campus Life</h1>
         <p className="mt-1.5 text-sm text-white/80">
           {stories.length} active stories · {posts.filter((p) => p.joined).length} rooms joined ·{' '}
@@ -236,150 +282,188 @@ export default function Campus() {
       />
 
       {notice && (
-        <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-medium text-emerald-800">
+        <p
+          role="status"
+          className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-medium text-emerald-800"
+        >
           {notice}
         </p>
       )}
       {error && (
-        <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-medium text-rose-700">
+        <p
+          role="alert"
+          className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-medium text-rose-700"
+        >
           {error}
         </p>
       )}
 
-      {/* Compact utilities */}
-      <div className="flex flex-wrap gap-2 text-xs">
-        <details className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 shadow-2xs">
-          <summary className="cursor-pointer font-semibold text-slate-700">Your campus digest</summary>
-          <div className="mt-2 space-y-1 text-slate-600">
-            {posts
-              .filter((p) => p.mentioned || p.mine || p.joined || p.owner === user?.id)
-              .map((p) => (
-                <p key={p.id}>
-                  {p.mentioned ? 'Mentioned you' : p.mine ? 'Appointment' : p.joined ? 'Joined' : 'Your post'} ·{' '}
-                  {p.title}
-                  {p.starts ? ' · ' + new Date(p.starts).toLocaleString() : ''}
-                </p>
-              ))}
-            {!posts.some((p) => p.mentioned || p.mine || p.joined || p.owner === user?.id) && (
-              <p>Your mentions, bookings and rooms will appear here.</p>
-            )}
-          </div>
-        </details>
+      {/* Clean utility toolbar */}
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={() => toggleUtility('digest')}
+          aria-expanded={utilityPanel === 'digest'}
+          className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
+            utilityPanel === 'digest'
+              ? 'border-brand-600 bg-brand-600 text-white'
+              : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+          }`}
+        >
+          <Bell className="h-3.5 w-3.5" />
+          Digest ({digestPosts.length})
+        </button>
 
-        <details className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 shadow-2xs">
-          <summary className="cursor-pointer font-semibold text-slate-700">
-            Blocked members ({blocks.length})
-          </summary>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {blocks.map((b) => (
-              <button key={b.id} className={control} onClick={() => changeBlock(b.id, true)}>
-                Unblock {b.name}
-              </button>
-            ))}
-          </div>
-        </details>
+        <button
+          type="button"
+          onClick={() => toggleUtility('blocks')}
+          aria-expanded={utilityPanel === 'blocks'}
+          className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
+            utilityPanel === 'blocks'
+              ? 'border-brand-600 bg-brand-600 text-white'
+              : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+          }`}
+        >
+          <UserX className="h-3.5 w-3.5" />
+          Blocked ({blocks.length})
+        </button>
 
         {admin && (
-          <details className="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 shadow-2xs">
-            <summary className="cursor-pointer font-semibold text-amber-800">
-              Review reports ({reports.length})
-            </summary>
-            <div className="mt-2 space-y-2">
-              {reports.map((r, i) => (
-                <div key={i} className="space-y-1">
-                  <p className="font-medium text-slate-800">
-                    {r.title} · {r.reason}
-                  </p>
-                  <div className="flex gap-2">
-                    {[false, true].map((remove) => (
+          <button
+            type="button"
+            onClick={() => toggleUtility('reports')}
+            aria-expanded={utilityPanel === 'reports'}
+            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
+              utilityPanel === 'reports'
+                ? 'border-amber-600 bg-amber-600 text-white'
+                : 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'
+            }`}
+          >
+            <ShieldAlert className="h-3.5 w-3.5" />
+            Reports ({reports.length})
+          </button>
+        )}
+      </div>
+
+      {/* Expandable Utility Panel */}
+      {utilityPanel !== 'none' && (
+        <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2.5">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              {utilityPanel === 'digest'
+                ? 'Your Campus Digest'
+                : utilityPanel === 'blocks'
+                ? 'Blocked Members'
+                : 'Reported Posts'}
+            </h2>
+            <button
+              type="button"
+              onClick={() => setUtilityPanel('none')}
+              aria-label="Close panel"
+              className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          {utilityPanel === 'digest' && (
+            <div className="space-y-1.5 text-sm text-slate-700">
+              {digestPosts.length === 0 ? (
+                <p className="text-xs text-slate-500">
+                  Your mentions, office hour bookings, and joined rooms will appear here.
+                </p>
+              ) : (
+                digestPosts.map((p) => (
+                  <div
+                    key={p.id}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs"
+                  >
+                    <span className="font-medium text-slate-800">
+                      <span className="mr-1.5 rounded bg-brand-100 px-1.5 py-0.5 text-[10px] font-bold text-brand-800">
+                        {p.mentioned ? 'Mention' : p.mine ? 'Booked' : p.joined ? 'Joined' : 'Yours'}
+                      </span>
+                      {p.title}
+                    </span>
+                    {p.starts && (
+                      <span className="text-slate-500">{new Date(p.starts).toLocaleString()}</span>
+                    )}
+                  </div>
+                ))
+              )}
+            </div>
+          )}
+
+          {utilityPanel === 'blocks' && (
+            <div className="flex flex-wrap gap-2">
+              {blocks.length === 0 ? (
+                <p className="text-xs text-slate-500">You have not blocked any campus members.</p>
+              ) : (
+                blocks.map((b) => (
+                  <button
+                    key={b.id}
+                    type="button"
+                    className={control}
+                    onClick={() => changeBlock(b.id, true)}
+                  >
+                    Unblock {b.name}
+                  </button>
+                ))
+              )}
+            </div>
+          )}
+
+          {utilityPanel === 'reports' && admin && (
+            <div className="space-y-2.5">
+              {reports.length === 0 ? (
+                <p className="text-xs text-slate-500">No pending campus reports.</p>
+              ) : (
+                reports.map((r, i) => (
+                  <div
+                    key={i}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-amber-50/70 px-3.5 py-2.5 text-xs"
+                  >
+                    <div>
+                      <p className="font-bold text-slate-900">{r.title}</p>
+                      <p className="text-slate-600">{r.reason}</p>
+                    </div>
+                    <div className="flex gap-2">
                       <button
-                        key={String(remove)}
-                        className={control}
+                        type="button"
+                        className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-semibold text-slate-700 hover:bg-slate-50"
                         onClick={async () => {
-                          const result = await api.post('/campus/moderate', { post: r.post, remove });
+                          const result = await api.post('/campus/moderate', { post: r.post, remove: false });
                           if (result.success) {
                             await refreshControls();
                             await load();
                           } else setError('Review failed.');
                         }}
                       >
-                        {remove ? 'Remove post' : 'Dismiss'}
+                        Dismiss
                       </button>
-                    ))}
+                      <button
+                        type="button"
+                        className="rounded-lg bg-rose-600 px-3 py-1.5 font-semibold text-white hover:bg-rose-700"
+                        onClick={async () => {
+                          const result = await api.post('/campus/moderate', { post: r.post, remove: true });
+                          if (result.success) {
+                            await refreshControls();
+                            await load();
+                          } else setError('Review failed.');
+                        }}
+                      >
+                        Remove Post
+                      </button>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))
+              )}
             </div>
-          </details>
-        )}
-      </div>
-
-      {/* Share composer */}
-      <details className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-        <summary className="flex cursor-pointer items-center gap-2 text-sm font-bold text-slate-800">
-          <Plus className="h-4 w-4 text-brand-600" />
-          Share post, poll, build room, or achievement
-        </summary>
-        <form onSubmit={publish} className="grid gap-3 pt-4">
-          <select
-            aria-label="Post type"
-            className={control}
-            value={kind}
-            onChange={(e) => setKind(e.target.value)}
-          >
-            {kinds
-              .filter((k) => k !== 'Office hours' || user?.role !== 'STUDENT')
-              .map((k) => (
-                <option key={k}>{k}</option>
-              ))}
-          </select>
-          <input
-            name="title"
-            aria-label="Title"
-            placeholder={kind === 'Poll' ? 'Ask a yes or no question' : 'Title'}
-            required
-            maxLength={100}
-            className={control}
-          />
-          <textarea
-            name="body"
-            aria-label="Details"
-            placeholder="Details"
-            maxLength={1200}
-            rows={2}
-            className={control}
-          />
-          {kind === 'Story' && (
-            <label className="text-xs font-medium text-slate-600 space-y-1 block">
-              Mention a teammate
-              <select className={`block w-full ${control}`} name="mention">
-                <option value="">No mention</option>
-                {people.map((person) => (
-                  <option key={person.id} value={person.id}>
-                    {person.name}
-                  </option>
-                ))}
-              </select>
-            </label>
           )}
-          {kind === 'Office hours' && (
-            <label className="text-xs font-medium text-slate-600 space-y-1 block">
-              Appointment start (30 min slot)
-              <input required type="datetime-local" name="starts" step="1800" className={`block w-full ${control}`} />
-            </label>
-          )}
-          <MediaPicker value={attachment} onChange={setAttachment} />
-          <button
-            disabled={busy}
-            className="rounded-xl bg-brand-600 py-2.5 text-sm font-bold text-white hover:bg-brand-700 disabled:opacity-60"
-          >
-            {busy ? 'Publishing…' : 'Publish'}
-          </button>
-        </form>
-      </details>
+        </section>
+      )}
 
       {/* Filter pills */}
-      <div className="flex gap-2 overflow-x-auto pb-1">
+      <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
         {['All', 'My achievements', 'My rooms', ...kinds.filter((k) => k !== 'Story')].map((k) => (
           <button
             key={k}
@@ -401,7 +485,7 @@ export default function Campus() {
         {feedPosts.map((p) => (
           <article
             key={p.id}
-            className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm break-words"
+            className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 break-words"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
@@ -418,7 +502,7 @@ export default function Campus() {
                   <p className="text-[11px] font-medium text-slate-500">{p.kind}</p>
                 </div>
               </div>
-              {p.owner === user?.id && (
+              {p.owner === user?.id ? (
                 <button
                   type="button"
                   onClick={() => act(p.id, 'delete')}
@@ -427,16 +511,77 @@ export default function Campus() {
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
+              ) : (
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMenuPostId(menuPostId === p.id ? null : p.id);
+                      setReportReason('');
+                    }}
+                    aria-label="Post options"
+                    aria-expanded={menuPostId === p.id}
+                    className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                  >
+                    <MoreHorizontal className="h-4 w-4" />
+                  </button>
+                  {menuPostId === p.id && (
+                    <div className="absolute right-0 top-9 z-20 w-64 space-y-2.5 rounded-xl border border-slate-200 bg-white p-3 shadow-lg">
+                      <form
+                        onSubmit={async (e) => {
+                          e.preventDefault();
+                          if (!reportReason.trim()) return;
+                          if (await act(p.id, 'report', reportReason.trim())) {
+                            setReportReason('');
+                            setMenuPostId(null);
+                            setNotice('Report submitted for campus review.');
+                          }
+                        }}
+                        className="space-y-2"
+                      >
+                        <input
+                          required
+                          maxLength={500}
+                          value={reportReason}
+                          onChange={(e) => setReportReason(e.target.value)}
+                          className={`w-full ${control}`}
+                          aria-label="Report reason"
+                          placeholder="Reason for reporting..."
+                        />
+                        <button
+                          type="submit"
+                          className="w-full rounded-lg bg-slate-900 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
+                        >
+                          Report Post
+                        </button>
+                      </form>
+                      <button
+                        type="button"
+                        className="w-full rounded-lg border border-rose-200 bg-rose-50 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+                        onClick={() => changeBlock(p.owner)}
+                      >
+                        Block {p.author}
+                      </button>
+                    </div>
+                  )}
+                </div>
               )}
             </div>
 
             <div className="space-y-1.5">
               <h2 className="text-lg font-bold text-slate-900">{p.title}</h2>
-              {p.body && <p className="text-sm leading-relaxed text-slate-700 whitespace-pre-line">{p.body}</p>}
+              {p.body && (
+                <p className="text-sm leading-relaxed text-slate-700 whitespace-pre-line">{p.body}</p>
+              )}
             </div>
 
             {p.media && imageAttachment(p.media) && (
-              <img loading="lazy" alt={p.title} src={p.media} className="max-h-96 w-full rounded-xl object-cover" />
+              <img
+                loading="lazy"
+                alt={p.title}
+                src={p.media}
+                className="max-h-96 w-full rounded-xl object-cover"
+              />
             )}
             {commonsGif(p.media) && (
               <a
@@ -451,7 +596,9 @@ export default function Campus() {
 
             {p.starts && (
               <div className="flex flex-wrap items-center gap-3 rounded-xl bg-slate-50 px-3.5 py-2.5 text-xs">
-                <time className="font-semibold text-slate-800">{new Date(p.starts).toLocaleString()}</time>
+                <time className="font-semibold text-slate-800">
+                  {new Date(p.starts).toLocaleString()}
+                </time>
                 <span className="text-slate-500">
                   {p.guestName || (p.booked ? 'Booked' : 'Available')}
                 </span>
@@ -516,51 +663,17 @@ export default function Campus() {
                       </>
                     )}
 
-                {p.kind === 'Achievement' && !p.verified && p.owner !== user?.id && user?.role !== 'STUDENT' && (
-                  <button
-                    className="rounded-xl bg-emerald-600 px-3 py-1.5 font-semibold text-white hover:bg-emerald-700"
-                    onClick={() => act(p.id, 'verify')}
-                  >
-                    Verify
-                  </button>
-                )}
-
-                {p.owner !== user?.id && (
-                  <details className="relative">
-                    <summary className="cursor-pointer list-none rounded-lg px-2 py-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700">
-                      •••
-                    </summary>
-                    <div className="mt-2 space-y-2 rounded-xl border border-slate-200 bg-white p-3 shadow-lg">
-                      <form
-                        onSubmit={async (e) => {
-                          e.preventDefault();
-                          const form = e.currentTarget;
-                          if (await act(p.id, 'report', String(new FormData(form).get('reason')))) {
-                            form.reset();
-                            setNotice('Report submitted for campus review.');
-                          }
-                        }}
-                        className="flex gap-2"
-                      >
-                        <input
-                          required
-                          maxLength={500}
-                          className={control}
-                          name="reason"
-                          aria-label="Report reason"
-                          placeholder="Reason"
-                        />
-                        <button className={control}>Report</button>
-                      </form>
-                      <button
-                        className="text-xs font-semibold text-rose-600 hover:underline"
-                        onClick={() => changeBlock(p.owner)}
-                      >
-                        Block {p.author}
-                      </button>
-                    </div>
-                  </details>
-                )}
+                {p.kind === 'Achievement' &&
+                  !p.verified &&
+                  p.owner !== user?.id &&
+                  user?.role !== 'STUDENT' && (
+                    <button
+                      className="rounded-xl bg-emerald-600 px-3 py-1.5 font-semibold text-white hover:bg-emerald-700"
+                      onClick={() => act(p.id, 'verify')}
+                    >
+                      Verify
+                    </button>
+                  )}
               </div>
             </div>
 
@@ -574,7 +687,9 @@ export default function Campus() {
                       checked={!!t.done}
                       onChange={() => {
                         setTasks((current) =>
-                          current.map((item) => (item.id === t.id ? { ...item, done: 1 - item.done } : item))
+                          current.map((item) =>
+                            item.id === t.id ? { ...item, done: 1 - item.done } : item
+                          )
                         );
                         void task(p.id, 'toggle', t.id);
                       }}
@@ -593,7 +708,13 @@ export default function Campus() {
                   }}
                   className="flex flex-wrap gap-2"
                 >
-                  <input className={`flex-1 min-w-40 ${control}`} name="title" placeholder="New task" required maxLength={120} />
+                  <input
+                    className={`flex-1 min-w-40 ${control}`}
+                    name="title"
+                    placeholder="New task"
+                    required
+                    maxLength={120}
+                  />
                   <input className={control} aria-label="Due date" type="date" required name="due" />
                   <button className={control}>Add task</button>
                 </form>
@@ -631,11 +752,119 @@ export default function Campus() {
         ))}
 
         {!feedPosts.length && (
-          <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-10 text-center text-sm text-slate-500">
-            No campus posts in this tab yet — share the first one!
+          <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-10 text-center space-y-3">
+            <p className="text-sm text-slate-500">No campus posts in this tab yet — share the first one!</p>
+            <button
+              type="button"
+              onClick={() => setComposerOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2 text-xs font-bold text-white hover:bg-brand-700"
+            >
+              <Plus className="h-4 w-4" />
+              Create Post
+            </button>
           </div>
         )}
       </div>
+
+      {/* Create Post Modal */}
+      {composerOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Share with your campus"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm"
+        >
+          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden">
+            <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+              <div>
+                <h2 className="text-base font-bold text-slate-900">Share with Your Campus</h2>
+                <p className="text-xs text-slate-500">
+                  Post an achievement, poll, build room, event, or office hour slot
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setComposerOpen(false)}
+                aria-label="Close modal"
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <form onSubmit={publish} className="grid gap-3 p-5">
+              <select
+                aria-label="Post type"
+                className={control}
+                value={kind}
+                onChange={(e) => setKind(e.target.value)}
+              >
+                {kinds
+                  .filter((k) => k !== 'Office hours' || user?.role !== 'STUDENT')
+                  .map((k) => (
+                    <option key={k}>{k}</option>
+                  ))}
+              </select>
+              <input
+                name="title"
+                aria-label="Title"
+                placeholder={kind === 'Poll' ? 'Ask a yes or no question' : 'Title'}
+                required
+                maxLength={100}
+                className={control}
+              />
+              <textarea
+                name="body"
+                aria-label="Details"
+                placeholder="Details"
+                maxLength={1200}
+                rows={3}
+                className={control}
+              />
+              {kind === 'Story' && (
+                <label className="block space-y-1 text-xs font-medium text-slate-600">
+                  Mention a teammate
+                  <select className={`block w-full ${control}`} name="mention">
+                    <option value="">No mention</option>
+                    {people.map((person) => (
+                      <option key={person.id} value={person.id}>
+                        {person.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              {kind === 'Office hours' && (
+                <label className="block space-y-1 text-xs font-medium text-slate-600">
+                  Appointment start (30 min slot)
+                  <input
+                    required
+                    type="datetime-local"
+                    name="starts"
+                    step="1800"
+                    className={`block w-full ${control}`}
+                  />
+                </label>
+              )}
+              <MediaPicker value={attachment} onChange={setAttachment} />
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setComposerOpen(false)}
+                  className="rounded-xl px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100"
+                >
+                  Cancel
+                </button>
+                <button
+                  disabled={busy}
+                  className="rounded-xl bg-brand-600 px-5 py-2 text-xs font-bold text-white hover:bg-brand-700 disabled:opacity-60"
+                >
+                  {busy ? 'Publishing…' : 'Publish'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
