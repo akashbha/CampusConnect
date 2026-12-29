@@ -255,7 +255,7 @@ export default function MyCounsellor() {
 
   if (loading) {
     return (
-      <div className="p-12 text-center bg-white/25  rounded-xl border border-white/30 text-sm font-bold text-slate-600">
+      <div className="p-12 text-center bg-white  rounded-xl border border-slate-200 text-sm font-bold text-slate-600">
         Loading your Faculty Counsellor portal...
       </div>
     );
@@ -264,7 +264,7 @@ export default function MyCounsellor() {
   return (
     <div className="space-y-8 pb-12">
       {/* Assigned Counsellor Hero Card */}
-      <div className="bg-brand-950 via-brand-900/85 to-slate-900/90  border border-white/25 rounded-xl p-6 sm:p-8 text-white shadow-sm">
+      <div className="bg-gradient-to-br from-brand-950 via-brand-900 to-slate-900 border border-brand-800/30 rounded-xl p-6 sm:p-8 text-white shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/20 border border-brand-400/30 text-brand-200 text-xs font-semibold uppercase tracking-wider mb-3">
@@ -308,7 +308,7 @@ export default function MyCounsellor() {
                 name={counsellor.name}
                 role={counsellor.role}
                 id={counsellor.id}
-                className="w-16 h-16 rounded-lg border border-white/30 shadow-md shrink-0"
+                className="w-16 h-16 rounded-lg border border-slate-200 shadow-md shrink-0"
               />
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
@@ -384,7 +384,7 @@ export default function MyCounsellor() {
       )}
 
       {/* Navigation Tabs */}
-      <div className="flex bg-white/25  p-1.5 rounded-lg border border-white/35 space-x-2 overflow-x-auto shadow-xs">
+      <div className="flex bg-white  p-1.5 rounded-lg border border-slate-200 space-x-2 overflow-x-auto shadow-xs">
         <button
           type="button"
           onClick={() => setActiveTab('OVERVIEW')}
@@ -441,7 +441,7 @@ export default function MyCounsellor() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
           <div className="lg:col-span-2 space-y-6">
             {/* Upcoming Appointments */}
-            <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-4">
+            <div className="bg-white  rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2">
                   <Calendar className="w-5 h-5 text-brand-600" />
@@ -465,7 +465,7 @@ export default function MyCounsellor() {
                   {upcomingAppointments.map((sess) => (
                     <div
                       key={sess.id}
-                      className="p-4 rounded-lg bg-white/40 border border-white/45 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      className="p-4 rounded-lg bg-white/40 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     >
                       <div>
                         <div className="flex items-center gap-2">
@@ -496,7 +496,7 @@ export default function MyCounsellor() {
             </div>
 
             {/* Permitted Action Items */}
-            <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-4">
+            <div className="bg-white  rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2">
                   <ClipboardList className="w-5 h-5 text-brand-600" />
@@ -520,7 +520,7 @@ export default function MyCounsellor() {
                   {actionItems.map((item) => (
                     <div
                       key={item.id}
-                      className="p-4 rounded-lg bg-white/40 border border-white/45 space-y-2"
+                      className="p-4 rounded-lg bg-white/40 border border-slate-200 space-y-2"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-semibold text-slate-900">{item.title}</span>
@@ -559,11 +559,11 @@ export default function MyCounsellor() {
 
           {/* Right Column: Attendance & Career Readiness Summary */}
           <div className="space-y-6">
-            <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-4">
+            <div className="bg-white  rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
               <h3 className="text-base font-semibold text-slate-900">Academic & Attendance Snapshot</h3>
               <div className="space-y-2.5">
                 {(progress?.subjectAttendance || []).map((sub) => (
-                  <div key={sub.courseCode} className="p-3 rounded-lg bg-white/35 border border-white/40 text-xs">
+                  <div key={sub.courseCode} className="p-3 rounded-lg bg-white/35 border border-slate-200 text-xs">
                     <div className="flex items-center justify-between font-bold text-slate-900">
                       <span>
                         {sub.courseCode} • {sub.courseName}
@@ -583,7 +583,7 @@ export default function MyCounsellor() {
               </div>
             </div>
 
-            <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-3">
+            <div className="bg-white  rounded-xl border border-slate-200 p-6 shadow-sm space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-semibold text-slate-900">My Career Goal Track</h3>
                 <button
@@ -619,7 +619,7 @@ export default function MyCounsellor() {
 
       {/* TAB 2: APPOINTMENTS & PERMITTED SUMMARIES */}
       {activeTab === 'APPOINTMENTS' && (
-        <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-5">
+        <div className="bg-white  rounded-xl border border-slate-200 p-6 shadow-sm space-y-5">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-lg font-semibold text-slate-900">My Counselling Sessions & Permitted Summaries</h3>
@@ -641,7 +641,7 @@ export default function MyCounsellor() {
           ) : (
             <div className="space-y-4">
               {sessions.map((sess) => (
-                <div key={sess.id} className="p-5 rounded-lg bg-white/40 border border-white/45 space-y-3">
+                <div key={sess.id} className="p-5 rounded-lg bg-white/40 border border-slate-200 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <span className="px-3 py-1 rounded-xl bg-brand-500/15 text-brand-950 text-xs font-semibold">
@@ -693,14 +693,14 @@ export default function MyCounsellor() {
 
       {/* TAB 3: ACTION ITEMS */}
       {activeTab === 'ACTION_ITEMS' && (
-        <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-4">
+        <div className="bg-white  rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
           <h3 className="text-lg font-semibold text-slate-900">Permitted Action Items & Deliverables</h3>
           {actionItems.length === 0 ? (
             <p className="text-xs text-slate-600 py-8 text-center">No action items assigned yet.</p>
           ) : (
             <div className="space-y-4">
               {actionItems.map((item) => (
-                <div key={item.id} className="p-5 rounded-lg bg-white/40 border border-white/45 space-y-3">
+                <div key={item.id} className="p-5 rounded-lg bg-white/40 border border-slate-200 space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <div>
                       <span className="text-sm font-semibold text-slate-900">{item.title}</span>
@@ -718,7 +718,7 @@ export default function MyCounsellor() {
                   )}
 
                   {editingActionId === item.id ? (
-                    <div className="pt-2 border-t border-white/30 space-y-3">
+                    <div className="pt-2 border-t border-slate-200 space-y-3">
                       <textarea
                         rows={2}
                         value={actionProgressNote}
@@ -779,7 +779,7 @@ export default function MyCounsellor() {
 
       {/* TAB 4: STUDENT CONCERNS */}
       {activeTab === 'CONCERNS' && (
-        <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-5">
+        <div className="bg-white  rounded-xl border border-slate-200 p-6 shadow-sm space-y-5">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-lg font-semibold text-slate-900">My Submitted Concerns & Requests for Assistance</h3>
@@ -801,7 +801,7 @@ export default function MyCounsellor() {
           ) : (
             <div className="space-y-4">
               {concerns.map((conc) => (
-                <div key={conc.id} className="p-5 rounded-lg bg-white/40 border border-white/45 space-y-2.5">
+                <div key={conc.id} className="p-5 rounded-lg bg-white/40 border border-slate-200 space-y-2.5">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-semibold text-slate-900">{conc.subject}</span>
                     <span className="text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full bg-brand-500/15 text-brand-900 border border-brand-400/30">
@@ -826,7 +826,7 @@ export default function MyCounsellor() {
 
       {/* TAB 5: PERSONAL CAREER GOALS */}
       {activeTab === 'GOALS' && (
-        <div className="bg-white/25  rounded-xl border border-white/35 p-6 sm:p-8 shadow-sm max-w-2xl">
+        <div className="bg-white  rounded-xl border border-slate-200 p-6 sm:p-8 shadow-sm max-w-2xl">
           <h3 className="text-lg font-semibold text-slate-900 mb-1">Track Personal Career Goals & Readiness</h3>
           <p className="text-xs text-slate-600 font-medium mb-6">
             Keep your career roadmap updated so your faculty counsellor can guide you with relevant referrals, research credits, and mock interviews.

@@ -149,7 +149,6 @@ export default function App() {
             <Route path="/register" element={<Register />} />
 
             {/* STUDENT PORTAL ROUTES */}
-            <Route path="/campus" element={<ProtectedRoute><Campus /></ProtectedRoute>} />
             <Route path="/student/login" element={<StudentLogin />} />
             <Route path="/student/signup" element={<StudentSignup />} />
             <Route
@@ -287,6 +286,7 @@ export default function App() {
               />
 
               {/* Shared Campus Modules */}
+              <Route path="campus" element={<Campus />} />
               <Route path="discover" element={<Discover />} />
               <Route path="profile/:id" element={<Profile />} />
               <Route path="projects" element={<Opportunities />} />

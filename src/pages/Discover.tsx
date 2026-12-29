@@ -256,7 +256,7 @@ export const Discover: React.FC = () => {
         </div>
 
         {/* Quick Skill Filter Pills */}
-        <div className="pt-3 border-t border-white/20 flex items-center gap-1.5 overflow-x-auto pb-1">
+        <div className="pt-3 border-t border-slate-200/70 flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
           <span className="text-xs font-semibold text-slate-600 uppercase tracking-wider shrink-0 mr-1">
             Skills:
           </span>

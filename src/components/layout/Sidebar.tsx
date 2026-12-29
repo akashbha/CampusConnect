@@ -22,7 +22,8 @@ import {
   ClipboardCheck,
   UserCheck,
   Megaphone,
-  SlidersHorizontal
+  SlidersHorizontal,
+  Sparkles
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { api } from '../../api/client';
@@ -95,7 +96,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
     // Default Student
     return [
       { icon: Home, label: 'Student Dashboard', path: '/student/dashboard' },
-      { icon: Home, label: 'Campus life', path: '/campus' },
+      { icon: Sparkles, label: 'Campus life', path: '/campus' },
       { icon: Megaphone, label: 'Official Announcements', path: '/announcements' },
       { icon: UserCheck, label: 'My Counsellor', path: '/student/counsellor' },
       { icon: Search, label: 'Discover Teammates', path: '/discover' },

@@ -246,7 +246,7 @@ export default function MyCounsellingStudents() {
   return (
     <div className="space-y-8 pb-12">
       {/* Top Hero Banner */}
-      <div className="bg-emerald-950 via-teal-900/85 to-slate-900/90  border border-white/25 rounded-xl p-6 sm:p-8 text-white shadow-sm relative overflow-hidden">
+      <div className="bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 border border-emerald-800/30 rounded-xl p-6 sm:p-8 text-white shadow-sm relative overflow-hidden">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold uppercase tracking-wider mb-3">
@@ -359,7 +359,7 @@ export default function MyCounsellingStudents() {
       )}
 
       {/* Search and Filter Controls */}
-      <div className="bg-white/25  border border-white/30 rounded-xl p-5 shadow-sm space-y-4">
+      <div className="bg-white  border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
           <div className="md:col-span-5 relative">
             <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -368,7 +368,7 @@ export default function MyCounsellingStudents() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search assigned student by name, USN (e.g. 1RV21CS089), or skill..."
-              className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm bg-white/45 focus:bg-white/75  border border-white/40 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/50 font-semibold text-slate-900 placeholder:text-slate-500"
+              className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm bg-white/45 focus:bg-white/75  border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/50 font-semibold text-slate-900 placeholder:text-slate-500"
             />
           </div>
 
@@ -376,7 +376,7 @@ export default function MyCounsellingStudents() {
             <select
               value={departmentFilter}
               onChange={(e) => setDepartmentFilter(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-xs font-bold bg-white/45 focus:bg-white/75  border border-white/40 rounded-xl text-slate-800 focus:outline-none"
+              className="w-full px-3.5 py-2.5 text-xs font-bold bg-white/45 focus:bg-white/75  border border-slate-200 rounded-xl text-slate-800 focus:outline-none"
             >
               {departments.map((d) => (
                 <option key={d} value={d}>
@@ -390,7 +390,7 @@ export default function MyCounsellingStudents() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as any)}
-              className="w-full px-3.5 py-2.5 text-xs font-bold bg-white/45 focus:bg-white/75  border border-white/40 rounded-xl text-slate-800 focus:outline-none"
+              className="w-full px-3.5 py-2.5 text-xs font-bold bg-white/45 focus:bg-white/75  border border-slate-200 rounded-xl text-slate-800 focus:outline-none"
             >
               <option value="ALL">All Statuses</option>
               <option value="FOLLOW_UP">Requires Follow-Up</option>
@@ -403,7 +403,7 @@ export default function MyCounsellingStudents() {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="w-full px-3.5 py-2.5 text-xs font-bold bg-white/45 focus:bg-white/75  border border-white/40 rounded-xl text-slate-800 focus:outline-none"
+              className="w-full px-3.5 py-2.5 text-xs font-bold bg-white/45 focus:bg-white/75  border border-slate-200 rounded-xl text-slate-800 focus:outline-none"
             >
               <option value="followup">Priority Follow-Up</option>
               <option value="attendance_asc">Lowest Attendance</option>
@@ -439,11 +439,11 @@ export default function MyCounsellingStudents() {
           </div>
 
           {loading ? (
-            <div className="p-12 rounded-xl bg-white/25  border border-white/30 text-center text-xs font-bold text-slate-600">
+            <div className="p-12 rounded-xl bg-white  border border-slate-200 text-center text-xs font-bold text-slate-600">
               Loading your assigned counselling students...
             </div>
           ) : filteredStudents.length === 0 ? (
-            <div className="p-12 rounded-xl bg-white/25  border border-white/30 text-center space-y-2">
+            <div className="p-12 rounded-xl bg-white  border border-slate-200 text-center space-y-2">
               <Users className="w-10 h-10 text-slate-400 mx-auto" />
               <p className="text-sm font-semibold text-slate-900">No assigned students match the current filter</p>
               <p className="text-xs text-slate-600 font-medium">
@@ -462,8 +462,8 @@ export default function MyCounsellingStudents() {
                 return (
                   <div
                     key={record.assignmentId}
-                    className={`bg-white/25 hover:bg-white/35  rounded-xl p-5 border transition-all duration-300 shadow-sm hover:shadow-sm  flex flex-col justify-between relative overflow-hidden ${
-                      needsAttention ? 'border-amber-400/50' : 'border-white/35'
+                    className={`bg-white hover:border-slate-300  rounded-xl p-5 border transition-all duration-300 shadow-sm hover:shadow-sm  flex flex-col justify-between relative overflow-hidden ${
+                      needsAttention ? 'border-amber-400/50' : 'border-slate-200'
                     }`}
                   >
                     {/* Top status accent bar */}
@@ -486,7 +486,7 @@ export default function MyCounsellingStudents() {
                             name={stu.name}
                             role={stu.role}
                             id={stu.id}
-                            className="w-12 h-12 rounded-lg border border-white/40 shadow-xs shrink-0"
+                            className="w-12 h-12 rounded-lg border border-slate-200 shadow-xs shrink-0"
                           />
                           <div className="min-w-0">
                             <Link
@@ -518,7 +518,7 @@ export default function MyCounsellingStudents() {
                       </div>
 
                       {/* Attendance & CGPA Metrics Grid */}
-                      <div className="grid grid-cols-2 gap-2.5 bg-white/35  rounded-lg p-3 border border-white/40 mb-3.5">
+                      <div className="grid grid-cols-2 gap-2.5 bg-white/35  rounded-lg p-3 border border-slate-200 mb-3.5">
                         <div>
                           <div className="flex items-center justify-between text-[11px] font-bold text-slate-600">
                             <span>Attendance</span>
@@ -540,7 +540,7 @@ export default function MyCounsellingStudents() {
                           </div>
                         </div>
 
-                        <div className="pl-2.5 border-l border-white/40">
+                        <div className="pl-2.5 border-l border-slate-200">
                           <div className="flex items-center justify-between text-[11px] font-bold text-slate-600">
                             <span>CGPA</span>
                             <span className="font-semibold text-slate-900">{record.cgpa.toFixed(2)}</span>
@@ -607,7 +607,7 @@ export default function MyCounsellingStudents() {
                       <button
                         type="button"
                         onClick={() => openScheduleModal(record)}
-                        className="py-2 px-3 rounded-xl bg-white/40 hover:bg-white/65 border border-white/40 text-slate-800 text-xs font-bold transition-all"
+                        className="py-2 px-3 rounded-xl bg-white/40 hover:bg-white/65 border border-slate-200 text-slate-800 text-xs font-bold transition-all"
                         title="Schedule Session"
                       >
                         <Calendar className="w-3.5 h-3.5" />
@@ -623,7 +623,7 @@ export default function MyCounsellingStudents() {
         {/* Right 1 Column: Upcoming Sessions, Pending Action Items & Recently Updated */}
         <div className="space-y-6">
           {/* Upcoming & Requested Counselling Sessions */}
-          <div className="bg-white/25  rounded-xl border border-white/30 p-6 shadow-sm">
+          <div className="bg-white  rounded-xl border border-slate-200 p-6 shadow-sm">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <Calendar className="w-5 h-5 text-emerald-600" />
@@ -643,7 +643,7 @@ export default function MyCounsellingStudents() {
                 {upcomingSessions.slice(0, 5).map((sess) => (
                   <div
                     key={sess.id}
-                    className="p-3.5 rounded-lg bg-white/35  border border-white/40 space-y-2 shadow-2xs"
+                    className="p-3.5 rounded-lg bg-white/35  border border-slate-200 space-y-2 shadow-2xs"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
@@ -694,7 +694,7 @@ export default function MyCounsellingStudents() {
                       )}
                       <Link
                         to={`/professor/counselling/${sess.studentId}`}
-                        className="flex-1 py-1.5 text-center bg-white/50 hover:bg-white text-slate-800 border border-white/40 rounded-xl text-[11px] font-bold transition-all"
+                        className="flex-1 py-1.5 text-center bg-white/50 hover:bg-white text-slate-800 border border-slate-200 rounded-xl text-[11px] font-bold transition-all"
                       >
                         Open Record
                       </Link>
@@ -706,7 +706,7 @@ export default function MyCounsellingStudents() {
           </div>
 
           {/* Pending Follow-Up Action Items */}
-          <div className="bg-white/25  rounded-xl border border-white/30 p-6 shadow-sm">
+          <div className="bg-white  rounded-xl border border-slate-200 p-6 shadow-sm">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <ClipboardList className="w-5 h-5 text-brand-600" />
@@ -727,7 +727,7 @@ export default function MyCounsellingStudents() {
                     <Link
                       key={item.id}
                       to={`/professor/counselling/${item.studentId}`}
-                      className="block p-3.5 rounded-lg bg-white/35 hover:bg-white/55  border border-white/40 transition-all"
+                      className="block p-3.5 rounded-lg bg-slate-50 hover:bg-white hover:border-slate-300  border border-slate-200 transition-all"
                     >
                       <div className="flex items-center justify-between gap-2 mb-1">
                         <span className="text-xs font-semibold text-slate-900 truncate">{item.studentName}</span>
@@ -751,7 +751,7 @@ export default function MyCounsellingStudents() {
           </div>
 
           {/* Recently Updated Student Records */}
-          <div className="bg-white/25  rounded-xl border border-white/30 p-6 shadow-sm">
+          <div className="bg-white  rounded-xl border border-slate-200 p-6 shadow-sm">
             <div className="flex items-center gap-2 mb-4">
               <FileText className="w-5 h-5 text-brand-600" />
               <h3 className="text-base font-semibold text-slate-900">Recently Updated Records</h3>
@@ -761,7 +761,7 @@ export default function MyCounsellingStudents() {
                 <Link
                   key={rec.assignmentId}
                   to={`/professor/counselling/${rec.student.id}`}
-                  className="flex items-center justify-between p-3 rounded-lg bg-white/30 hover:bg-white/50 border border-white/35 transition-all"
+                  className="flex items-center justify-between p-3 rounded-lg bg-slate-50 hover:bg-white border border-slate-200 transition-all"
                 >
                   <div className="min-w-0">
                     <p className="text-xs font-semibold text-slate-900 truncate">{rec.student.name}</p>

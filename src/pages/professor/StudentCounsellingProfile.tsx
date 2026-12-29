@@ -329,7 +329,7 @@ export default function StudentCounsellingProfile() {
 
   if (loading) {
     return (
-      <div className="p-12 text-center bg-white/25  rounded-xl border border-white/30 text-sm font-bold text-slate-600">
+      <div className="p-12 text-center bg-white  rounded-xl border border-slate-200 text-sm font-bold text-slate-600">
         Loading student counselling profile...
       </div>
     );
@@ -364,7 +364,7 @@ export default function StudentCounsellingProfile() {
       <div className="flex items-center justify-between flex-wrap gap-3">
         <Link
           to="/professor/counselling"
-          className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 hover:text-emerald-700 bg-white/30  px-3.5 py-2 rounded-xl border border-white/35 transition-all"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 hover:text-emerald-700 bg-white/30  px-3.5 py-2 rounded-xl border border-slate-200 transition-all"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to My Counselling Students</span>
@@ -396,7 +396,7 @@ export default function StudentCounsellingProfile() {
       )}
 
       {/* Student Profile Header Banner */}
-      <div className="bg-slate-900 via-emerald-950/90 to-teal-950/90  border border-white/25 rounded-xl p-6 sm:p-8 text-white shadow-sm">
+      <div className="bg-gradient-to-br from-slate-900 via-emerald-950 to-teal-950 border border-emerald-800/30 rounded-xl p-6 sm:p-8 text-white shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-start gap-4">
             <UserAvatar
@@ -404,7 +404,7 @@ export default function StudentCounsellingProfile() {
               name={student.name}
               role={student.role}
               id={student.id}
-              className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg border border-white/30 shadow-md shrink-0"
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg border border-slate-200 shadow-md shrink-0"
             />
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-1.5">
@@ -498,7 +498,7 @@ export default function StudentCounsellingProfile() {
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex bg-white/25  p-1.5 rounded-lg border border-white/35 space-x-2 overflow-x-auto shadow-xs">
+      <div className="flex bg-white  p-1.5 rounded-lg border border-slate-200 space-x-2 overflow-x-auto shadow-xs">
         <button
           type="button"
           onClick={() => setActiveTab('OVERVIEW')}
@@ -555,7 +555,7 @@ export default function StudentCounsellingProfile() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
           <div className="lg:col-span-2 space-y-7">
             {/* Academic Performance & Semester SGPA Progression */}
-            <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm">
+            <div className="bg-white  rounded-xl border border-slate-200 p-6 shadow-sm">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h3 className="text-base font-semibold text-slate-900">Academic Performance & Semester SGPAs</h3>
@@ -588,7 +588,7 @@ export default function StudentCounsellingProfile() {
                 {(progress?.semesterSGPAs || []).map((sem) => (
                   <div
                     key={sem.semester}
-                    className="p-3.5 rounded-lg bg-white/40 border border-white/45 text-center shadow-2xs"
+                    className="p-3.5 rounded-lg bg-white/40 border border-slate-200 text-center shadow-2xs"
                   >
                     <span className="text-[11px] font-bold text-slate-600 uppercase">Semester {sem.semester}</span>
                     <p className="text-xl font-semibold text-slate-900 mt-1">{sem.sgpa.toFixed(2)}</p>
@@ -601,7 +601,7 @@ export default function StudentCounsellingProfile() {
             </div>
 
             {/* Subject-Wise Attendance Breakdown */}
-            <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm">
+            <div className="bg-white  rounded-xl border border-slate-200 p-6 shadow-sm">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h3 className="text-base font-semibold text-slate-900">Subject-Wise Attendance Breakdown</h3>
@@ -626,7 +626,7 @@ export default function StudentCounsellingProfile() {
                   return (
                     <div
                       key={sub.courseCode}
-                      className="p-3.5 rounded-lg bg-white/35 border border-white/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      className="p-3.5 rounded-lg bg-white/35 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     >
                       <div>
                         <div className="flex items-center gap-2">
@@ -664,7 +664,7 @@ export default function StudentCounsellingProfile() {
             </div>
 
             {/* Projects & Academic Achievements */}
-            <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-5">
+            <div className="bg-white  rounded-xl border border-slate-200 p-6 shadow-sm space-y-5">
               <div className="flex items-center gap-2">
                 <FolderGit2 className="w-5 h-5 text-brand-600" />
                 <h3 className="text-base font-semibold text-slate-900">Projects, Portfolio & Achievements</h3>
@@ -679,7 +679,7 @@ export default function StudentCounsellingProfile() {
                   {(progress?.achievements || []).map((ach, i) => (
                     <div
                       key={i}
-                      className="flex items-center gap-2.5 p-3 rounded-xl bg-white/35 border border-white/40 text-xs font-bold text-slate-900"
+                      className="flex items-center gap-2.5 p-3 rounded-xl bg-white/35 border border-slate-200 text-xs font-bold text-slate-900"
                     >
                       <Award className="w-4 h-4 text-amber-500 shrink-0" />
                       <span>{ach}</span>
@@ -696,7 +696,7 @@ export default function StudentCounsellingProfile() {
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {projects.map((proj) => (
-                      <div key={proj.id} className="p-3.5 rounded-lg bg-white/35 border border-white/40">
+                      <div key={proj.id} className="p-3.5 rounded-lg bg-white/35 border border-slate-200">
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-xs font-semibold text-slate-900 truncate">{proj.title}</span>
                           <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-500/15 text-brand-900">
@@ -715,7 +715,7 @@ export default function StudentCounsellingProfile() {
           {/* Right Column: Career Goals, Skills & Interests */}
           <div className="space-y-7">
             {/* Career Goals */}
-            <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-4">
+            <div className="bg-white  rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
               <div className="flex items-center gap-2">
                 <Briefcase className="w-5 h-5 text-emerald-600" />
                 <h3 className="text-base font-semibold text-slate-900">Career Goals & Trajectory</h3>
@@ -792,7 +792,7 @@ export default function StudentCounsellingProfile() {
             </div>
 
             {/* Verified Skills & Interests */}
-            <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-4">
+            <div className="bg-white  rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
               <h3 className="text-base font-semibold text-slate-900">Skills & Research Interests</h3>
               <div>
                 <span className="text-xs font-bold text-slate-600 block mb-2">Technical Skills</span>
@@ -830,7 +830,7 @@ export default function StudentCounsellingProfile() {
 
       {/* TAB 2: COUNSELLING SESSION HISTORY */}
       {activeTab === 'SESSIONS' && (
-        <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-5">
+        <div className="bg-white  rounded-xl border border-slate-200 p-6 shadow-sm space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h3 className="text-lg font-semibold text-slate-900">Chronological Counselling Session History</h3>
@@ -847,7 +847,7 @@ export default function StudentCounsellingProfile() {
                   className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                     sessionFilter === st
                       ? 'bg-emerald-600 text-white'
-                      : 'bg-white/40 text-slate-700 hover:bg-white/60 border border-white/40'
+                      : 'bg-white/40 text-slate-700 hover:bg-white/60 border border-slate-200'
                   }`}
                 >
                   {st}
@@ -872,7 +872,7 @@ export default function StudentCounsellingProfile() {
               {filteredSessions.map((sess) => (
                 <div
                   key={sess.id}
-                  className="p-5 rounded-lg bg-white/40 border border-white/45 space-y-3 shadow-xs"
+                  className="p-5 rounded-lg bg-white/40 border border-slate-200 space-y-3 shadow-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
@@ -933,7 +933,7 @@ export default function StudentCounsellingProfile() {
                   )}
 
                   {(sess.followUpRequirements || sess.nextMeetingDate) && (
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/30 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 text-xs">
                       {sess.followUpRequirements && (
                         <span className="text-slate-700 font-semibold">
                           <strong className="text-slate-900">Follow-up:</strong> {sess.followUpRequirements}
@@ -955,7 +955,7 @@ export default function StudentCounsellingProfile() {
 
       {/* TAB 3: FOLLOW-UP ACTION ITEMS */}
       {activeTab === 'ACTION_ITEMS' && (
-        <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-5">
+        <div className="bg-white  rounded-xl border border-slate-200 p-6 shadow-sm space-y-5">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-lg font-semibold text-slate-900">Student Follow-Up Action Items</h3>
@@ -981,12 +981,12 @@ export default function StudentCounsellingProfile() {
               {actionItems.map((item) => (
                 <div
                   key={item.id}
-                  className="p-4 rounded-lg bg-white/40 border border-white/45 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="p-4 rounded-lg bg-white/40 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-xs font-semibold text-slate-900">{item.title}</span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/60 text-slate-800 border border-white/40">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/60 text-slate-800 border border-slate-200">
                         {item.category}
                       </span>
                       <span
@@ -1029,7 +1029,7 @@ export default function StudentCounsellingProfile() {
 
       {/* TAB 4: STUDENT-RAISED CONCERNS */}
       {activeTab === 'CONCERNS' && (
-        <div className="bg-white/25  rounded-xl border border-white/35 p-6 shadow-sm space-y-5">
+        <div className="bg-white  rounded-xl border border-slate-200 p-6 shadow-sm space-y-5">
           <div>
             <h3 className="text-lg font-semibold text-slate-900">Student-Raised Concerns & Assistance Requests</h3>
             <p className="text-xs text-slate-600 font-medium">
@@ -1044,7 +1044,7 @@ export default function StudentCounsellingProfile() {
           ) : (
             <div className="space-y-4">
               {concerns.map((conc) => (
-                <div key={conc.id} className="p-5 rounded-lg bg-white/40 border border-white/45 space-y-3">
+                <div key={conc.id} className="p-5 rounded-lg bg-white/40 border border-slate-200 space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2">
@@ -1090,7 +1090,7 @@ export default function StudentCounsellingProfile() {
                   )}
 
                   {respondingConcernId === conc.id ? (
-                    <div className="pt-2 space-y-3 border-t border-white/30">
+                    <div className="pt-2 space-y-3 border-t border-slate-200">
                       <textarea
                         rows={3}
                         value={concernResponseText}

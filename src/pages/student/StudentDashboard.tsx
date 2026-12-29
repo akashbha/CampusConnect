@@ -119,7 +119,7 @@ export default function StudentDashboard() {
               name={user?.name}
               role={user?.role}
               id={user?.id}
-              className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg shrink-0 border border-white/30 shadow-md"
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg shrink-0 border border-slate-200 shadow-md"
             />
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-1.5">
@@ -138,7 +138,7 @@ export default function StudentDashboard() {
               </h1>
               <p className="text-brand-100/95 text-xs sm:text-sm mt-1 max-w-xl flex items-center gap-1.5 flex-wrap font-medium">
                 {user?.degreeLevel && (
-                  <span className="bg-white/25  px-2 py-0.5 rounded-lg text-white font-semibold text-[11px] border border-white/20">
+                  <span className="bg-white/20 px-2 py-0.5 rounded-lg text-white font-semibold text-[11px] border border-white/25">
                     {user.degreeLevel}
                   </span>
                 )}
@@ -167,7 +167,7 @@ export default function StudentDashboard() {
             </Link>
             <Link
               to="/projects"
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/20 hover:bg-white/35 text-white border border-white/30  text-xs sm:text-sm font-bold rounded-xl transition-all shadow-xs "
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/20 hover:bg-white/35 text-white border border-slate-200  text-xs sm:text-sm font-bold rounded-xl transition-all shadow-xs "
             >
               <FolderGit2 className="w-4 h-4" />
               <span>Project Board</span>
@@ -213,7 +213,7 @@ export default function StudentDashboard() {
         {/* Left 2 Cols: Smart Match & Active Projects */}
         <div className="lg:col-span-2 space-y-8">
           {/* Smart Match: Cross-Department Students */}
-          <div className="bg-white/25 hover:bg-white/30  rounded-xl border border-white/30 p-6 shadow-sm transition-all">
+          <div className="bg-white hover:border-slate-300  rounded-xl border border-slate-200 p-6 shadow-sm transition-all">
             <div className="flex items-center justify-between mb-5">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-lg bg-brand-500/15 text-brand-700 border border-brand-400/30  flex items-center justify-center shadow-xs">
@@ -234,7 +234,7 @@ export default function StudentDashboard() {
               {smartMatches.map((peer) => (
                 <div
                   key={peer.id}
-                  className="p-4 rounded-lg border border-white/35 hover:border-white/55 bg-white/35 hover:bg-white/55  transition-all flex flex-col justify-between shadow-xs "
+                  className="p-4 rounded-lg border border-slate-200 hover:border-white/55 bg-slate-50 hover:bg-white hover:border-slate-300  transition-all flex flex-col justify-between shadow-xs "
                 >
                   <div>
                     <div className="flex items-start gap-3 mb-3">
@@ -243,7 +243,7 @@ export default function StudentDashboard() {
                         name={peer.name}
                         role={peer.role}
                         id={peer.id}
-                        className="w-11 h-11 rounded-lg shrink-0 border border-white/40 shadow-xs"
+                        className="w-11 h-11 rounded-lg shrink-0 border border-slate-200 shadow-xs"
                       />
                       <div className="min-w-0">
                         <Link
@@ -254,7 +254,7 @@ export default function StudentDashboard() {
                         </Link>
                         <p className="text-xs text-slate-600 font-medium truncate flex items-center gap-1">
                           {peer.degreeLevel && (
-                            <span className="bg-white/40 text-slate-800 px-1.5 py-0.2 rounded font-semibold text-[9px] border border-white/40">
+                            <span className="bg-white/40 text-slate-800 px-1.5 py-0.2 rounded font-semibold text-[9px] border border-slate-200">
                               {peer.degreeLevel}
                             </span>
                           )}
@@ -270,7 +270,7 @@ export default function StudentDashboard() {
                       {peer.skills.slice(0, 3).map((skill) => (
                         <span
                           key={skill}
-                          className="px-2.5 py-0.5 bg-white/45  text-slate-800 rounded-lg text-[10px] font-bold border border-white/40 shadow-2xs"
+                          className="px-2.5 py-0.5 bg-white/45  text-slate-800 rounded-lg text-[10px] font-bold border border-slate-200 shadow-2xs"
                         >
                           {skill}
                         </span>
@@ -297,7 +297,7 @@ export default function StudentDashboard() {
           </div>
 
           {/* Active Projects with Status Tags and Progress */}
-          <div className="bg-white/25 hover:bg-white/30  rounded-xl border border-white/30 p-6 shadow-sm transition-all">
+          <div className="bg-white hover:border-slate-300  rounded-xl border border-slate-200 p-6 shadow-sm transition-all">
             <div className="flex items-center justify-between mb-5">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-lg bg-brand-500/15 text-brand-700 border border-brand-400/30  flex items-center justify-center shadow-xs">
@@ -318,7 +318,7 @@ export default function StudentDashboard() {
               {activeProjects.map((project) => (
                 <div
                   key={project.id}
-                  className="p-4 rounded-lg border border-white/35 bg-white/30 hover:bg-white/45  transition-all space-y-3 shadow-xs"
+                  className="p-4 rounded-lg border border-slate-200 bg-slate-50 hover:bg-white hover:border-slate-300  transition-all space-y-3 shadow-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="text-sm font-semibold text-slate-900">{project.title}</h3>
@@ -343,7 +343,7 @@ export default function StudentDashboard() {
                       <span>Needed:</span>
                       <div className="flex flex-wrap gap-1">
                         {(project.requiredSkills || []).slice(0, 2).map((s) => (
-                          <span key={s} className="px-2 py-0.5 rounded-lg bg-white/40 text-slate-800 text-[10px] font-bold border border-white/40">
+                          <span key={s} className="px-2 py-0.5 rounded-lg bg-white/40 text-slate-800 text-[10px] font-bold border border-slate-200">
                             {s}
                           </span>
                         ))}
@@ -421,7 +421,7 @@ export default function StudentDashboard() {
           </div>
 
           {/* Frosted Collaboration Requests */}
-          <div className="bg-white/25 hover:bg-white/30  rounded-xl border border-white/30 p-6 shadow-sm transition-all">
+          <div className="bg-white hover:border-slate-300  rounded-xl border border-slate-200 p-6 shadow-sm transition-all">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <GitPullRequest className="w-5 h-5 text-brand-600" />
@@ -439,7 +439,7 @@ export default function StudentDashboard() {
                 {requests.slice(0, 3).map((req) => (
                   <div
                     key={req.id}
-                    className="p-3.5 rounded-lg bg-white/30  border border-white/35 space-y-2.5 shadow-xs"
+                    className="p-3.5 rounded-lg bg-white/30  border border-slate-200 space-y-2.5 shadow-xs"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
@@ -452,7 +452,7 @@ export default function StudentDashboard() {
                             ? 'bg-emerald-500/15 text-emerald-900 border-emerald-400/30'
                             : req.status === 'PENDING'
                             ? 'bg-amber-500/15 text-amber-900 border-amber-400/30'
-                            : 'bg-white/40 text-slate-700 border-white/30'
+                            : 'bg-white/40 text-slate-700 border-slate-200'
                         }`}
                       >
                         {req.status}
@@ -469,7 +469,7 @@ export default function StudentDashboard() {
                         </button>
                         <Link
                           to={`/requests`}
-                          className="py-1.5 px-3 bg-white/40 border border-white/40 text-slate-800 hover:bg-white/60 rounded-xl text-xs font-bold transition-all shadow-xs"
+                          className="py-1.5 px-3 bg-white/40 border border-slate-200 text-slate-800 hover:bg-white/60 rounded-xl text-xs font-bold transition-all shadow-xs"
                         >
                           Review
                         </Link>
@@ -482,7 +482,7 @@ export default function StudentDashboard() {
           </div>
 
           {/* Upcoming Campus Events & Hackathons */}
-          <div className="bg-white/25 hover:bg-white/30  rounded-xl border border-white/30 p-6 shadow-sm transition-all">
+          <div className="bg-white hover:border-slate-300  rounded-xl border border-slate-200 p-6 shadow-sm transition-all">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <Calendar className="w-5 h-5 text-emerald-600" />

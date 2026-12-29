@@ -155,7 +155,7 @@ export default function ProfessorDashboard() {
         <button type="button" className="underline" onClick={() => window.location.reload()}>Reload dashboard</button>
       </div>}
       {/* Faculty Hero Banner */}
-      <div className="bg-emerald-950 via-emerald-900 to-teal-950 rounded-xl p-6 sm:p-8 text-white relative overflow-hidden shadow-xl shadow-emerald-950/10">
+      <div className="bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 rounded-xl p-6 sm:p-8 text-white relative overflow-hidden shadow-xl shadow-emerald-950/10">
         <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-6">
           <div className="flex items-start gap-4">
             <UserAvatar
@@ -237,7 +237,7 @@ export default function ProfessorDashboard() {
       </div>
 
       {actionNotice && (
-        <div className="p-4 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold flex items-center gap-2 shadow-sm animate-pulse">
+        <div className="p-4 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold flex items-center gap-2 shadow-sm">
           <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
           <span>{actionNotice}</span>
         </div>

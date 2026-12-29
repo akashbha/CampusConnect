@@ -270,7 +270,7 @@ export default function InstitutionDashboard() {
       )}
 
       {/* Principal & College Head Hero */}
-      <div className="bg-brand-950 via-brand-900 to-brand-950 rounded-xl p-6 sm:p-8 text-white relative overflow-hidden shadow-xl shadow-brand-950/10">
+      <div className="bg-gradient-to-br from-brand-950 via-brand-900 to-brand-950 rounded-xl p-6 sm:p-8 text-white relative overflow-hidden shadow-xl shadow-brand-950/10">
         <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-6">
           <div className="flex items-start gap-4">
             <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg bg-brand-800/80 border-2 border-white/20 flex items-center justify-center text-white shadow-lg shrink-0">
@@ -305,7 +305,7 @@ export default function InstitutionDashboard() {
             </Link>
             <button
               onClick={() => setActiveTab('HODS')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 text-xs sm:text-sm font-bold rounded-xl transition-all shadow-md"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 text-xs sm:text-sm font-bold rounded-xl transition-all shadow-md"
             >
               <Award className="w-4 h-4 text-slate-950" />
               <span>All Department HODs ({departments.length})</span>
@@ -630,7 +630,7 @@ export default function InstitutionDashboard() {
 
                   {/* HOD Profile Row */}
                   <div className="flex items-start gap-3 mt-4 pt-3.5 border-t border-slate-100">
-                    <div className="w-12 h-12 rounded-lg bg-brand-700 to-brand-600 text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">
+                    <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-brand-700 to-brand-600 text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">
                       {dept.headName
                         .split(' ')
                         .filter((p) => p.length > 2)
@@ -797,7 +797,7 @@ export default function InstitutionDashboard() {
                 key={ann.id}
                 className={`bg-white rounded-xl p-6 shadow-sm transition-all border ${
                   ann.isPinned ?? ann.pinned
-                    ? 'border-amber-300 ring-1 ring-amber-200/60 bg-amber-50 to-white'
+                    ? 'border-amber-300 ring-1 ring-amber-200/60 bg-gradient-to-br from-amber-50 to-white'
                     : 'border-slate-200'
                 }`}
               >
