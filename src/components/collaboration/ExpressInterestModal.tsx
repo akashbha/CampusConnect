@@ -5,6 +5,7 @@ import { api } from '../../api/client';
 import { useAuth } from '../../contexts/AuthContext';
 import { TrustBadge } from '../common/TrustBadge';
 import { UserAvatar } from '../common/UserAvatar';
+import { Modal } from '../common/Modal';
 
 interface ExpressInterestModalProps {
   isOpen: boolean;
@@ -71,14 +72,13 @@ export const ExpressInterestModal: React.FC<ExpressInterestModalProps> = ({
   };
 
   return (
-    <div
-      id="express-interest-modal-backdrop"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50  animate-in fade-in"
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      ariaLabel={`Send collaboration request to ${targetUser.name}`}
+      backdropClassName="bg-slate-900/50"
+      className="relative w-full max-w-xl bg-white rounded-xl shadow-xl border border-[#d5d9cc] overflow-hidden"
     >
-      <div
-        id="express-interest-modal"
-        className="relative w-full max-w-xl bg-white rounded-xl shadow-xl border border-[#d5d9cc] overflow-hidden"
-      >
         {/* Header */}
         <div className="flex items-center justify-between p-5 border-b border-[#d5d9cc] bg-white">
           <div className="flex items-center gap-3">
@@ -92,7 +92,7 @@ export const ExpressInterestModal: React.FC<ExpressInterestModalProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-sm font-bold text-[#20372e]">{targetUser.name}</h3>
-                <TrustBadge size="sm" showLabel={false} />
+                <TrustBadge verified={targetUser.verified} size="sm" showLabel={false} />
               </div>
               <p className="text-xs text-[#66705f]">
                 {targetUser.department} • Year {targetUser.year} {targetUser.semester ? `(Sem ${targetUser.semester})` : ''}
@@ -102,6 +102,7 @@ export const ExpressInterestModal: React.FC<ExpressInterestModalProps> = ({
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close collaboration request dialog"
             className="p-1.5 text-[#66705f] hover:text-[#20372e] rounded-md hover:bg-slate-100 transition-colors"
           >
             <X size={18} />
@@ -268,7 +269,6 @@ export const ExpressInterestModal: React.FC<ExpressInterestModalProps> = ({
             </div>
           </form>
         )}
-      </div>
-    </div>
+    </Modal>
   );
 };

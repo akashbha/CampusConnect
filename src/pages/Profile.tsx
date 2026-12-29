@@ -81,9 +81,9 @@ export const Profile: React.FC = () => {
 
         if (matchingRequest?.status === 'ACCEPTED') {
           setConnectionStatus('ACCEPTED');
-          // Find matching conversation
+          // Find matching conversation (participants is string[])
           const matchingConv = (convsRes.data || []).find((c) =>
-            c.participants.some((p: any) => p.id === profileId)
+            c.participants.some((p: any) => (typeof p === 'string' ? p === profileId : p?.id === profileId))
           );
           if (matchingConv) {
             setConversationId(matchingConv.id);
@@ -130,17 +130,20 @@ export const Profile: React.FC = () => {
     e.preventDefault();
     if (!reportDetails.trim()) return;
 
-    await api.post('/reports', {
+    const res = await api.post('/reports', {
       reportedUserId: profileUser.id,
       reason: reportReason,
-      details: reportDetails.trim(),
+      description: reportDetails.trim(),
     });
 
-    setReportSuccess(true);
-    setTimeout(() => {
-      setReportModalOpen(false);
-      setReportSuccess(false);
-    }, 1500);
+    if (res.success) {
+      setReportSuccess(true);
+      setTimeout(() => {
+        setReportModalOpen(false);
+        setReportSuccess(false);
+        setReportDetails('');
+      }, 1500);
+    }
   };
 
   return (
@@ -189,7 +192,7 @@ export const Profile: React.FC = () => {
                   </span>
                 </span>
                 <span>•</span>
-                <span>{profileUser.stats?.collaborationsCompleted || 3} collaborations</span>
+                <span>{profileUser.stats?.collaborationCount ?? 0} collaborations</span>
                 <span>•</span>
                 <span
                   className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider ${
@@ -265,20 +268,20 @@ export const Profile: React.FC = () => {
         {/* Trust Indicators Bar */}
         <div className="mt-6 pt-5 border-t border-[#F1F5F9] grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="flex items-center gap-2 text-xs text-[#66705f]">
-            <CheckCircle2 size={15} className="text-[#365c47] shrink-0" />
-            <span>Institutional Email Verified</span>
+            <CheckCircle2 size={15} className={`${profileUser.verified ? 'text-[#365c47]' : 'text-slate-300'} shrink-0`} />
+            <span>{profileUser.verified ? 'Account Verified by Administration' : 'Verification Pending'}</span>
           </div>
           <div className="flex items-center gap-2 text-xs text-[#66705f]">
-            <CheckCircle2 size={15} className="text-[#365c47] shrink-0" />
-            <span>Enrolled Student ID Confirmed</span>
+            <CheckCircle2 size={15} className={`${(profileUser.usn || profileUser.studentId || profileUser.facultyId) ? 'text-[#365c47]' : 'text-slate-300'} shrink-0`} />
+            <span>{(profileUser.usn || profileUser.studentId || profileUser.facultyId) ? 'Campus ID On File' : 'No Campus ID Listed'}</span>
           </div>
           <div className="flex items-center gap-2 text-xs text-[#66705f]">
             <CheckCircle2 size={15} className="text-[#365c47] shrink-0" />
             <span>{profileUser.portfolioItems?.length || 0} Portfolio Items Verified</span>
           </div>
           <div className="flex items-center gap-2 text-xs text-[#66705f]">
-            <CheckCircle2 size={15} className="text-[#365c47] shrink-0" />
-            <span>Zero Safety Violations</span>
+            <CheckCircle2 size={15} className={`${profileUser.status === 'ACTIVE' ? 'text-[#365c47]' : 'text-amber-500'} shrink-0`} />
+            <span>{profileUser.status === 'ACTIVE' ? 'Account Status: Active' : `Account Status: ${profileUser.status}`}</span>
           </div>
         </div>
       </div>
@@ -294,42 +297,63 @@ export const Profile: React.FC = () => {
 
             {/* Social and links */}
             <div className="pt-3 border-t border-[#F1F5F9] space-y-2 text-xs">
-              {profileUser.github && (
-                <a
-                  href={`https://${profileUser.github}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-2 text-[#475569] hover:text-[#20372e] transition-colors"
-                >
-                  <Github size={14} />
-                  <span>{profileUser.github}</span>
-                  <ExternalLink size={11} className="text-slate-400" />
-                </a>
-              )}
-              {profileUser.linkedin && (
-                <a
-                  href={`https://${profileUser.linkedin}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-2 text-[#475569] hover:text-[#365c47] transition-colors"
-                >
-                  <Linkedin size={14} />
-                  <span>{profileUser.linkedin}</span>
-                  <ExternalLink size={11} className="text-slate-400" />
-                </a>
-              )}
-              {profileUser.portfolio && (
-                <a
-                  href={`https://${profileUser.portfolio}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-2 text-[#475569] hover:text-[#365c47] transition-colors"
-                >
-                  <Globe size={14} />
-                  <span>{profileUser.portfolio}</span>
-                  <ExternalLink size={11} className="text-slate-400" />
-                </a>
-              )}
+              {(() => {
+                const toSafeHref = (raw?: string): string | null => {
+                  if (!raw || !raw.trim()) return null;
+                  const trimmed = raw.trim();
+                  if (/^(javascript|data|vbscript):/i.test(trimmed)) return null;
+                  const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+                  try {
+                    const parsed = new URL(candidate);
+                    return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.toString() : null;
+                  } catch {
+                    return null;
+                  }
+                };
+                const gh = toSafeHref(profileUser.github);
+                const li = toSafeHref(profileUser.linkedin);
+                const pf = toSafeHref(profileUser.portfolio);
+                return (
+                  <>
+                    {gh && (
+                      <a
+                        href={gh}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 text-[#475569] hover:text-[#20372e] transition-colors"
+                      >
+                        <Github size={14} />
+                        <span>{profileUser.github}</span>
+                        <ExternalLink size={11} className="text-slate-400" />
+                      </a>
+                    )}
+                    {li && (
+                      <a
+                        href={li}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 text-[#475569] hover:text-[#365c47] transition-colors"
+                      >
+                        <Linkedin size={14} />
+                        <span>{profileUser.linkedin}</span>
+                        <ExternalLink size={11} className="text-slate-400" />
+                      </a>
+                    )}
+                    {pf && (
+                      <a
+                        href={pf}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 text-[#475569] hover:text-[#365c47] transition-colors"
+                      >
+                        <Globe size={14} />
+                        <span>{profileUser.portfolio}</span>
+                        <ExternalLink size={11} className="text-slate-400" />
+                      </a>
+                    )}
+                  </>
+                );
+              })()}
             </div>
           </div>
 
@@ -403,12 +427,12 @@ export const Profile: React.FC = () => {
                       ))}
                     </div>
                   </div>
-                  {item.projectUrl && (
+                  {item.projectUrl && /^https?:\/\//i.test(item.projectUrl.trim()) && (
                     <div className="px-4 pb-3 pt-1">
                       <a
-                        href={item.projectUrl}
+                        href={item.projectUrl.trim()}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-xs font-medium text-[#365c47] hover:underline"
                       >
                         <span>View Project Artifact</span>
@@ -451,14 +475,14 @@ export const Profile: React.FC = () => {
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-2.5">
                         <UserAvatar
-                          src={rev.reviewer?.avatar || rev.reviewerAvatar}
-                          name={rev.reviewer?.name || rev.reviewerName}
+                          src={rev.reviewer?.avatar}
+                          name={rev.reviewer?.name || 'Peer'}
                           role={rev.reviewer?.role}
                           id={rev.reviewerId}
                           className="w-8 h-8 rounded-full"
                         />
                         <div>
-                          <p className="text-xs font-bold text-[#20372e]">{rev.reviewer?.name || rev.reviewerName}</p>
+                          <p className="text-xs font-bold text-[#20372e]">{rev.reviewer?.name || 'Peer Collaborator'}</p>
                           <p className="text-[11px] text-[#66705f]">
                             {rev.projectTitle || 'Cross-Department Collaboration'}
                           </p>

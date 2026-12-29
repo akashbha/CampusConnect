@@ -49,7 +49,10 @@ export const Settings: React.FC = () => {
       portfolio: portfolio.trim(),
     };
 
-    if (!user) return;
+    if (!user) {
+      setIsSaving(false);
+      return;
+    }
     const res = await api.patch(`/users/${user.id}`, updates);
     setIsSaving(false);
 
@@ -108,12 +111,16 @@ export const Settings: React.FC = () => {
             <span className="text-xs font-semibold text-[#66705f] uppercase tracking-wider block">
               Institution ID
             </span>
-            <p className="font-mono font-medium text-[#314638] mt-0.5">{user?.studentId}</p>
+            <p className="font-mono font-medium text-[#314638] mt-0.5">
+              {user?.usn || user?.studentId || user?.facultyId || '—'}
+            </p>
           </div>
         </div>
 
         <p className="text-[11px] text-[#66705f]">
-          Official academic enrollment verified via university Single Sign-On and registrar database.
+          {user?.verified
+            ? 'Verified by your institution administrator.'
+            : 'Pending verification by your institution administrator.'}
         </p>
       </div>
 

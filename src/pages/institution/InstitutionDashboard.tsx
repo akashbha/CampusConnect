@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { 
   Building2, 
   Users, 
@@ -38,6 +38,7 @@ import { UserAvatar } from '../../components/common/UserAvatar';
 
 export default function InstitutionDashboard() {
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { user } = useAuth();
   const [students, setStudents] = useState<User[]>([]);
   const [faculty, setFaculty] = useState<User[]>([]);
@@ -45,7 +46,21 @@ export default function InstitutionDashboard() {
   const [departments, setDepartments] = useState<DepartmentInfo[]>([]);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
 
-  const [activeTab, setActiveTab] = useState<'ANALYTICS' | 'HODS' | 'ANNOUNCEMENTS' | 'STUDENTS' | 'FACULTY' | 'PROJECTS'>('ANALYTICS');
+  const validTabs = ['ANALYTICS', 'HODS', 'ANNOUNCEMENTS', 'STUDENTS', 'FACULTY', 'PROJECTS'] as const;
+  type InstTab = typeof validTabs[number];
+  const paramTab = searchParams.get('tab')?.toUpperCase() as InstTab | undefined;
+  const [activeTab, setActiveTabState] = useState<InstTab>(
+    paramTab && validTabs.includes(paramTab) ? paramTab : 'ANALYTICS'
+  );
+  const setActiveTab = (tab: InstTab) => {
+    setActiveTabState(tab);
+    setSearchParams(tab === 'ANALYTICS' ? {} : { tab });
+  };
+  useEffect(() => {
+    if (paramTab && validTabs.includes(paramTab) && paramTab !== activeTab) {
+      setActiveTabState(paramTab);
+    }
+  }, [paramTab]);
   
   // Student filter state
   const [studentSearchQuery, setStudentSearchQuery] = useState('');
@@ -65,7 +80,7 @@ export default function InstitutionDashboard() {
     setLoading(true);
     try {
       const [usersRes, projRes, deptRes, annRes] = await Promise.all([
-        api.get<User[]>('/users'),
+        api.get<User[]>('/users?limit=100'),
         api.get<Project[]>('/projects'),
         api.get<DepartmentInfo[]>('/departments'),
         api.get<Announcement[]>('/announcements'),
@@ -125,7 +140,7 @@ export default function InstitutionDashboard() {
       setProblem('');
       if (res.success && res.data) {
         setAnnouncements((prev) =>
-          prev.map((a) => (a.id === id ? { ...a, pinned: !currentPinned } : a))
+          prev.map((a) => (a.id === id ? { ...a, pinned: !currentPinned, isPinned: !currentPinned } : a))
         );
         setActionNotice({
           type: 'success',
@@ -143,6 +158,13 @@ export default function InstitutionDashboard() {
     try {
       const res = await api.delete(`/announcements/${id}`);
       if (!res.success) {
+        if (res.error?.code === 'PREFER_CANCEL_OR_ARCHIVE') {
+          setActionNotice({
+            type: 'error',
+            message: 'Published notices cannot be hard-deleted. Cancel or archive them in Announcement Management to keep the audit trail.',
+          });
+          return;
+        }
         setProblem(res.error?.message || 'The action could not be completed. Please try again.');
         return;
       }
@@ -157,13 +179,35 @@ export default function InstitutionDashboard() {
     }
   };
 
+  const normalizeDeptMatch = (value: string) =>
+    value
+      .toLowerCase()
+      .replace(/engineering|and|&|department|of|master|applications/g, ' ')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+
+  const matchesDepartment = (studentDept: string, filterDept: string): boolean => {
+    if (filterDept === 'ALL') return true;
+    const sLow = studentDept.toLowerCase();
+    const fLow = filterDept.toLowerCase();
+    if (sLow === fLow) return true;
+    const deptMeta = departments.find((d) => d.name === filterDept || d.code === filterDept);
+    const code = deptMeta?.code?.toLowerCase();
+    if (code && (sLow === code || sLow.includes(`(${code})`) || sLow.split(/\W+/).includes(code))) {
+      return true;
+    }
+    const sNorm = normalizeDeptMatch(studentDept);
+    const fNorm = normalizeDeptMatch(filterDept);
+    return Boolean(sNorm && fNorm && (sNorm.includes(fNorm) || fNorm.includes(sNorm)));
+  };
+
   // Filtered Students
   const filteredStudents = students.filter((s) => {
     const matchesSearch =
       s.name.toLowerCase().includes(studentSearchQuery.toLowerCase()) ||
       (s.usn && s.usn.toLowerCase().includes(studentSearchQuery.toLowerCase())) ||
       s.department.toLowerCase().includes(studentSearchQuery.toLowerCase());
-    const matchesDept = selectedStudentDept === 'ALL' || s.department === selectedStudentDept;
+    const matchesDept = matchesDepartment(s.department, selectedStudentDept);
     return matchesSearch && matchesDept;
   });
 
@@ -296,12 +340,12 @@ export default function InstitutionDashboard() {
             </p>
           </div>
           <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-            <p className="text-brand-200/70 font-medium">Enrolled RVCE Students</p>
-            <p className="text-white font-bold mt-0.5 text-base">{totalEnrolledAcrossDepts.toLocaleString()} Active</p>
+            <p className="text-brand-200/70 font-medium">Platform Accounts</p>
+            <p className="text-white font-bold mt-0.5 text-base">{students.length} Students</p>
           </div>
           <div className="bg-white/5 rounded-xl p-3 border border-white/10">
             <p className="text-brand-200/70 font-medium">Faculty Strength</p>
-            <p className="text-brand-300 font-bold mt-0.5 text-base">{totalFacultyAcrossDepts} Mentors</p>
+            <p className="text-brand-300 font-bold mt-0.5 text-base">{faculty.length} Active / {totalFacultyAcrossDepts} Dept</p>
           </div>
           <div className="bg-white/5 rounded-xl p-3 border border-white/10">
             <p className="text-brand-200/70 font-medium">Cross-Dept Synergy Index</p>
@@ -391,78 +435,103 @@ export default function InstitutionDashboard() {
       {/* ========================================================================= */}
       {/* TAB 1: ANALYTICS                                                          */}
       {/* ========================================================================= */}
-      {activeTab === 'ANALYTICS' && (
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <h3 className="text-base font-bold text-slate-900">Interdisciplinary Synergy Matrix</h3>
-                  <p className="text-xs text-slate-500">Volume of cross-departmental collaboration requests across RVCE</p>
+      {activeTab === 'ANALYTICS' && (() => {
+        const studentDeptCounts = students.reduce<Record<string, number>>((acc, s) => {
+          acc[s.department] = (acc[s.department] || 0) + 1;
+          return acc;
+        }, {});
+        const topDepts = Object.entries(studentDeptCounts)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 6);
+        const maxDeptCount = Math.max(1, ...topDepts.map(([, c]) => c));
+
+        const statusCounts = projects.reduce<Record<string, number>>((acc, p) => {
+          const st = (p.status || 'UNKNOWN').toUpperCase();
+          acc[st] = (acc[st] || 0) + 1;
+          return acc;
+        }, {});
+
+        const verifiedCount = students.filter((s) => s.verified).length;
+        const pinnedCount = announcements.filter((a) => a.isPinned ?? a.pinned).length;
+
+        return (
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+                <div className="flex items-center justify-between mb-4">
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900">Active Platform Accounts by Department</h3>
+                    <p className="text-xs text-slate-500">Live counts computed directly from registered student accounts</p>
+                  </div>
+                  <span className="text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-lg border border-brand-200">
+                    {students.length} Verified/Registered
+                  </span>
                 </div>
-                <span className="text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-lg border border-brand-200">
-                  Live Synergy Score
-                </span>
-              </div>
 
-              {/* Matrix Breakdown Bars */}
-              <div className="space-y-3.5 pt-2">
-                {[
-                  { pair: 'Computer Science (CSE) ↔ Electronics & Comm (ECE)', pct: 92, count: 48, color: 'bg-brand-600' },
-                  { pair: 'Mechanical Eng (ME) ↔ Electrical & Electronics (EEE)', pct: 86, count: 34, color: 'bg-emerald-600' },
-                  { pair: 'Information Science (ISE) ↔ Artificial Intelligence (AI&ML)', pct: 89, count: 41, color: 'bg-brand-600' },
-                  { pair: 'Biotechnology (BT) ↔ Computer Science (CSE)', pct: 74, count: 22, color: 'bg-teal-600' },
-                  { pair: 'Aerospace Eng (AS) ↔ Electronics & Telecomm (ETE)', pct: 81, count: 19, color: 'bg-brand-600' },
-                  { pair: 'Civil Eng (CV) ↔ Industrial Eng & Management (IEM)', pct: 68, count: 16, color: 'bg-amber-600' },
-                ].map((item) => (
-                  <div key={item.pair} className="space-y-1.5">
-                    <div className="flex justify-between text-xs">
-                      <span className="font-semibold text-slate-800">{item.pair}</span>
-                      <span className="font-bold text-slate-600">{item.count} projects ({item.pct}%)</span>
-                    </div>
-                    <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
-                      <div className={`h-full ${item.color} rounded-full`} style={{ width: `${item.pct}%` }} />
-                    </div>
+                {topDepts.length === 0 ? (
+                  <p className="text-xs text-slate-500 py-8 text-center">No student accounts registered yet.</p>
+                ) : (
+                  <div className="space-y-3.5 pt-2">
+                    {topDepts.map(([deptName, count]) => {
+                      const pct = Math.round((count / maxDeptCount) * 100);
+                      const deptProjects = projects.filter((p) => matchesDepartment(p.department || '', deptName)).length;
+                      return (
+                        <div key={deptName} className="space-y-1.5">
+                          <div className="flex justify-between text-xs gap-2">
+                            <span className="font-semibold text-slate-800 truncate">{deptName}</span>
+                            <span className="font-bold text-slate-600 shrink-0">
+                              {count} student{count === 1 ? '' : 's'} • {deptProjects} project{deptProjects === 1 ? '' : 's'}
+                            </span>
+                          </div>
+                          <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                            <div className="h-full bg-brand-600 rounded-full" style={{ width: `${pct}%` }} />
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Centres of Excellence & Recognition */}
-            <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
-              <div>
-                <h3 className="text-base font-bold text-slate-900">Active Centres of Excellence</h3>
-                <p className="text-xs text-slate-500">RVCE specialized interdisciplinary labs</p>
+                )}
               </div>
 
-              <div className="space-y-3 text-xs">
-                {[
-                  { name: 'Centre of Excellence in Macroelectronics', dept: 'ECE / EEE / ME', projects: 12 },
-                  { name: 'Centre for Cognitive AI & Vision Systems', dept: 'CSE / AI&ML / ISE', projects: 16 },
-                  { name: 'Smart Mobility & Electric Powertrain Lab', dept: 'ME / EEE / ETE', projects: 14 },
-                  { name: 'Computational Genomics & Bio-Informatics', dept: 'Biotech / CSE', projects: 9 },
-                ].map((coe) => (
-                  <div key={coe.name} className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                    <p className="font-bold text-slate-900">{coe.name}</p>
-                    <p className="text-[11px] text-slate-500 mt-0.5">{coe.dept}</p>
-                    <p className="text-[11px] font-bold text-brand-700 mt-1">{coe.projects} Active Student Capstones</p>
+              <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
+                <div>
+                  <h3 className="text-base font-bold text-slate-900">Live Campus Health Snapshot</h3>
+                  <p className="text-xs text-slate-500">Computed from active database records</p>
+                </div>
+
+                <div className="space-y-3 text-xs">
+                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+                    <span className="font-semibold text-slate-700">Verified Student Accounts</span>
+                    <span className="font-bold text-emerald-700">{verifiedCount} / {students.length}</span>
                   </div>
-                ))}
-              </div>
+                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+                    <span className="font-semibold text-slate-700">Recruiting / Open Projects</span>
+                    <span className="font-bold text-brand-700">{(statusCounts.RECRUITING || 0) + (statusCounts.OPEN || 0)}</span>
+                  </div>
+                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+                    <span className="font-semibold text-slate-700">In-Progress / Completed</span>
+                    <span className="font-bold text-slate-900">{statusCounts.IN_PROGRESS || 0} / {statusCounts.COMPLETED || 0}</span>
+                  </div>
+                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+                    <span className="font-semibold text-slate-700">Active Circulars (Pinned)</span>
+                    <span className="font-bold text-amber-700">{announcements.length} ({pinnedCount} pinned)</span>
+                  </div>
+                </div>
 
-              <div className="pt-2 border-t border-slate-100">
-                <button
-                  onClick={() => setActiveTab('HODS')}
-                  className="w-full py-2 bg-brand-50 hover:bg-brand-100 text-brand-800 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5"
-                >
-                  <span>Review Department Heads Roster</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </button>
+                <div className="pt-2 border-t border-slate-100">
+                  <button
+                    onClick={() => setActiveTab('HODS')}
+                    className="w-full py-2 bg-brand-50 hover:bg-brand-100 text-brand-800 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5"
+                  >
+                    <span>Review Department Heads Roster</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* ========================================================================= */}
       {/* TAB 2: DEPARTMENT HODS (EXPLICIT USER REQUEST)                             */}
@@ -727,7 +796,7 @@ export default function InstitutionDashboard() {
               <div
                 key={ann.id}
                 className={`bg-white rounded-xl p-6 shadow-sm transition-all border ${
-                  ann.pinned
+                  ann.isPinned ?? ann.pinned
                     ? 'border-amber-300 ring-1 ring-amber-200/60 bg-amber-50 to-white'
                     : 'border-slate-200'
                 }`}
@@ -735,7 +804,7 @@ export default function InstitutionDashboard() {
                 <div className="flex items-start justify-between gap-4">
                   <div className="space-y-2 max-w-3xl">
                     <div className="flex flex-wrap items-center gap-2">
-                      {ann.pinned && (
+                      {(ann.isPinned ?? ann.pinned) && (
                         <span className="bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1 shadow-xs">
                           <Pin className="w-3 h-3 fill-amber-700 text-amber-700" />
                           Pinned Notice
@@ -771,17 +840,22 @@ export default function InstitutionDashboard() {
 
                   {/* Administrative Action Controls */}
                   <div className="flex items-center gap-2 shrink-0">
+                  {(() => {
+                    const isPinned = Boolean(ann.isPinned ?? ann.pinned);
+                    return (
                     <button
-                      onClick={() => handleTogglePin(ann.id, Boolean(ann.pinned))}
-                      title={ann.pinned ? 'Unpin this announcement' : 'Pin to top of feed'}
+                      onClick={() => handleTogglePin(ann.id, isPinned)}
+                      title={isPinned ? 'Unpin this announcement' : 'Pin to top of feed'}
                       className={`p-2 rounded-xl border text-xs font-bold transition-all ${
-                        ann.pinned
+                        isPinned
                           ? 'bg-amber-100 text-amber-800 border-amber-300 hover:bg-amber-200'
                           : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
-                      <Pin className={`w-4 h-4 ${ann.pinned ? 'fill-amber-700' : ''}`} />
+                      <Pin className={`w-4 h-4 ${isPinned ? 'fill-amber-700' : ''}`} />
                     </button>
+                    );
+                  })()}
                     <button
                       onClick={() => handleDeleteAnnouncement(ann.id)}
                       title="Delete announcement"
@@ -896,7 +970,7 @@ export default function InstitutionDashboard() {
                         </div>
                       </td>
                       <td className="py-3 px-4 font-mono font-bold text-slate-800">
-                        {stud.usn || '1RV21CS089'}
+                        {stud.usn || stud.studentId || '—'}
                       </td>
                       <td className="py-3 px-4 text-slate-700 font-medium">
                         {stud.department}
@@ -924,7 +998,7 @@ export default function InstitutionDashboard() {
                               <span>USN Verified</span>
                             </>
                           ) : (
-                            <span>Flag for Review</span>
+                            <span>Verify USN</span>
                           )}
                         </button>
                       </td>
@@ -963,7 +1037,7 @@ export default function InstitutionDashboard() {
                   <p className="text-sm font-bold text-slate-900">{f.name}</p>
                   <p className="text-xs text-slate-500">{f.designation || 'Professor'} • {f.department}</p>
                   <p className="text-[11px] font-mono text-brand-700 mt-1">
-                    {f.facultyId || 'FAC-RV-01'} • {f.email}
+                    {f.facultyId || '—'} • {f.email}
                   </p>
                 </div>
               </div>

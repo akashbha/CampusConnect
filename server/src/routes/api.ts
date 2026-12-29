@@ -20,6 +20,17 @@ import { calculateMatch, getRankedMatches } from '../services/matchingEngine';
 import { SocketManager } from '../sockets/socketHandler';
 import { sendEmail } from '../utils/mailer';
 import { createAnnouncementsRouter } from './announcements';
+import { createCounsellingRouter } from './counselling';
+import { createResearchRouter } from './research';
+import { imageAttachment } from '../../../src/shared/media';
+import {
+  paginate,
+  isSafeHttpUrl,
+  isSafeMediaOrUrl,
+  isSameInstitution,
+  isPrivilegedForInstitution,
+  canViewOpportunity,
+} from '../utils/httpHelpers';
 
 import {
   User,
@@ -30,8 +41,6 @@ import {
   Report,
   Event,
   UserRole,
-  ResearchOpportunity,
-  ResearchApplication,
   Announcement,
   DepartmentInfo,
 } from '../../../src/shared/types';
@@ -59,15 +68,11 @@ function getMimeTypeFromBase64(base64Str: string): string {
   return 'application/octet-stream';
 }
 
-function paginate(list: any[], pageStr?: any, limitStr?: any) {
-  const page = Math.max(1, parseInt(pageStr as string) || 1);
-  const limit = Math.min(100, Math.max(1, parseInt(limitStr as string) || 20));
-  const skip = (page - 1) * limit;
-  return {
-    data: list.slice(skip, skip + limit),
-    pagination: { page, limit, total: list.length }
-  };
-}
+const REFRESH_COOKIE_OPTIONS = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === 'production',
+  sameSite: 'strict' as const,
+};
   const router = Router();
   router.use('/campus', campusRouter);
   router.use(createAccountsRouter());
@@ -225,12 +230,10 @@ function paginate(list: any[], pageStr?: any, limitStr?: any) {
       text: `Hello ${newUser.name},\n\nWelcome to Campus Connect. Your account has been created.\n\nRegards,\nCampus Connect Team`
     }).catch(console.error);
 
-const { passwordHash, ...safeUser } = newUser as any;
+    const safeUser = db.sanitizeUser(newUser);
 
     res.cookie('campus_connect_refresh_token', tokens.refreshToken, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
+      ...REFRESH_COOKIE_OPTIONS,
       maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
     });
 
@@ -250,7 +253,7 @@ const { passwordHash, ...safeUser } = newUser as any;
       });
     }
 
-    const user = db.getUserByEmail(email);
+    const user = db.getUserByLoginIdentifier(email);
     if (!user) {
       return res.status(401).json({
         success: false,
@@ -315,12 +318,10 @@ const { passwordHash, ...safeUser } = newUser as any;
     db.updateUser(user.id, { lastSeen: new Date().toISOString() });
 
     const tokens = generateTokens(user.id);
-    const { passwordHash, ...safeUser } = user as any;
+    const safeUser = db.sanitizeUser(user);
 
     res.cookie('campus_connect_refresh_token', tokens.refreshToken, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
+      ...REFRESH_COOKIE_OPTIONS,
       maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
     });
 
@@ -370,16 +371,18 @@ const { passwordHash, ...safeUser } = newUser as any;
 
   router.post('/auth/logout', authenticate, (req: AuthenticatedRequest, res) => {
     if (req.user) {
-      db.updateUser(req.user.id, { lastSeen: new Date().toISOString() });
+      const currentVersion = (req.user as any).sessionVersion || 0;
+      db.updateUser(req.user.id, {
+        lastSeen: new Date().toISOString(),
+        sessionVersion: currentVersion + 1,
+      } as any);
     }
-    res.clearCookie('campus_connect_refresh_token');
+    res.clearCookie('campus_connect_refresh_token', REFRESH_COOKIE_OPTIONS);
     return res.json({ success: true, message: 'Logged out successfully.' });
   });
 
   router.get('/auth/me', authenticate, (req: AuthenticatedRequest, res) => {
-    const user = req.user!;
-    const { passwordHash, ...safeUser } = user as any;
-    return res.json({ success: true, data: safeUser });
+    return res.json({ success: true, data: db.sanitizeUser(req.user!) });
   });
 
   // Specialized Role Auth Endpoints
@@ -458,8 +461,26 @@ const { passwordHash, ...safeUser } = newUser as any;
   // USERS / PROFILE / DISCOVERY
   // ==========================================
   router.get('/users', authenticate, (req: AuthenticatedRequest, res) => {
-    const { search, department, year, skill, availability, sort = 'best_match' } = req.query;
-    let list = db.getUsers().filter((u) => u.status === 'ACTIVE' && u.role !== 'ADMIN');
+    const { search, department, year, skill, availability, role, sort = 'best_match' } = req.query;
+    const callerInst = normalizeInstitutionId(req.user!.institutionId);
+    let list = db
+      .getUsers()
+      .filter(
+        (u) =>
+          u.status === 'ACTIVE' &&
+          u.role !== 'ADMIN' &&
+          (req.user!.role === 'ADMIN' || normalizeInstitutionId(u.institutionId) === callerInst)
+      );
+
+    // Role filter (e.g. /api/users?role=STUDENT)
+    if (role && typeof role === 'string') {
+      const roleUpper = role.trim().toUpperCase();
+      if (roleUpper === 'FACULTY' || roleUpper === 'PROFESSOR') {
+        list = list.filter((u) => u.role === 'FACULTY' || u.role === 'PROFESSOR');
+      } else {
+        list = list.filter((u) => u.role === roleUpper);
+      }
+    }
 
     // Exclude current user from discover list
     if (req.user) {
@@ -510,8 +531,8 @@ const { passwordHash, ...safeUser } = newUser as any;
     const mapped = list.map((candidate) => {
       const matchData = currentUser ? calculateMatch(currentUser, candidate) : undefined;
       return {
-        ...candidate,
-        matchScore: matchData?.score || 80,
+        ...db.sanitizeUser(candidate),
+        matchScore: matchData?.score ?? 0,
         matchReasons: matchData?.reasons || [],
       };
     });
@@ -536,10 +557,13 @@ const { passwordHash, ...safeUser } = newUser as any;
     if (!user) {
       return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'User not found' } });
     }
+    if (req.user!.role !== 'ADMIN' && !isSameInstitution(req.user!.institutionId, user.institutionId)) {
+      return res.status(403).json({ success: false, error: { code: 'FORBIDDEN', message: 'Cross-institution access denied.' } });
+    }
 
     const portfolioItems = db.getPortfolioItems(user.id);
     const reviews = db.getReviewsForUser(user.id);
-    const projects = db.getOpportunities().filter((p) => p.members.includes(user.id));
+    const projects = db.getOpportunities().filter((p) => (p.members || []).includes(user.id) && canViewOpportunity(req.user!, p));
 
     // Calculate match score if viewing another user
     let matchData = undefined;
@@ -563,7 +587,7 @@ const { passwordHash, ...safeUser } = newUser as any;
     return res.json({
       success: true,
       data: {
-        ...user,
+        ...db.sanitizeUser(user),
         portfolioItems,
         reviews,
         projects,
@@ -575,8 +599,12 @@ const { passwordHash, ...safeUser } = newUser as any;
   });
 
   router.patch('/users/:id', authenticate, (req: AuthenticatedRequest, res) => {
-    // Only user themselves or ADMIN can update
-    if (req.user!.id !== req.params.id && req.user!.role !== 'ADMIN') {
+    const target = db.getUserById(req.params.id);
+    if (!target) {
+      return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'User not found' } });
+    }
+    // Only user themselves or authorized admin can update
+    if (req.user!.id !== req.params.id && !isPrivilegedForInstitution(req.user!, target.institutionId)) {
       return res.status(403).json({
         success: false,
         error: { code: 'FORBIDDEN', message: 'You can only update your own profile.' },
@@ -602,20 +630,55 @@ const { passwordHash, ...safeUser } = newUser as any;
       'program',
     ];
 
+    const urlFields = new Set(['github', 'linkedin', 'portfolio', 'resume']);
+    const stringFields = new Set(['name', 'bio', 'availability', 'department', 'degreeLevel', 'program']);
+    const arrayFields = new Set(['skills', 'interests', 'languages']);
+    const numberFields = new Set(['year', 'semester']);
     const updates: any = {};
     for (const field of allowedFields) {
       if (req.body[field] !== undefined) {
-        updates[field] = req.body[field];
+        const val = req.body[field];
+        if (field === 'avatar') {
+          if (!isSafeMediaOrUrl(val)) {
+            return res.status(400).json({ success: false, error: { code: 'INVALID_URL', message: 'Invalid avatar URL or image data.' } });
+          }
+          updates[field] = val;
+        } else if (urlFields.has(field)) {
+          if (!isSafeHttpUrl(val)) {
+            return res.status(400).json({ success: false, error: { code: 'INVALID_URL', message: `Invalid URL for ${field}.` } });
+          }
+          updates[field] = val;
+        } else if (stringFields.has(field)) {
+          if (typeof val !== 'string') {
+            return res.status(400).json({ success: false, error: { code: 'VALIDATION_ERROR', message: `${field} must be a string.` } });
+          }
+          updates[field] = val.trim().slice(0, field === 'bio' ? 2000 : 200);
+        } else if (arrayFields.has(field)) {
+          if (!Array.isArray(val) || !val.every((item) => typeof item === 'string')) {
+            return res.status(400).json({ success: false, error: { code: 'VALIDATION_ERROR', message: `${field} must be an array of strings.` } });
+          }
+          updates[field] = val.map((item: string) => item.trim()).filter(Boolean).slice(0, 50);
+        } else if (numberFields.has(field)) {
+          const num = Number(val);
+          if (!Number.isFinite(num) || num < 0 || num > 12) {
+            return res.status(400).json({ success: false, error: { code: 'VALIDATION_ERROR', message: `${field} must be a valid number.` } });
+          }
+          updates[field] = Math.round(num);
+        }
       }
     }
 
     const updated = db.updateUser(req.params.id, updates);
-    return res.json({ success: true, data: updated });
+    return res.json({ success: true, data: db.sanitizeUser(updated) });
   });
 
   // Portfolio items
   router.post('/users/:id/portfolio', authenticate, (req: AuthenticatedRequest, res) => {
-    if (req.user!.id !== req.params.id && req.user!.role !== 'ADMIN') {
+    const target = db.getUserById(req.params.id);
+    if (!target) {
+      return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'User not found' } });
+    }
+    if (req.user!.id !== req.params.id && !isPrivilegedForInstitution(req.user!, target.institutionId)) {
       return res.status(403).json({ success: false, error: { code: 'FORBIDDEN', message: 'Unauthorized' } });
     }
 
@@ -624,6 +687,12 @@ const { passwordHash, ...safeUser } = newUser as any;
       return res.status(400).json({
         success: false,
         error: { code: 'VALIDATION_ERROR', message: 'Title and description are required.' },
+      });
+    }
+    if ((projectUrl && !isSafeHttpUrl(projectUrl)) || (githubUrl && !isSafeHttpUrl(githubUrl)) || (image && !isSafeMediaOrUrl(image))) {
+      return res.status(400).json({
+        success: false,
+        error: { code: 'INVALID_URL', message: 'Portfolio links and images must use valid HTTP/HTTPS URLs or supported images.' },
       });
     }
 
@@ -645,7 +714,11 @@ const { passwordHash, ...safeUser } = newUser as any;
   });
 
   router.delete('/users/:id/portfolio/:itemId', authenticate, (req: AuthenticatedRequest, res) => {
-    if (req.user!.id !== req.params.id && req.user!.role !== 'ADMIN') {
+    const target = db.getUserById(req.params.id);
+    if (!target) {
+      return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'User not found' } });
+    }
+    if (req.user!.id !== req.params.id && !isPrivilegedForInstitution(req.user!, target.institutionId)) {
       return res.status(403).json({ success: false, error: { code: 'FORBIDDEN', message: 'Unauthorized' } });
     }
 
@@ -672,6 +745,9 @@ const { passwordHash, ...safeUser } = newUser as any;
     if (!candidateUser) {
       return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'User not found' } });
     }
+    if (targetUser.role !== 'ADMIN' && !isSameInstitution(targetUser.institutionId, candidateUser.institutionId)) {
+      return res.status(403).json({ success: false, error: { code: 'FORBIDDEN', message: 'Cross-institution access denied.' } });
+    }
 
     const match = calculateMatch(targetUser, candidateUser);
     return res.json({ success: true, data: match });
@@ -682,37 +758,14 @@ const { passwordHash, ...safeUser } = newUser as any;
   // ==========================================
   router.get('/opportunities', authenticate, (req: AuthenticatedRequest, res) => {
     const { department, category, status, search, skill } = req.query;
-    let list = db.getOpportunities();
-    // Strict visibility filtering based on role
-    const userRole = req.user!.role;
-    list = list.filter(opp => {
-      // Admin sees everything
-      if (userRole === 'ADMIN' || userRole === 'COLLEGE_ADMIN') return true;
-      
-      if (userRole === 'STUDENT') {
-        // Students CANNOT see INDUSTRY_REQUIREMENT
-        if (opp.opportunityType === 'INDUSTRY_REQUIREMENT') return false;
-        // Students can see STUDENTS_ONLY, STUDENTS_AND_FACULTY, ALL
-        if (['STUDENTS_ONLY', 'STUDENTS_AND_FACULTY', 'ALL'].includes(opp.visibility)) return true;
-        return false;
-      }
-
-      if (userRole === 'FACULTY') {
-        // Faculty CANNOT see STUDENTS_ONLY unless they created it (which shouldn't happen, but just in case)
-        if (opp.visibility === 'STUDENTS_ONLY' && opp.createdBy !== req.user!.id) return false;
-        // Faculty can see FACULTY_ONLY, STUDENTS_AND_FACULTY, ALL
-        return true;
-      }
-
-      return false;
-    });
+    let list = db.getOpportunities().filter((opp) => canViewOpportunity(req.user!, opp));
 
 
     if (department && typeof department === 'string') {
-      list = list.filter((p) => p.department.toLowerCase() === department.toLowerCase());
+      list = list.filter((p) => (p.department || '').toLowerCase() === department.toLowerCase());
     }
     if (category && typeof category === 'string') {
-      list = list.filter((p) => p.category.toLowerCase() === category.toLowerCase());
+      list = list.filter((p) => (p.category || '').toLowerCase() === category.toLowerCase());
     }
     if (status && typeof status === 'string' && status !== 'ALL') {
       if (status === 'RECRUITING') {
@@ -766,7 +819,18 @@ const { passwordHash, ...safeUser } = newUser as any;
       });
     }
 
-    const projStatus = (status || 'RECRUITING') as Opportunity['status'];
+    const normalizeProjectStatus = (raw?: unknown): string => {
+      if (typeof raw !== 'string') return 'RECRUITING';
+      const cleaned = raw.trim().toUpperCase().replace(/[\s-]+/g, '_');
+      if (cleaned === 'OPEN') return 'OPEN';
+      if (cleaned === 'PLANNING') return 'PLANNING';
+      if (cleaned === 'RECRUITING') return 'RECRUITING';
+      if (cleaned === 'IN_PROGRESS') return 'IN_PROGRESS';
+      if (cleaned === 'COMPLETED') return 'COMPLETED';
+      if (cleaned === 'CLOSED') return 'CLOSED';
+      return raw.trim().toUpperCase();
+    };
+    const projStatus = normalizeProjectStatus(status) as Opportunity['status'];
     const defaultProgress =
       typeof progress === 'number'
         ? Math.min(100, Math.max(0, progress))
@@ -811,7 +875,7 @@ const { passwordHash, ...safeUser } = newUser as any;
       createdBy: req.user!.id,
       creatorRole: req.user!.role,
       creatorId: req.user!.id, // fallback for legacy
-      institutionId: req.user!.institutionId || 'inst_rvce_1',
+      institutionId: normalizeInstitutionId(req.user!.institutionId),
       departmentId: req.user!.departmentId || req.user!.department,
       department: req.user!.department, // legacy
       opportunityType,
@@ -844,6 +908,9 @@ const { passwordHash, ...safeUser } = newUser as any;
     if (!project) {
       return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Project not found' } });
     }
+    if (!canViewOpportunity(req.user!, project)) {
+      return res.status(403).json({ success: false, error: { code: 'FORBIDDEN', message: 'You are not authorized to view this opportunity.' } });
+    }
     return res.json({ success: true, data: project });
   });
 
@@ -853,7 +920,7 @@ const { passwordHash, ...safeUser } = newUser as any;
       return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Project not found' } });
     }
 
-    if (project.creatorId !== req.user!.id && req.user!.role !== 'ADMIN') {
+    if (project.creatorId !== req.user!.id && !isPrivilegedForInstitution(req.user!, project.institutionId)) {
       return res.status(403).json({
         success: false,
         error: { code: 'FORBIDDEN', message: 'Only project creators or admins can update project details.' },
@@ -876,6 +943,9 @@ const { passwordHash, ...safeUser } = newUser as any;
     for (const k of allowed) {
       if (req.body[k] !== undefined) updates[k] = req.body[k];
     }
+    if (updates.progress !== undefined) {
+      updates.progress = Math.min(100, Math.max(0, Number(updates.progress) || 0));
+    }
 
     const updated = db.updateOpportunity(req.params.id, updates);
     return res.json({ success: true, data: updated });
@@ -887,7 +957,7 @@ const { passwordHash, ...safeUser } = newUser as any;
       return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Project not found' } });
     }
 
-    if (project.creatorId !== req.user!.id && req.user!.role !== 'ADMIN') {
+    if (project.creatorId !== req.user!.id && !isPrivilegedForInstitution(req.user!, project.institutionId)) {
       return res.status(403).json({
         success: false,
         error: { code: 'FORBIDDEN', message: 'Only project creators or admins can delete projects.' },
@@ -902,9 +972,10 @@ const { passwordHash, ...safeUser } = newUser as any;
   // /PROJECTS REST ALIAS (Compatibility Layer)
   // ==========================================
   const formatProject = (opp: Opportunity) => {
-    const creator = opp.creator || db.getUserById(opp.creatorId || opp.createdBy);
+    const ownerId = opp.creatorId || opp.createdBy;
+    const creator = opp.creator || (ownerId ? db.getPublicUserById(ownerId) : undefined);
     const memberIds = opp.members || opp.currentMembers || [];
-    const memberUsers = memberIds.map((mId) => db.getUserById(mId)).filter(Boolean) as User[];
+    const memberUsers = memberIds.map((mId) => db.getPublicUserById(mId)).filter(Boolean) as User[];
     return {
       ...opp,
       id: opp.id,
@@ -935,22 +1006,7 @@ const { passwordHash, ...safeUser } = newUser as any;
 
   router.get('/projects', authenticate, (req: AuthenticatedRequest, res) => {
     const { department, category, status, search, skill } = req.query;
-    let list = db.getOpportunities();
-
-    const userRole = req.user!.role;
-    list = list.filter((opp) => {
-      if (userRole === 'ADMIN' || userRole === 'COLLEGE_ADMIN') return true;
-      if (userRole === 'STUDENT') {
-        if (opp.opportunityType === 'INDUSTRY_REQUIREMENT') return false;
-        if (['STUDENTS_ONLY', 'STUDENTS_AND_FACULTY', 'ALL'].includes(opp.visibility)) return true;
-        return false;
-      }
-      if (userRole === 'FACULTY' || userRole === 'PROFESSOR') {
-        if (opp.visibility === 'STUDENTS_ONLY' && opp.createdBy !== req.user!.id) return false;
-        return true;
-      }
-      return true;
-    });
+    let list = db.getOpportunities().filter((opp) => canViewOpportunity(req.user!, opp));
 
     if (department && typeof department === 'string') {
       list = list.filter((p) => p.department?.toLowerCase() === department.toLowerCase() || p.departmentId?.toLowerCase() === department.toLowerCase());
@@ -1007,7 +1063,18 @@ const { passwordHash, ...safeUser } = newUser as any;
     }
 
     const user = req.user!;
-    const projStatus = (status || 'RECRUITING') as Opportunity['status'];
+    const normalizeProjectStatus = (raw?: unknown): string => {
+      if (typeof raw !== 'string') return 'RECRUITING';
+      const cleaned = raw.trim().toUpperCase().replace(/[\s-]+/g, '_');
+      if (cleaned === 'OPEN') return 'OPEN';
+      if (cleaned === 'PLANNING') return 'PLANNING';
+      if (cleaned === 'RECRUITING') return 'RECRUITING';
+      if (cleaned === 'IN_PROGRESS') return 'IN_PROGRESS';
+      if (cleaned === 'COMPLETED') return 'COMPLETED';
+      if (cleaned === 'CLOSED') return 'CLOSED';
+      return raw.trim().toUpperCase();
+    };
+    const projStatus = normalizeProjectStatus(status) as Opportunity['status'];
     const resolvedProgress =
       typeof progressPercentage === 'number'
         ? progressPercentage
@@ -1023,7 +1090,7 @@ const { passwordHash, ...safeUser } = newUser as any;
       createdBy: user.id,
       creatorRole: user.role,
       creatorId: user.id,
-      institutionId: user.institutionId || 'inst_rvce_1',
+      institutionId: normalizeInstitutionId(user.institutionId),
       departmentId: department || user.departmentId || user.department,
       department: department || user.department,
       opportunityType: user.role === 'STUDENT' ? 'STUDENT_REQUIREMENT' : 'FACULTY_PROJECT',
@@ -1052,6 +1119,9 @@ const { passwordHash, ...safeUser } = newUser as any;
     if (!project) {
       return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Project not found.' } });
     }
+    if (!canViewOpportunity(req.user!, project)) {
+      return res.status(403).json({ success: false, error: { code: 'FORBIDDEN', message: 'You are not authorized to view this project.' } });
+    }
     return res.json({ success: true, data: formatProject(project) });
   });
 
@@ -1061,16 +1131,50 @@ const { passwordHash, ...safeUser } = newUser as any;
       return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Project not found.' } });
     }
 
-    if (project.creatorId !== req.user!.id && req.user!.role !== 'ADMIN' && req.user!.role !== 'COLLEGE_ADMIN') {
+    if (project.creatorId !== req.user!.id && !isPrivilegedForInstitution(req.user!, project.institutionId)) {
       return res.status(403).json({
         success: false,
         error: { code: 'FORBIDDEN', message: 'Only project creators or institution administrators can update projects.' },
       });
     }
 
-    const updates = { ...req.body };
-    if (updates.progressPercentage !== undefined && updates.progress === undefined) {
-      updates.progress = updates.progressPercentage;
+    const allowedFields = [
+      'title',
+      'description',
+      'category',
+      'requiredSkills',
+      'requiredDepartments',
+      'teamSize',
+      'deadline',
+      'status',
+      'progress',
+      'currentMilestone',
+      'tags',
+      'applicationMode',
+      'industryPartner',
+      'coeId',
+    ];
+    const updates: Record<string, any> = {};
+    for (const field of allowedFields) {
+      if (req.body[field] !== undefined) {
+        updates[field] = req.body[field];
+      }
+    }
+    if (req.body.progressPercentage !== undefined && updates.progress === undefined) {
+      updates.progress = req.body.progressPercentage;
+    }
+    if (updates.progress !== undefined) {
+      updates.progress = Math.min(100, Math.max(0, Number(updates.progress) || 0));
+    }
+    if (updates.status !== undefined) {
+      const normalized = String(updates.status).trim().toUpperCase().replace(/[\s-]+/g, '_');
+      if (!['PLANNING', 'RECRUITING', 'OPEN', 'IN_PROGRESS', 'COMPLETED', 'CLOSED'].includes(normalized)) {
+        return res.status(400).json({
+          success: false,
+          error: { code: 'VALIDATION_ERROR', message: 'Invalid project status.' },
+        });
+      }
+      updates.status = normalized;
     }
     const updated = db.updateOpportunity(req.params.id, updates);
     return res.json({ success: true, data: formatProject(updated || project) });
@@ -1082,7 +1186,7 @@ const { passwordHash, ...safeUser } = newUser as any;
       return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Project not found.' } });
     }
 
-    if (project.creatorId !== req.user!.id && req.user!.role !== 'ADMIN' && req.user!.role !== 'COLLEGE_ADMIN') {
+    if (project.creatorId !== req.user!.id && !isPrivilegedForInstitution(req.user!, project.institutionId)) {
       return res.status(403).json({
         success: false,
         error: { code: 'FORBIDDEN', message: 'Only project creators or institution administrators can delete projects.' },
@@ -1106,7 +1210,16 @@ const { passwordHash, ...safeUser } = newUser as any;
   router.post('/requests', authenticate, (req: AuthenticatedRequest, res) => {
     const { receiverId, projectId, purpose, requiredSkill, reason, expectedContribution, availability } = req.body;
 
-    if (!receiverId || !purpose || !reason || !expectedContribution) {
+    if (
+      typeof receiverId !== 'string' ||
+      typeof purpose !== 'string' ||
+      typeof reason !== 'string' ||
+      typeof expectedContribution !== 'string' ||
+      !receiverId.trim() ||
+      !purpose.trim() ||
+      !reason.trim() ||
+      !expectedContribution.trim()
+    ) {
       return res.status(400).json({
         success: false,
         error: {
@@ -1121,6 +1234,30 @@ const { passwordHash, ...safeUser } = newUser as any;
         success: false,
         error: { code: 'CANNOT_REQUEST_SELF', message: 'You cannot send a collaboration request to yourself.' },
       });
+    }
+
+    const targetReceiver = db.getUserById(receiverId);
+    if (!targetReceiver || targetReceiver.status !== 'ACTIVE' || !isSameInstitution(req.user!.institutionId, targetReceiver.institutionId)) {
+      return res.status(404).json({
+        success: false,
+        error: { code: 'NOT_FOUND', message: 'Target user not found in your institution.' },
+      });
+    }
+
+    if (projectId !== undefined && projectId !== null && projectId !== '') {
+      if (typeof projectId !== 'string') {
+        return res.status(400).json({
+          success: false,
+          error: { code: 'VALIDATION_ERROR', message: 'Invalid projectId.' },
+        });
+      }
+      const targetProj = db.getOpportunityById(projectId);
+      if (!targetProj || !canViewOpportunity(req.user!, targetProj)) {
+        return res.status(404).json({
+          success: false,
+          error: { code: 'NOT_FOUND', message: 'Project not found or inaccessible.' },
+        });
+      }
     }
 
     // Check for existing pending request
@@ -1208,7 +1345,8 @@ const { passwordHash, ...safeUser } = newUser as any;
       return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Request not found' } });
     }
 
-    if (request.receiverId !== req.user!.id && req.user!.role !== 'ADMIN' && req.user!.role !== 'COLLEGE_ADMIN') {
+    const receiverRecord = db.getUserById(request.receiverId);
+    if (request.receiverId !== req.user!.id && !isPrivilegedForInstitution(req.user!, receiverRecord?.institutionId)) {
       return res.status(403).json({
         success: false,
         error: { code: 'FORBIDDEN', message: 'Only the recipient can accept this collaboration request.' },
@@ -1249,12 +1387,19 @@ const { passwordHash, ...safeUser } = newUser as any;
       });
     }
 
-    // 2. If connected to a project, add member
+    // 2. If connected to a project, add member only when the recipient manages or belongs to that project
     if (request.projectId) {
       const proj = db.getOpportunityById(request.projectId);
-      if (proj && !proj.members.includes(request.senderId)) {
+      const projMembers = proj?.members || [];
+      const receiverAuthorized =
+        proj &&
+        isSameInstitution(proj.institutionId, receiverRecord?.institutionId) &&
+        (proj.creatorId === request.receiverId ||
+          proj.createdBy === request.receiverId ||
+          projMembers.includes(request.receiverId));
+      if (proj && receiverAuthorized && !projMembers.includes(request.senderId)) {
         db.updateOpportunity(request.projectId, {
-          members: [...proj.members, request.senderId],
+          members: [...projMembers, request.senderId],
         });
       }
     }
@@ -1304,7 +1449,8 @@ const { passwordHash, ...safeUser } = newUser as any;
       return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Request not found' } });
     }
 
-    if (request.receiverId !== req.user!.id && req.user!.role !== 'ADMIN' && req.user!.role !== 'COLLEGE_ADMIN') {
+    const receiverRecord = db.getUserById(request.receiverId);
+    if (request.receiverId !== req.user!.id && !isPrivilegedForInstitution(req.user!, receiverRecord?.institutionId)) {
       return res.status(403).json({
         success: false,
         error: { code: 'FORBIDDEN', message: 'Only the recipient can reject this request.' },
@@ -1346,7 +1492,8 @@ const { passwordHash, ...safeUser } = newUser as any;
       return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Request not found' } });
     }
 
-    if (request.senderId !== req.user!.id && req.user!.role !== 'ADMIN') {
+    const senderRecord = db.getUserById(request.senderId);
+    if (request.senderId !== req.user!.id && !isPrivilegedForInstitution(req.user!, senderRecord?.institutionId)) {
       return res.status(403).json({
         success: false,
         error: { code: 'FORBIDDEN', message: 'Only the sender can cancel this request.' },
@@ -1382,11 +1529,13 @@ const { passwordHash, ...safeUser } = newUser as any;
     } else if (targetStatus === 'CANCELLED') {
       return handleCancelRequest(req, res);
     } else {
-      const updated = db.updateRequest(req.params.id, req.body);
-      if (!updated) {
-        return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Request not found.' } });
-      }
-      return res.json({ success: true, data: updated });
+      return res.status(400).json({
+        success: false,
+        error: {
+          code: 'INVALID_STATUS',
+          message: 'Status must be ACCEPTED, REJECTED, or CANCELLED.',
+        },
+      });
     }
   };
 
@@ -1451,10 +1600,38 @@ const { passwordHash, ...safeUser } = newUser as any;
     }
 
     const { content, attachments } = req.body;
-    if (!content && (!attachments || attachments.length === 0)) {
+    const textContent = typeof content === 'string' ? content.trim() : '';
+    const hasAttachments = Array.isArray(attachments) && attachments.length > 0;
+    if (!textContent && !hasAttachments) {
       return res.status(400).json({
         success: false,
         error: { code: 'VALIDATION_ERROR', message: 'Message content or attachment is required.' },
+      });
+    }
+    if (textContent.length > 2000) {
+      return res.status(400).json({
+        success: false,
+        error: { code: 'VALIDATION_ERROR', message: 'Message must be 2000 characters or fewer.' },
+      });
+    }
+    if (
+      attachments !== undefined &&
+      (!Array.isArray(attachments) ||
+        attachments.length > 1 ||
+        attachments.some(
+          (attachment: any) =>
+            !attachment ||
+            typeof attachment.name !== 'string' ||
+            attachment.name.length > 255 ||
+            typeof attachment.type !== 'string' ||
+            !['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(attachment.type) ||
+            typeof attachment.url !== 'string' ||
+            !imageAttachment(attachment.url)
+        ))
+    ) {
+      return res.status(400).json({
+        success: false,
+        error: { code: 'INVALID_ATTACHMENT', message: 'Choose a supported photo smaller than 1.4 MB.' },
       });
     }
 
@@ -1463,13 +1640,18 @@ const { passwordHash, ...safeUser } = newUser as any;
       id: `msg_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
       conversationId: req.params.id,
       senderId: req.user!.id,
-      content: content.trim(),
+      content: textContent,
       attachments,
       deliveredAt: now,
       createdAt: now,
     };
 
     const saved = db.createMessage(msg);
+    if (socketManager) {
+      conv.participants.forEach((pId) => {
+        socketManager.sendToUser(pId, 'message:new', saved);
+      });
+    }
     return res.status(201).json({ success: true, data: saved });
   });
 
@@ -1497,6 +1679,12 @@ const { passwordHash, ...safeUser } = newUser as any;
       return res.status(400).json({
         success: false,
         error: { code: 'VALIDATION_ERROR', message: 'Title, description, category, date, and location are required.' },
+      });
+    }
+    if ((registrationUrl && !isSafeHttpUrl(registrationUrl)) || (banner && !isSafeMediaOrUrl(banner))) {
+      return res.status(400).json({
+        success: false,
+        error: { code: 'INVALID_URL', message: 'Event URLs and banner images must use valid HTTP/HTTPS links or supported images.' },
       });
     }
 
@@ -1584,6 +1772,35 @@ const { passwordHash, ...safeUser } = newUser as any;
         success: false,
         error: { code: 'CANNOT_REVIEW_SELF', message: 'Self-rating is strictly prohibited.' },
       });
+    }
+
+    const reviewee = db.getUserById(revieweeId);
+    if (!reviewee || !isSameInstitution(req.user!.institutionId, reviewee.institutionId)) {
+      return res.status(404).json({
+        success: false,
+        error: { code: 'NOT_FOUND', message: 'Reviewee not found.' },
+      });
+    }
+
+    if (req.user!.role !== 'ADMIN') {
+      const hasAcceptedRequest = db.getRequests().some(
+        (reqItem) =>
+          reqItem.status === 'ACCEPTED' &&
+          ((reqItem.senderId === req.user!.id && reqItem.receiverId === revieweeId) ||
+            (reqItem.senderId === revieweeId && reqItem.receiverId === req.user!.id))
+      );
+      const hasSharedProject = db.getOpportunities().some(
+        (proj) => (proj.members || []).includes(req.user!.id) && (proj.members || []).includes(revieweeId)
+      );
+      if (!hasAcceptedRequest && !hasSharedProject) {
+        return res.status(403).json({
+          success: false,
+          error: {
+            code: 'COLLABORATION_REQUIRED',
+            message: 'You can only review peers you have collaborated with on a project or accepted request.',
+          },
+        });
+      }
     }
 
     // Prevent duplicate reviews for same collaboration
@@ -1711,100 +1928,93 @@ const { passwordHash, ...safeUser } = newUser as any;
   // ADMIN PANEL (Section 22)
   // ==========================================
   router.get('/admin/users', authenticate, requireAdmin, (req: AuthenticatedRequest, res) => {
-    const users = db.getUsers();
+    const users = db
+      .getUsers()
+      .filter((u) => isPrivilegedForInstitution(req.user!, u.institutionId))
+      .map((u) => db.sanitizeUser(u));
     return res.json({ success: true, data: users });
   });
 
   router.patch('/admin/users/:id/verify', authenticate, requireAdmin, (req: AuthenticatedRequest, res) => {
-    const { verified } = req.body;
-    const user = db.updateUser(req.params.id, { verified: Boolean(verified) });
-    if (!user) {
+    const target = db.getUserById(req.params.id);
+    if (!target || !isPrivilegedForInstitution(req.user!, target.institutionId)) {
       return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'User not found' } });
     }
-    return res.json({ success: true, data: user });
+    const { verified } = req.body;
+    const user = db.updateUser(req.params.id, { verified: Boolean(verified) });
+    return res.json({ success: true, data: db.sanitizeUser(user) });
   });
 
   router.patch('/admin/users/:id/suspend', authenticate, requireAdmin, (req: AuthenticatedRequest, res) => {
-    const { status } = req.body; // 'SUSPENDED' or 'ACTIVE'
-    const user = db.updateUser(req.params.id, { status: status || 'SUSPENDED' });
-    if (!user) {
+    const target = db.getUserById(req.params.id);
+    if (!target || !isPrivilegedForInstitution(req.user!, target.institutionId)) {
       return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'User not found' } });
     }
-    return res.json({ success: true, data: user });
+    const { status } = req.body; // 'SUSPENDED' or 'ACTIVE'
+    const nextStatus = status === 'ACTIVE' ? 'ACTIVE' : 'SUSPENDED';
+    const user = db.updateUser(req.params.id, { status: nextStatus });
+    return res.json({ success: true, data: db.sanitizeUser(user) });
   });
 
   router.patch('/admin/users/:id/status', authenticate, requireAdmin, (req: AuthenticatedRequest, res) => {
-    const { status } = req.body;
-    const user = db.updateUser(req.params.id, { status: status || 'ACTIVE' });
-    if (!user) {
+    const target = db.getUserById(req.params.id);
+    if (!target || !isPrivilegedForInstitution(req.user!, target.institutionId)) {
       return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'User not found' } });
     }
-    return res.json({ success: true, data: user });
+    const { status } = req.body;
+    const nextStatus = status === 'SUSPENDED' ? 'SUSPENDED' : 'ACTIVE';
+    const user = db.updateUser(req.params.id, { status: nextStatus });
+    return res.json({ success: true, data: db.sanitizeUser(user) });
   });
 
   router.get('/admin/reports', authenticate, requireAdmin, (req: AuthenticatedRequest, res) => {
-    const reports = db.getReports();
+    const reports = db
+      .getReports()
+      .filter((r) => isPrivilegedForInstitution(req.user!, r.reporter?.institutionId));
     return res.json({ success: true, data: reports });
   });
 
   router.get('/reports', authenticate, requireAdmin, (req: AuthenticatedRequest, res) => {
-    const reports = db.getReports();
+    const reports = db
+      .getReports()
+      .filter((r) => isPrivilegedForInstitution(req.user!, r.reporter?.institutionId));
     return res.json({ success: true, data: reports });
   });
 
-  router.patch('/admin/reports/:id', authenticate, requireAdmin, (req: AuthenticatedRequest, res) => {
-    const { status, adminNotes, action } = req.body;
-    const isResolved = status === 'RESOLVED' || status === 'DISMISSED';
+  const handleReportUpdate = (req: AuthenticatedRequest, res: Response, forceResolved = false) => {
+    const existing = db.getReports().find((r) => r.id === req.params.id);
+    if (!existing || !isPrivilegedForInstitution(req.user!, existing.reporter?.institutionId)) {
+      return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Report not found' } });
+    }
+    const {
+      status = forceResolved ? 'RESOLVED' : undefined,
+      adminNotes = forceResolved ? 'Issue reviewed and resolved by administration.' : undefined,
+      action = forceResolved ? 'RESOLVED' : undefined,
+    } = req.body || {};
+    const nextStatus = status || existing.status;
+    const isResolved = nextStatus === 'RESOLVED' || nextStatus === 'DISMISSED';
     const report = db.updateReport(req.params.id, {
-      status,
+      status: nextStatus,
       adminNotes,
       action,
       resolvedBy: isResolved ? req.user!.id : undefined,
       resolvedAt: isResolved ? new Date().toISOString() : undefined,
     });
-    if (!report) {
-      return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Report not found' } });
-    }
     return res.json({ success: true, data: report });
-  });
+  };
 
-  router.patch('/reports/:id/resolve', authenticate, requireAdmin, (req: AuthenticatedRequest, res) => {
-    const { action = 'RESOLVED', adminNotes = 'Issue reviewed and resolved by administration.' } = req.body;
-    const report = db.updateReport(req.params.id, {
-      status: 'RESOLVED',
-      action,
-      adminNotes,
-      resolvedBy: req.user!.id,
-      resolvedAt: new Date().toISOString(),
-    });
-    if (!report) {
-      return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Report not found' } });
-    }
-    return res.json({ success: true, data: report });
-  });
+  router.patch('/admin/reports/:id', authenticate, requireAdmin, (req: AuthenticatedRequest, res) => handleReportUpdate(req, res));
+  router.patch('/reports/:id/resolve', authenticate, requireAdmin, (req: AuthenticatedRequest, res) => handleReportUpdate(req, res, true));
+  router.patch('/reports/:id', authenticate, requireAdmin, (req: AuthenticatedRequest, res) => handleReportUpdate(req, res));
 
-  router.patch('/reports/:id', authenticate, requireAdmin, (req: AuthenticatedRequest, res) => {
-    const { status, adminNotes, action } = req.body;
-    const isResolved = status === 'RESOLVED' || status === 'DISMISSED';
-    const report = db.updateReport(req.params.id, {
-      status,
-      adminNotes,
-      action,
-      resolvedBy: isResolved ? req.user!.id : undefined,
-      resolvedAt: isResolved ? new Date().toISOString() : undefined,
-    });
-    if (!report) {
-      return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Report not found' } });
-    }
-    return res.json({ success: true, data: report });
-  });
-
-  const computeAnalytics = () => {
-    const users = db.getUsers();
-    const projects = db.getOpportunities();
-    const requests = db.getRequests();
+  const computeAnalytics = (actor: User) => {
+    const isSuper = actor.role === 'ADMIN';
+    const users = db.getUsers().filter((u) => isSuper || isSameInstitution(actor.institutionId, u.institutionId));
+    const userIds = new Set(users.map((u) => u.id));
+    const projects = db.getOpportunities().filter((p) => isSuper || isSameInstitution(actor.institutionId, p.institutionId));
+    const requests = db.getRequests().filter((r) => isSuper || (userIds.has(r.senderId) && userIds.has(r.receiverId)));
     const events = db.getEvents();
-    const reports = db.getReports();
+    const reports = db.getReports().filter((r) => isSuper || userIds.has(r.reporterId));
 
     // Department distribution
     const deptCounts: Record<string, number> = {};
@@ -1817,11 +2027,12 @@ const { passwordHash, ...safeUser } = newUser as any;
       (r) => r.status === 'ACCEPTED' && r.sender?.department !== r.receiver?.department
     ).length;
 
+    const ratedUsers = users.filter((u) => (u.stats?.reviewCount || 0) > 0);
     return {
       totalUsers: users.length,
-      totalStudents: users.filter((u) => u.role !== 'ADMIN').length,
+      totalStudents: users.filter((u) => u.role === 'STUDENT').length,
       verifiedUsers: users.filter((u) => u.verified).length,
-      verifiedStudents: users.filter((u) => u.verified).length,
+      verifiedStudents: users.filter((u) => u.role === 'STUDENT' && u.verified).length,
       totalProjects: projects.length,
       activeProjects: projects.filter((p) => p.status === 'OPEN' || p.status === 'IN_PROGRESS' || p.status === 'RECRUITING').length,
       totalCollaborations: requests.filter((r) => r.status === 'ACCEPTED').length,
@@ -1830,12 +2041,14 @@ const { passwordHash, ...safeUser } = newUser as any;
       pendingReports: reports.filter((r) => r.status === 'PENDING').length,
       totalEvents: events.length,
       averageReputation:
-        Number(
-          (
-            users.reduce((acc, curr) => acc + (curr.stats?.rating || 5), 0) /
-            Math.max(1, users.length)
-          ).toFixed(1)
-        ),
+        ratedUsers.length > 0
+          ? Number(
+              (
+                ratedUsers.reduce((acc, curr) => acc + (curr.stats?.rating || 0), 0) /
+                ratedUsers.length
+              ).toFixed(1)
+            )
+          : null,
       departmentDistribution: Object.entries(deptCounts).map(([dept, count]) => ({
         name: dept,
         students: count,
@@ -1849,12 +2062,12 @@ const { passwordHash, ...safeUser } = newUser as any;
   };
 
   router.get('/admin/analytics', authenticate, requireAdmin, (req: AuthenticatedRequest, res) => {
-    const analytics = computeAnalytics();
+    const analytics = computeAnalytics(req.user!);
     return res.json({ success: true, data: analytics });
   });
 
   router.get('/admin/stats', authenticate, requireAdmin, (req: AuthenticatedRequest, res) => {
-    const stats = computeAnalytics();
+    const stats = computeAnalytics(req.user!);
     return res.json({ success: true, data: stats });
   });
 
@@ -1870,24 +2083,25 @@ const { passwordHash, ...safeUser } = newUser as any;
   // FILE / CLOUDINARY UPLOADS (Section 4 & Storage)
   // ==========================================
   router.post('/upload', authenticate, (req: AuthenticatedRequest, res) => {
-    const { name, dataUri, type, category } = req.body;
-    if (!dataUri) {
+    const { name, dataUri, category } = req.body;
+    if (!dataUri || typeof dataUri !== 'string' || !dataUri.startsWith('data:')) {
       return res.status(400).json({
         success: false,
-        error: { code: 'VALIDATION_ERROR', message: 'Data URI or file content required.' },
+        error: { code: 'VALIDATION_ERROR', message: 'Valid base64 data URI content required.' },
       });
     }
 
     // Determine payload size (base64 string size * 0.75 roughly equals bytes)
-    const sizeInBytes = dataUri.length * 0.75;
+    const base64Part = dataUri.includes(',') ? dataUri.split(',')[1] : '';
+    const sizeInBytes = base64Part.length * 0.75;
     const sizeInMB = sizeInBytes / (1024 * 1024);
 
-    // Default to a generic file if type isn't passed
     const fileType = getMimeTypeFromBase64(dataUri);
-    
-    // Fallback block on extensions for unknown binary streams in general attachments
-    const fileNameLower = (name || '').toLowerCase();
-
+    const fileNameLower = (typeof name === 'string' ? name : '').toLowerCase();
+    const blockedExtensions = ['.exe', '.sh', '.bat', '.cmd', '.js', '.mjs', '.html', '.htm', '.svg', '.php', '.ps1'];
+    if (blockedExtensions.some((ext) => fileNameLower.endsWith(ext))) {
+      return res.status(400).json({ success: false, error: { code: 'BLOCKED_FILE_TYPE', message: 'Executable or active script files are not allowed.' } });
+    }
 
     // File limit validations
     if (category === 'avatar') {
@@ -1907,301 +2121,26 @@ const { passwordHash, ...safeUser } = newUser as any;
       if (sizeInMB > 5) return res.status(400).json({ success: false, error: { code: 'FILE_TOO_LARGE', message: 'Certificates max 5MB.' } });
     } else {
       // General/Chat attachments
-      if (sizeInMB > 10) return res.status(400).json({ success: false, error: { code: 'FILE_TOO_LARGE', message: 'Attachments max 10MB.' } });
-      
-      const blockedExtensions = ['.exe', '.sh', '.bat', '.js'];
-      const fileNameLower = (name || '').toLowerCase();
-      if (blockedExtensions.some(ext => fileNameLower.endsWith(ext))) {
-        return res.status(400).json({ success: false, error: { code: 'BLOCKED_FILE_TYPE', message: 'Executable files are not allowed.' } });
+      if (!['application/pdf', 'image/jpeg', 'image/png', 'image/webp'].includes(fileType)) {
+        return res.status(400).json({ success: false, error: { code: 'INVALID_FILE_TYPE', message: 'Attachments must be PDF, JPG, PNG, or WEBP.' } });
       }
+      if (sizeInMB > 10) return res.status(400).json({ success: false, error: { code: 'FILE_TOO_LARGE', message: 'Attachments max 10MB.' } });
     }
 
     return res.json({
       success: true,
       data: {
         url: dataUri,
-        name: name || 'file-upload',
+        name: typeof name === 'string' && name.trim() ? name.trim().slice(0, 180) : 'file-upload',
         type: fileType,
       },
     });
   });
 
   // ==========================================
-  // RESEARCH OPPORTUNITIES (Faculty & Student Portals)
+  // RESEARCH OPPORTUNITIES & APPLICATIONS
   // ==========================================
-  router.get('/research/opportunities', authenticate, (req: AuthenticatedRequest, res) => {
-    const { department, facultyId, status, search } = req.query;
-    const opportunities = db.getResearchOpportunities({
-      department: department as string,
-      facultyId: facultyId as string,
-      status: status as string,
-      search: search as string,
-    });
-    return res.json({ success: true, data: opportunities });
-  });
-
-  router.get('/research/opportunities/:id', authenticate, (req: AuthenticatedRequest, res) => {
-    const opp = db.getResearchOpportunityById(req.params.id);
-    if (!opp) {
-      return res.status(404).json({
-        success: false,
-        error: { code: 'NOT_FOUND', message: 'Research opportunity not found.' },
-      });
-    }
-    return res.json({ success: true, data: opp });
-  });
-
-  router.post('/research/opportunities', authenticate, requireFaculty, (req: AuthenticatedRequest, res) => {
-    const {
-      title,
-      department,
-      description,
-      requiredSkills,
-      prerequisites,
-      stipend,
-      credits,
-      spots,
-      deadline,
-    } = req.body;
-
-    if (!title || !description || !requiredSkills) {
-      return res.status(400).json({
-        success: false,
-        error: { code: 'VALIDATION_ERROR', message: 'Title, description, and required skills are mandatory.' },
-      });
-    }
-
-    const user = req.user!;
-    const now = new Date().toISOString();
-    const newOpp: ResearchOpportunity = {
-      id: `opp_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-      institutionId: user.institutionId || 'inst_apex',
-      title: title.trim(),
-      department: department || user.department,
-      facultyId: user.id,
-      facultyName: user.name,
-      facultyAvatar: user.avatar,
-      designation: user.designation || 'Faculty',
-      description: description.trim(),
-      requiredSkills: Array.isArray(requiredSkills) ? requiredSkills : [requiredSkills],
-      prerequisites: prerequisites?.trim(),
-      stipend: stipend?.trim() || 'Unpaid / Academic Credits',
-      credits: Number(credits) || 3,
-      spots: Number(spots) || 2,
-      filledSpots: 0,
-      deadline: deadline || new Date(Date.now() + 30 * 86400000).toISOString(),
-      status: 'OPEN',
-      applicantsCount: 0,
-      createdAt: now,
-      updatedAt: now,
-    };
-
-    const created = db.createResearchOpportunity(newOpp);
-    if (socketManager) {
-      socketManager.broadcastEvent('research:new_opportunity', created);
-    }
-    return res.status(201).json({ success: true, data: created });
-  });
-
-  router.put('/research/opportunities/:id', authenticate, requireFaculty, (req: AuthenticatedRequest, res) => {
-    const existing = db.getResearchOpportunityById(req.params.id);
-    if (!existing) {
-      return res.status(404).json({
-        success: false,
-        error: { code: 'NOT_FOUND', message: 'Research opportunity not found.' },
-      });
-    }
-
-    if (existing.facultyId !== req.user!.id && req.user!.role !== 'ADMIN' && req.user!.role !== 'COLLEGE_ADMIN') {
-      return res.status(403).json({
-        success: false,
-        error: { code: 'FORBIDDEN', message: 'You can only edit research opportunities you created.' },
-      });
-    }
-
-    const updated = db.updateResearchOpportunity(req.params.id, req.body);
-    return res.json({ success: true, data: updated });
-  });
-
-  router.delete('/research/opportunities/:id', authenticate, requireFaculty, (req: AuthenticatedRequest, res) => {
-    const existing = db.getResearchOpportunityById(req.params.id);
-    if (!existing) {
-      return res.status(404).json({
-        success: false,
-        error: { code: 'NOT_FOUND', message: 'Research opportunity not found.' },
-      });
-    }
-
-    if (existing.facultyId !== req.user!.id && req.user!.role !== 'ADMIN' && req.user!.role !== 'COLLEGE_ADMIN') {
-      return res.status(403).json({
-        success: false,
-        error: { code: 'FORBIDDEN', message: 'You can only delete research opportunities you created.' },
-      });
-    }
-
-    db.deleteResearchOpportunity(req.params.id);
-    return res.json({ success: true, message: 'Research opportunity deleted successfully.' });
-  });
-
-  // ==========================================
-  // RESEARCH APPLICATIONS (Role-Guarded RBAC)
-  // ==========================================
-  router.get('/research/applications', authenticate, (req: AuthenticatedRequest, res) => {
-    const user = req.user!;
-    let filters: { opportunityId?: string; facultyId?: string; studentId?: string } = {};
-
-    if (user.role === 'STUDENT') {
-      filters.studentId = user.id;
-    } else if (user.role === 'FACULTY') {
-      filters.facultyId = user.id;
-    }
-    // COLLEGE_ADMIN / ADMIN sees all without studentId or facultyId constraints
-
-    if (req.query.opportunityId) {
-      filters.opportunityId = req.query.opportunityId as string;
-    }
-
-    const applications = db.getResearchApplications(filters);
-    return res.json({ success: true, data: applications });
-  });
-
-  router.post('/research/applications', authenticate, requireStudent, (req: AuthenticatedRequest, res) => {
-    const { opportunityId, statementOfPurpose, resumeUrl, githubUrl } = req.body;
-
-    if (!opportunityId || !statementOfPurpose) {
-      return res.status(400).json({
-        success: false,
-        error: { code: 'VALIDATION_ERROR', message: 'Opportunity ID and Statement of Purpose are required.' },
-      });
-    }
-
-    const opp = db.getResearchOpportunityById(opportunityId);
-    if (!opp) {
-      return res.status(404).json({
-        success: false,
-        error: { code: 'NOT_FOUND', message: 'Research opportunity not found.' },
-      });
-    }
-
-    if (opp.status !== 'OPEN') {
-      return res.status(400).json({
-        success: false,
-        error: { code: 'OPPORTUNITY_CLOSED', message: 'This research opportunity is no longer accepting applications.' },
-      });
-    }
-
-    const student = req.user!;
-    const existing = db.getResearchApplications({ opportunityId, studentId: student.id });
-    if (existing.length > 0) {
-      return res.status(409).json({
-        success: false,
-        error: { code: 'ALREADY_APPLIED', message: 'You have already submitted an application for this research opportunity.' },
-      });
-    }
-
-    const now = new Date().toISOString();
-    const application: ResearchApplication = {
-      id: `rapp_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-      institutionId: student.institutionId || 'inst_apex',
-      opportunityId,
-      opportunityTitle: opp.title,
-      studentId: student.id,
-      studentName: student.name,
-      studentEmail: student.email,
-      studentAvatar: student.avatar,
-      studentDepartment: student.department,
-      studentYear: student.year,
-      studentGpa: student.gpa || 3.8,
-      skills: student.skills,
-      statementOfPurpose: statementOfPurpose.trim(),
-      resumeUrl: resumeUrl || student.resume,
-      githubUrl: githubUrl || student.github,
-      status: 'PENDING',
-      createdAt: now,
-      updatedAt: now,
-    };
-
-    const created = db.createResearchApplication(application);
-
-    // Notify faculty
-    const notif = db.createNotification({
-      id: `notif_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-      recipientId: opp.facultyId,
-      type: 'REQUEST_RECEIVED',
-      title: 'New Research Fellowship Application',
-      message: `${student.name} (${student.department}) applied for "${opp.title}".`,
-      relatedUserId: student.id,
-      read: false,
-      createdAt: now,
-    });
-
-    if (socketManager) {
-      socketManager.sendNotificationToUser(opp.facultyId, notif);
-      socketManager.sendToUser(opp.facultyId, 'research:new_application', created);
-    }
-
-    return res.status(201).json({ success: true, data: created });
-  });
-
-  router.patch('/research/applications/:id/status', authenticate, requireFaculty, (req: AuthenticatedRequest, res) => {
-    const { status, feedback } = req.body;
-    if (!['ACCEPTED', 'REJECTED', 'PENDING'].includes(status)) {
-      return res.status(400).json({
-        success: false,
-        error: { code: 'VALIDATION_ERROR', message: 'Status must be ACCEPTED, REJECTED, or PENDING.' },
-      });
-    }
-
-    const app = db.getResearchApplicationById(req.params.id);
-    if (!app) {
-      return res.status(404).json({
-        success: false,
-        error: { code: 'NOT_FOUND', message: 'Research application not found.' },
-      });
-    }
-
-    const opp = db.getResearchOpportunityById(app.opportunityId);
-    if (!opp) {
-      return res.status(404).json({
-        success: false,
-        error: { code: 'NOT_FOUND', message: 'Associated research opportunity not found.' },
-      });
-    }
-
-    if (opp.facultyId !== req.user!.id && req.user!.role !== 'ADMIN' && req.user!.role !== 'COLLEGE_ADMIN') {
-      return res.status(403).json({
-        success: false,
-        error: { code: 'FORBIDDEN', message: 'Only the supervising faculty can review applications.' },
-      });
-    }
-
-    const updated = db.updateResearchApplication(req.params.id, {
-      status,
-      feedback: feedback?.trim(),
-    });
-
-    // Notify student
-    const now = new Date().toISOString();
-    const notif = db.createNotification({
-      id: `notif_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-      recipientId: app.studentId,
-      type: status === 'ACCEPTED' ? 'REQUEST_ACCEPTED' : 'REQUEST_REJECTED',
-      title: status === 'ACCEPTED' ? 'Research Application Accepted!' : 'Research Application Status Update',
-      message: status === 'ACCEPTED'
-        ? `Congratulations! ${req.user!.name} accepted your application for "${opp.title}".`
-        : `Your application for "${opp.title}" has been reviewed: ${feedback || 'Not selected for this cycle.'}`,
-      relatedUserId: req.user!.id,
-      read: false,
-      createdAt: now,
-    });
-
-    if (socketManager) {
-      socketManager.sendNotificationToUser(app.studentId, notif);
-      socketManager.sendToUser(app.studentId, 'research:application_reviewed', updated);
-    }
-
-    return res.json({ success: true, data: updated });
-  });
+  router.use(createResearchRouter(socketManager));
 
   // ==========================================
   // OFFICIAL ANNOUNCEMENTS & CIRCULARS MODULE
@@ -2212,7 +2151,9 @@ const { passwordHash, ...safeUser } = newUser as any;
   // DEPARTMENTS & INSTITUTION GOVERNANCE
   // ==========================================
   router.get('/departments', authenticate, (req: AuthenticatedRequest, res) => {
-    const departments = db.getDepartments();
+    const departments = db
+      .getDepartments()
+      .filter((d) => req.user!.role === 'ADMIN' || isSameInstitution(req.user!.institutionId, d.institutionId));
     return res.json({ success: true, data: departments });
   });
 
@@ -2227,7 +2168,7 @@ const { passwordHash, ...safeUser } = newUser as any;
 
     const newDept: DepartmentInfo = {
       id: `dept_${code.toLowerCase().replace(/[^a-z0-9]/g, '')}`,
-      institutionId: req.user!.institutionId || 'inst_apex',
+      institutionId: normalizeInstitutionId(req.user!.institutionId),
       name: name.trim(),
       code: code.trim().toUpperCase(),
       headName: headName.trim(),
@@ -2244,13 +2185,19 @@ const { passwordHash, ...safeUser } = newUser as any;
   });
 
   router.put('/departments/:id', authenticate, requireCollegeAdmin, (req: AuthenticatedRequest, res) => {
-    const updated = db.updateDepartment(req.params.id, req.body);
-    if (!updated) {
+    const existing = db.getDepartments().find((d) => d.id === req.params.id);
+    if (!existing || !isPrivilegedForInstitution(req.user!, existing.institutionId)) {
       return res.status(404).json({
         success: false,
         error: { code: 'NOT_FOUND', message: 'Department not found.' },
       });
     }
+    const allowedDeptFields = ['name', 'code', 'headName', 'headEmail', 'studentCount', 'facultyCount', 'activeProjects', 'collaborationIndex', 'topSkills'];
+    const updates: Record<string, any> = {};
+    for (const field of allowedDeptFields) {
+      if (req.body[field] !== undefined) updates[field] = req.body[field];
+    }
+    const updated = db.updateDepartment(req.params.id, updates);
     return res.json({ success: true, data: updated });
   });
 
@@ -2260,18 +2207,24 @@ const { passwordHash, ...safeUser } = newUser as any;
   });
 
   router.get('/institution/faculty', authenticate, (req: AuthenticatedRequest, res) => {
-    const faculty = db.getUsers()
-      .filter((u) => u.role === 'FACULTY')
-      .map((u) => {
-        const { passwordHash, ...safe } = u as any;
-        return safe;
-      });
+    const faculty = db
+      .getUsers()
+      .filter(
+        (u) =>
+          (u.role === 'FACULTY' || u.role === 'PROFESSOR') &&
+          isSameInstitution(req.user!.institutionId, u.institutionId)
+      )
+      .map((u) => db.sanitizeUser(u));
     return res.json({ success: true, data: faculty });
   });
 
-  router.get('/institution/students', authenticate, (req: AuthenticatedRequest, res) => {
+  router.get('/institution/students', authenticate, requireFaculty, (req: AuthenticatedRequest, res) => {
     const { department, verified, year } = req.query;
-    let students = db.getUsers().filter((u) => u.role === 'STUDENT');
+    let students = db
+      .getUsers()
+      .filter(
+        (u) => u.role === 'STUDENT' && isSameInstitution(req.user!.institutionId, u.institutionId)
+      );
 
     if (department) {
       students = students.filter((s) => s.department.toLowerCase() === (department as string).toLowerCase());
@@ -2284,11 +2237,7 @@ const { passwordHash, ...safeUser } = newUser as any;
       students = students.filter((s) => s.verified === isV);
     }
 
-    const safeStudents = students.map((s) => {
-      const { passwordHash, ...safe } = s as any;
-      return safe;
-    });
-
+    const safeStudents = students.map((s) => db.sanitizeUser(s));
     return res.json({ success: true, data: safeStudents });
   });
 
@@ -2331,803 +2280,7 @@ const { passwordHash, ...safeUser } = newUser as any;
     });
   });
 
-  // ====================================================================
-  // FACULTY COUNSELLING & STUDENT MONITORING MODULE APIs
-  // ====================================================================
-
-  // Helper to strip confidential faculty notes when returning data to a student
-  const sanitizeSessionForStudent = (s: any) => {
-    const { confidentialNotes, ...safeSession } = s;
-    return safeSession;
-  };
-
-  const sanitizeProgressForStudent = (p: any) => {
-    if (!p) return p;
-    const { confidentialFacultyAssessment, ...safeProgress } = p;
-    return safeProgress;
-  };
-
-  // 1. ADMIN COUNSELLING ALLOCATION & ANALYTICS
-  router.get('/counselling/admin/analytics', authenticate, requireCollegeAdmin, (req: AuthenticatedRequest, res) => {
-    const analytics = db.getCounsellingAnalytics();
-    const assignments = db.getCounsellingAssignments({ status: 'ACTIVE' });
-    const allStudents = db.getUsers()
-      .filter((u) => u.role === 'STUDENT' && u.status === 'ACTIVE')
-      .map((u) => {
-        const { passwordHash, ...safe } = u as any;
-        const activeAsgn = assignments.find((a) => a.studentId === u.id);
-        const progress = db.getStudentProgress(u.id);
-        return {
-          ...safe,
-          assignedProfessorId: activeAsgn?.professorId || null,
-          assignedProfessorName: activeAsgn?.professor?.name || null,
-          assignedAt: activeAsgn?.assignedAt || null,
-          cgpa: progress?.cgpa ?? u.gpa ?? null,
-          attendancePercentage: progress?.attendancePercentage ?? null,
-          academicStanding: progress?.academicStanding || 'GOOD',
-          requiresFollowUp: progress?.requiresFollowUp || false,
-        };
-      });
-
-    const allFaculty = db.getUsers()
-      .filter((u) => (u.role === 'FACULTY' || u.role === 'PROFESSOR') && u.status === 'ACTIVE')
-      .map((u) => {
-        const { passwordHash, ...safe } = u as any;
-        const count = assignments.filter((a) => a.professorId === u.id).length;
-        return {
-          ...safe,
-          assignedCount: count,
-          maxCapacity: analytics.maxStudentsPerProfessor,
-          availableSlots: Math.max(0, analytics.maxStudentsPerProfessor - count),
-        };
-      });
-
-    const auditLogs = db.getCounsellingAuditLogs(40);
-
-    return res.json({
-      success: true,
-      data: {
-        analytics,
-        assignments,
-        students: allStudents,
-        professors: allFaculty,
-        auditLogs,
-      },
-    });
-  });
-
-  router.put('/counselling/admin/config', authenticate, requireCollegeAdmin, (req: AuthenticatedRequest, res) => {
-    const { maxStudentsPerProfessor } = req.body;
-    if (!maxStudentsPerProfessor || isNaN(Number(maxStudentsPerProfessor))) {
-      return res.status(400).json({
-        success: false,
-        error: { code: 'VALIDATION_ERROR', message: 'Valid maxStudentsPerProfessor (e.g. 15) is required.' },
-      });
-    }
-    const updatedMax = db.setMaxStudentsPerProfessor(Number(maxStudentsPerProfessor));
-    db.logCounsellingAudit({
-      actorId: req.user!.id,
-      actorName: req.user!.name,
-      actorRole: req.user!.role,
-      action: 'UPDATED_MAX_ALLOCATION_CONFIG',
-      resourceType: 'ASSIGNMENT',
-      details: `Updated maximum student counselling allocation per professor to ${updatedMax}.`,
-    });
-    return res.json({ success: true, data: { maxStudentsPerProfessor: updatedMax } });
-  });
-
-  router.post('/counselling/admin/assign', authenticate, requireCollegeAdmin, (req: AuthenticatedRequest, res) => {
-    const { studentIds, professorId, reason } = req.body;
-    if (!Array.isArray(studentIds) || studentIds.length === 0 || !professorId) {
-      return res.status(400).json({
-        success: false,
-        error: { code: 'VALIDATION_ERROR', message: 'studentIds array and professorId are required.' },
-      });
-    }
-
-    try {
-      const result = db.assignStudentsToProfessor({
-        studentIds,
-        professorId,
-        actor: req.user!,
-        reason: reason || 'Assigned by Institution Administrator',
-        actionType: 'ASSIGNED',
-        enforceMaxLimit: true,
-      });
-
-      const prof = db.getUserById(professorId);
-      const now = new Date().toISOString();
-
-      // Send notifications to newly assigned students and the professor
-      result.assigned.forEach((asgn) => {
-        const stuNotif = db.createNotification({
-          id: `notif_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-          recipientId: asgn.studentId,
-          type: 'COUNSELLING_ASSIGNED',
-          title: 'Faculty Counsellor Assigned',
-          message: `${prof?.name || 'A faculty mentor'} (${prof?.department}) has been assigned as your academic counsellor.`,
-          relatedUserId: professorId,
-          read: false,
-          createdAt: now,
-        });
-        if (socketManager) {
-          socketManager.sendNotificationToUser(asgn.studentId, stuNotif);
-        }
-      });
-
-      if (result.assigned.length > 0 && prof) {
-        const profNotif = db.createNotification({
-          id: `notif_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-          recipientId: prof.id,
-          type: 'COUNSELLING_ASSIGNED',
-          title: 'New Counselling Students Allocated',
-          message: `${result.assigned.length} student(s) have been allocated to your counselling cohort by ${req.user!.name}.`,
-          relatedUserId: req.user!.id,
-          read: false,
-          createdAt: now,
-        });
-        if (socketManager) {
-          socketManager.sendNotificationToUser(prof.id, profNotif);
-        }
-      }
-
-      return res.json({ success: true, data: result });
-    } catch (err: any) {
-      return res.status(400).json({
-        success: false,
-        error: { code: 'ALLOCATION_ERROR', message: err.message || 'Failed to assign students.' },
-      });
-    }
-  });
-
-  router.post('/counselling/admin/transfer', authenticate, requireCollegeAdmin, (req: AuthenticatedRequest, res) => {
-    const { studentId, newProfessorId, reason } = req.body;
-    if (!studentId || !newProfessorId) {
-      return res.status(400).json({
-        success: false,
-        error: { code: 'VALIDATION_ERROR', message: 'studentId and newProfessorId are required.' },
-      });
-    }
-
-    try {
-      const result = db.assignStudentsToProfessor({
-        studentIds: [studentId],
-        professorId: newProfessorId,
-        actor: req.user!,
-        reason: reason || 'Administrative counsellor transfer',
-        actionType: 'TRANSFERRED',
-        enforceMaxLimit: true,
-      });
-
-      if (result.assigned.length === 0 && result.skipped.length > 0) {
-        return res.status(400).json({
-          success: false,
-          error: { code: 'TRANSFER_SKIPPED', message: result.skipped[0].reason },
-        });
-      }
-
-      const newProf = db.getUserById(newProfessorId);
-      const now = new Date().toISOString();
-      const stuNotif = db.createNotification({
-        id: `notif_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-        recipientId: studentId,
-        type: 'COUNSELLING_ASSIGNED',
-        title: 'Faculty Counsellor Updated',
-        message: `Your counselling assignment has been transferred to ${newProf?.name} (${newProf?.department}).`,
-        relatedUserId: newProfessorId,
-        read: false,
-        createdAt: now,
-      });
-      if (socketManager) {
-        socketManager.sendNotificationToUser(studentId, stuNotif);
-      }
-
-      return res.json({ success: true, data: result.assigned[0] });
-    } catch (err: any) {
-      return res.status(400).json({
-        success: false,
-        error: { code: 'TRANSFER_ERROR', message: err.message || 'Failed to transfer student.' },
-      });
-    }
-  });
-
-  router.post('/counselling/admin/auto-distribute', authenticate, requireCollegeAdmin, (req: AuthenticatedRequest, res) => {
-    try {
-      const result = db.autoDistributeUnassignedStudents(req.user!);
-      return res.json({ success: true, data: result });
-    } catch (err: any) {
-      return res.status(500).json({
-        success: false,
-        error: { code: 'AUTO_DISTRIBUTE_ERROR', message: err.message || 'Auto-distribution failed.' },
-      });
-    }
-  });
-
-  // 2. FACULTY COUNSELLING DASHBOARD & ASSIGNED STUDENT MONITORING
-  router.get('/counselling/faculty/dashboard', authenticate, requireFaculty, (req: AuthenticatedRequest, res) => {
-    const profId = req.user!.id;
-    const maxCapacity = db.getMaxStudentsPerProfessor();
-    const activeAssignments = db.getCounsellingAssignments({ professorId: profId, status: 'ACTIVE' });
-
-    const assignedStudents = activeAssignments
-      .map((asgn) => {
-        const stu = asgn.student;
-        if (!stu) return null;
-        const progress = db.getStudentProgress(stu.id);
-        const sessions = db.getCounsellingSessions({ professorId: profId, studentId: stu.id });
-        const concerns = db.getCounsellingConcerns({ professorId: profId, studentId: stu.id });
-        const actionItems = db.getCounsellingActionItems({ professorId: profId, studentId: stu.id });
-
-        const lastCompleted = sessions.find((s) => s.status === 'COMPLETED');
-        const nextUpcoming = sessions
-          .filter((s) => s.status === 'PENDING' || s.status === 'REQUESTED')
-          .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())[0];
-
-        return {
-          assignmentId: asgn.id,
-          assignedAt: asgn.assignedAt,
-          student: stu,
-          cgpa: progress?.cgpa ?? stu.gpa ?? 8.0,
-          attendancePercentage: progress?.attendancePercentage ?? 85,
-          activeBacklogs: progress?.activeBacklogs ?? 0,
-          academicStanding: progress?.academicStanding || 'GOOD',
-          requiresFollowUp: progress?.requiresFollowUp || false,
-          followUpReason: progress?.followUpReason,
-          lastCounsellingDate: progress?.lastCounsellingDate || lastCompleted?.date || null,
-          nextFollowUpDate: progress?.nextFollowUpDate || nextUpcoming?.date || null,
-          openConcernsCount: concerns.filter((c) => c.status !== 'RESOLVED').length,
-          pendingActionItemsCount: actionItems.filter((a) => a.status !== 'COMPLETED').length,
-          updatedAt: progress?.updatedAt || asgn.updatedAt,
-        };
-      })
-      .filter(Boolean);
-
-    const allSessions = db.getCounsellingSessions({ professorId: profId });
-    const upcomingSessions = allSessions.filter((s) => s.status === 'PENDING' || s.status === 'REQUESTED');
-    const allActionItems = db.getCounsellingActionItems({ professorId: profId });
-    const pendingActionItems = allActionItems.filter((a) => a.status !== 'COMPLETED');
-    const allConcerns = db.getCounsellingConcerns({ professorId: profId });
-    const openConcerns = allConcerns.filter((c) => c.status !== 'RESOLVED');
-
-    const todayStr = new Date().toISOString().split('T')[0];
-    const studentsRequiringFollowUp = assignedStudents.filter(
-      (s: any) =>
-        s.requiresFollowUp ||
-        s.attendancePercentage < 75 ||
-        s.academicStanding === 'WARNING' ||
-        s.academicStanding === 'PROBATION' ||
-        (s.nextFollowUpDate && s.nextFollowUpDate <= todayStr)
-    );
-
-    const recentlyUpdatedRecords = [...assignedStudents]
-      .sort((a: any, b: any) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
-      .slice(0, 5);
-
-    return res.json({
-      success: true,
-      data: {
-        summary: {
-          totalAssigned: assignedStudents.length,
-          maxCapacity,
-          requiringFollowUpCount: studentsRequiringFollowUp.length,
-          upcomingSessionsCount: upcomingSessions.length,
-          pendingActionItemsCount: pendingActionItems.length,
-          openConcernsCount: openConcerns.length,
-        },
-        assignedStudents,
-        upcomingSessions,
-        pendingActionItems,
-        openConcerns,
-        recentlyUpdatedRecords,
-      },
-    });
-  });
-
-  // Individual Student Counselling Profile (Restricted to Assigned Professor)
-  router.get('/counselling/faculty/students/:studentId', authenticate, requireFaculty, (req: AuthenticatedRequest, res) => {
-    const profId = req.user!.id;
-    const { studentId } = req.params;
-
-    const assignment = db.getActiveAssignmentForStudent(studentId);
-    if (!assignment || assignment.professorId !== profId) {
-      db.logCounsellingAudit({
-        actorId: req.user!.id,
-        actorName: req.user!.name,
-        actorRole: req.user!.role,
-        targetStudentId: studentId,
-        action: 'UNAUTHORIZED_COUNSELLING_ACCESS_ATTEMPT',
-        resourceType: 'PROGRESS',
-        details: `Blocked attempt by ${req.user!.name} to access unassigned student (${studentId}) counselling profile.`,
-      });
-      return res.status(403).json({
-        success: false,
-        error: {
-          code: 'FORBIDDEN_UNASSIGNED_STUDENT',
-          message: 'Access denied: Professors can access only their assigned students\' counselling records.',
-        },
-      });
-    }
-
-    const student = db.getUserById(studentId);
-    if (!student) {
-      return res.status(404).json({
-        success: false,
-        error: { code: 'NOT_FOUND', message: 'Student not found.' },
-      });
-    }
-
-    const { passwordHash, ...safeStudent } = student as any;
-    const progress = db.getStudentProgress(studentId);
-    const sessions = db.getCounsellingSessions({ professorId: profId, studentId });
-    const concerns = db.getCounsellingConcerns({ studentId });
-    const actionItems = db.getCounsellingActionItems({ studentId });
-    const portfolioItems = db.getPortfolioItems(studentId);
-    const studentProjects = db
-      .getOpportunities()
-      .filter((p) => p.creatorId === studentId || (p.members && p.members.includes(studentId)));
-
-    db.logCounsellingAudit({
-      actorId: req.user!.id,
-      actorName: req.user!.name,
-      actorRole: req.user!.role,
-      targetStudentId: studentId,
-      targetStudentName: student.name,
-      action: 'VIEWED_STUDENT_COUNSELLING_PROFILE',
-      resourceType: 'PROGRESS',
-      resourceId: progress?.id,
-      details: `Accessed full counselling profile & confidential notes for ${student.name} (${student.usn || student.id}).`,
-    });
-
-    return res.json({
-      success: true,
-      data: {
-        assignment,
-        student: safeStudent,
-        progress,
-        sessions,
-        concerns,
-        actionItems,
-        portfolioItems,
-        projects: studentProjects,
-      },
-    });
-  });
-
-  // Update Assigned Student Monitoring Progress & Confidential Assessment (Assigned Professor Only)
-  router.put('/counselling/faculty/students/:studentId/progress', authenticate, requireFaculty, (req: AuthenticatedRequest, res) => {
-    const profId = req.user!.id;
-    const { studentId } = req.params;
-
-    const assignment = db.getActiveAssignmentForStudent(studentId);
-    if (!assignment || assignment.professorId !== profId) {
-      return res.status(403).json({
-        success: false,
-        error: {
-          code: 'FORBIDDEN_UNASSIGNED_STUDENT',
-          message: 'Access denied: You can only update counselling progress for your assigned students.',
-        },
-      });
-    }
-
-    const updated = db.updateStudentProgress(studentId, req.body, req.user!);
-    return res.json({ success: true, data: updated });
-  });
-
-  // 3. COUNSELLING SESSION MANAGEMENT (Schedule, Update, Record Summaries & Confidential Notes)
-  router.post('/counselling/sessions', authenticate, (req: AuthenticatedRequest, res) => {
-    const user = req.user!;
-    const isFacultyUser = user.role === 'FACULTY' || user.role === 'PROFESSOR';
-    const isStudentUser = user.role === 'STUDENT';
-
-    const studentId = isStudentUser ? user.id : req.body.studentId;
-    if (!studentId) {
-      return res.status(400).json({
-        success: false,
-        error: { code: 'VALIDATION_ERROR', message: 'studentId is required.' },
-      });
-    }
-
-    const assignment = db.getActiveAssignmentForStudent(studentId);
-    if (!assignment) {
-      return res.status(400).json({
-        success: false,
-        error: { code: 'NO_COUNSELLOR_ASSIGNED', message: 'This student does not have an active counsellor assigned yet.' },
-      });
-    }
-
-    if (isFacultyUser && assignment.professorId !== user.id) {
-      return res.status(403).json({
-        success: false,
-        error: { code: 'FORBIDDEN', message: 'You can only schedule counselling sessions with your assigned students.' },
-      });
-    }
-
-    const { date, time, sessionType, mode, locationOrLink, agenda, summary, confidentialNotes, followUpRequirements, nextMeetingDate, status } = req.body;
-    if (!date || !time || !sessionType) {
-      return res.status(400).json({
-        success: false,
-        error: { code: 'VALIDATION_ERROR', message: 'Date, time, and session type are required.' },
-      });
-    }
-
-    const stu = db.getUserById(studentId)!;
-    const prof = db.getUserById(assignment.professorId)!;
-    const now = new Date().toISOString();
-
-    const newSession = db.createCounsellingSession(
-      {
-        id: `csess_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-        institutionId: 'inst_apex',
-        assignmentId: assignment.id,
-        studentId: stu.id,
-        studentName: stu.name,
-        studentUsn: stu.usn || stu.studentId,
-        studentDepartment: stu.department,
-        studentAvatar: stu.avatar,
-        professorId: prof.id,
-        professorName: prof.name,
-        professorDepartment: prof.department,
-        professorAvatar: prof.avatar,
-        date,
-        time,
-        durationMinutes: Number(req.body.durationMinutes) || 30,
-        sessionType,
-        mode: mode || 'In-Person',
-        locationOrLink: locationOrLink || prof.officeHours || 'Faculty Cabin',
-        status: isStudentUser ? 'REQUESTED' : (status || 'PENDING'),
-        requestedBy: isStudentUser ? 'STUDENT' : 'FACULTY',
-        agenda: agenda?.trim(),
-        summary: isFacultyUser ? summary?.trim() : undefined,
-        confidentialNotes: isFacultyUser ? confidentialNotes?.trim() : undefined,
-        followUpRequirements: isFacultyUser ? followUpRequirements?.trim() : undefined,
-        nextMeetingDate: isFacultyUser ? nextMeetingDate : undefined,
-        createdAt: now,
-        updatedAt: now,
-      },
-      user
-    );
-
-    // Send real-time notification to the counterparty
-    const recipientId = isStudentUser ? prof.id : stu.id;
-    const notif = db.createNotification({
-      id: `notif_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-      recipientId,
-      type: 'COUNSELLING_SESSION_SCHEDULED',
-      title: isStudentUser ? 'New Counselling Appointment Request' : 'Counselling Session Scheduled',
-      message: isStudentUser
-        ? `${stu.name} (${stu.usn || stu.department}) requested a "${sessionType}" counselling session on ${date} at ${time}.`
-        : `${prof.name} scheduled a "${sessionType}" counselling session with you on ${date} at ${time}.`,
-      relatedUserId: user.id,
-      read: false,
-      createdAt: now,
-    });
-
-    if (socketManager) {
-      socketManager.sendNotificationToUser(recipientId, notif);
-    }
-
-    return res.status(201).json({
-      success: true,
-      data: isStudentUser ? sanitizeSessionForStudent(newSession) : newSession,
-    });
-  });
-
-  router.put('/counselling/sessions/:sessionId', authenticate, (req: AuthenticatedRequest, res) => {
-    const user = req.user!;
-    const { sessionId } = req.params;
-    const session = db.getCounsellingSessionById(sessionId);
-
-    if (!session) {
-      return res.status(404).json({
-        success: false,
-        error: { code: 'NOT_FOUND', message: 'Counselling session not found.' },
-      });
-    }
-
-    const isAssignedProf = (user.role === 'FACULTY' || user.role === 'PROFESSOR') && session.professorId === user.id;
-    const isSessionStudent = user.role === 'STUDENT' && session.studentId === user.id;
-
-    if (!isAssignedProf && !isSessionStudent) {
-      return res.status(403).json({
-        success: false,
-        error: { code: 'FORBIDDEN', message: 'You are not authorized to modify this counselling session.' },
-      });
-    }
-
-    // Students can only cancel or update agenda on their own session; they can NEVER set confidentialNotes or summary
-    const allowedUpdates: any = {};
-    if (isAssignedProf) {
-      const { date, time, sessionType, mode, locationOrLink, status, agenda, summary, confidentialNotes, followUpRequirements, nextMeetingDate } = req.body;
-      if (date !== undefined) allowedUpdates.date = date;
-      if (time !== undefined) allowedUpdates.time = time;
-      if (sessionType !== undefined) allowedUpdates.sessionType = sessionType;
-      if (mode !== undefined) allowedUpdates.mode = mode;
-      if (locationOrLink !== undefined) allowedUpdates.locationOrLink = locationOrLink;
-      if (status !== undefined) allowedUpdates.status = status;
-      if (agenda !== undefined) allowedUpdates.agenda = agenda;
-      if (summary !== undefined) allowedUpdates.summary = summary;
-      if (confidentialNotes !== undefined) allowedUpdates.confidentialNotes = confidentialNotes;
-      if (followUpRequirements !== undefined) allowedUpdates.followUpRequirements = followUpRequirements;
-      if (nextMeetingDate !== undefined) allowedUpdates.nextMeetingDate = nextMeetingDate;
-    } else if (isSessionStudent) {
-      if (req.body.status === 'CANCELLED') allowedUpdates.status = 'CANCELLED';
-      if (req.body.agenda !== undefined) allowedUpdates.agenda = req.body.agenda;
-    }
-
-    const updated = db.updateCounsellingSession(sessionId, allowedUpdates, user);
-    if (!updated) {
-      return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Session not found.' } });
-    }
-
-    // Notify student when professor updates/completes/approves session
-    if (isAssignedProf) {
-      const now = new Date().toISOString();
-      const notif = db.createNotification({
-        id: `notif_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-        recipientId: session.studentId,
-        type: 'COUNSELLING_SESSION_UPDATED',
-        title: updated.status === 'COMPLETED' ? 'Counselling Session Summary Recorded' : 'Counselling Appointment Updated',
-        message:
-          updated.status === 'COMPLETED'
-            ? `${user.name} recorded the summary and follow-up plan for your ${updated.sessionType} session.`
-            : `Your ${updated.sessionType} appointment on ${updated.date} (${updated.time}) is now ${updated.status}.`,
-        relatedUserId: user.id,
-        read: false,
-        createdAt: now,
-      });
-      if (socketManager) {
-        socketManager.sendNotificationToUser(session.studentId, notif);
-      }
-    }
-
-    return res.json({
-      success: true,
-      data: isSessionStudent ? sanitizeSessionForStudent(updated) : updated,
-    });
-  });
-
-  // 4. FOLLOW-UP ACTION ITEMS
-  router.post('/counselling/action-items', authenticate, requireFaculty, (req: AuthenticatedRequest, res) => {
-    const prof = req.user!;
-    const { studentId, sessionId, title, description, category, priority, dueDate } = req.body;
-
-    if (!studentId || !title || !dueDate) {
-      return res.status(400).json({
-        success: false,
-        error: { code: 'VALIDATION_ERROR', message: 'studentId, title, and dueDate are required.' },
-      });
-    }
-
-    const assignment = db.getActiveAssignmentForStudent(studentId);
-    if (!assignment || assignment.professorId !== prof.id) {
-      return res.status(403).json({
-        success: false,
-        error: { code: 'FORBIDDEN', message: 'You can only assign action items to your assigned counselling students.' },
-      });
-    }
-
-    const stu = db.getUserById(studentId);
-    const now = new Date().toISOString();
-
-    const item = db.createCounsellingActionItem({
-      id: `cact_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-      institutionId: 'inst_apex',
-      studentId,
-      studentName: stu?.name,
-      professorId: prof.id,
-      professorName: prof.name,
-      sessionId,
-      title: title.trim(),
-      description: (description || '').trim(),
-      category: category || 'Academic',
-      priority: priority || 'MEDIUM',
-      dueDate,
-      status: 'PENDING',
-      createdAt: now,
-      updatedAt: now,
-    });
-
-    const notif = db.createNotification({
-      id: `notif_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-      recipientId: studentId,
-      type: 'COUNSELLING_ACTION_ITEM',
-      title: 'New Counselling Action Item Assigned',
-      message: `${prof.name} assigned a follow-up item: "${item.title}" (Due: ${dueDate}).`,
-      relatedUserId: prof.id,
-      read: false,
-      createdAt: now,
-    });
-    if (socketManager) {
-      socketManager.sendNotificationToUser(studentId, notif);
-    }
-
-    return res.status(201).json({ success: true, data: item });
-  });
-
-  router.put('/counselling/action-items/:id', authenticate, (req: AuthenticatedRequest, res) => {
-    const user = req.user!;
-    const items = db.getCounsellingActionItems();
-    const existing = items.find((i) => i.id === req.params.id);
-
-    if (!existing) {
-      return res.status(404).json({
-        success: false,
-        error: { code: 'NOT_FOUND', message: 'Action item not found.' },
-      });
-    }
-
-    const isAssignedProf = (user.role === 'FACULTY' || user.role === 'PROFESSOR') && existing.professorId === user.id;
-    const isItemStudent = user.role === 'STUDENT' && existing.studentId === user.id;
-
-    if (!isAssignedProf && !isItemStudent) {
-      return res.status(403).json({
-        success: false,
-        error: { code: 'FORBIDDEN', message: 'Not authorized to update this action item.' },
-      });
-    }
-
-    const updates: any = {};
-    if (isAssignedProf) {
-      const { title, description, category, priority, dueDate, status, professorFeedback } = req.body;
-      if (title !== undefined) updates.title = title;
-      if (description !== undefined) updates.description = description;
-      if (category !== undefined) updates.category = category;
-      if (priority !== undefined) updates.priority = priority;
-      if (dueDate !== undefined) updates.dueDate = dueDate;
-      if (status !== undefined) updates.status = status;
-      if (professorFeedback !== undefined) updates.professorFeedback = professorFeedback;
-    } else if (isItemStudent) {
-      if (req.body.status && ['PENDING', 'IN_PROGRESS', 'COMPLETED'].includes(req.body.status)) {
-        updates.status = req.body.status;
-      }
-      if (req.body.studentProgressNote !== undefined) {
-        updates.studentProgressNote = req.body.studentProgressNote;
-      }
-    }
-
-    const updated = db.updateCounsellingActionItem(existing.id, updates);
-    return res.json({ success: true, data: updated });
-  });
-
-  // 5. STUDENT CONCERNS & FACULTY RESPONSES
-  router.put('/counselling/concerns/:id', authenticate, requireFaculty, (req: AuthenticatedRequest, res) => {
-    const prof = req.user!;
-    const concerns = db.getCounsellingConcerns();
-    const existing = concerns.find((c) => c.id === req.params.id);
-
-    if (!existing) {
-      return res.status(404).json({
-        success: false,
-        error: { code: 'NOT_FOUND', message: 'Concern record not found.' },
-      });
-    }
-
-    const assignment = db.getActiveAssignmentForStudent(existing.studentId);
-    if (existing.professorId !== prof.id && assignment?.professorId !== prof.id) {
-      return res.status(403).json({
-        success: false,
-        error: { code: 'FORBIDDEN', message: 'Only the student\'s assigned counsellor can respond to this concern.' },
-      });
-    }
-
-    const { status, professorResponse } = req.body;
-    const updated = db.updateCounsellingConcern(existing.id, {
-      status: status || existing.status,
-      professorResponse: professorResponse !== undefined ? professorResponse : existing.professorResponse,
-    });
-
-    const now = new Date().toISOString();
-    const notif = db.createNotification({
-      id: `notif_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-      recipientId: existing.studentId,
-      type: 'COUNSELLING_CONCERN_UPDATE',
-      title: 'Counsellor Responded to Your Concern',
-      message: `${prof.name} updated your concern "${existing.subject}" (${updated?.status}).`,
-      relatedUserId: prof.id,
-      read: false,
-      createdAt: now,
-    });
-    if (socketManager) {
-      socketManager.sendNotificationToUser(existing.studentId, notif);
-    }
-
-    return res.json({ success: true, data: updated });
-  });
-
-  // 6. STUDENT PORTAL ("MY COUNSELLOR") ENDPOINTS
-  router.get('/counselling/student/me', authenticate, requireStudent, (req: AuthenticatedRequest, res) => {
-    const student = req.user!;
-    const assignment = db.getActiveAssignmentForStudent(student.id);
-    const rawProgress = db.getStudentProgress(student.id);
-    const rawSessions = db.getCounsellingSessions({ studentId: student.id });
-    const concerns = db.getCounsellingConcerns({ studentId: student.id });
-    const actionItems = db.getCounsellingActionItems({ studentId: student.id });
-
-    // Strictly strip confidential professor notes & confidential assessments!
-    const safeProgress = sanitizeProgressForStudent(rawProgress);
-    const safeSessions = rawSessions.map(sanitizeSessionForStudent);
-
-    return res.json({
-      success: true,
-      data: {
-        assignment: assignment || null,
-        counsellor: assignment?.professor || null,
-        progress: safeProgress || null,
-        sessions: safeSessions,
-        concerns,
-        actionItems,
-      },
-    });
-  });
-
-  router.post('/counselling/student/concerns', authenticate, requireStudent, (req: AuthenticatedRequest, res) => {
-    const student = req.user!;
-    const assignment = db.getActiveAssignmentForStudent(student.id);
-    if (!assignment || !assignment.professor) {
-      return res.status(400).json({
-        success: false,
-        error: { code: 'NO_COUNSELLOR_ASSIGNED', message: 'You do not have an assigned faculty counsellor yet.' },
-      });
-    }
-
-    const { category, priority, subject, description } = req.body;
-    if (!subject || !description) {
-      return res.status(400).json({
-        success: false,
-        error: { code: 'VALIDATION_ERROR', message: 'Subject and description are required.' },
-      });
-    }
-
-    const now = new Date().toISOString();
-    const created = db.createCounsellingConcern({
-      id: `cconc_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-      institutionId: 'inst_apex',
-      studentId: student.id,
-      studentName: student.name,
-      studentUsn: student.usn || student.studentId,
-      studentDepartment: student.department,
-      professorId: assignment.professorId,
-      professorName: assignment.professor.name,
-      category: category || 'ACADEMIC',
-      priority: priority || 'MEDIUM',
-      subject: subject.trim(),
-      description: description.trim(),
-      status: 'OPEN',
-      createdAt: now,
-      updatedAt: now,
-    });
-
-    const notif = db.createNotification({
-      id: `notif_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-      recipientId: assignment.professorId,
-      type: 'COUNSELLING_CONCERN_UPDATE',
-      title: `New Student Concern: ${created.priority}`,
-      message: `${student.name} (${student.usn || student.department}) raised a concern: "${created.subject}".`,
-      relatedUserId: student.id,
-      read: false,
-      createdAt: now,
-    });
-    if (socketManager) {
-      socketManager.sendNotificationToUser(assignment.professorId, notif);
-    }
-
-    return res.status(201).json({ success: true, data: created });
-  });
-
-  router.put('/counselling/student/goals', authenticate, requireStudent, (req: AuthenticatedRequest, res) => {
-    const student = req.user!;
-    const { careerGoals, achievements } = req.body;
-
-    const updates: any = {};
-    if (careerGoals) updates.careerGoals = careerGoals;
-    if (Array.isArray(achievements)) updates.achievements = achievements;
-
-    const updated = db.updateStudentProgress(student.id, updates, student);
-    return res.json({
-      success: true,
-      data: sanitizeProgressForStudent(updated),
-    });
-  });
+  router.use(createCounsellingRouter(socketManager));
 
   return router;
 }

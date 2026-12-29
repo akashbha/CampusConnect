@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   GitPullRequest,
@@ -39,6 +39,8 @@ export const Requests: React.FC = () => {
     setLoading(false);
   };
 
+  const redirectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   useEffect(() => {
     fetchRequests();
 
@@ -46,7 +48,10 @@ export const Requests: React.FC = () => {
     const unsubscribe = onNewRequest(() => {
       fetchRequests();
     });
-    return unsubscribe;
+    return () => {
+      unsubscribe();
+      if (redirectTimerRef.current) clearTimeout(redirectTimerRef.current);
+    };
   }, [user?.id]);
 
   const handleAccept = async (requestId: string) => {
@@ -54,7 +59,8 @@ export const Requests: React.FC = () => {
     if (res.success && res.data) {
       setActionSuccessMessage('Collaboration accepted! Team conversation room has been unlocked.');
       fetchRequests();
-      setTimeout(() => {
+      if (redirectTimerRef.current) clearTimeout(redirectTimerRef.current);
+      redirectTimerRef.current = setTimeout(() => {
         setActionSuccessMessage('');
         navigate('/messages');
       }, 1800);
@@ -171,7 +177,7 @@ export const Requests: React.FC = () => {
                         >
                           {req.sender?.name || 'Student Collaborator'}
                         </Link>
-                        <TrustBadge size="sm" showLabel={false} />
+                        <TrustBadge verified={req.sender?.verified} size="sm" showLabel={false} />
                       </div>
                       <p className="text-xs text-[#66705f]">
                         {req.sender?.department || 'University Student'} • Received {new Date(req.createdAt).toLocaleDateString()}

@@ -12,7 +12,23 @@ const COMPLEMENTARY_PAIRS: Record<string, string[]> = {
   'Science': ['Computer Science', 'ECE', 'Design', 'Civil'],
 };
 
-export function calculateMatch(targetUser: User, candidateUser: User): MatchScoreResult {
+function canonicalDept(dept?: string): string {
+  const d = (dept || '').toLowerCase();
+  if (d.includes('computer science') || d.includes('cse') || d.includes('information science') || d.includes('ise') || d.includes('mca') || d.includes('computer applications') || d.includes('ai')) return 'Computer Science';
+  if (d.includes('design')) return 'Design';
+  if (d.includes('mba') || d.includes('management')) return 'MBA';
+  if (d.includes('mechanical') || d.includes('aerospace')) return 'Mechanical';
+  if (d.includes('ece') || d.includes('electronics') || d.includes('eee') || d.includes('electrical') || d.includes('telecommunication') || d.includes('instrumentation')) return 'ECE';
+  if (d.includes('civil')) return 'Civil';
+  if (d.includes('bio') || d.includes('chemical') || d.includes('physics') || d.includes('science')) return 'Science';
+  return dept || '';
+}
+
+export function calculateMatch(
+  targetUser: User,
+  candidateUser: User,
+  preloadedTargetProjects?: ReturnType<typeof db.getOpportunities>
+): MatchScoreResult {
   const reasons: string[] = [];
 
   // 1. Skill Compatibility (35%)
@@ -63,7 +79,9 @@ export function calculateMatch(targetUser: User, candidateUser: User): MatchScor
 
   // 2. Project Alignment (25%)
   // Check if candidate fits skills needed by targetUser's open projects
-  const targetProjects = db.getOpportunities().filter((p) => p.creatorId === targetUser.id && p.status === 'OPEN' && p.opportunityType === 'STUDENT_REQUIREMENT');
+  const targetProjects =
+    preloadedTargetProjects ??
+    db.getOpportunities().filter((p) => p.creatorId === targetUser.id && (p.status === 'OPEN' || p.status === 'RECRUITING') && p.opportunityType === 'STUDENT_REQUIREMENT');
   let projectAlignmentRaw = 50; // default medium alignment
   let projectMatchReason = '';
 
@@ -123,10 +141,12 @@ export function calculateMatch(targetUser: User, candidateUser: User): MatchScor
   let crossDeptScore = 5;
   const targetDept = targetUser.department;
   const candidateDept = candidateUser.department;
+  const targetGroup = canonicalDept(targetDept);
+  const candidateGroup = canonicalDept(candidateDept);
 
   if (targetDept !== candidateDept) {
-    const complementary = COMPLEMENTARY_PAIRS[targetDept] || [];
-    if (complementary.includes(candidateDept)) {
+    const complementary = COMPLEMENTARY_PAIRS[targetGroup] || [];
+    if (complementary.includes(candidateGroup)) {
       crossDeptScore = 10;
       reasons.push(`Interdisciplinary fit: ${targetDept} × ${candidateDept} collaboration`);
     } else {
@@ -138,9 +158,9 @@ export function calculateMatch(targetUser: User, candidateUser: User): MatchScor
   }
 
   // 6. Reputation (5%)
-  const rating = candidateUser.stats?.rating || 4.5;
+  const rating = candidateUser.stats?.rating || 0;
   const reviewCount = candidateUser.stats?.reviewCount || 0;
-  const reputationRaw = Math.min(100, (rating / 5) * 80 + Math.min(20, reviewCount * 4));
+  const reputationRaw = reviewCount > 0 ? Math.min(100, (rating / 5) * 80 + Math.min(20, reviewCount * 4)) : 50;
   const reputationScore = (reputationRaw / 100) * 5;
 
   if (rating >= 4.8 && reviewCount >= 3) {
@@ -150,7 +170,7 @@ export function calculateMatch(targetUser: User, candidateUser: User): MatchScor
   const totalScore = Math.min(
     99,
     Math.max(
-      60,
+      0,
       Math.round(
         skillCompatibilityScore +
         projectAlignmentScore +
@@ -164,7 +184,7 @@ export function calculateMatch(targetUser: User, candidateUser: User): MatchScor
 
   return {
     score: totalScore,
-    user: candidateUser,
+    user: db.sanitizeUser(candidateUser),
     reasons: reasons.slice(0, 4),
     breakdown: {
       skillCompatibility: Math.round(skillCompatibilityScore),
@@ -177,12 +197,30 @@ export function calculateMatch(targetUser: User, candidateUser: User): MatchScor
   };
 }
 
+function normalizeInst(institutionId?: string): string {
+  const val = (institutionId || '').trim();
+  if (!val || val === 'inst_apex' || val === 'inst_rvce_1' || val === 'inst_rvce') {
+    return 'inst_rvce';
+  }
+  return val;
+}
+
 export function getRankedMatches(userId: string): MatchScoreResult[] {
   const currentUser = db.getUserById(userId);
   if (!currentUser) return [];
 
-  const allUsers = db.getUsers().filter((u) => u.id !== userId && u.role !== 'ADMIN' && u.status === 'ACTIVE');
-  const scored = allUsers.map((candidate) => calculateMatch(currentUser, candidate));
+  const instId = normalizeInst(currentUser.institutionId);
+  const targetProjects = db
+    .getOpportunities()
+    .filter((p) => p.creatorId === userId && (p.status === 'OPEN' || p.status === 'RECRUITING') && p.opportunityType === 'STUDENT_REQUIREMENT');
+  const allUsers = db.getUsers().filter(
+    (u) =>
+      u.id !== userId &&
+      u.role !== 'ADMIN' &&
+      u.status === 'ACTIVE' &&
+      normalizeInst(u.institutionId) === instId
+  );
+  const scored = allUsers.map((candidate) => calculateMatch(currentUser, candidate, targetProjects));
 
   return scored.sort((a, b) => b.score - a.score);
 }

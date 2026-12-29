@@ -5,7 +5,7 @@ export const TrustBadge: React.FC<{
   verified?: boolean;
   size?: 'sm' | 'md' | 'lg';
   showLabel?: boolean;
-}> = ({ verified = true, size = 'md', showLabel = true }) => {
+}> = ({ verified = false, size = 'md', showLabel = true }) => {
   if (!verified) return null;
 
   const sizeClasses = {
@@ -22,7 +22,6 @@ export const TrustBadge: React.FC<{
 
   return (
     <span
-      id="verified-student-badge"
       className={`inline-flex items-center gap-1.5 font-semibold bg-brand-500/15 text-brand-900 border border-brand-400/30  shadow-2xs ${sizeClasses[size]} select-none`}
       title="Verified campus account"
     >
@@ -45,7 +44,6 @@ export const MatchBadge: React.FC<{
 
   return (
     <button
-      id={`match-badge-${score}`}
       type="button"
       onClick={onClick}
       className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold border  shadow-2xs ${getBadgeColor(

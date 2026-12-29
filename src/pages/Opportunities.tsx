@@ -401,6 +401,9 @@ export const Opportunities: React.FC = () => {
                     onTouchEnd={(e) => {
                       handleUpdateProjectProgress(selectedProject.id, Number((e.target as HTMLInputElement).value));
                     }}
+                    onKeyUp={(e) => {
+                      handleUpdateProjectProgress(selectedProject.id, Number((e.target as HTMLInputElement).value));
+                    }}
                     className="w-full accent-[#365c47] cursor-pointer"
                   />
                   <p className="text-[11px] text-[#66705f]">
@@ -504,7 +507,27 @@ export const Opportunities: React.FC = () => {
         isOpen={createModalOpen}
         onClose={() => setCreateModalOpen(false)}
         onSuccess={(newProj) => {
-          setProjects([newProj, ...projects]);
+          const normalized: Project = {
+            id: newProj.id,
+            title: newProj.title || 'Untitled Project',
+            description: newProj.description || '',
+            creatorId: newProj.creatorId || newProj.createdBy || '',
+            creator: newProj.creator,
+            department: newProj.department || newProj.departmentId || '',
+            category: newProj.category || 'Interdisciplinary',
+            requiredSkills: newProj.requiredSkills || [],
+            teamSize: newProj.teamSize ?? 4,
+            members: newProj.members || newProj.currentMembers || [],
+            memberUsers: newProj.memberUsers,
+            deadline: newProj.deadline || new Date().toISOString(),
+            status: newProj.status || 'RECRUITING',
+            progress: newProj.progress,
+            currentMilestone: newProj.currentMilestone,
+            tags: newProj.tags || [],
+            createdAt: newProj.createdAt || new Date().toISOString(),
+            updatedAt: newProj.updatedAt || new Date().toISOString(),
+          };
+          setProjects([normalized, ...projects]);
         }}
       />
 

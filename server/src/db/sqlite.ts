@@ -14,30 +14,117 @@ sql.exec(`PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA busy_timeout=
  CREATE TABLE IF NOT EXISTS account_links (hash TEXT PRIMARY KEY, kind TEXT NOT NULL, email TEXT NOT NULL, payload TEXT NOT NULL, expires INTEGER NOT NULL, used INTEGER NOT NULL DEFAULT 0);
  PRAGMA user_version=1;`);
 let revision = Number((sql.prepare("SELECT value FROM metadata WHERE key='revision'").get() as any).value);
+let recordSnapshot = new Map<string, { collection: string; id: string; position: number; body: string }>();
+let settingSnapshot = new Map<string, string>();
+
+function snapshotKey(collection: string, id: string): string {
+  return `${collection}\0${id}`;
+}
+
 export function readDatabase(): any | undefined {
   const rows = sql.prepare('SELECT * FROM records ORDER BY collection,position').all() as any[];
   const settings = sql.prepare('SELECT * FROM settings').all() as any[];
   revision = Number((sql.prepare("SELECT value FROM metadata WHERE key='revision'").get() as any).value);
-  if (!rows.length && !settings.length) return undefined;
+  const nextRecords = new Map<string, { collection: string; id: string; position: number; body: string }>();
+  const nextSettings = new Map<string, string>();
+  if (!rows.length && !settings.length) {
+    recordSnapshot = nextRecords;
+    settingSnapshot = nextSettings;
+    return undefined;
+  }
   const result: any = {};
-  for (const row of settings) result[row.key] = JSON.parse(row.body);
-  for (const row of rows) (result[row.collection] ||= []).push(JSON.parse(row.body));
+  for (const row of settings) {
+    const key = String(row.key);
+    const body = String(row.body);
+    nextSettings.set(key, body);
+    result[key] = JSON.parse(body);
+  }
+  for (const row of rows) {
+    const collection = String(row.collection);
+    const id = String(row.id);
+    const position = Number(row.position);
+    const body = String(row.body);
+    nextRecords.set(snapshotKey(collection, id), { collection, id, position, body });
+    (result[collection] ||= []).push(JSON.parse(body));
+  }
+  recordSnapshot = nextRecords;
+  settingSnapshot = nextSettings;
   return result;
 }
+
 export function writeDatabase(data: any) {
+  const nextRecords = new Map<string, { collection: string; id: string; position: number; body: string }>();
+  const nextSettings = new Map<string, string>();
+
+  for (const [key, value] of Object.entries(data)) {
+    if (Array.isArray(value) && value.length) {
+      value.forEach((item, index) => {
+        const id = String(item?.id ?? index);
+        nextRecords.set(snapshotKey(key, id), {
+          collection: key,
+          id,
+          position: index,
+          body: JSON.stringify(item),
+        });
+      });
+    } else {
+      nextSettings.set(key, JSON.stringify(value));
+    }
+  }
+
   sql.exec('SAVEPOINT store_write');
   try {
     const current = Number((sql.prepare("SELECT value FROM metadata WHERE key='revision'").get() as any).value);
-    if (current !== revision) throw new Error('Database changed in another process. Restart this server before writing.');
-    sql.exec('DELETE FROM records; DELETE FROM settings;');
-    const record = sql.prepare('INSERT INTO records VALUES (?,?,?,?)');
-    const setting = sql.prepare('INSERT INTO settings VALUES (?,?)');
-    for (const [key, value] of Object.entries(data)) {
-      if (Array.isArray(value) && value.length) value.forEach((item, index) => record.run(key, String(item.id ?? index), index, JSON.stringify(item)));
-      else setting.run(key, JSON.stringify(value));
+    if (current !== revision) {
+      throw new Error('Database changed in another process. Restart this server before writing.');
     }
-    sql.prepare("UPDATE metadata SET value=value+1 WHERE key='revision'").run();
+
+    let changed = false;
+    const deleteRecord = sql.prepare('DELETE FROM records WHERE collection=? AND id=?');
+    const upsertRecord = sql.prepare(
+      'INSERT INTO records (collection,id,position,body) VALUES (?,?,?,?) ON CONFLICT(collection,id) DO UPDATE SET position=excluded.position, body=excluded.body'
+    );
+    const deleteSetting = sql.prepare('DELETE FROM settings WHERE key=?');
+    const upsertSetting = sql.prepare(
+      'INSERT INTO settings (key,body) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET body=excluded.body'
+    );
+
+    for (const [key, prev] of recordSnapshot) {
+      if (!nextRecords.has(key)) {
+        deleteRecord.run(prev.collection, prev.id);
+        changed = true;
+      }
+    }
+    for (const [key, next] of nextRecords) {
+      const prev = recordSnapshot.get(key);
+      if (!prev || prev.body !== next.body || prev.position !== next.position) {
+        upsertRecord.run(next.collection, next.id, next.position, next.body);
+        changed = true;
+      }
+    }
+
+    for (const key of settingSnapshot.keys()) {
+      if (!nextSettings.has(key)) {
+        deleteSetting.run(key);
+        changed = true;
+      }
+    }
+    for (const [key, body] of nextSettings) {
+      if (settingSnapshot.get(key) !== body) {
+        upsertSetting.run(key, body);
+        changed = true;
+      }
+    }
+
+    if (changed) {
+      sql.prepare("UPDATE metadata SET value=value+1 WHERE key='revision'").run();
+    }
     sql.exec('RELEASE store_write');
-    revision++;
-  } catch (error) { sql.exec('ROLLBACK TO store_write; RELEASE store_write'); throw error; }
+    recordSnapshot = nextRecords;
+    settingSnapshot = nextSettings;
+    if (changed) revision++;
+  } catch (error) {
+    sql.exec('ROLLBACK TO store_write; RELEASE store_write');
+    throw error;
+  }
 }

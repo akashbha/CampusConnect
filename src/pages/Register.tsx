@@ -27,7 +27,7 @@ export const Register: React.FC = () => {
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('Student@123');
+  const [password, setPassword] = useState('');
   const [program, setProgram] = useState(availablePrograms[0].name);
   const [department, setDepartment] = useState(availablePrograms[0].departmentName);
   const [year, setYear] = useState('3');

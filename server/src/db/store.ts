@@ -1895,71 +1895,54 @@ class DatabaseStore {
   }
 
   // Users
+  public sanitizeUser<T extends Partial<User> | undefined>(user: T): T {
+    if (!user) return user;
+    const { passwordHash, sessionVersion, ...safe } = user as any;
+    return safe as T;
+  }
+
   public getUsers(): User[] {
     return this.data.users;
+  }
+
+  public getPublicUsers(): User[] {
+    return this.data.users.map((u) => this.sanitizeUser(u));
   }
 
   public getUserById(id: string): User | undefined {
     return this.data.users.find((u) => u.id === id);
   }
 
+  public getPublicUserById(id: string): User | undefined {
+    return this.sanitizeUser(this.getUserById(id));
+  }
+
+  /**
+   * Exact, case-insensitive email lookup.
+   * Does not perform prefix matching, USN matching, or cross-domain aliasing.
+   */
   public getUserByEmail(email: string): User | undefined {
     const norm = (email || '').trim().toLowerCase();
     if (!norm) return undefined;
+    return this.data.users.find((u) => u.email.toLowerCase() === norm);
+  }
 
-    if (norm === 'akashbhagoji90163@gmail.com') {
-      const akash = this.data.users.find((u) => u.id === 'usr_akash');
-      if (akash) return akash;
-    }
+  /**
+   * Login-only identifier lookup supporting exact email, USN/studentId, or facultyId.
+   */
+  public getUserByLoginIdentifier(identifier: string): User | undefined {
+    const norm = (identifier || '').trim().toLowerCase();
+    if (!norm) return undefined;
 
-    // Allow logging in with USN or studentId
-    const byUsn = this.data.users.find((u) => u.usn?.toLowerCase() === norm || u.studentId?.toLowerCase() === norm);
-    if (byUsn) return byUsn;
-
-    // Allow logging in with Faculty ID
-    const byFacultyId = this.data.users.find((u) => u.facultyId?.toLowerCase() === norm);
-    if (byFacultyId) return byFacultyId;
-
-    // Exact email match
     const exact = this.data.users.find((u) => u.email.toLowerCase() === norm);
     if (exact) return exact;
 
-    // Domain equivalence: allow @rvce.edu.in to match @apex.edu or @campusconnect.edu
-    if (norm.endsWith('@rvce.edu.in')) {
-      const prefix = norm.replace('@rvce.edu.in', '');
-      const apexMatch = this.data.users.find((u) => u.email.toLowerCase() === `${prefix}@apex.edu`);
-      if (apexMatch) return apexMatch;
+    const byUsn = this.data.users.find(
+      (u) => u.usn?.toLowerCase() === norm || u.studentId?.toLowerCase() === norm
+    );
+    if (byUsn) return byUsn;
 
-      const adminMatch = this.data.users.find((u) => u.email.toLowerCase() === `${prefix}@campusconnect.edu`);
-      if (adminMatch) return adminMatch;
-
-      // Common RVCE aliases:
-      if (prefix === 'subramanya.kn' || prefix === 'subramanya' || prefix === 'principal' || prefix === 'principal.admin') {
-        const principal = this.data.users.find((u) => u.id === 'usr_principal' || u.role === 'COLLEGE_ADMIN');
-        if (principal) return principal;
-      }
-      if (prefix === 'rajeshwar.rao' || prefix === 'rajeshwar') {
-        const prof = this.data.users.find((u) => u.id === 'usr_prof_rao');
-        if (prof) return prof;
-      }
-      if (prefix === 'sunita.raman' || prefix === 'sunita') {
-        const prof = this.data.users.find((u) => u.id === 'usr_prof_raman');
-        if (prof) return prof;
-      }
-      if (prefix === 'admin') {
-        const adm = this.data.users.find((u) => u.role === 'ADMIN');
-        if (adm) return adm;
-      }
-    }
-
-    // Generic prefix fallback if user only entered username
-    if (norm.includes('@')) {
-      const prefix = norm.split('@')[0];
-      const matchPrefix = this.data.users.find((u) => u.email.toLowerCase().startsWith(prefix + '@'));
-      if (matchPrefix) return matchPrefix;
-    }
-
-    return undefined;
+    return this.data.users.find((u) => u.facultyId?.toLowerCase() === norm);
   }
 
   public createUser(user: User): User {
@@ -2003,20 +1986,26 @@ class DatabaseStore {
 
   // Projects
   public getOpportunities(): Opportunity[] {
-    return this.data.opportunities.map((p) => ({
-      ...p,
-      creator: this.getUserById(p.creatorId),
-      memberUsers: p.members.map((mId) => this.getUserById(mId)).filter(Boolean) as User[],
-    }));
+    return this.data.opportunities.map((p) => {
+      const ownerId = p.creatorId || p.createdBy;
+      const memberIds = p.members || p.currentMembers || [];
+      return {
+        ...p,
+        creator: ownerId ? this.getPublicUserById(ownerId) : undefined,
+        memberUsers: memberIds.map((mId) => this.getPublicUserById(mId)).filter(Boolean) as User[],
+      };
+    });
   }
 
   public getOpportunityById(id: string): Opportunity | undefined {
     const p = this.data.opportunities.find((proj) => proj.id === id);
     if (!p) return undefined;
+    const ownerId = p.creatorId || p.createdBy;
+    const memberIds = p.members || p.currentMembers || [];
     return {
       ...p,
-      creator: this.getUserById(p.creatorId),
-      memberUsers: p.members.map((mId) => this.getUserById(mId)).filter(Boolean) as User[],
+      creator: ownerId ? this.getPublicUserById(ownerId) : undefined,
+      memberUsers: memberIds.map((mId) => this.getPublicUserById(mId)).filter(Boolean) as User[],
     };
   }
 
@@ -2056,8 +2045,8 @@ class DatabaseStore {
     }
     return list.map((r): any => ({
       ...r,
-      sender: this.getUserById(r.senderId),
-      receiver: this.getUserById(r.receiverId),
+      sender: this.getPublicUserById(r.senderId),
+      receiver: this.getPublicUserById(r.receiverId),
       project: r.projectId ? this.getOpportunityById(r.projectId) as any : undefined,
     }));
   }
@@ -2067,8 +2056,8 @@ class DatabaseStore {
     if (!r) return undefined;
     return {
       ...r,
-      sender: this.getUserById(r.senderId),
-      receiver: this.getUserById(r.receiverId),
+      sender: this.getPublicUserById(r.senderId),
+      receiver: this.getPublicUserById(r.receiverId),
       project: r.projectId ? this.getOpportunityById(r.projectId) as any : undefined,
     };
   }
@@ -2097,7 +2086,7 @@ class DatabaseStore {
       .filter((c) => c.participants.includes(userId))
       .map((c) => ({
         ...c,
-        participantUsers: c.participants.map((pId) => this.getUserById(pId)).filter(Boolean) as User[],
+        participantUsers: c.participants.map((pId) => this.getPublicUserById(pId)).filter(Boolean) as User[],
         project: c.projectId ? this.getOpportunityById(c.projectId) as any : undefined,
       }))
       .sort((a, b) => new Date(b.lastMessageAt || b.createdAt).getTime() - new Date(a.lastMessageAt || a.createdAt).getTime());
@@ -2108,7 +2097,7 @@ class DatabaseStore {
     if (!c) return undefined;
     return {
       ...c,
-      participantUsers: c.participants.map((pId) => this.getUserById(pId)).filter(Boolean) as User[],
+      participantUsers: c.participants.map((pId) => this.getPublicUserById(pId)).filter(Boolean) as User[],
       project: c.projectId ? this.getOpportunityById(c.projectId) as any : undefined,
     };
   }
@@ -2147,7 +2136,7 @@ class DatabaseStore {
       .filter((m) => m.conversationId === conversationId)
       .map((m) => ({
         ...m,
-        sender: this.getUserById(m.senderId),
+        sender: this.getPublicUserById(m.senderId),
       }))
       .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
   }
@@ -2163,7 +2152,7 @@ class DatabaseStore {
     this.persist();
     return {
       ...msg,
-      sender: this.getUserById(msg.senderId),
+      sender: this.getPublicUserById(msg.senderId),
     };
   }
 
@@ -2187,7 +2176,7 @@ class DatabaseStore {
       .filter((n) => n.recipientId === userId)
       .map((n) => ({
         ...n,
-        relatedUser: n.relatedUserId ? this.getUserById(n.relatedUserId) : undefined,
+        relatedUser: n.relatedUserId ? this.getPublicUserById(n.relatedUserId) : undefined,
         relatedProject: n.relatedProjectId ? this.getOpportunityById(n.relatedProjectId) as any : undefined,
       }))
       .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
@@ -2275,7 +2264,7 @@ class DatabaseStore {
       .filter((r) => r.revieweeId === userId)
       .map((r) => ({
         ...r,
-        reviewer: this.getUserById(r.reviewerId),
+        reviewer: this.getPublicUserById(r.reviewerId),
       }))
       .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
   }
@@ -2310,8 +2299,8 @@ class DatabaseStore {
     return this.data.reports
       .map((r) => ({
         ...r,
-        reporter: this.getUserById(r.reporterId),
-        reportedUser: r.reportedUserId ? this.getUserById(r.reportedUserId) : undefined,
+        reporter: this.getPublicUserById(r.reporterId),
+        reportedUser: r.reportedUserId ? this.getPublicUserById(r.reportedUserId) : undefined,
       }))
       .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
   }
@@ -2525,7 +2514,8 @@ class DatabaseStore {
     
     // Cross department collaborations calculation
     const crossDeptCollaborations = (this.data.opportunities || []).filter((p) => {
-      const creator = this.getUserById(p.creatorId);
+      const ownerId = p.creatorId || p.createdBy;
+      const creator = ownerId ? this.getUserById(ownerId) : undefined;
       if (!creator || !p.members || p.members.length === 0) return false;
       return p.members.some((mId) => {
         const member = this.getUserById(mId);
@@ -3658,9 +3648,15 @@ class DatabaseStore {
     remainingUnassignedCount: number;
   } {
     const maxLimit = this.getMaxStudentsPerProfessor();
-    const allStudents = this.data.users.filter((u) => u.role === 'STUDENT' && u.status === 'ACTIVE');
+    const normInst = (id?: string) => {
+      const v = (id || '').trim();
+      return !v || v === 'inst_apex' || v === 'inst_rvce_1' || v === 'inst_rvce' ? 'inst_rvce' : v;
+    };
+    const actorInst = normInst(actor.institutionId);
+    const sameInst = (id?: string) => actor.role === 'ADMIN' || normInst(id) === actorInst;
+    const allStudents = this.data.users.filter((u) => u.role === 'STUDENT' && u.status === 'ACTIVE' && sameInst(u.institutionId));
     const allFaculty = this.data.users.filter(
-      (u) => (u.role === 'FACULTY' || u.role === 'PROFESSOR') && u.status === 'ACTIVE'
+      (u) => (u.role === 'FACULTY' || u.role === 'PROFESSOR') && u.status === 'ACTIVE' && sameInst(u.institutionId)
     );
 
     const activeAssignedStudentIds = new Set(

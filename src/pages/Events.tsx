@@ -10,11 +10,13 @@ import {
   Tag,
   Search,
 } from 'lucide-react';
+import { useParams } from 'react-router-dom';
 import { api } from '../api/client';
 import { useAuth } from '../contexts/AuthContext';
 import { Event } from '../shared/types';
 
 export const Events: React.FC = () => {
+  const { id: eventIdParam } = useParams<{ id?: string }>();
   const { user } = useAuth();
   const [events, setEvents] = useState<Event[]>([]);
   const [category, setCategory] = useState('ALL');
@@ -28,6 +30,8 @@ export const Events: React.FC = () => {
     const res = await api.get<Event[]>('/events');
     if (res.success && res.data) {
       setEvents(res.data);
+      const serverRegistered = res.data.filter((e) => e.isRegistered).map((e) => e.id);
+      setRegisteredEventIds(new Set(serverRegistered));
     }
     setLoading(false);
   };
@@ -49,6 +53,7 @@ export const Events: React.FC = () => {
   };
 
   const filtered = events.filter((e) => {
+    if (eventIdParam && e.id !== eventIdParam) return false;
     if (category !== 'ALL' && e.category !== category) return false;
     if (search.trim()) {
       const q = search.toLowerCase();
@@ -104,10 +109,12 @@ export const Events: React.FC = () => {
               className="w-full px-3 py-1.5 text-xs sm:text-sm bg-[#f6f4ed] border border-[#d5d9cc] rounded-md focus:outline-none focus:border-[#365c47] text-[#314638]"
             >
               <option value="ALL">All Event Types</option>
-              <option value="HACKATHON">Hackathon</option>
-              <option value="WORKSHOP">Technical Workshop</option>
-              <option value="COMPETITION">Innovation Competition</option>
-              <option value="SEMINAR">Symposium / Seminar</option>
+              <option value="Hackathon">Hackathon</option>
+              <option value="Workshop">Technical Workshop</option>
+              <option value="Competition">Innovation Competition</option>
+              <option value="Seminar">Symposium / Seminar</option>
+              <option value="Research">Research</option>
+              <option value="Innovation Challenge">Innovation Challenge</option>
             </select>
           </div>
         </div>
@@ -116,7 +123,7 @@ export const Events: React.FC = () => {
       {/* Events Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {filtered.map((ev) => {
-          const isRegistered = registeredEventIds.has(ev.id);
+          const isRegistered = Boolean(ev.isRegistered) || registeredEventIds.has(ev.id);
           const eventDate = new Date(ev.date);
 
           return (
@@ -125,10 +132,10 @@ export const Events: React.FC = () => {
               className="rounded-xl bg-white border border-[#d5d9cc] hover:border-slate-300 shadow-sm transition-all overflow-hidden flex flex-col justify-between"
             >
               <div>
-                {ev.imageUrl && (
+                {ev.banner && (
                   <div className="relative h-40 w-full bg-slate-100 overflow-hidden border-b border-[#d5d9cc]">
                     <img
-                      src={ev.imageUrl}
+                      src={ev.banner}
                       alt={ev.title}
                       className="w-full h-full object-cover"
                     />

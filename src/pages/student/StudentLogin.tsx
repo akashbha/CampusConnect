@@ -171,7 +171,9 @@ export default function StudentLogin() {
                 <label className="block text-xs font-semibold text-slate-800 uppercase tracking-wider">
                   Password
                 </label>
-                <span className="text-[11px] text-slate-600 font-mono font-semibold">Demo: Student@123</span>
+                {import.meta.env.DEV && (
+                  <span className="text-[11px] text-slate-600 font-mono font-semibold">Demo: Student@123</span>
+                )}
               </div>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">

@@ -61,13 +61,13 @@ export const Discover: React.FC = () => {
       setLoading(true);
       try {
         const [usersRes, matchesRes, projectsRes] = await Promise.all([
-          api.get<User[]>('/users'),
+          api.get<User[]>('/users?limit=100'),
           api.get<MatchScoreResult[]>('/matches'),
-          api.get<Project[]>('/opportunities'),
+          api.get<Project[]>('/opportunities?limit=100'),
         ]);
 
         if (usersRes.success && usersRes.data) setUsers(usersRes.data);
-        if (projectsRes.success && projectsRes.data) {
+        if (matchesRes.success && matchesRes.data) {
           const map: Record<string, MatchScoreResult> = {};
           matchesRes.data.forEach((m) => {
             map[m.user.id] = m;
@@ -107,7 +107,13 @@ export const Discover: React.FC = () => {
             return false;
           }
         }
-        if (department !== 'All Departments' && u.department !== department) return false;
+        if (department !== 'All Departments') {
+          const deptFilter = department.toLowerCase();
+          const userDept = (u.department || '').toLowerCase();
+          if (userDept !== deptFilter && !userDept.includes(deptFilter) && !deptFilter.includes(userDept)) {
+            return false;
+          }
+        }
         if (year !== 'All Years' && u.year?.toString() !== year) return false;
         if (availability !== 'All Statuses' && u.availability !== availability) return false;
         if (selectedSkillFilter && !u.skills.includes(selectedSkillFilter)) return false;
@@ -119,7 +125,12 @@ export const Discover: React.FC = () => {
 
         if (sortBy === 'match') return scoreB - scoreA;
         if (sortBy === 'rating') return (b.stats?.rating || 0) - (a.stats?.rating || 0);
-        if (sortBy === 'projects') return (b.stats?.collaborationsCompleted || 0) - (a.stats?.collaborationsCompleted || 0);
+        if (sortBy === 'projects') {
+          return (
+            ((b.stats?.completedProjects || 0) + (b.stats?.collaborationCount || 0)) -
+            ((a.stats?.completedProjects || 0) + (a.stats?.collaborationCount || 0))
+          );
+        }
         return a.name.localeCompare(b.name);
       });
   }, [users, user?.id, query, department, year, availability, selectedSkillFilter, sortBy, matches]);
@@ -340,7 +351,7 @@ export const Discover: React.FC = () => {
                           >
                             {student.name}
                           </Link>
-                          <TrustBadge size="sm" showLabel={false} />
+                          <TrustBadge verified={student.verified} size="sm" showLabel={false} />
                         </div>
                         <p className="text-xs text-slate-600 font-semibold mt-0.5">
                           {student.department} • {student.year}
@@ -377,8 +388,12 @@ export const Discover: React.FC = () => {
                     <span className="text-xs text-slate-400">•</span>
                     <div className="flex items-center gap-1 text-xs text-slate-700 font-bold">
                       <Star size={12} className="text-amber-500 fill-amber-500" />
-                      <span className="font-semibold text-slate-900">{student.stats?.rating || 4.9}</span>
-                      <span className="text-slate-500 font-medium">({student.stats?.reviewCount || 4})</span>
+                      <span className="font-semibold text-slate-900">
+                        {student.stats?.reviewCount ? student.stats.rating : 'New'}
+                      </span>
+                      <span className="text-slate-500 font-medium">
+                        ({student.stats?.reviewCount || 0})
+                      </span>
                     </div>
                   </div>
 

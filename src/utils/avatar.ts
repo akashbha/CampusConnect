@@ -142,6 +142,7 @@ export function getAnimatedFaceAvatar(
  * Features animated blinking eyes and smiling face expression.
  */
 export function getInlineAnimatedFaceSvg(seed: string = 'User', role: string = 'STUDENT'): string {
+  const safeSeed = String(seed || 'User').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) || 'User';
   const isFaculty = role === 'FACULTY' || role === 'PROFESSOR';
   const isAdmin = role === 'COLLEGE_ADMIN' || role === 'ADMIN';
 
@@ -151,7 +152,7 @@ export function getInlineAnimatedFaceSvg(seed: string = 'User', role: string = '
   const svg = `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
   <defs>
-    <linearGradient id="avatarGrad_${seed}" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="avatarGrad_${safeSeed}" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="${bgGradientStart}"/>
       <stop offset="100%" stop-color="${bgGradientEnd}"/>
     </linearGradient>
@@ -175,7 +176,7 @@ export function getInlineAnimatedFaceSvg(seed: string = 'User', role: string = '
     </style>
   </defs>
   <!-- Background circle -->
-  <rect width="120" height="120" rx="60" fill="url(#avatarGrad_${seed})" />
+  <rect width="120" height="120" rx="60" fill="url(#avatarGrad_${safeSeed})" />
   
   <g class="anim-head">
     <!-- Animated Face Body / Head -->

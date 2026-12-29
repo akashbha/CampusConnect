@@ -8,25 +8,18 @@ import { imageAttachment } from '../../../src/shared/media';
 const onlineUsers = new Map<string, Set<string>>();
 
 export function setupSockets(io: Server) {
-  // Authentication middleware for socket connections
+  // Authentication middleware for socket connections (strict JWT verification only)
   io.use((socket: Socket, next) => {
     const token = socket.handshake.auth?.token || socket.handshake.query?.token;
-    const directUserId = socket.handshake.auth?.userId || socket.handshake.query?.userId;
 
     if (token && typeof token === 'string') {
       const payload = verifyAccessToken(token);
       if (payload) {
-        socket.data.userId = payload.userId;
-        return next();
-      }
-    }
-
-    // Direct fallback for instant demo development / testing
-    if (directUserId && typeof directUserId === 'string') {
-      const user = db.getUserById(directUserId);
-      if (user) {
-        socket.data.userId = user.id;
-        return next();
+        const user = db.getUserById(payload.userId);
+        if (user && user.status !== 'SUSPENDED') {
+          socket.data.userId = user.id;
+          return next();
+        }
       }
     }
 
@@ -166,8 +159,11 @@ export function setupSockets(io: Server) {
       }
     );
 
-    // Read receipt
+    // Read receipt (only allow participants of the conversation)
     socket.on('message:read', ({ conversationId }: { conversationId: string }) => {
+      if (typeof conversationId !== 'string' || !conversationId) return;
+      const conv = db.getConversationById(conversationId);
+      if (!conv || !conv.participants.includes(userId)) return;
       db.markMessagesRead(conversationId, userId);
       io.to(`conversation:${conversationId}`).emit('message:read_update', {
         conversationId,

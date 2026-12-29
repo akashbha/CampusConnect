@@ -214,10 +214,36 @@ export function formatBytes(bytes?: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
+const SAFE_DOWNLOAD_DATA_PREFIXES = [
+  'data:application/pdf;base64,',
+  'data:image/jpeg;base64,',
+  'data:image/png;base64,',
+  'data:image/webp;base64,',
+  'data:application/msword;base64,',
+  'data:application/vnd.openxmlformats-officedocument.wordprocessingml.document;base64,',
+  'data:text/plain;base64,',
+];
+
+function isSafeAttachmentUrl(url: string): boolean {
+  if (typeof url !== 'string' || !url.trim()) return false;
+  const trimmed = url.trim();
+  if (SAFE_DOWNLOAD_DATA_PREFIXES.some((prefix) => trimmed.toLowerCase().startsWith(prefix))) {
+    return true;
+  }
+  try {
+    const parsed = new URL(trimmed, window.location.origin);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
 export function downloadAttachment(att: AnnouncementAttachment) {
+  if (!isSafeAttachmentUrl(att.url)) return;
   const link = document.createElement('a');
   link.href = att.url;
-  link.download = att.name || 'rvce-circular.pdf';
+  link.rel = 'noopener noreferrer';
+  link.download = (att.name || 'rvce-circular.pdf').replace(/[\\/]/g, '_');
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

@@ -45,7 +45,7 @@ export default function ProfessorDashboard() {
     description: '',
     requiredSkills: '',
     category: 'Research',
-    status: 'Recruiting',
+    status: 'RECRUITING',
     progressPercentage: 10,
     currentMilestone: 'Initial Formulation',
   });
@@ -136,7 +136,7 @@ export default function ProfessorDashboard() {
           description: '',
           requiredSkills: '',
           category: 'Research',
-          status: 'Recruiting',
+          status: 'RECRUITING',
           progressPercentage: 10,
           currentMilestone: 'Initial Formulation',
         });
@@ -227,10 +227,10 @@ export default function ProfessorDashboard() {
             </p>
           </div>
           <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-            <p className="text-emerald-200/70 font-medium">Academic Credit Sponsoring</p>
+            <p className="text-emerald-200/70 font-medium">Active Projects</p>
             <p className="text-white font-bold mt-0.5 text-base flex items-center gap-1">
               <Award className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Active</span>
+              <span>{projects.filter((p) => p.status !== 'COMPLETED' && p.status !== 'CLOSED').length}</span>
             </p>
           </div>
         </div>
@@ -315,16 +315,16 @@ export default function ProfessorDashboard() {
                 >
                   <div>
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-xs font-bold text-slate-900">{app.projectName || 'Research Project'}</span>
+                      <span className="text-xs font-bold text-slate-900">{app.project?.title || 'Research Project'}</span>
                       <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
-                        {app.roleRequested || 'Research Intern'}
+                        {app.requiredSkill || 'Research Collaborator'}
                       </span>
                     </div>
                     <p className="text-xs text-slate-600 mb-2 leading-relaxed">
-                      &ldquo;{app.message || 'Eager to contribute to your research initiative and bring hardware prototyping experience.'}&rdquo;
+                      &ldquo;{app.reason || 'No message provided.'}&rdquo;
                     </p>
                     <div className="flex items-center gap-3 text-[11px] text-slate-500">
-                      <span>Applicant ID: <strong className="font-mono text-slate-700">{app.senderId}</strong></span>
+                      <span>Applicant: <strong className="text-slate-700">{app.sender?.name || app.senderId}</strong></span>
                       <span>•</span>
                       <span>Received: {new Date(app.createdAt).toLocaleDateString()}</span>
                     </div>
@@ -398,7 +398,7 @@ export default function ProfessorDashboard() {
                     {proj.description}
                   </p>
                   <OpportunityProgressBar
-                    progress={proj.progressPercentage ?? proj.progress ?? 0}
+                    progress={proj.progress ?? 0}
                     milestone={proj.currentMilestone || 'Under Supervision'}
                     compact
                   />
@@ -406,7 +406,7 @@ export default function ProfessorDashboard() {
 
                 <div className="flex items-center justify-between pt-3 border-t border-slate-100 text-xs text-slate-500">
                   <span className="truncate max-w-[200px]">
-                    Skills: {(proj.requiredSkills || proj.skills || []).slice(0, 2).join(', ')}
+                    Skills: {(proj.requiredSkills || []).slice(0, 2).join(', ')}
                   </span>
                   <Link
                     to={`/projects/${proj.id}`}
@@ -467,7 +467,15 @@ export default function ProfessorDashboard() {
                 </div>
 
                 <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between text-xs">
-                  <span className="text-[11px] text-slate-500">{stud.availability === 'AVAILABLE' ? 'Available' : 'Open'}</span>
+                  <span className="text-[11px] text-slate-500">
+                    {stud.availability === 'AVAILABLE'
+                      ? 'Available'
+                      : stud.availability === 'BUSY'
+                      ? 'Busy'
+                      : stud.availability === 'UNAVAILABLE'
+                      ? 'Unavailable'
+                      : 'Open'}
+                  </span>
                   <Link
                     to={`/profile/${stud.id}`}
                     className="text-emerald-700 font-bold text-xs hover:underline"
@@ -499,13 +507,13 @@ export default function ProfessorDashboard() {
               <div
                 key={ann.id}
                 className={`p-5 rounded-lg border transition-all ${
-                  ann.pinned
+                  ann.isPinned ?? ann.pinned
                     ? 'border-amber-300 bg-amber-50/20 shadow-xs'
                     : 'border-slate-200 bg-slate-50/50'
                 }`}
               >
                 <div className="flex flex-wrap items-center gap-2 mb-2">
-                  {ann.pinned && (
+                  {(ann.isPinned ?? ann.pinned) && (
                     <span className="bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-semibold px-2 py-0.5 rounded-full uppercase flex items-center gap-1">
                       <Pin className="w-3 h-3 fill-amber-700" /> Pinned
                     </span>
@@ -610,10 +618,10 @@ export default function ProfessorDashboard() {
                     onChange={(e) => setNewProject({ ...newProject, status: e.target.value })}
                     className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-white"
                   >
-                    <option value="Planning">Planning</option>
-                    <option value="Recruiting">Recruiting</option>
-                    <option value="In-Progress">In-Progress</option>
-                    <option value="Completed">Completed</option>
+                    <option value="PLANNING">Planning</option>
+                    <option value="RECRUITING">Recruiting</option>
+                    <option value="IN_PROGRESS">In Progress</option>
+                    <option value="COMPLETED">Completed</option>
                   </select>
                 </div>
 

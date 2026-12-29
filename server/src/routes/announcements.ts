@@ -43,6 +43,11 @@ function rateLimit(maxRequests: number, windowMs: number) {
   return (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
     const key = `${req.user?.id || req.ip}:${req.path}`;
     const now = Date.now();
+    if (rateBuckets.size > 5000) {
+      for (const [k, v] of rateBuckets) {
+        if (now > v.resetAt) rateBuckets.delete(k);
+      }
+    }
     const bucket = rateBuckets.get(key);
     if (!bucket || now > bucket.resetAt) {
       rateBuckets.set(key, { count: 1, resetAt: now + windowMs });
@@ -60,6 +65,52 @@ function rateLimit(maxRequests: number, windowMs: number) {
     bucket.count += 1;
     return next();
   };
+}
+
+function validateAttachmentList(rawList: unknown, userId: string, nowIso: string): AnnouncementAttachment[] {
+  if (!Array.isArray(rawList)) return [];
+  const valid: AnnouncementAttachment[] = [];
+  for (const att of rawList.slice(0, 5)) {
+    if (!att || typeof att.url !== 'string' || typeof att.name !== 'string') continue;
+    const cleanName = sanitizeText(att.name, 180);
+    if (!cleanName || BLOCKED_EXTENSIONS.some((ext) => cleanName.toLowerCase().endsWith(ext))) {
+      continue;
+    }
+    const url = att.url.trim();
+    if (url.startsWith('data:')) {
+      const base64Part = url.includes(',') ? url.split(',')[1] : '';
+      const sizeBytes = Math.round(base64Part.length * 0.75);
+      if (!base64Part || sizeBytes > 10 * 1024 * 1024) continue;
+      const detectedMime = detectAttachmentMime(url, cleanName);
+      if (!ALLOWED_ATTACHMENT_MIMES.has(detectedMime)) continue;
+      valid.push({
+        id: sanitizeText(att.id || `att_${Date.now()}_${valid.length}`, 80),
+        name: cleanName,
+        url,
+        mimeType: detectedMime,
+        size: sizeBytes,
+        uploadedAt: typeof att.uploadedAt === 'string' ? att.uploadedAt : nowIso,
+        uploadedBy: userId,
+      });
+    } else {
+      try {
+        const parsed = new URL(url);
+        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') continue;
+        valid.push({
+          id: sanitizeText(att.id || `att_${Date.now()}_${valid.length}`, 80),
+          name: cleanName,
+          url: parsed.toString(),
+          mimeType: sanitizeText(att.mimeType || 'application/octet-stream', 120),
+          size: Number(att.size) || 0,
+          uploadedAt: typeof att.uploadedAt === 'string' ? att.uploadedAt : nowIso,
+          uploadedBy: userId,
+        });
+      } catch {
+        continue;
+      }
+    }
+  }
+  return valid;
 }
 
 function detectAttachmentMime(dataUri: string, fileName: string): string {
@@ -1042,21 +1093,12 @@ export function createAnnouncementsRouter(socketManager?: SocketManager): Router
         }
       }
 
-      // Validate attachments array safely
-      const attachments: AnnouncementAttachment[] = Array.isArray(req.body.attachments)
-        ? req.body.attachments
-            .slice(0, 5)
-            .filter((att: any) => att && typeof att.url === 'string' && typeof att.name === 'string')
-            .map((att: any) => ({
-              id: sanitizeText(att.id || `att_${Date.now()}`, 80),
-              name: sanitizeText(att.name, 180),
-              url: att.url,
-              mimeType: sanitizeText(att.mimeType || 'application/pdf', 120),
-              size: Number(att.size) || 0,
-              uploadedAt: att.uploadedAt || nowIso,
-              uploadedBy: user.id,
-            }))
-        : [];
+      // Validate attachments array safely (re-verify magic bytes / URL schemes)
+      const attachments: AnnouncementAttachment[] = validateAttachmentList(
+        req.body.attachments,
+        user.id,
+        nowIso
+      );
 
       const isPinned = Boolean(req.body.isPinned ?? req.body.pinned ?? false);
       const requiresAcknowledgement = Boolean(req.body.requiresAcknowledgement ?? false);
@@ -1312,7 +1354,7 @@ export function createAnnouncementsRouter(socketManager?: SocketManager): Router
           : existing.requiresAcknowledgement;
 
       const nextAttachments = Array.isArray(req.body.attachments)
-        ? req.body.attachments.slice(0, 5)
+        ? validateAttachmentList(req.body.attachments, user.id, new Date().toISOString())
         : existing.attachments;
 
       const prevSnapshot = {

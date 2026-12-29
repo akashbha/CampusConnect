@@ -1,9 +1,8 @@
-import { AuthTokens, User } from '../shared/types';
-
 const API_BASE = '/api';
 
 class ApiClient {
   private accessToken: string | null = null;
+  private refreshPromise: Promise<boolean> | null = null;
 
   constructor() {
     // In-memory only
@@ -26,8 +25,9 @@ class ApiClient {
     options: RequestInit = {}
   ): Promise<{ success: boolean; data?: T; error?: { code: string; message: string }; message?: string }> {
     const url = `${API_BASE}${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`;
+    const isFormData = typeof FormData !== 'undefined' && options.body instanceof FormData;
     const headers: Record<string, string> = {
-      'Content-Type': 'application/json',
+      ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
       ...(options.headers as Record<string, string>),
     };
     if (this.accessToken) {
@@ -40,11 +40,17 @@ class ApiClient {
       credentials: 'include',
     };
 
+    const skipRefresh =
+      endpoint.includes('/auth/refresh') ||
+      endpoint.includes('/auth/login') ||
+      endpoint.includes('/auth/register') ||
+      endpoint.includes('/auth/logout');
+
     try {
       let res = await fetch(url, mergedOptions);
 
-      // If token expired (401), try refreshing token once
-      if (res.status === 401 && !endpoint.includes('/auth/refresh') && !endpoint.includes('/auth/login')) {
+      // If token expired (401), try refreshing token once (deduplicated across concurrent calls)
+      if (res.status === 401 && !skipRefresh) {
         const refreshed = await this.tryRefreshToken();
         if (refreshed) {
           headers['Authorization'] = `Bearer ${this.accessToken}`;
@@ -53,11 +59,28 @@ class ApiClient {
         }
       }
 
-      const json = await res.json();
+      if (res.status === 204) {
+        return { success: true };
+      }
+
+      const contentType = res.headers.get('content-type') || '';
+      const isJson = contentType.includes('application/json');
+      const json = isJson ? await res.json() : null;
+
       if (!res.ok) {
         return {
           success: false,
-          error: json.error || { code: 'HTTP_ERROR', message: json.message || `Request failed (${res.status})` },
+          error: json?.error || {
+            code: 'HTTP_ERROR',
+            message: json?.message || `Request failed (${res.status})`,
+          },
+        };
+      }
+
+      if (!isJson) {
+        return {
+          success: false,
+          error: { code: 'INVALID_RESPONSE', message: 'Unexpected non-JSON response from server.' },
         };
       }
 
@@ -70,25 +93,35 @@ class ApiClient {
     }
   }
 
-  private async tryRefreshToken(): Promise<boolean> {
-    try {
-      const res = await fetch(`${API_BASE}/auth/refresh`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-      });
-      if (res.ok) {
-        const data = await res.json();
-        if (data.success && data.data?.tokens) {
-          this.setTokens(data.data.tokens);
-          return true;
+  public refreshSession(): Promise<boolean> {
+    return this.tryRefreshToken();
+  }
+
+  private tryRefreshToken(): Promise<boolean> {
+    if (this.refreshPromise) return this.refreshPromise;
+    this.refreshPromise = (async () => {
+      try {
+        const res = await fetch(`${API_BASE}/auth/refresh`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.success && data.data?.tokens) {
+            this.setTokens(data.data.tokens);
+            return true;
+          }
         }
+      } catch {
+        // ignore
       }
-    } catch {
-      // ignore
-    }
-    this.clearTokens();
-    return false;
+      this.clearTokens();
+      return false;
+    })().finally(() => {
+      this.refreshPromise = null;
+    });
+    return this.refreshPromise;
   }
 
   // Convenience methods

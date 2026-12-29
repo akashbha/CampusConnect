@@ -22,10 +22,7 @@ export default function ProfessorLogin() {
     setError(null);
     setMismatchData(null);
 
-    let res = await login(identifier, password, 'FACULTY');
-    if (!res.success && password === 'Faculty@123') {
-      res = await login(identifier, 'Student@123', 'FACULTY');
-    }
+    const res = await login(identifier, password, 'FACULTY');
     setLoading(false);
 
     if (res.success) {
@@ -183,7 +180,9 @@ export default function ProfessorLogin() {
                 <label className="block text-xs font-semibold text-slate-800 uppercase tracking-wider">
                   Password
                 </label>
-                <span className="text-[11px] text-slate-600 font-mono font-semibold">Demo: Faculty@123</span>
+                {import.meta.env.DEV && (
+                  <span className="text-[11px] text-slate-600 font-mono font-semibold">Demo: Faculty@123</span>
+                )}
               </div>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">

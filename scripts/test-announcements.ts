@@ -1,14 +1,21 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
+import os from 'node:os';
 import path from 'node:path';
 import express from 'express';
 import cookieParser from 'cookie-parser';
-import { createApiRouter } from '../server/src/routes/api';
-import { db } from '../server/src/db/store';
-import { processScheduledAndExpiredAnnouncements } from '../server/src/services/announcementService';
 
-const DATA_FILE = path.join(process.cwd(), '.campus_connect_data.json');
+const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'campus-ann-test-'));
+const tempDataFile = path.join(tempDir, 'seed.json');
+fs.copyFileSync(path.join(process.cwd(), '.campus_connect_data.json'), tempDataFile);
+process.env.CAMPUS_CONNECT_DATABASE = path.join(tempDir, 'test.sqlite');
+process.env.CAMPUS_CONNECT_DATA_FILE = tempDataFile;
+
+const { createApiRouter } = await import('../server/src/routes/api');
+const { db } = await import('../server/src/db/store');
+const { sql } = await import('../server/src/db/sqlite');
+const { processScheduledAndExpiredAnnouncements } = await import('../server/src/services/announcementService');
 
 async function reqJson(
   baseUrl: string,
@@ -36,9 +43,6 @@ async function loginAs(baseUrl: string, email: string, password: string): Promis
 }
 
 async function runTests() {
-  // Snapshot .campus_connect_data.json so tests leave zero residual fake records
-  const originalSnapshot = fs.existsSync(DATA_FILE) ? fs.readFileSync(DATA_FILE, 'utf-8') : null;
-
   const app = express();
   app.use(cookieParser());
   app.use(express.json({ limit: '20mb' }));
@@ -497,11 +501,9 @@ async function runTests() {
 
     console.log(`\n✅ All ${passed} Official Announcements & Circulars tests passed!\n`);
   } finally {
-    server.close();
-    // Restore original data snapshot so zero test data pollutes workspace
-    if (originalSnapshot !== null) {
-      fs.writeFileSync(DATA_FILE, originalSnapshot, 'utf-8');
-    }
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+    sql.close();
+    fs.rmSync(tempDir, { recursive: true, force: true });
   }
 }
 

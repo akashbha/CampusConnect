@@ -78,11 +78,12 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
     if (isAdmin) {
       return [
         { icon: Building2, label: 'Institution Governance', path: '/institution/dashboard' },
+        { icon: ShieldCheck, label: 'Control Portal', path: '/admin' },
         { icon: UserPlus, label: 'Invite Faculty', path: '/institution/invite' },
         { icon: SlidersHorizontal, label: 'Announcement Management', path: '/announcements/manage' },
         { icon: Megaphone, label: 'Official Announcements', path: '/announcements' },
         { icon: ClipboardCheck, label: 'Counselling Allocation', path: '/institution/counselling' },
-        { icon: ShieldCheck, label: 'Student USN Directory', path: '/institution/dashboard' },
+        { icon: Users, label: 'Student USN Directory', path: '/institution/dashboard?tab=STUDENTS' },
         { icon: FolderGit2, label: 'All Campus Projects', path: '/projects' },
         { icon: Search, label: 'Discover Campus', path: '/discover' },
         { icon: MessageSquare, label: 'Messages', path: '/messages' },
@@ -159,7 +160,12 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
               </span>
             </div>
           </div>
-          <button onClick={onClose} className="md:hidden text-slate-500 hover:text-slate-700 p-1.5 rounded-xl hover:bg-white/30 transition-colors">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close navigation menu"
+            className="md:hidden text-slate-500 hover:text-slate-700 p-1.5 rounded-xl hover:bg-white/30 transition-colors"
+          >
             <X size={20} />
           </button>
         </div>

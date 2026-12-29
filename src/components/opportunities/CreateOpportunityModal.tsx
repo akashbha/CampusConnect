@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, Plus, Trash2, FolderPlus } from 'lucide-react';
 import { api } from '../../api/client';
 import { Opportunity } from '../../shared/types';
+import { Modal } from '../common/Modal';
 
 interface CreateOpportunityModalProps {
   isOpen: boolean;
@@ -103,14 +104,13 @@ export const CreateOpportunityModal: React.FC<CreateOpportunityModalProps> = ({ 
   };
 
   return (
-    <div
-      id="create-opportunity-modal-backdrop"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50  animate-in fade-in"
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      ariaLabel="Post an interdisciplinary opportunity"
+      backdropClassName="bg-slate-900/50"
+      className="relative w-full max-w-xl bg-white rounded-xl shadow-xl border border-[#d5d9cc] overflow-hidden"
     >
-      <div
-        id="create-opportunity-modal"
-        className="relative w-full max-w-xl bg-white rounded-xl shadow-xl border border-[#d5d9cc] overflow-hidden"
-      >
         <div className="flex items-center justify-between p-5 border-b border-[#d5d9cc] bg-white">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-lg bg-[#edf0e6] text-[#365c47] flex items-center justify-center border border-brand-100">
@@ -124,6 +124,7 @@ export const CreateOpportunityModal: React.FC<CreateOpportunityModalProps> = ({ 
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close opportunity dialog"
             className="p-1.5 text-[#66705f] hover:text-[#20372e] rounded-md hover:bg-slate-100 transition-colors"
           >
             <X size={18} />
@@ -349,7 +350,6 @@ export const CreateOpportunityModal: React.FC<CreateOpportunityModalProps> = ({ 
             </button>
           </div>
         </form>
-      </div>
-    </div>
+    </Modal>
   );
 };

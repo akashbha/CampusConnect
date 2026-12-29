@@ -125,6 +125,8 @@ export default function AnnouncementManagement() {
   const [pubLoading, setPubLoading] = useState(false);
   const [grantUserId, setGrantUserId] = useState('');
   const [grantDesignation, setGrantDesignation] = useState<OfficialDesignation>('Dean Academics');
+  const grantDesignationRef = React.useRef<OfficialDesignation>(grantDesignation);
+  grantDesignationRef.current = grantDesignation;
   const [grantPermissions, setGrantPermissions] = useState<AnnouncementPermission[]>([]);
   const [grantDepartments, setGrantDepartments] = useState<string[]>([]);
   const [grantNotes, setGrantNotes] = useState('');
@@ -197,7 +199,7 @@ export default function AnnouncementManagement() {
     loadAnnouncements();
   }, [loadAnnouncements]);
 
-  // 3. Load publisher management data
+  // 3. Load publisher management data (only refetch when authority/tab changes, not on checkbox edits)
   const loadPublishers = useCallback(async () => {
     if (!authority?.permissions.includes('announcement.manage.publishers')) return;
     setPubLoading(true);
@@ -205,17 +207,17 @@ export default function AnnouncementManagement() {
       const res = await api.get<PublishersPayload>('/announcements/publishers');
       if (res.success && res.data) {
         setPubData(res.data);
-        if (!grantUserId && res.data.eligibleUsers.length > 0) {
-          setGrantUserId(res.data.eligibleUsers[0].id);
-        }
-        if (grantPermissions.length === 0 && res.data.defaultDesignationPermissions[grantDesignation]) {
-          setGrantPermissions(res.data.defaultDesignationPermissions[grantDesignation].permissions);
-        }
+        setGrantUserId((prev) => prev || res.data!.eligibleUsers[0]?.id || '');
+        setGrantPermissions((prev) =>
+          prev.length > 0
+            ? prev
+            : res.data!.defaultDesignationPermissions[grantDesignationRef.current]?.permissions || []
+        );
       }
     } finally {
       setPubLoading(false);
     }
-  }, [authority, grantDesignation, grantPermissions.length, grantUserId]);
+  }, [authority]);
 
   useEffect(() => {
     if (activeTab === 'PUBLISHERS') {
@@ -394,7 +396,7 @@ export default function AnnouncementManagement() {
               className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-white hover:bg-brand-50 text-[#0F214D] text-xs sm:text-sm font-semibold shadow-md transition-all "
             >
               <Plus size={16} />
-              + Create Announcement
+              Create Announcement
             </button>
           )}
         </div>

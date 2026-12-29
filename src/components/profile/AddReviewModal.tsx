@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, Star, CheckCircle2 } from 'lucide-react';
 import { User, Project } from '../../shared/types';
 import { api } from '../../api/client';
+import { Modal } from '../common/Modal';
 
 interface AddReviewModalProps {
   isOpen: boolean;
@@ -101,14 +102,13 @@ export const AddReviewModal: React.FC<AddReviewModalProps> = ({
   };
 
   return (
-    <div
-      id="add-review-modal-backdrop"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60  animate-in fade-in"
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      ariaLabel={`Rate and review ${reviewee.name}`}
+      backdropClassName="bg-slate-900/60"
+      className="relative w-full max-w-lg bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden"
     >
-      <div
-        id="add-review-modal"
-        className="relative w-full max-w-lg bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden"
-      >
         <div className="flex items-center justify-between p-6 border-b border-slate-100 bg-slate-50/50">
           <div>
             <h3 className="text-base font-bold text-slate-900">Rate & Review Collaboration</h3>
@@ -117,6 +117,7 @@ export const AddReviewModal: React.FC<AddReviewModalProps> = ({
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close review dialog"
             className="p-2 text-slate-400 hover:text-slate-600 rounded-xl hover:bg-slate-100"
           >
             <X size={20} />
@@ -248,7 +249,6 @@ export const AddReviewModal: React.FC<AddReviewModalProps> = ({
             </div>
           </form>
         )}
-      </div>
-    </div>
+    </Modal>
   );
 };

@@ -35,6 +35,10 @@ export const UserAvatar: React.FC<UserAvatarProps> = ({
 }) => {
   const [hasError, setHasError] = useState(false);
 
+  React.useEffect(() => {
+    setHasError(false);
+  }, [src]);
+
   // Compute the optimal animated face avatar URL
   const resolvedAvatarUrl = React.useMemo(() => {
     if (hasError) {
@@ -68,7 +72,7 @@ export const UserAvatar: React.FC<UserAvatarProps> = ({
         onError={() => setHasError(true)}
         className={`w-full h-full ${roundedClass} object-cover bg-slate-100 shadow-sm transition-all duration-300 ${roleRing} ${
           animated
-            ? 'group-hover:scale-105 group- group-hover:shadow-md'
+            ? 'group-hover:scale-105 group-hover:shadow-md'
             : ''
         }`}
       />

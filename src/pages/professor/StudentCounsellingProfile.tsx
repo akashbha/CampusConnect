@@ -476,10 +476,10 @@ export default function StudentCounsellingProfile() {
             <span className="text-emerald-200/80 font-bold">Attendance</span>
             <p
               className={`text-xl font-semibold mt-0.5 ${
-                (progress?.attendancePercentage || 85) < 75 ? 'text-rose-300' : 'text-emerald-300'
+                progress?.attendancePercentage != null && progress.attendancePercentage < 75 ? 'text-rose-300' : 'text-emerald-300'
               }`}
             >
-              {progress?.attendancePercentage || 85}%
+              {progress?.attendancePercentage != null ? `${progress.attendancePercentage}%` : '—'}
             </p>
           </div>
           <div className="bg-white/10 rounded-lg p-3.5 border border-white/15">
@@ -611,12 +611,12 @@ export default function StudentCounsellingProfile() {
                 </div>
                 <span
                   className={`px-3 py-1 rounded-full text-xs font-semibold border ${
-                    (progress?.attendancePercentage || 85) < 75
+                    progress?.attendancePercentage != null && progress.attendancePercentage < 75
                       ? 'bg-rose-500/15 text-rose-900 border-rose-400/30'
                       : 'bg-emerald-500/15 text-emerald-900 border-emerald-400/30'
                   }`}
                 >
-                  Overall: {progress?.attendancePercentage || 85}%
+                  Overall: {progress?.attendancePercentage != null ? `${progress.attendancePercentage}%` : '—'}
                 </span>
               </div>
 
@@ -734,13 +734,13 @@ export default function StudentCounsellingProfile() {
                 <div className="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
                   <span>Career Readiness Progress</span>
                   <span className="font-semibold text-emerald-700">
-                    {progress?.careerGoals?.preparationProgress || 70}%
+                    {progress?.careerGoals?.preparationProgress ?? 0}%
                   </span>
                 </div>
                 <div className="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden">
                   <div
                     className="h-full bg-emerald-500 rounded-full"
-                    style={{ width: `${progress?.careerGoals?.preparationProgress || 70}%` }}
+                    style={{ width: `${progress?.careerGoals?.preparationProgress ?? 0}%` }}
                   />
                 </div>
               </div>
@@ -1188,7 +1188,7 @@ export default function StudentCounsellingProfile() {
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold transition-all shadow-lg"
               >
                 <Save className="w-4 h-4" />
-                <span>{savingConfidential ? 'Encrypting & Saving...' : 'Save Confidential Assessment'}</span>
+                <span>{savingConfidential ? 'Saving...' : 'Save Confidential Assessment'}</span>
               </button>
             </div>
           </div>

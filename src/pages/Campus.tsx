@@ -1,5 +1,5 @@
 import { MediaPicker } from '../components/common/MediaPicker';
-import { commonsGif } from '../shared/media';
+import { commonsGif, imageAttachment } from '../shared/media';
 import type { MessageAttachment } from '../shared/types';
 import React,{useEffect,useState} from 'react';
 import {Link} from 'react-router-dom';
@@ -33,7 +33,7 @@ export default function Campus(){
  useEffect(()=>{api.get('/campus/preferences').then(r=>{if(r.success)setTheme(r.data.theme)})},[]);
  async function task(id:string,action:string,value:unknown=''){const r=await api.post('/campus/'+id,{action,value});if(r.success)setTasks(r.data);else setError(r.error?.message||'Task update failed.')}
  async function load(){const r=await api.get<Post[]>('/campus');if(r.success)setPosts(r.data||[]);else setError(r.error?.message||'Unable to load posts.');}
- useEffect(()=>{void load();const timer=setInterval(load,60000);return()=>clearInterval(timer)},[]);
+ useEffect(()=>{void load();const timer=setInterval(()=>{if(!document.hidden)void load()},60000);return()=>clearInterval(timer)},[]);
  async function publish(e:React.FormEvent<HTMLFormElement>){
  e.preventDefault();const form=e.currentTarget;const data=new FormData(form);setBusy(true);setError('');
  try{const media=attachment?.url||'';
@@ -51,7 +51,7 @@ export default function Campus(){
  <label className="flex items-center gap-3">Show<select className={control} value={filter} onChange={e=>setFilter(e.target.value)}>{['All','My achievements','My rooms',...kinds].map(k=><option key={k}>{k}</option>)}</select></label>
  {posts.filter(p=>filter==='All'||p.kind===filter||(filter==='My achievements'&&p.kind==='Achievement'&&p.owner===user?.id)||(filter==='My rooms'&&p.joined)).map(p=><article key={p.id} className="space-y-3 rounded-xl border bg-white p-5 break-words"><small>{p.kind} · {p.author}{p.verified?' · Verified':''}</small><h2 className="text-xl font-semibold">{p.title}</h2><p>{p.body}</p>{p.mention&&<p>Mentioned · {p.mention}</p>}{p.shares?.length>0&&<p>Reshared by {p.shares.join(', ')}</p>}{p.mentioned&&!p.shared&&<button className={control} onClick={()=>act(p.id,'share')}>Reshare story</button>}
  {p.starts&&<div><time>{new Date(p.starts).toLocaleString()}</time> · {p.guestName|| (p.booked?'Booked':'Available')} {p.owner!==user?.id&&p.starts>Date.now()&&<button className={control} disabled={p.booked&&!p.mine} onClick={()=>act(p.id,p.mine?'cancel':'book')}>{p.mine?'Cancel booking':'Book appointment'}</button>}</div>}
- {p.owner!==user?.id&&<details><summary>Post options</summary><form onSubmit={async e=>{e.preventDefault();const form=e.currentTarget;if(await act(p.id,'report',String(new FormData(form).get('reason')))){form.reset();setNotice('Report submitted for campus review.')}}}><input required maxLength={500} className={control} name="reason" aria-label="Report reason" placeholder="Reason for reporting"/><button className={control}>Report post</button></form><button className={control} onClick={()=>changeBlock(p.owner)}>Block {p.author}</button></details>}{p.media&&(p.media.startsWith('data:video')?<video controls src={p.media}/>:<img loading="lazy" alt={p.title} src={p.media} className="max-h-80 rounded-lg"/>)}
+ {p.owner!==user?.id&&<details><summary>Post options</summary><form onSubmit={async e=>{e.preventDefault();const form=e.currentTarget;if(await act(p.id,'report',String(new FormData(form).get('reason')))){form.reset();setNotice('Report submitted for campus review.')}}}><input required maxLength={500} className={control} name="reason" aria-label="Report reason" placeholder="Reason for reporting"/><button className={control}>Report post</button></form><button className={control} onClick={()=>changeBlock(p.owner)}>Block {p.author}</button></details>}{p.media&&imageAttachment(p.media)&&<img loading="lazy" alt={p.title} src={p.media} className="max-h-80 rounded-lg"/>}
  {commonsGif(p.media)&&<a href={'https://commons.wikimedia.org/wiki/File:'+p.media.split('/').pop()} target="_blank" rel="noreferrer">Source and license</a>}
  <div className="flex flex-wrap gap-2"><select aria-label="Reaction" className={control} value={p.reaction||''} onChange={e=>act(p.id,'react',e.target.value)}><option value="">React ({p.reactions})</option>{['🔥','👏','❤️','🎉','💡'].map(x=><option key={x}>{x}</option>)}</select>
  {p.kind==='Poll'?['Yes','No'].map(x=><button key={x} className={control} onClick={()=>act(p.id,'vote',x)}>{x} · {x==='Yes'?p.yes:p.no}</button>):!['Story','Achievement','Demo reel'].includes(p.kind)&&<><button className={control} onClick={()=>act(p.id,'join',p.joined?'':'joined')}>{p.joined?'Leave':'Join'} · {p.members}</button>{(p.joined||p.owner===user?.id)&&<button className={control} onClick={()=>act(p.id,'notes')}>Open room</button>}</>}

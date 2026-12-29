@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   Bell,
@@ -32,7 +32,30 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
   const [showNotifMenu, setShowNotifMenu] = useState(false);
   const [showMobileSearch, setShowMobileSearch] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const menusRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!showAccountMenu && !showNotifMenu) return;
+    const handleOutside = (event: MouseEvent) => {
+      if (menusRef.current && !menusRef.current.contains(event.target as Node)) {
+        setShowAccountMenu(false);
+        setShowNotifMenu(false);
+      }
+    };
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setShowAccountMenu(false);
+        setShowNotifMenu(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [showAccountMenu, showNotifMenu]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -98,7 +121,7 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
       </div>
 
       {/* Right controls */}
-      <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+      <div ref={menusRef} className="flex items-center gap-1.5 sm:gap-3 shrink-0">
         {/* Mobile Search Toggle */}
         <button
           type="button"
@@ -133,6 +156,8 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
           <button
             id="demo-switcher-btn"
             type="button"
+            aria-haspopup="menu"
+            aria-expanded={showAccountMenu}
             onClick={() => {
               setShowAccountMenu((prev) => !prev);
               setShowNotifMenu(false);
@@ -149,9 +174,9 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
           {showAccountMenu && (
             <div
               id="demo-accounts-dropdown"
-              className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-[4.25rem] sm:top-auto sm:mt-2 sm:w-72 bg-white sm:bg-white  rounded-lg shadow-sm border border-slate-200/80 sm:border-white/40 py-1.5 z-50 animate-in fade-in"
+              className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-[4.25rem] sm:top-auto sm:mt-2 sm:w-72 bg-white rounded-lg shadow-md border border-slate-200 py-1.5 z-50 animate-in fade-in"
             >
-              <div className="px-3.5 py-2.5 border-b border-white/20 bg-white/20">
+              <div className="px-3.5 py-2.5 border-b border-slate-100 bg-slate-50/70">
                 <p className="text-xs font-bold text-slate-900">Switch Demo Persona</p>
                 <p className="text-[11px] text-slate-600 font-medium">Test collaboration requests between departments</p>
               </div>
@@ -205,6 +230,8 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
           <button
             id="notifications-bell-btn"
             type="button"
+            aria-haspopup="menu"
+            aria-expanded={showNotifMenu}
             onClick={() => {
               setShowNotifMenu((prev) => !prev);
               setShowAccountMenu(false);
@@ -227,9 +254,9 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
           {showNotifMenu && (
             <div
               id="notifications-dropdown-menu"
-              className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-[4.25rem] sm:top-auto sm:mt-2 sm:w-96 bg-white sm:bg-white  rounded-lg shadow-sm border border-slate-200/80 sm:border-white/40 py-1.5 z-50 animate-in fade-in"
+              className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-[4.25rem] sm:top-auto sm:mt-2 sm:w-96 bg-white rounded-lg shadow-md border border-slate-200 py-1.5 z-50 animate-in fade-in"
             >
-              <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/20 bg-white/20">
+              <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-100 bg-slate-50/70">
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-bold text-slate-900">Notifications</span>
                   {unreadNotificationCount > 0 && (
@@ -247,7 +274,7 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
                 </Link>
               </div>
 
-              {pushPermission !== 'granted' && pushPermission !== 'denied' && (
+              {pushPermission !== 'granted' && pushPermission !== 'denied' && pushPermission !== 'unsupported' && (
                 <div className="px-3.5 py-2 bg-brand-500/10 border-b border-brand-200/40 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 text-[11px] text-brand-950 font-semibold">
                     <span className="w-2 h-2 rounded-full bg-brand-600 animate-pulse" />
@@ -263,12 +290,13 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
                 </div>
               )}
 
-              <div className="max-h-80 overflow-y-auto divide-y divide-white/20">
+              <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
                 {notifications.length === 0 ? (
                   <div className="p-6 text-center text-xs text-slate-500 font-medium">No notifications yet</div>
                 ) : (
                   notifications.slice(0, 5).map((n) => (
-                    <div
+                    <button
+                      type="button"
                       key={n.id}
                       onClick={() => {
                         markNotificationRead(n.id);
@@ -292,7 +320,7 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
                         else if (n.type === 'EVENT_REGISTRATION') navigate('/events');
                         else if (n.relatedUserId) navigate(`/profile/${n.relatedUserId}`);
                       }}
-                      className={`p-3 text-left hover:bg-white/40 cursor-pointer transition-colors ${
+                      className={`w-full p-3 text-left hover:bg-slate-50 cursor-pointer transition-colors ${
                         !n.read ? 'bg-brand-500/10' : ''
                       }`}
                     >
@@ -301,7 +329,7 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
                       <p className="text-[10px] text-slate-500 mt-1">
                         {new Date(n.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </p>
-                    </div>
+                    </button>
                   ))
                 )}
               </div>

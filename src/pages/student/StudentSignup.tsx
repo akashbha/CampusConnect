@@ -417,7 +417,7 @@ export default function StudentSignup() {
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                     className="block w-full pl-10 pr-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"
-                    placeholder="Min 6 characters"
+                    placeholder="Min 8 characters"
                   />
                 </div>
               </div>

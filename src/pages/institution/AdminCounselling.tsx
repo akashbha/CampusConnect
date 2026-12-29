@@ -274,7 +274,7 @@ export default function AdminCounselling() {
             <span className="text-brand-200/80 font-bold block">Participating Faculty</span>
             <p className="text-2xl font-semibold text-white mt-1">
               {analytics?.totalProfessorsParticipating || 0}{' '}
-              <span className="text-xs font-normal text-brand-200">/ {analytics?.totalFacultyCount || 3}</span>
+              <span className="text-xs font-normal text-brand-200">/ {analytics?.totalFacultyCount ?? 0}</span>
             </p>
           </div>
 
@@ -594,14 +594,14 @@ export default function AdminCounselling() {
                           </p>
                         </td>
                         <td className="py-3 px-4">
-                          <span className="font-semibold text-slate-900">{stu.cgpa?.toFixed(2) || '8.50'} CGPA</span>
+                          <span className="font-semibold text-slate-900">{stu.cgpa != null ? `${stu.cgpa.toFixed(2)} CGPA` : '—'}</span>
                           <span className="mx-1.5 text-slate-400">•</span>
                           <span
                             className={`font-bold ${
-                              (stu.attendancePercentage || 85) < 75 ? 'text-rose-700' : 'text-emerald-700'
+                              stu.attendancePercentage != null && stu.attendancePercentage < 75 ? 'text-rose-700' : 'text-emerald-700'
                             }`}
                           >
-                            {stu.attendancePercentage || 85}% Att
+                            {stu.attendancePercentage != null ? `${stu.attendancePercentage}% Att` : '—'}
                           </span>
                         </td>
                         <td className="py-3 px-4">

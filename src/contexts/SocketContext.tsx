@@ -144,23 +144,33 @@ export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       return;
     }
 
-    const token = api.getAccessToken();
     const newSocket = io(window.location.origin, {
-      auth: {
-        token,
-        userId: user.id,
+      auth: (cb) => {
+        cb({ token: api.getAccessToken() });
       },
       transports: ['websocket', 'polling'],
-      reconnectionAttempts: 10,
       reconnectionDelay: 1000,
+      reconnectionDelayMax: 10000,
     });
 
     newSocket.on('connect', () => {
       setIsConnected(true);
+      if (activeConversationIdRef.current) {
+        newSocket.emit('conversation:join', activeConversationIdRef.current);
+      }
     });
 
     newSocket.on('disconnect', () => {
       setIsConnected(false);
+    });
+
+    newSocket.on('connect_error', async (err) => {
+      if (err?.message === 'Socket authentication failed') {
+        const refreshed = await api.refreshSession();
+        if (refreshed && newSocket.active) {
+          newSocket.connect();
+        }
+      }
     });
 
     newSocket.on('presence:list', (ids: string[]) => {
@@ -313,15 +323,12 @@ export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       }
     });
 
-    // Real-time Administrative Announcements & Circulars (feed updates; toast/chime handled via persisted notification:new to avoid duplicates)
-    newSocket.on('announcement:new', (_ann: Announcement) => {
-      // Components like Announcements.tsx listen directly on socket for instant feed refresh
-    });
-
     setSocket(newSocket);
 
     return () => {
       newSocket.disconnect();
+      setSocket(null);
+      setIsConnected(false);
     };
   }, [user?.id, addToast]);
 

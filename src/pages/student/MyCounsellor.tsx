@@ -340,11 +340,11 @@ export default function MyCounsellor() {
             <div className="grid grid-cols-3 gap-3 text-xs shrink-0">
               <div className="bg-white/10 rounded-lg p-3 border border-white/15 text-center">
                 <span className="text-brand-200/80 font-bold block">My CGPA</span>
-                <span className="text-lg font-semibold text-white">{progress?.cgpa?.toFixed(2) || user?.gpa || '8.80'}</span>
+                <span className="text-lg font-semibold text-white">{progress?.cgpa != null ? progress.cgpa.toFixed(2) : (user?.gpa != null ? user.gpa : '—')}</span>
               </div>
               <div className="bg-white/10 rounded-lg p-3 border border-white/15 text-center">
                 <span className="text-brand-200/80 font-bold block">Attendance</span>
-                <span className="text-lg font-semibold text-emerald-300">{progress?.attendancePercentage || 88}%</span>
+                <span className="text-lg font-semibold text-emerald-300">{progress?.attendancePercentage != null ? `${progress.attendancePercentage}%` : '—'}</span>
               </div>
               <div className="bg-white/10 rounded-lg p-3 border border-white/15 text-center">
                 <span className="text-brand-200/80 font-bold block">Next Follow-Up</span>
@@ -603,12 +603,12 @@ export default function MyCounsellor() {
               <div>
                 <div className="flex justify-between text-xs font-bold text-slate-700 mb-1">
                   <span>Readiness Progress</span>
-                  <span>{progress?.careerGoals?.preparationProgress || 75}%</span>
+                  <span>{progress?.careerGoals?.preparationProgress ?? 0}%</span>
                 </div>
                 <div className="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden">
                   <div
                     className="h-full bg-brand-600 rounded-full"
-                    style={{ width: `${progress?.careerGoals?.preparationProgress || 75}%` }}
+                    style={{ width: `${progress?.careerGoals?.preparationProgress ?? 0}%` }}
                   />
                 </div>
               </div>

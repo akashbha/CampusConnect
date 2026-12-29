@@ -49,8 +49,9 @@ export default function Login() {
             Choose your portal to sign in or register with verified <span className="font-semibold text-slate-900">@rvce.edu.in</span> institutional credentials.
           </p>
 
-          {/* Quick Demo Login Banner */}
-          <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-3 bg-brand-600 to-brand-700/90  border border-white/25 text-white px-5 py-3 rounded-lg shadow-sm hover:shadow-sm transition-all">
+          {/* Quick Demo Login Banner (dev only) */}
+          {import.meta.env.DEV && demoAccounts.length > 0 && (
+          <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-3 bg-gradient-to-r from-brand-600 to-brand-700 border border-white/25 text-white px-5 py-3 rounded-lg shadow-sm hover:shadow-sm transition-all">
             <div className="flex items-center gap-2 text-sm font-bold">
               <Zap className="w-4 h-4 text-amber-300" />
               <span>Need instant sandbox access without typing credentials?</span>
@@ -63,6 +64,7 @@ export default function Login() {
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
+          )}
         </div>
 
         {/* Three Frosted Glass Portal Cards */}
@@ -236,11 +238,15 @@ export default function Login() {
             Campus Connect is an academic collaboration platform engineered for R.V. College of Engineering.
           </p>
           <div className="flex items-center gap-4">
-            <Link to="/demo-login" className="font-bold text-brand-700 hover:text-brand-800 hover:underline">
-              Demo Credentials Page
-            </Link>
-            <span>•</span>
-            <span className="font-mono text-slate-500 font-semibold">v2.4.0 RBAC Active</span>
+            {import.meta.env.DEV && (
+              <>
+                <Link to="/demo-login" className="font-bold text-brand-700 hover:text-brand-800 hover:underline">
+                  Demo Credentials Page
+                </Link>
+                <span>•</span>
+              </>
+            )}
+            <span className="font-mono text-slate-500 font-semibold">RBAC Active</span>
           </div>
         </div>
       </div>

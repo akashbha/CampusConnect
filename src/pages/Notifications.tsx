@@ -79,6 +79,8 @@ export const Notifications: React.FC = () => {
       navigate('/messages');
     } else if (n.type === 'EVENT_REGISTRATION') {
       navigate('/events');
+    } else if (n.type.startsWith('COUNSELLING_')) {
+      navigate('/student/counsellor');
     } else if (n.relatedUserId) {
       navigate(`/profile/${n.relatedUserId}`);
     }
@@ -176,7 +178,7 @@ export const Notifications: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2 self-start sm:self-center shrink-0">
-            {pushPermission !== 'granted' && pushPermission !== 'denied' && (
+            {pushPermission !== 'granted' && pushPermission !== 'denied' && pushPermission !== 'unsupported' && (
               <button
                 type="button"
                 onClick={requestPushPermission}

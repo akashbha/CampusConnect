@@ -182,8 +182,17 @@ export const AnnouncementEditorModal: React.FC<AnnouncementEditorModalProps> = (
     if (!file) return;
     setError(null);
 
+    const allowedExtensions = ['.pdf', '.jpg', '.jpeg', '.png', '.webp', '.doc', '.docx', '.txt'];
+    const lowerName = file.name.toLowerCase();
+    if (!allowedExtensions.some((ext) => lowerName.endsWith(ext))) {
+      setError('Unsupported file type. Upload PDF, JPG, PNG, WEBP, DOC, DOCX, or TXT files.');
+      e.target.value = '';
+      return;
+    }
+
     if (file.size > 10 * 1024 * 1024) {
       setError('Attachment size must be 10 MB or smaller.');
+      e.target.value = '';
       return;
     }
 

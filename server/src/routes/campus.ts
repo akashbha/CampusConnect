@@ -65,18 +65,39 @@ campusRouter.post('/moderate',(req:AuthenticatedRequest,res)=>{
 });
 campusRouter.get('/',(req:AuthenticatedRequest,res)=>{
  const user=req.user!;
+ const blockedSet=new Set<string>();
+ for(const row of sql.prepare('SELECT viewer,target FROM campus_blocks WHERE viewer=? OR target=?').all(user.id,user.id) as any[]){
+ blockedSet.add(row.viewer===user.id?String(row.target):String(row.viewer));
+ }
+ const userNames=new Map<string,string>();
+ for(const peer of db.getUsers())userNames.set(peer.id,peer.name);
  const posts=sql.prepare(`SELECT p.*, (SELECT count(*) FROM campus_actions WHERE post=p.id AND action='join') members,
  (SELECT value FROM campus_actions WHERE post=p.id AND person=? AND action='join') joined,
  (SELECT count(*) FROM campus_actions WHERE post=p.id AND action='react') reactions,
  (SELECT value FROM campus_actions WHERE post=p.id AND person=? AND action='react') reaction,
  (SELECT count(*) FROM campus_actions WHERE post=p.id AND action='vote' AND value='Yes') yes,
  (SELECT count(*) FROM campus_actions WHERE post=p.id AND action='vote' AND value='No') no
- FROM campus_posts p WHERE campus=? AND (expires IS NULL OR expires>?) ORDER BY created DESC LIMIT 250`).all(user.id,user.id,user.institutionId!,Date.now());
- res.json({success:true,data:posts.filter(p=>!blocked(user.id,String(p.owner))).map(p=>{
- const mention=sql.prepare('SELECT person FROM campus_mentions WHERE post=?').get(p.id);
- const slot=sql.prepare('SELECT starts,guest FROM campus_slots WHERE post=?').get(p.id);
- const shares=sql.prepare("SELECT person FROM campus_actions WHERE post=? AND action='share'").all(p.id).filter(row=>!blocked(user.id,String(row.person)));
- return {...p,mention:mention && !blocked(user.id,String(mention.person)) ? db.getUserById(String(mention.person))?.name : null,mentioned:mention?.person===user.id,shares:shares.map(row=>db.getUserById(String(row.person))?.name),shared:shares.some(row=>row.person===user.id),starts:slot?.starts,booked:!!slot?.guest,mine:slot?.guest===user.id,guestName:p.owner===user.id && slot?.guest ? db.getUserById(String(slot.guest))?.name:null};
+ FROM campus_posts p WHERE campus=? AND (expires IS NULL OR expires>?) ORDER BY created DESC LIMIT 250`).all(user.id,user.id,user.institutionId!,Date.now()) as any[];
+ const visible=posts.filter(p=>!blockedSet.has(String(p.owner)));
+ if(!visible.length)return res.json({success:true,data:[]});
+ const postIds=visible.map(p=>String(p.id));
+ const placeholders=postIds.map(()=>'?').join(',');
+ const mentionsByPost=new Map<string,string>();
+ for(const row of sql.prepare(`SELECT post,person FROM campus_mentions WHERE post IN (${placeholders})`).all(...postIds) as any[])mentionsByPost.set(String(row.post),String(row.person));
+ const slotsByPost=new Map<string,{starts:number;guest:string|null}>();
+ for(const row of sql.prepare(`SELECT post,starts,guest FROM campus_slots WHERE post IN (${placeholders})`).all(...postIds) as any[])slotsByPost.set(String(row.post),{starts:Number(row.starts),guest:row.guest?String(row.guest):null});
+ const sharesByPost=new Map<string,string[]>();
+ for(const row of sql.prepare(`SELECT post,person FROM campus_actions WHERE action='share' AND post IN (${placeholders})`).all(...postIds) as any[]){
+ const list=sharesByPost.get(String(row.post))||[];
+ list.push(String(row.person));
+ sharesByPost.set(String(row.post),list);
+ }
+ res.json({success:true,data:visible.map(p=>{
+ const pid=String(p.id);
+ const mentionId=mentionsByPost.get(pid);
+ const slot=slotsByPost.get(pid);
+ const shares=(sharesByPost.get(pid)||[]).filter(id=>!blockedSet.has(id));
+ return {...p,mention:mentionId && !blockedSet.has(mentionId)?userNames.get(mentionId)||null:null,mentioned:mentionId===user.id,shares:shares.map(id=>userNames.get(id)),shared:shares.includes(user.id),starts:slot?.starts,booked:!!slot?.guest,mine:slot?.guest===user.id,guestName:p.owner===user.id && slot?.guest ? userNames.get(slot.guest)||null:null};
  })});
 });
 campusRouter.post('/',(req:AuthenticatedRequest,res)=>{

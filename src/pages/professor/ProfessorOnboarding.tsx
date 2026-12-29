@@ -10,19 +10,17 @@ export default function ProfessorOnboarding() {
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
 
-  const [qualifications, setQualifications] = useState(
-    'Ph.D. in Computer Science & Automation, IISc Bangalore'
-  );
-  const [googleScholar, setGoogleScholar] = useState('https://scholar.google.com/citations?user=rvce_faculty');
-  const [orcid, setOrcid] = useState('0000-0002-1825-0097');
-  const [officeHours, setOfficeHours] = useState('Mon & Wed, 2:00 PM - 5:00 PM (Lab 302)');
+  const [qualifications, setQualifications] = useState('');
+  const [googleScholar, setGoogleScholar] = useState('');
+  const [orcid, setOrcid] = useState('');
+  const [officeHours, setOfficeHours] = useState('');
 
   const [initialProject, setInitialProject] = useState({
-    title: 'Autonomous Multi-Agent Drone Telemetry for Campus Surveying',
-    departmentTarget: 'Interdisciplinary (CSE, ECE, Mechanical)',
-    requiredSkills: 'PyTorch, ROS, Embedded C, CAD',
-    stipend: 'Available (Institute Funded)',
-    academicCredits: '4 Credits',
+    title: '',
+    departmentTarget: '',
+    requiredSkills: '',
+    stipend: '',
+    academicCredits: '',
   });
 
   const handleFinish = async () => {

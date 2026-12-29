@@ -69,26 +69,38 @@ export const Messages: React.FC = () => {
   }, [user?.id]);
 
   useEffect(() => {
+    let cancelled = false;
     if (selectedConversation) {
       setActiveConversationId(selectedConversation.id);
       markConversationRead(selectedConversation.id);
 
       // fetch messages for this conversation
       api.get<Message[]>(`/conversations/${selectedConversation.id}/messages`).then((res) => {
-        if (res.success && res.data) {
+        if (!cancelled && res.success && res.data) {
           setMessages(res.data);
         }
       });
     } else {
       setActiveConversationId(null);
     }
+    return () => {
+      cancelled = true;
+    };
   }, [selectedConversation?.id]);
 
-  // Listen for real-time new incoming messages
+  // Clear active conversation and typing timer when leaving /messages
+  useEffect(() => {
+    return () => {
+      setActiveConversationId(null);
+      if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
+    };
+  }, []);
+
+  // Listen for real-time new incoming messages (deduplicated)
   useEffect(() => {
     const unsubscribe = onNewMessage((msg) => {
       if (selectedConversation && msg.conversationId === selectedConversation.id) {
-        setMessages((prev) => [...prev, msg]);
+        setMessages((prev) => (prev.some((m) => m.id === msg.id) ? prev : [...prev, msg]));
         markConversationRead(selectedConversation.id);
       }
       // Update snippet in conversation list
@@ -270,7 +282,7 @@ export const Messages: React.FC = () => {
                     >
                       {otherUser.name}
                     </Link>
-                    <TrustBadge size="sm" showLabel={false} />
+                    <TrustBadge verified={otherUser?.verified} size="sm" showLabel={false} />
                   </div>
                   <p className="text-[11px] text-[#66705f] truncate">
                     {otherUser.department} • {selectedConversation.project?.title || 'Cross-Department Collaboration'}
@@ -328,7 +340,7 @@ export const Messages: React.FC = () => {
                       {isMe && (
                         <CheckCheck
                           size={12}
-                          className={msg.read ? 'text-[#365c47]' : 'text-slate-400'}
+                          className={msg.readAt ? 'text-[#365c47]' : 'text-slate-400'}
                         />
                       )}
                     </div>

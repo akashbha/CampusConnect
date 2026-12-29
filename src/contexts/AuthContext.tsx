@@ -9,6 +9,7 @@ export interface DemoAccount {
   email: string;
   department: string;
   year: string;
+  semester?: number;
   role: UserRole;
   avatar: string;
   designation?: string;
@@ -117,6 +118,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [demoAccounts, setDemoAccounts] = useState<DemoAccount[]>(import.meta.env.DEV ? DEFAULT_DEMO_ACCOUNTS : []);
 
   const fetchDemoAccounts = async () => {
+    if (!import.meta.env.DEV) return;
     const res = await api.get<DemoAccount[]>('/auth/demo-accounts');
     if (res.success && res.data && res.data.length > 0) {
       setDemoAccounts(res.data);
@@ -146,7 +148,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const login = async (
     email: string,
-    password = 'Student@123',
+    password = '',
     expectedRole?: UserRole
   ): Promise<{ success: boolean; error?: string; actualRole?: UserRole; suggestedRoute?: string }> => {
     setIsLoading(true);
@@ -189,13 +191,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const switchDemoAccount = async (userId: string): Promise<boolean> => {
+    if (!import.meta.env.DEV) return false;
     let target = demoAccounts.find((d) => d.id === userId);
     if (!target) {
       target = DEFAULT_DEMO_ACCOUNTS.find((d) => d.id === userId);
     }
     if (!target) return false;
 
-    // Pick role-appropriate password
+    // Pick role-appropriate password (dev-only sandbox)
     let pwd = 'Student@123';
     if (target.role === 'FACULTY' || (target as any).role === 'PROFESSOR') {
       pwd = 'Faculty@123';
@@ -205,18 +208,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       pwd = 'Admin@123';
     }
 
-    // Try primary password
     let res = await login(target.email, pwd, target.role);
     if (!res.success) {
-      // Try universal demo password fallback
-      res = await login(target.email, 'Student@123', target.role);
-    }
-    if (!res.success) {
-      // Try without expectedRole constraint in case role names differ
       res = await login(target.email, pwd);
-      if (!res.success) {
-        res = await login(target.email, 'Student@123');
-      }
     }
     return res.success;
   };

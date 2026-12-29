@@ -3,6 +3,7 @@ import { X, Sparkles, CheckCircle2, ChevronRight, Layers, Award } from 'lucide-r
 import { User, MatchScoreResult } from '../../shared/types';
 import { TrustBadge } from '../common/TrustBadge';
 import { UserAvatar } from '../common/UserAvatar';
+import { Modal } from '../common/Modal';
 
 interface MatchScoreDetailsModalProps {
   isOpen: boolean;
@@ -32,14 +33,13 @@ export const MatchScoreDetailsModal: React.FC<MatchScoreDetailsModalProps> = ({
   };
 
   return (
-    <div
-      id="match-details-modal-backdrop"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60  animate-in fade-in"
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      ariaLabel={`Match details for ${candidateUser.name}`}
+      backdropClassName="bg-slate-900/60"
+      className="relative w-full max-w-lg bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden"
     >
-      <div
-        id="match-details-modal"
-        className="relative w-full max-w-lg bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden"
-      >
         <div className="flex items-center justify-between p-6 border-b border-slate-100 bg-slate-50/50">
           <div className="flex items-center gap-3">
             <UserAvatar
@@ -52,7 +52,7 @@ export const MatchScoreDetailsModal: React.FC<MatchScoreDetailsModalProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-base font-bold text-slate-900">{candidateUser.name}</h3>
-                <TrustBadge size="sm" showLabel={false} />
+                <TrustBadge verified={candidateUser.verified} size="sm" showLabel={false} />
               </div>
               <p className="text-xs text-slate-500 font-medium">
                 {candidateUser.department} • {candidateUser.year}
@@ -62,6 +62,7 @@ export const MatchScoreDetailsModal: React.FC<MatchScoreDetailsModalProps> = ({
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close match details"
             className="p-2 text-slate-400 hover:text-slate-600 rounded-xl hover:bg-slate-100"
           >
             <X size={20} />
@@ -70,7 +71,7 @@ export const MatchScoreDetailsModal: React.FC<MatchScoreDetailsModalProps> = ({
 
         <div className="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
           {/* Main Compatibility Score Banner */}
-          <div className="p-5 rounded-xl bg-brand-600 to-brand-700 text-white flex items-center justify-between shadow-sm">
+          <div className="p-5 rounded-xl bg-gradient-to-r from-brand-600 to-brand-700 text-white flex items-center justify-between shadow-sm">
             <div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-brand-50 text-xs font-semibold mb-1">
                 <Sparkles size={13} className="text-amber-300" />
@@ -197,7 +198,6 @@ export const MatchScoreDetailsModal: React.FC<MatchScoreDetailsModalProps> = ({
             </button>
           </div>
         </div>
-      </div>
-    </div>
+    </Modal>
   );
 };

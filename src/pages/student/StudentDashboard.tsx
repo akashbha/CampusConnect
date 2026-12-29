@@ -42,7 +42,7 @@ export default function StudentDashboard() {
       setLoading(true);
       try {
         const [usersRes, projRes, reqRes, evRes, annRes] = await Promise.all([
-          api.get<(User & { matchScore?: number })[]>('/users?sort=best_match'),
+          api.get<(User & { matchScore?: number })[]>('/users?sort=best_match&role=STUDENT&limit=100'),
           api.get<Project[]>('/projects'),
           api.get<CollaborationRequest[]>('/requests'),
           api.get<Event[]>('/events'),
@@ -109,8 +109,8 @@ export default function StudentDashboard() {
         <button type="button" className="underline" onClick={() => window.location.reload()}>Reload dashboard</button>
       </div>}
       {/* Frosted Glass Student Welcome Hero */}
-      <div className="bg-brand-900 via-brand-800/80 to-brand-900/85  border border-white/25 rounded-xl p-6 sm:p-8 text-white relative overflow-hidden shadow-sm">
-        <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-radial-gradient from-brand-400/15 to-transparent pointer-events-none" />
+      <div className="bg-gradient-to-br from-brand-900 via-brand-800 to-brand-900 border border-white/25 rounded-xl p-6 sm:p-8 text-white relative overflow-hidden shadow-sm">
+        <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-brand-400/15 to-transparent pointer-events-none" />
         
         <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-6">
           <div className="flex items-start gap-4">
@@ -181,7 +181,13 @@ export default function StudentDashboard() {
             <p className="text-brand-200/90 font-bold">Availability</p>
             <p className="text-emerald-300 font-semibold mt-0.5 flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-sm" />
-              {user?.availability === 'AVAILABLE' ? 'Active / Seeking' : 'Open for Projects'}
+              {user?.availability === 'AVAILABLE'
+                ? 'Active / Seeking'
+                : user?.availability === 'BUSY'
+                ? 'Busy / Limited'
+                : user?.availability === 'UNAVAILABLE'
+                ? 'Not Seeking'
+                : 'Open for Projects'}
             </p>
           </div>
           <div className="bg-white/10  rounded-lg p-3.5 border border-white/15 shadow-xs">
@@ -192,7 +198,7 @@ export default function StudentDashboard() {
             <p className="text-brand-200/90 font-bold">Peer Trust Rating</p>
             <p className="text-amber-300 font-semibold mt-0.5 flex items-center gap-1">
               <Star className="w-3.5 h-3.5 fill-current" />
-              <span>{user?.stats?.rating ?? '—'} / 5.0</span>
+              <span>{user?.stats?.reviewCount ? `${user.stats.rating} / 5.0` : 'Unrated'}</span>
             </p>
           </div>
           <div className="bg-white/10  rounded-lg p-3.5 border border-white/15 shadow-xs">
@@ -326,7 +332,7 @@ export default function StudentDashboard() {
                   {/* Progress Indicator */}
                   <div className="py-1">
                     <OpportunityProgressBar
-                      progress={project.progressPercentage ?? project.progress ?? 0}
+                      progress={project.progress ?? 0}
                       milestone={project.currentMilestone || 'Prototyping'}
                       compact
                     />
@@ -336,7 +342,7 @@ export default function StudentDashboard() {
                     <div className="flex items-center gap-2 text-slate-600 font-medium">
                       <span>Needed:</span>
                       <div className="flex flex-wrap gap-1">
-                        {(project.requiredSkills || project.skills || []).slice(0, 2).map((s) => (
+                        {(project.requiredSkills || []).slice(0, 2).map((s) => (
                           <span key={s} className="px-2 py-0.5 rounded-lg bg-white/40 text-slate-800 text-[10px] font-bold border border-white/40">
                             {s}
                           </span>
@@ -406,7 +412,7 @@ export default function StudentDashboard() {
                       {ann.description || ann.content}
                     </p>
                     <p className="text-[10px] text-brand-200/80 font-semibold mt-1.5">
-                      {ann.publisherDesignation || ann.authorName} • R.V. College of Engineering
+                      {ann.publisherDesignation || ann.authorName} • {ann.institutionId ? 'Official Circular' : 'Campus Notice'}
                     </p>
                   </Link>
                 ))}
@@ -437,8 +443,8 @@ export default function StudentDashboard() {
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="text-xs font-semibold text-slate-900">{req.projectName || 'Project Collaboration'}</p>
-                        <p className="text-[11px] text-slate-600 font-medium">Role: {req.roleRequested || 'Teammate'}</p>
+                        <p className="text-xs font-semibold text-slate-900">{req.project?.title || req.purpose || 'Project Collaboration'}</p>
+                        <p className="text-[11px] text-slate-600 font-medium">Role: {req.requiredSkill || 'Teammate'}</p>
                       </div>
                       <span
                         className={`text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full border ${

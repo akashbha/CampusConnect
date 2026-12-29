@@ -288,7 +288,7 @@ export default function MyCounsellingStudents() {
             <div className="w-full h-1.5 bg-white/15 rounded-full mt-2 overflow-hidden">
               <div
                 className="h-full bg-emerald-400 rounded-full"
-                style={{ width: `${Math.min(100, (summary.totalAssigned / summary.maxCapacity) * 100)}%` }}
+                style={{ width: `${summary.maxCapacity > 0 ? Math.min(100, (summary.totalAssigned / summary.maxCapacity) * 100) : 0}%` }}
               />
             </div>
           </div>
