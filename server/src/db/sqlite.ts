@@ -1,9 +1,16 @@
 import { DatabaseSync } from 'node:sqlite';
+import { randomBytes } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { acquireDatabaseLock, publishFileExclusive } from './lock';
 
 const filename = path.resolve(process.env.CAMPUS_CONNECT_DATABASE || (process.env.CAMPUS_CONNECT_DATA_FILE ? process.env.CAMPUS_CONNECT_DATA_FILE + '.sqlite' : 'campus-connect.sqlite'));
 fs.mkdirSync(path.dirname(filename), { recursive: true });
+// Acquire exclusive app lock BEFORE opening SQLite so startup is blocked during restore/maintenance.
+const dbLock = acquireDatabaseLock(filename, 'app', { stage: 'running' });
+process.once('exit', () => {
+  dbLock.release();
+});
 export const sql = new DatabaseSync(filename);
 sql.exec(`PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA busy_timeout=5000;
  CREATE TABLE IF NOT EXISTS metadata (key TEXT PRIMARY KEY, value INTEGER NOT NULL);
@@ -86,7 +93,7 @@ export function backupDatabase(destinationPath: string): { path: string; sizeByt
     throw new Error(`Backup destination already exists: ${target}. Refusing to overwrite an existing backup.`);
   }
   fs.mkdirSync(path.dirname(target), { recursive: true });
-  const tmpTarget = `${target}.tmp-${process.pid}-${Date.now()}.sqlite`;
+  const tmpTarget = `${target}.tmp-${process.pid}-${Date.now()}-${randomBytes(6).toString('hex')}.sqlite`;
   try {
     sql.exec(`VACUUM INTO '${tmpTarget.replace(/'/g, "''")}'`);
     const verify = new DatabaseSync(tmpTarget, { readOnly: true });
@@ -101,11 +108,13 @@ export function backupDatabase(destinationPath: string): { path: string; sizeByt
     if (integrity !== 'ok') {
       throw new Error(`Backup integrity check failed: ${integrity}`);
     }
-    fs.renameSync(tmpTarget, target);
+    publishFileExclusive(tmpTarget, target);
     const sizeBytes = fs.statSync(target).size;
     return { path: target, sizeBytes, revision: rev, integrity };
   } catch (err) {
-    if (fs.existsSync(tmpTarget)) fs.unlinkSync(tmpTarget);
+    if (fs.existsSync(tmpTarget)) {
+      try { fs.unlinkSync(tmpTarget); } catch {}
+    }
     throw err;
   }
 }
@@ -120,6 +129,9 @@ export function closeDatabase(): void {
     sql.close();
   } catch {
     // Ignore double-close
+  } finally {
+    // Release lock only AFTER SQLite checkpoint and close complete.
+    dbLock.release();
   }
 }
 

@@ -72,7 +72,7 @@ Before inviting real students:
 ## 4. Database Migrations, Backup & Restore
 
 - **Migrations:** Run automatically and idempotently on startup (`PRAGMA user_version` `1 → 2`). Existing users lacking `emailVerified` are backfilled as `emailVerified: true` so no existing accounts are locked out.
-- **Online Backup** (safe under active WAL mode using SQLite `VACUUM INTO` into a temp file, verified with `PRAGMA integrity_check`, then renamed into place; **refuses to overwrite existing backup files**):
+- **Online Backup** (safe under active WAL mode using SQLite `VACUUM INTO` into a unique temp file, verified with `PRAGMA integrity_check`, and published atomically via exclusive hard link `fs.linkSync` / `COPYFILE_EXCL` so concurrent backup races **never overwrite existing files**; refused if a `restore` maintenance lock is active):
   ```bash
   npm run backup -- --db /var/data/campus-connect.sqlite --dir /var/data/backups
   ```
@@ -80,14 +80,24 @@ Before inviting real students:
   ```bash
   npm run backup -- --verify /var/data/backups/<file>.sqlite
   ```
-- **Safe Restore Procedure** (never restore over a running database or delete live WAL/SHM files):
-  1. Stop the application cleanly (`SIGTERM`) so SQLite checkpoints WAL and closes (`-wal`/`-shm` sidecars are removed by SQLite on clean shutdown).
+- **Safe Restore Procedure & Maintenance Lock (`server/src/db/lock.ts`):**
+  Both the application (`server/src/db/sqlite.ts`) and `scripts/backup-db.ts` coordinate through a single atomic `<dbPath>.lock` file created with `O_CREAT | O_EXCL` (`'wx'`), acquired **before** opening SQLite and released **only after** WAL checkpoint + `sql.close()`.
+  1. Stop the application cleanly (`SIGTERM`) so SQLite checkpoints WAL, closes, and releases `<dbPath>.lock` (`mode: 'app'`).
   2. Verify the backup file first with `--verify`.
-  3. Restore to the target path. If replacing an existing file, pass `--force`; the script refuses if `-wal`, `-shm`, or `-journal` sidecars exist or if another process holds a lock, creates a verified `.pre-restore-<timestamp>.sqlite` safety copy, swaps via a verified temp file, and attempts automatic rollback from the safety copy if post-swap verification fails:
+  3. Run restore (pass `--force` when replacing an existing target). The restore holds `<dbPath>.lock` (`mode: 'restore'`) for the **entire** lifecycle — blocking server startup, concurrent restores, and backups:
      ```bash
      npm run backup -- --restore /var/data/backups/<file>.sqlite --to /var/data/campus-connect.sqlite --force
      ```
+     - Refuses if `-wal`, `-shm`, or `-journal` sidecars exist (never deletes live sidecar files) or if an unmanaged SQLite connection holds the file.
+     - Creates and verifies a `.pre-restore-<timestamp>-<rand>.sqlite` safety backup, stages & verifies a temp copy, then swaps atomically (`fs.renameSync`).
+     - Tracks `targetReplaced` explicitly: if preparation/copy fails **before** replacement, the original DB is untouched, no rollback runs, and the lock is released.
+     - If verification fails **after** replacement, rolls back only from a re-verified `safetyCopy` and confirms `integrity === 'ok'`.
+     - If rollback itself fails (or the restore process crashes), `<dbPath>.lock` (`mode: 'restore'`, `stage: 'rollback_failed'`) is **intentionally preserved** to block auto-restarting servers, and exact recovery file paths (`target`, `safetyCopy`, `backupPath`, `rollbackTmp`, `lockPath`) are reported.
   4. Restart the application and confirm `GET /api/health/ready` returns `200 { status: "ready", database: "connected" }`.
+  5. **Crash recovery notes:**
+     - If the **server** crashes (`SIGKILL`), the next app startup automatically reclaims a dead same-host `mode: 'app'` lock via a serialized `.reclaim` gate and replays WAL. Restore still refuses if `-wal`/`-shm`/`-journal` sidecars exist — start and cleanly stop the server first so SQLite checkpoints safely.
+     - If a **restore** crashes or fails rollback, `mode: 'restore'` is **never** auto-reclaimed. Inspect and verify `target` / `safetyCopy` manually before removing `<dbPath>.lock`.
+     - **Platform limitations:** Lock coordination assumes a **single host filesystem** (local disk / Render persistent disk); do not share a SQLite DB over multi-host NFS/SMB. On Windows NTFS, antivirus or external readers can transiently block `renameSync` (safely handled because `targetReplaced` stays `false`). Hard-link publish falls back to `COPYFILE_EXCL` on filesystems without hard-link support. Theoretical OS PID reuse can mimic a live/dead PID after a host reboot (verify lock `startedAt` and sidecars after unexpected reboots).
 - **Recommended Schedule:** Daily automated backups copied off-host (object storage) with periodic restore drills.
 
 ---
