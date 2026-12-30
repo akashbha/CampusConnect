@@ -153,8 +153,8 @@ export default function DemoLogin() {
               <Shield className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-slate-900">Demo passwords depend on account role</p>
-              <p className="text-xs text-slate-600 font-medium">Choose an account below to view and copy its password.</p>
+              <p className="text-sm font-semibold text-slate-900">Student demo password</p>
+              <p className="text-xs text-slate-600 font-medium">Faculty and admin passwords appear on their account cards below.</p>
             </div>
           </div>
           <div className="flex items-center gap-2 bg-white/40  px-4 py-2 rounded-lg border border-white/40 font-mono text-sm text-slate-900 font-bold shadow-inner">
