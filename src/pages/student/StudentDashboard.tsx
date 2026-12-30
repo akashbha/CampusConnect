@@ -159,7 +159,7 @@ export default function StudentDashboard() {
         <button type="button" className="underline" onClick={() => window.location.reload()}>Reload dashboard</button>
       </div>}
       {/* Frosted Glass Student Welcome Hero */}
-      <div className="bg-gradient-to-br from-brand-900 via-brand-800 to-brand-900 border border-white/25 rounded-xl p-6 sm:p-8 text-white relative overflow-hidden shadow-sm">
+      <div className="dashboard-hero border border-white/25 rounded-xl p-6 sm:p-8 text-white relative overflow-hidden shadow-sm">
         <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-brand-400/15 to-transparent pointer-events-none" />
         
         <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-6">
@@ -203,7 +203,7 @@ export default function StudentDashboard() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               to="/student/counsellor"
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-white text-xs sm:text-sm font-semibold rounded-xl transition-all shadow-sm "
+              className="inline-flex items-center gap-2 px-4 py-2.5 dashboard-primary text-xs sm:text-sm font-semibold rounded-xl transition-all shadow-sm "
             >
               <GraduationCap className="w-4 h-4" />
               <span>My Counsellor</span>

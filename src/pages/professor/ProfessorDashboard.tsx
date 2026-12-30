@@ -149,13 +149,13 @@ export default function ProfessorDashboard() {
   const pendingApps = applications.filter((a) => a.status === 'PENDING');
 
   return (
-    <div className="space-y-8 pb-12">
+    <div className="campus-dashboard space-y-8 pb-12">
       {problem && !showCreateModal && <div role="alert" className="flex flex-wrap items-center gap-3 border border-amber-300 bg-amber-50 p-3 text-sm text-slate-900">
         {problem}
         <button type="button" className="underline" onClick={() => window.location.reload()}>Reload dashboard</button>
       </div>}
       {/* Faculty Hero Banner */}
-      <div className="bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 rounded-xl p-6 sm:p-8 text-white relative overflow-hidden shadow-xl shadow-emerald-950/10">
+      <div className="dashboard-hero rounded-xl p-6 sm:p-8 text-white relative overflow-hidden shadow-xl shadow-emerald-950/10">
         <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-6">
           <div className="flex items-start gap-4">
             <UserAvatar
@@ -188,7 +188,7 @@ export default function ProfessorDashboard() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               to="/professor/counselling"
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-semibold rounded-xl transition-all shadow-md"
+              className="inline-flex items-center gap-2 px-4 py-2.5 dashboard-primary text-xs sm:text-sm font-semibold rounded-xl transition-all shadow-md"
             >
               <Users className="w-4 h-4" />
               <span>My Counselling Students</span>

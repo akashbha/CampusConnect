@@ -21,6 +21,8 @@
     "test": "tsx scripts/test-accounts.ts && tsx scripts/test-campus.ts && tsx scripts/test-announcements.ts && tsx scripts/test-security.ts && tsx scripts/test-counselling.ts && tsx scripts/test-e2e.ts"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
+    "@fontsource-variable/source-sans-3": "^6.0.1",
     "@tailwindcss/vite": "^4.1.14",
     "@vitejs/plugin-react": "^5.0.4",
     "bcryptjs": "^3.0.3",
