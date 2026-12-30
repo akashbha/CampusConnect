@@ -183,3 +183,34 @@ button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
   .dashboard-metrics > div > p {font-size:14px;line-height:1.4}
   .campus-dashboard {padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 }
+
+/* Shared workspace surfaces and controls. */
+.campus-page {min-width:0}
+.campus-app main :where(input:not([type=checkbox]):not([type=radio]),textarea,select) {
+  border-color:var(--campus-line);
+  background-color:var(--campus-surface);
+  color:var(--campus-evergreen);
+}
+.campus-app main :where(input,textarea,select):focus-visible {
+  outline:2px solid #487650;
+  outline-offset:2px;
+}
+.campus-app main :where(table) {border-collapse:collapse;width:100%}
+.campus-app main :where(th) {color:#425849;font-weight:650}
+.campus-app main :where([role=dialog]) {
+  background:var(--campus-surface);
+  border:1px solid var(--campus-line);
+  color:var(--campus-evergreen);
+}
+.campus-app main :where(h1,h2,h3) {color:inherit}
+.campus-app main :where(button,a):focus-visible {outline:2px solid #487650;outline-offset:3px}
+@media(max-width:767px) {
+  .campus-page :where(.grid)>* {min-width:0}
+  .campus-page :where([role=dialog]) {
+    max-width:calc(100vw - 24px);
+    max-height:calc(100dvh - 32px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+  }
+  .campus-page :where(pre,table) {max-width:100%}
+}
