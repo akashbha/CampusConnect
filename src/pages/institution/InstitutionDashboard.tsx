@@ -283,7 +283,7 @@ export default function InstitutionDashboard() {
                 </span>
                 <span className="bg-white/10 text-white text-xs px-2.5 py-0.5 rounded-full border border-white/10 flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                  VTU Autonomous Body
+                  RVCE · Autonomous College (VTU)
                 </span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">

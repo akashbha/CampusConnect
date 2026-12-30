@@ -1,8 +1,8 @@
 # Campus Connect — Cross-Department Collaboration, Mentoring & Official Circulars Platform
 
-> **Student Project:** Campus Connect is a full-stack university platform for cross-department collaboration, peer discovery, faculty mentoring, academic counselling, campus life, and official institutional announcements.
+> **R.V. College of Engineering (RVCE) Project:** Campus Connect is a full-stack university platform for cross-department collaboration, peer discovery, faculty mentoring, academic counselling, campus life, and official institutional announcements.
 
-Campus Connect unifies Student, Faculty Mentor, and Institutional Administration portals in a single TypeScript codebase.
+Campus Connect unifies Student, Faculty Mentor, Institution Administration, and Global Admin portals in a single TypeScript codebase.
 
 ---
 
@@ -20,9 +20,10 @@ Campus Connect unifies Student, Faculty Mentor, and Institutional Administration
 - **Real-Time Socket.IO Communication (`server/src/sockets/socketHandler.ts`):** Strictly JWT-authenticated rooms (`conversation:<id>`), online presence, typing indicators, participant-verified read receipts, and automatic reconnect/token refresh.
 
 ### 3. Role-Based Portals, Counselling & Campus Life
-- Dedicated role portals (`/login`, `/student/*`, `/professor/*`, `/institution/*`) plus a dev-only Demo Login Sandbox (`/demo-login`, disabled in production).
-- Academic counselling allocation, mentor dashboards, mentee profiles, concerns, action items, and confidential faculty assessment notes (stripped from student responses).
-- Campus life feed (`server/src/routes/campus.ts`) stored in dedicated SQLite tables with stories, polls, build rooms, tasks, notes, office-hour slots, mentions, blocks, and moderation reports.
+- Dedicated role portals (`/login`, `/student/*`, `/professor/*`, `/institution/*`, `/admin/*`) plus a dev-only Demo Login Sandbox (`/demo-login`, disabled in production).
+- Academic counselling allocation (`1–50` students per professor, configurable by admins), mentor dashboards, mentee profiles, concerns, action items, and confidential faculty assessment notes (stripped from student responses).
+- Research opportunities and applications (`server/src/routes/research.ts`) with institution scoping, faculty/admin authorization, and allowlisted updates.
+- Campus life feed (`server/src/routes/campus.ts`) stored in dedicated SQLite tables with 24-hour Campus Stories (`src/components/campus/StoriesTray.tsx`), polls, build rooms, tasks, notes, office-hour slots, mentions, blocks, and moderation reports.
 
 ### 4. Security & Account Recovery
 - Dual-token JWT session model (`15m` in-memory access token + `7d` `httpOnly`, `sameSite: strict` refresh cookie) with `sessionVersion` revocation on logout and password reset.
@@ -35,7 +36,7 @@ Campus Connect unifies Student, Faculty Mentor, and Institutional Administration
 
 | Layer | Technologies (`package.json`) |
 | :--- | :--- |
-| **Frontend** | React `19`, TypeScript `~5.8.2`, React Router `^7.18.3`, Tailwind CSS `^4.1.14`, Recharts `^3.10.1`, Lucide React |
+| **Frontend** | React `19`, TypeScript `~5.8.2` (`strict: true`), React Router `^7.18.3`, Tailwind CSS `^4.1.14`, Recharts `^3.10.1`, Lucide React |
 | **Backend** | Node.js `>=22.15.0`, Express `^4.21.2`, Socket.IO `^4.8.3`, `jsonwebtoken`, `bcryptjs`, `cookie-parser`, `dotenv`, `nodemailer` |
 | **Persistence** | Node built-in SQLite (`node:sqlite`, WAL + `FULL` sync durability) in `server/src/db/sqlite.ts` — see [DATABASE.md](DATABASE.md) |
 | **Build & Tooling** | Vite `^6.2.3`, `tsx` `^4.21.0`, `esbuild` `^0.25.0` (bundled backend to `dist/server.cjs`) |
@@ -47,26 +48,32 @@ Campus Connect unifies Student, Faculty Mentor, and Institutional Administration
 ```text
 campus-connect/
 ├── server.ts                        # Express + Socket.IO + Vite/dist entrypoint
+├── render.yaml                      # Single-service Render deployment blueprint (persistent SQLite disk)
+├── vercel.json                      # Static Vite frontend config (requires separate backend + VITE_API_URL)
 ├── server/src/
 │   ├── db/sqlite.ts                 # Built-in node:sqlite WAL store & account_links table
 │   ├── db/store.ts                  # In-memory domain store, sanitization & dev seed data
 │   ├── routes/
-│   │   ├── api.ts                   # Auth, users, matching, projects, requests, counselling & chat
+│   │   ├── api.ts                   # Auth, users, matching, projects, requests, events, reports, admin & chat
 │   │   ├── announcements.ts         # Official Announcements, publishers, uploads & analytics
 │   │   ├── accounts.ts              # Faculty invites & password recovery links
-│   │   └── campus.ts                # Normalized SQLite tables for Campus Life feed
+│   │   ├── campus.ts                # Normalized SQLite tables for Campus Life feed
+│   │   ├── counselling.ts           # Counselling allocation, sessions, action items, concerns & notes
+│   │   └── research.ts              # Research opportunities & applications
 │   ├── services/                    # announcementService.ts & matchingEngine.ts
 │   ├── sockets/socketHandler.ts     # JWT-authenticated Socket.IO handler
-│   └── utils/                       # auth.ts & mailer.ts
+│   └── utils/                       # auth.ts, httpHelpers.ts & mailer.ts
 ├── src/                             # React 19 SPA (routes, contexts, components, pages, utils)
 ├── scripts/
 │   ├── create-admin.ts              # CLI helper to promote an admin account
 │   ├── test-accounts.ts             # SQLite migration, invite & password-reset tests
 │   ├── test-campus.ts               # Campus life rooms, isolation, polls & story expiry tests
 │   ├── test-announcements.ts        # 16 Official Announcements & auth regression tests
-│   └── test-security.ts             # 14 Phase 1 & 2 security/regression tests (HTTP + Socket.IO)
+│   ├── test-security.ts             # 14 security/regression tests (HTTP + Socket.IO)
+│   ├── test-counselling.ts          # 5 counselling RBAC & incremental SQLite rollback tests
+│   └── test-e2e.ts                  # 8 full-stack E2E & Socket.IO chat walkthrough tests
 ├── DATABASE.md                      # SQLite persistence, backup & SMTP setup guide
-└── public/assets/                   # Static images & reaction assets
+└── public/                          # rvce-logo.png, manifest.webmanifest, PWA icons, assets/ & reactions/
 ```
 
 ---
@@ -81,7 +88,7 @@ campus-connect/
 npm install
 cp .env.example .env
 ```
-See `.env.example` and [DATABASE.md](DATABASE.md) for `CAMPUS_CONNECT_DATABASE`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `APP_URL`, `CORS_ORIGINS`, `ALLOWED_EMAIL_DOMAIN`, and SMTP settings.
+See `.env.example` and [DATABASE.md](DATABASE.md) for `CAMPUS_CONNECT_DATABASE`, `CAMPUS_CONNECT_DATA_FILE`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `APP_URL`, `VITE_API_URL` (optional, only for split frontend/backend deploys), `CORS_ORIGINS`, `ALLOWED_EMAIL_DOMAIN`, and SMTP settings.
 
 ### Start Dev Server
 Linux / macOS:
@@ -96,11 +103,19 @@ Open **http://localhost:3000** (`GET /api/health`, `GET /api/health/ready`).
 
 ### Typecheck, Tests & Production Build
 ```bash
-# Static typecheck
+# Static strict typecheck (tsc --noEmit)
 npm run lint
 
-# Run all 4 isolated integration & security test suites
+# Run all 6 isolated integration, security & E2E test suites
 npm test
+
+# Run an individual suite
+npm run test:accounts
+npm run test:campus
+npm run test:announcements
+npm run test:security
+npm run test:counselling
+npm run test:e2e
 
 # Build frontend (dist/) and bundle server (dist/server.cjs)
 npm run build
@@ -113,4 +128,6 @@ npm start
 
 ## Deployment Notes
 
-Because Campus Connect combines Express REST routes, stateful Socket.IO WebSockets, a 15-second announcement scheduler, and a local SQLite database with WAL, deploy it as a **single persistent Node.js `>=22.15.0` process** (e.g., Render, Railway, Fly.io, or a VM) with persistent disk storage. Do not deploy the backend to serverless static hosts. See [DATABASE.md](DATABASE.md) for backups, SMTP configuration, and production setup rules.
+- **Recommended (All-in-One):** Deploy as a **single persistent Node.js `>=22.15.0` process** with persistent disk storage (e.g., Render using `render.yaml`, Railway, Fly.io, or a VM). This keeps Express REST routes, stateful Socket.IO WebSockets, the 15-second announcement scheduler, and SQLite WAL on one host.
+- **Split Hosting (Optional):** If hosting the static Vite frontend on Vercel (`vercel.json`), deploy the backend separately on a persistent Node host, set `VITE_API_URL` on Vercel to the backend origin, and add the Vercel origin to `CORS_ORIGINS` on the backend.
+- See [DATABASE.md](DATABASE.md) for backups, SMTP configuration, and production setup rules.

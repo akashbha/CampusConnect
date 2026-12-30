@@ -16,6 +16,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { useSocket } from '../contexts/SocketContext';
+import { useAuth } from '../contexts/AuthContext';
 import { Notification } from '../shared/types';
 
 export const Notifications: React.FC = () => {
@@ -30,6 +31,7 @@ export const Notifications: React.FC = () => {
     sendTestPushNotification,
   } = useSocket();
 
+  const { user } = useAuth();
   const [filter, setFilter] = useState<'ALL' | 'UNREAD'>('ALL');
   const [testingPush, setTestingPush] = useState(false);
   const navigate = useNavigate();
@@ -80,7 +82,7 @@ export const Notifications: React.FC = () => {
     } else if (n.type === 'EVENT_REGISTRATION') {
       navigate('/events');
     } else if (n.type.startsWith('COUNSELLING_')) {
-      navigate('/student/counsellor');
+      navigate(user?.role === 'STUDENT' ? '/student/counsellor' : user?.role === 'FACULTY' ? '/professor/counselling' : '/institution/counselling');
     } else if (n.relatedUserId) {
       navigate(`/profile/${n.relatedUserId}`);
     }

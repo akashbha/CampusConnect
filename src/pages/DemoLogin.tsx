@@ -153,8 +153,8 @@ export default function DemoLogin() {
               <Shield className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-slate-900">Standard Test Password for All Accounts</p>
-              <p className="text-xs text-slate-600 font-medium">Every seeded profile is protected with this institutional sandbox credential.</p>
+              <p className="text-sm font-semibold text-slate-900">Demo passwords depend on account role</p>
+              <p className="text-xs text-slate-600 font-medium">Choose an account below to view and copy its password.</p>
             </div>
           </div>
           <div className="flex items-center gap-2 bg-white/40  px-4 py-2 rounded-lg border border-white/40 font-mono text-sm text-slate-900 font-bold shadow-inner">
@@ -335,9 +335,9 @@ export default function DemoLogin() {
                     <div className="flex items-center justify-between">
                       <span className="text-slate-500 font-semibold">Password:</span>
                       <div className="flex items-center gap-1.5 font-mono text-slate-900 font-bold">
-                        <span>{isFaculty ? 'Faculty@123' : isAdmin ? 'Principal@123' : 'Student@123'}</span>
+                        <span>{isFaculty ? 'Faculty@123' : account.role === 'ADMIN' ? 'Admin@123' : isAdmin ? 'Principal@123' : 'Student@123'}</span>
                         <button
-                          onClick={() => handleCopy(isFaculty ? 'Faculty@123' : isAdmin ? 'Principal@123' : 'Student@123', `pwd_${account.id}`)}
+                          onClick={() => handleCopy(isFaculty ? 'Faculty@123' : account.role === 'ADMIN' ? 'Admin@123' : isAdmin ? 'Principal@123' : 'Student@123', `pwd_${account.id}`)}
                           className="text-slate-400 hover:text-slate-700 p-0.5"
                           title="Copy password"
                         >

@@ -162,7 +162,7 @@ export default function StudentLogin() {
                 />
               </div>
               <p className="mt-1 text-[11px] text-slate-600 font-medium">
-                You can enter your 10-digit USN (e.g. 1RV21CS089) or college email.
+                You can enter your 10-character USN (e.g. 1RV21CS089) or college email.
               </p>
             </div>
 

@@ -199,7 +199,7 @@ export const Admin: React.FC = () => {
               : 'border-transparent text-slate-500 hover:text-slate-900'
           }`}
         >
-          Student Accounts ({users.length})
+          User Accounts ({users.length})
         </button>
 
         <button
@@ -246,7 +246,7 @@ export const Admin: React.FC = () => {
               <table className="w-full text-left text-xs">
                 <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold uppercase tracking-wider">
                   <tr>
-                    <th className="p-3.5">Student</th>
+                    <th className="p-3.5">User</th>
                     <th className="p-3.5">Department & Year</th>
                     <th className="p-3.5">Email</th>
                     <th className="p-3.5">Reputation</th>

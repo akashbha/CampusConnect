@@ -498,7 +498,7 @@ export default function ProfessorDashboard() {
               <p className="text-xs text-slate-500">Official communications from Office of Principal & Academic Deans</p>
             </div>
             <span className="text-xs font-semibold bg-brand-50 text-brand-700 px-3 py-1 rounded-full border border-brand-200">
-              VTU & RVCE Autonomous Body
+              RVCE · Autonomous College (VTU)
             </span>
           </div>
 
