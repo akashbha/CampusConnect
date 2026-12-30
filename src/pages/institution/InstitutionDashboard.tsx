@@ -106,7 +106,7 @@ export default function InstitutionDashboard() {
         setAnnouncements(annRes.data);
       }
     } catch (e) {
-      console.error('Error loading institution dashboard data:', e);
+      setProblem('Your dashboard could not load. Check your connection and reload.');
     } finally {
       setLoading(false);
     }
@@ -149,7 +149,7 @@ export default function InstitutionDashboard() {
         setTimeout(() => setActionNotice(null), 3000);
       }
     } catch (e) {
-      console.error(e);
+      setProblem('The request could not be completed. Check your connection and try again.');
     }
   };
 
@@ -175,7 +175,7 @@ export default function InstitutionDashboard() {
         setTimeout(() => setActionNotice(null), 3000);
       }
     } catch (e) {
-      console.error(e);
+      setProblem('The request could not be completed. Check your connection and try again.');
     }
   };
 
@@ -295,7 +295,7 @@ export default function InstitutionDashboard() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="dashboard-actions flex flex-wrap items-center gap-3 shrink-0">
             <Link
               to="/institution/counselling"
               className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-white text-xs sm:text-sm font-semibold rounded-xl transition-all shadow-md"
@@ -331,7 +331,7 @@ export default function InstitutionDashboard() {
         </div>
 
         {/* Institution Stats Row */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-white/10 text-xs">
+        <div className="dashboard-metrics grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-white/10 text-xs">
           <div className="bg-white/5 rounded-xl p-3 border border-white/10">
             <p className="text-brand-200/70 font-medium">Departments & HODs</p>
             <p className="text-amber-300 font-bold mt-0.5 text-base flex items-center gap-1.5">

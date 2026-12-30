@@ -120,3 +120,66 @@ button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 .dashboard-hero .dashboard-primary:hover {background:#d9f6ae}
 .campus-app .campus-sidebar {background:var(--campus-paper)}
 .campus-sidebar nav a[aria-current=page] {border-radius:12px}
+
+/* Compact role headers keep the primary workspace within reach. */
+.campus-app .dashboard-hero {
+  padding:24px;
+  border-radius:18px;
+}
+.campus-app .dashboard-hero h1 {
+  font-size:clamp(26px,2.4vw,34px);
+  line-height:1.12;
+  letter-spacing:-.045em;
+  text-wrap:pretty;
+}
+.dashboard-hero .dashboard-actions {
+  gap:8px;
+  flex-shrink:1;
+}
+.dashboard-actions :is(a,button) {
+  min-height:42px;
+  padding:10px 14px;
+  border-radius:12px;
+  font-size:13px;
+  line-height:1.25;
+  text-align:left;
+}
+.dashboard-hero .dashboard-metrics {
+  margin-top:22px;
+  padding-top:18px;
+}
+.dashboard-metrics > div {
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  padding:4px 12px;
+  border-radius:0;
+  border-left:1px solid #ffffff30;
+}
+.dashboard-metrics > div:first-child {border-left:0}
+.dashboard-metrics :is(.text-amber-300,.text-emerald-300,.text-brand-200) {color:var(--campus-lime)}
+.campus-dashboard {font-size:15px}
+.campus-dashboard > [role=alert] {
+  border-radius:12px;
+  padding:14px 18px;
+  align-items:center;
+  line-height:1.5;
+}
+.campus-dashboard > [role=alert] button {font-weight:650}
+.campus-app .campus-dashboard h2 {font-size:clamp(20px,2vw,25px);line-height:1.2}
+.campus-sidebar nav a {padding-block:11px}
+@media(max-width:767px) {
+  .campus-app .dashboard-hero {padding:20px 16px}
+  .dashboard-hero > .relative > .flex:first-child {gap:12px}
+  .dashboard-hero > .relative > .flex:first-child > :first-child {
+    width:44px;
+    height:44px;
+    min-width:44px;
+  }
+  .dashboard-hero .dashboard-actions {display:grid;grid-template-columns:1fr;width:100%}
+  .dashboard-actions :is(a,button) {width:100%;min-height:44px;justify-content:flex-start}
+  .dashboard-metrics > div {padding:4px 8px}
+  .dashboard-metrics > div:nth-child(odd) {border-left:0}
+  .dashboard-metrics > div > p {font-size:14px;line-height:1.4}
+  .campus-dashboard {padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+}

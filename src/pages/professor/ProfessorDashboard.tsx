@@ -76,7 +76,7 @@ export default function ProfessorDashboard() {
         setAnnouncements(annRes.data);
       }
     } catch (e) {
-      console.error(e);
+      setProblem('The request could not be completed. Check your connection and try again.');
     } finally {
       setLoading(false);
     }
@@ -102,7 +102,7 @@ export default function ProfessorDashboard() {
         setTimeout(() => setActionNotice(null), 3000);
       }
     } catch (err: any) {
-      console.error(err);
+      setProblem('The request could not be completed. Check your connection and try again.');
     }
   };
 
@@ -142,7 +142,7 @@ export default function ProfessorDashboard() {
         });
       }
     } catch (err: any) {
-      console.error(err);
+      setProblem('The request could not be completed. Check your connection and try again.');
     }
   };
 
@@ -185,7 +185,7 @@ export default function ProfessorDashboard() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="dashboard-actions flex flex-wrap items-center gap-3 shrink-0">
             <Link
               to="/professor/counselling"
               className="inline-flex items-center gap-2 px-4 py-2.5 dashboard-primary text-xs sm:text-sm font-semibold rounded-xl transition-all shadow-md"
@@ -211,7 +211,7 @@ export default function ProfessorDashboard() {
         </div>
 
         {/* Quick Metric Stats */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-white/10 text-xs">
+        <div className="dashboard-metrics grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-white/10 text-xs">
           <div className="bg-white/5 rounded-xl p-3 border border-white/10">
             <p className="text-emerald-200/70 font-medium">Supervised Projects</p>
             <p className="text-white font-bold mt-0.5 text-base">{projects.length}</p>

@@ -92,7 +92,7 @@ export default function StudentDashboard() {
           setAnnouncements(annRes.data.slice(0, 3));
         }
       } catch (err) {
-        console.error('Error loading student dashboard data', err);
+        setProblem('Your dashboard could not load. Check your connection and reload.');
       } finally {
         setLoading(false);
       }
@@ -148,7 +148,7 @@ export default function StudentDashboard() {
         );
       }
     } catch (e) {
-      console.error(e);
+      setProblem('The request could not be completed. Check your connection and try again.');
     }
   };
 
@@ -200,7 +200,7 @@ export default function StudentDashboard() {
           </div>
 
           {/* Quick Actions */}
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="dashboard-actions flex flex-wrap items-center gap-3 shrink-0">
             <Link
               to="/student/counsellor"
               className="inline-flex items-center gap-2 px-4 py-2.5 dashboard-primary text-xs sm:text-sm font-semibold rounded-xl transition-all shadow-sm "
@@ -226,7 +226,7 @@ export default function StudentDashboard() {
         </div>
 
         {/* Quick Stats Frosted Banner */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-white/15 text-xs">
+        <div className="dashboard-metrics grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-white/15 text-xs">
           <div className="bg-white/10  rounded-lg p-3.5 border border-white/15 shadow-xs">
             <p className="text-brand-200/90 font-bold">Availability</p>
             <p className="text-emerald-300 font-semibold mt-0.5 flex items-center gap-1.5">
@@ -438,7 +438,7 @@ export default function StudentDashboard() {
         {/* Right 1 Col: Collaboration Requests & Campus Events & Announcements */}
         <div className="space-y-8">
           {/* Institutional Circulars & Official Announcements */}
-          <div className="bg-gradient-to-br from-[#0F214D] via-[#1E3A8A] to-brand-950  rounded-xl p-6 text-white shadow-sm border border-white/20">
+          <div className="bg-gradient-to-br from-brand-900 via-brand-800 to-brand-950  rounded-xl p-6 text-white shadow-sm border border-white/20">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <Megaphone className="w-5 h-5 text-amber-300" />
