@@ -139,7 +139,7 @@ export default function StudentSignup() {
     setLoading(false);
 
     if (res.success) {
-      navigate('/student/onboarding', { replace: true });
+      navigate('/check-email', { replace: true, state: { email: formData.email.trim().toLowerCase(), sent: res.verificationSent } });
     } else {
       setError(res.error || 'Registration failed. Please try again.');
     }

@@ -1,5 +1,6 @@
 import Campus from './pages/Campus';
 import AccountAccess from './pages/AccountAccess';
+import { EmailVerification } from './pages/EmailVerification';
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, Link } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
@@ -140,6 +141,8 @@ export default function App() {
           <Suspense fallback={<div className="min-h-screen bg-slate-50 flex items-center justify-center text-slate-700">Loading Campus Connect…</div>}>
           <Routes>
             <Route path="/account-access" element={<AccountAccess />} />
+            <Route path="/check-email" element={<EmailVerification />} />
+            <Route path="/verify-email" element={<EmailVerification confirm />} />
             <Route path="/recover-account" element={<AccountAccess />} />
             <Route path="/institution/invite" element={<RoleProtectedRoute allowedRoles={['ADMIN', 'COLLEGE_ADMIN']}><AccountAccess invite /></RoleProtectedRoute>} />
             {/* Public & Hub Routes */}

@@ -101,8 +101,8 @@ const DEFAULT_DEMO_ACCOUNTS: DemoAccount[] = [
 interface AuthContextType {
   user: User | null;
   isLoading: boolean;
-  login: (email: string, password?: string, expectedRole?: UserRole) => Promise<{ success: boolean; error?: string; actualRole?: UserRole; suggestedRoute?: string }>;
-  register: (data: any) => Promise<{ success: boolean; error?: string }>;
+  login: (email: string, password?: string, expectedRole?: UserRole) => Promise<{ success: boolean; error?: string; code?: string; email?: string; actualRole?: UserRole; suggestedRoute?: string }>;
+  register: (data: any) => Promise<{ success: boolean; error?: string; verificationSent?: boolean }>;
   logout: () => Promise<void>;
   switchDemoAccount: (userId: string) => Promise<boolean>;
   updateUser: (updates: Partial<User>) => void;
@@ -150,7 +150,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     email: string,
     password = '',
     expectedRole?: UserRole
-  ): Promise<{ success: boolean; error?: string; actualRole?: UserRole; suggestedRoute?: string }> => {
+  ): Promise<{ success: boolean; error?: string; code?: string; email?: string; actualRole?: UserRole; suggestedRoute?: string }> => {
     setIsLoading(true);
     const res = await api.post<AuthResponse>('/auth/login', { email, password, expectedRole });
     setIsLoading(false);
@@ -162,20 +162,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return {
       success: false,
       error: res.error?.message || 'Login failed',
+      code: res.error?.code,
+      email: res.error?.email,
       actualRole: (res.error as any)?.actualRole,
       suggestedRoute: (res.error as any)?.suggestedRoute,
     };
   };
 
-  const register = async (data: any): Promise<{ success: boolean; error?: string }> => {
+  const register = async (data: any): Promise<{ success: boolean; error?: string; verificationSent?: boolean }> => {
     setIsLoading(true);
-    const res = await api.post<AuthResponse>('/auth/register', data);
+    const res = await api.post<{ requiresEmailVerification: boolean; verificationSent: boolean }>('/auth/register', data);
     setIsLoading(false);
-    if (res.success && res.data) {
-      api.setTokens(res.data.tokens);
-      setUser(res.data.user);
-      if (import.meta.env.DEV) fetchDemoAccounts();
-      return { success: true };
+    if (res.success && res.data?.requiresEmailVerification) {
+      return { success: true, verificationSent: res.data.verificationSent };
     }
     return { success: false, error: res.error?.message || 'Registration failed' };
   };

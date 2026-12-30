@@ -8,6 +8,7 @@ export default function StudentLogin() {
   const [identifier, setIdentifier] = useState(''); // can be email or USN
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [verificationEmail, setVerificationEmail] = useState<string | null>(null);
   const [mismatchData, setMismatchData] = useState<{ message: string; suggestedRoute: string } | null>(null);
   const [loading, setLoading] = useState(false);
   const { login, demoAccounts, switchDemoAccount } = useAuth();
@@ -20,6 +21,7 @@ export default function StudentLogin() {
     e.preventDefault();
     setLoading(true);
     setError(null);
+    setVerificationEmail(null);
     setMismatchData(null);
 
     const res = await login(identifier, password, 'STUDENT');
@@ -28,6 +30,7 @@ export default function StudentLogin() {
     if (res.success) {
       navigate(from, { replace: true });
     } else {
+      if (res.code === 'EMAIL_NOT_VERIFIED') setVerificationEmail(res.email || (identifier.includes('@') ? identifier : ''));
       if (res.actualRole && res.suggestedRoute) {
         setMismatchData({
           message: res.error || 'Role mismatch',
@@ -208,6 +211,7 @@ export default function StudentLogin() {
               )}
             </button>
           </form>
+          {verificationEmail !== null && <Link to="/check-email" state={{ email: verificationEmail }} className="block mt-4 text-center text-sm font-semibold text-brand-700 underline">Resend verification email</Link>}
           <Link to="/recover-account" className="block mt-4 text-center text-sm text-emerald-700 underline">Forgot your password?</Link>
 
           <div className="mt-6 pt-5 border-t border-white/20 text-center space-y-3">

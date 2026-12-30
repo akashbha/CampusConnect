@@ -90,7 +90,7 @@ export const Register: React.FC = () => {
     setLoading(false);
 
     if (res.success) {
-      navigate('/student/onboarding');
+      navigate('/check-email', { replace: true, state: { email: email.trim().toLowerCase(), sent: res.verificationSent } });
     } else {
       setError(res.error || 'Failed to complete registration.');
     }
