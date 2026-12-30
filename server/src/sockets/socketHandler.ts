@@ -147,15 +147,16 @@ export function setupSockets(io: Server) {
 
         const savedMsg = db.createMessage(newMsg);
 
-        // Emit to everyone in the conversation room
-        io.to(`conversation:${conversationId}`).emit('message:new', savedMsg);
+        // Emit message:new once per connected socket (Socket.IO deduplicates chained room targets)
+        let messageTarget = io.to(`conversation:${conversationId}`);
+        for (const pId of conv.participants) {
+          messageTarget = messageTarget.to(`user:${pId}`);
+        }
+        messageTarget.emit('message:new', savedMsg);
 
-        // Also emit to participants' personal rooms for badge & notification updates
+        // Create and deliver persistent notifications to recipients' personal rooms
         conv.participants.forEach((pId) => {
           if (pId !== userId) {
-            io.to(`user:${pId}`).emit('message:new', savedMsg);
-
-            // Create notification for recipient
             const notif: Notification = {
               id: `notif_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
               recipientId: pId,

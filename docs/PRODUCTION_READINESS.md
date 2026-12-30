@@ -72,7 +72,7 @@ Before inviting real students:
 ## 4. Database Migrations, Backup & Restore
 
 - **Migrations:** Run automatically and idempotently on startup (`PRAGMA user_version` `1 → 2`). Existing users lacking `emailVerified` are backfilled as `emailVerified: true` so no existing accounts are locked out.
-- **Online Backup** (safe under active WAL mode using SQLite `VACUUM INTO` + automatic `PRAGMA integrity_check`):
+- **Online Backup** (safe under active WAL mode using SQLite `VACUUM INTO` into a temp file, verified with `PRAGMA integrity_check`, then renamed into place; **refuses to overwrite existing backup files**):
   ```bash
   npm run backup -- --db /var/data/campus-connect.sqlite --dir /var/data/backups
   ```
@@ -80,10 +80,14 @@ Before inviting real students:
   ```bash
   npm run backup -- --verify /var/data/backups/<file>.sqlite
   ```
-- **Restore a Backup** (creates a pre-restore safety backup automatically when overwriting with `--force`, removes stale `-wal`/`-shm` sidecars, and verifies integrity before swapping):
-  ```bash
-  npm run backup -- --restore /var/data/backups/<file>.sqlite --to /var/data/campus-connect.sqlite --force
-  ```
+- **Safe Restore Procedure** (never restore over a running database or delete live WAL/SHM files):
+  1. Stop the application cleanly (`SIGTERM`) so SQLite checkpoints WAL and closes (`-wal`/`-shm` sidecars are removed by SQLite on clean shutdown).
+  2. Verify the backup file first with `--verify`.
+  3. Restore to the target path. If replacing an existing file, pass `--force`; the script refuses if `-wal`, `-shm`, or `-journal` sidecars exist or if another process holds a lock, creates a verified `.pre-restore-<timestamp>.sqlite` safety copy, swaps via a verified temp file, and attempts automatic rollback from the safety copy if post-swap verification fails:
+     ```bash
+     npm run backup -- --restore /var/data/backups/<file>.sqlite --to /var/data/campus-connect.sqlite --force
+     ```
+  4. Restart the application and confirm `GET /api/health/ready` returns `200 { status: "ready", database: "connected" }`.
 - **Recommended Schedule:** Daily automated backups copied off-host (object storage) with periodic restore drills.
 
 ---
@@ -93,7 +97,7 @@ Before inviting real students:
 - **Server (`server.ts`):** Live SQLite `SELECT 1` probe in `/api/health/ready`, `TRUST_PROXY` support, HSTS header in production, 500 error masking in production, graceful `SIGTERM`/`SIGINT` shutdown with WAL checkpoint.
 - **Auth & Sessions (`server/src/utils/auth.ts`, `server/src/routes/api.ts`):** Rejects identical `JWT_ACCESS_SECRET === JWT_REFRESH_SECRET` in production; async `bcryptjs.compare()` for non-blocking login; rate limiting on login (per-IP flood cap + per-`(ip, email)` brute-force cap), register, and refresh; blocks demo passwords in production.
 - **Seed Safety (`server/src/db/store.ts`):** Production refuses to silently fall back to `.campus_connect_data.json` or import the demo dataset without explicit `ALLOW_DEMO_SEED_IN_PRODUCTION=true`.
-- **Socket.IO (`server/src/sockets/socketHandler.ts`):** Rejects query-string JWT tokens in production; scopes `user:presence` and `presence:list` to the user's institution room; re-verifies sender `status === 'ACTIVE'` on `message:send`.
+- **Socket.IO (`server/src/sockets/socketHandler.ts`):** Rejects query-string JWT tokens in production; scopes `user:presence` and `presence:list` to the user's institution room; re-verifies sender `status === 'ACTIVE'` on `message:send`; deduplicates `message:new` across conversation and personal rooms via chained `io.to(...)` so each connected tab receives exactly one event per message.
 - **Upload Validation (`server/src/routes/campus.ts`):** Enforces magic-byte verification via `imageAttachment()` in addition to MIME header and size checks.
 - **Deployment (`render.yaml`, `.env.example`):** Removed demo seed reference from `render.yaml`; added `APP_URL`, `TRUST_PROXY`, and full SMTP env vars.
 
@@ -124,4 +128,3 @@ Measured locally on Windows 11 / Node `v22.15.0` against an isolated SQLite data
 3. **In-memory store & rate-limit maps:** Current domain collections stay in memory and write changes via JSON snapshots + SQLite `SAVEPOINT`. Suitable for a single campus (~hundreds of concurrent active users), not multi-region traffic.
 4. **Live SMTP & HTTPS hosting:** Real provider delivery, TLS termination, and external object storage (for larger media uploads beyond base64 payloads) still require configuration during actual deployment.
 5. **Node SQLite experimental warning:** Node 22.15 logs `ExperimentalWarning: SQLite is an experimental feature`.
-6. **Duplicate `message:new` event on Socket.IO:** Clients joined to both `conversation:<id>` and `user:<id>` rooms receive two `message:new` emits; frontend deduplicates by `msg.id`.

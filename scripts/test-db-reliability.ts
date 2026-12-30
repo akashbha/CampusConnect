@@ -75,7 +75,7 @@ try {
     assert.equal(parsed.cols.includes('created_at'), true);
   });
 
-  await test('2. Online backup under WAL mode passes integrity check', () => {
+  await test('2. Online backup under WAL mode passes integrity check and refuses overwrite', () => {
     const liveDbPath = path.join(tempDir, 'live.sqlite');
     const backupPath = path.join(tempDir, 'backups', 'live-snap.sqlite');
 
@@ -96,9 +96,14 @@ try {
     assert.ok(info.sizeBytes > 0);
     assert.ok(info.recordCount > 0);
     assert.ok(info.userCount > 0);
+
+    // Must refuse to overwrite an existing backup file and preserve original bytes
+    const origBytes = fs.readFileSync(backupPath);
+    assert.throws(() => runTsx(['scripts/backup-db.ts', '--db', liveDbPath, '--out', backupPath]));
+    assert.deepEqual(fs.readFileSync(backupPath), origBytes);
   });
 
-  await test('3. Restore to fresh target DB preserves all records and creates pre-restore safety backup', () => {
+  await test('3. Restore to fresh target DB preserves records and guards against live WAL/locked targets', () => {
     const backupPath = path.join(tempDir, 'backups', 'live-snap.sqlite');
     const restoredPath = path.join(tempDir, 'restored.sqlite');
 
@@ -120,7 +125,31 @@ try {
     assert.equal(check.content, 'persisted before backup');
     assert.ok(check.users > 0);
 
-    // Overwrite restore with --force creates a safety copy first
+    // Without --force, must refuse to overwrite existing target
+    assert.throws(() => runTsx(['scripts/backup-db.ts', '--restore', backupPath, '--to', restoredPath]));
+
+    // With active -wal/-shm sidecars present, must refuse AND never delete them
+    const walPath = `${restoredPath}-wal`;
+    const shmPath = `${restoredPath}-shm`;
+    fs.writeFileSync(walPath, 'simulated-active-wal');
+    fs.writeFileSync(shmPath, 'simulated-active-shm');
+    assert.throws(() => runTsx(['scripts/backup-db.ts', '--restore', backupPath, '--to', restoredPath, '--force']));
+    assert.equal(fs.existsSync(walPath), true);
+    assert.equal(fs.existsSync(shmPath), true);
+    fs.unlinkSync(walPath);
+    fs.unlinkSync(shmPath);
+
+    // With an active SQLite exclusive lock held in-process, must refuse
+    const lockHandle = new DatabaseSync(restoredPath);
+    try {
+      lockHandle.exec('BEGIN EXCLUSIVE');
+      assert.throws(() => runTsx(['scripts/backup-db.ts', '--restore', backupPath, '--to', restoredPath, '--force']));
+    } finally {
+      lockHandle.exec('ROLLBACK');
+      lockHandle.close();
+    }
+
+    // Overwrite restore with --force on cleanly closed target succeeds and creates a safety copy
     const second = JSON.parse(
       runTsx(['scripts/backup-db.ts', '--restore', backupPath, '--to', restoredPath, '--force']).trim()
     );

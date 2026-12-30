@@ -82,19 +82,31 @@ export function checkDatabaseHealth(): { ok: boolean; userVersion: number; revis
 
 export function backupDatabase(destinationPath: string): { path: string; sizeBytes: number; revision: number; integrity: string } {
   const target = path.resolve(destinationPath);
-  fs.mkdirSync(path.dirname(target), { recursive: true });
   if (fs.existsSync(target)) {
-    fs.unlinkSync(target);
+    throw new Error(`Backup destination already exists: ${target}. Refusing to overwrite an existing backup.`);
   }
-  sql.exec(`VACUUM INTO '${target.replace(/'/g, "''")}'`);
-  const verify = new DatabaseSync(target, { readOnly: true });
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  const tmpTarget = `${target}.tmp-${process.pid}-${Date.now()}.sqlite`;
   try {
-    const integrity = String((verify.prepare('PRAGMA integrity_check').get() as any)?.integrity_check || 'unknown');
-    const rev = Number((verify.prepare("SELECT value FROM metadata WHERE key='revision'").get() as any)?.value || 0);
+    sql.exec(`VACUUM INTO '${tmpTarget.replace(/'/g, "''")}'`);
+    const verify = new DatabaseSync(tmpTarget, { readOnly: true });
+    let integrity = 'unknown';
+    let rev = 0;
+    try {
+      integrity = String((verify.prepare('PRAGMA integrity_check').get() as any)?.integrity_check || 'unknown');
+      rev = Number((verify.prepare("SELECT value FROM metadata WHERE key='revision'").get() as any)?.value || 0);
+    } finally {
+      verify.close();
+    }
+    if (integrity !== 'ok') {
+      throw new Error(`Backup integrity check failed: ${integrity}`);
+    }
+    fs.renameSync(tmpTarget, target);
     const sizeBytes = fs.statSync(target).size;
     return { path: target, sizeBytes, revision: rev, integrity };
-  } finally {
-    verify.close();
+  } catch (err) {
+    if (fs.existsSync(tmpTarget)) fs.unlinkSync(tmpTarget);
+    throw err;
   }
 }
 

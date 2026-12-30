@@ -58,23 +58,57 @@ function backupOnline(sourcePath: string, destinationPath: string) {
   if (src === dst) {
     throw new Error('Backup destination must differ from source database.');
   }
-  fs.mkdirSync(path.dirname(dst), { recursive: true });
   if (fs.existsSync(dst)) {
-    fs.unlinkSync(dst);
+    throw new Error(`Backup destination already exists: ${dst}. Refusing to overwrite an existing backup file.`);
   }
+  fs.mkdirSync(path.dirname(dst), { recursive: true });
+  const tmpBackup = `${dst}.tmp-${process.pid}-${Date.now()}.sqlite`;
   const db = new DatabaseSync(src);
   try {
     db.exec('PRAGMA busy_timeout=5000');
-    db.exec(`VACUUM INTO '${dst.replace(/'/g, "''")}'`);
+    db.exec(`VACUUM INTO '${tmpBackup.replace(/'/g, "''")}'`);
+  } catch (err) {
+    if (fs.existsSync(tmpBackup)) fs.unlinkSync(tmpBackup);
+    throw err;
   } finally {
     db.close();
   }
-  const info = verifySqlite(dst);
-  if (info.integrity !== 'ok') {
-    fs.unlinkSync(dst);
-    throw new Error(`Backup integrity check failed: ${info.integrity}`);
+  try {
+    const info = verifySqlite(tmpBackup);
+    if (info.integrity !== 'ok') {
+      throw new Error(`Backup integrity check failed: ${info.integrity}`);
+    }
+    fs.renameSync(tmpBackup, dst);
+    return verifySqlite(dst);
+  } catch (err) {
+    if (fs.existsSync(tmpBackup)) fs.unlinkSync(tmpBackup);
+    throw err;
   }
-  return info;
+}
+
+function assertTargetNotInUse(target: string) {
+  // Never delete or overwrite live WAL/SHM/journal sidecar files.
+  const activeSidecars = ['-wal', '-shm', '-journal'].filter((suffix) => fs.existsSync(target + suffix));
+  if (activeSidecars.length > 0) {
+    throw new Error(
+      `Refusing to restore over ${target}: active SQLite sidecar file(s) detected (${activeSidecars.join(', ')}). ` +
+        'Stop the application cleanly so SQLite checkpoints and closes before restoring.'
+    );
+  }
+
+  // Probe exclusive access to ensure no running process holds the database open.
+  const probe = new DatabaseSync(target);
+  try {
+    probe.exec('PRAGMA busy_timeout=0');
+    probe.exec('BEGIN EXCLUSIVE');
+    probe.exec('ROLLBACK');
+  } catch {
+    throw new Error(
+      `Refusing to restore over ${target}: database appears to be in use by another process. Stop the application first.`
+    );
+  } finally {
+    probe.close();
+  }
 }
 
 function restoreBackup(backupPath: string, targetPath: string, force: boolean) {
@@ -87,33 +121,44 @@ function restoreBackup(backupPath: string, targetPath: string, force: boolean) {
     throw new Error('Restore target must differ from backup file.');
   }
   if (fs.existsSync(target) && !force) {
-    throw new Error(`Target already exists: ${target}. Pass --force to replace (a safety copy will be created first).`);
+    throw new Error(`Target already exists: ${target}. Pass --force to replace (stop the app first; a safety copy will be created).`);
   }
   fs.mkdirSync(path.dirname(target), { recursive: true });
 
+  const targetExisted = fs.existsSync(target);
   let safetyCopy: string | undefined;
-  if (fs.existsSync(target)) {
+  if (targetExisted) {
+    assertTargetNotInUse(target);
     const stamp = new Date().toISOString().replace(/[:.]/g, '-');
     safetyCopy = `${target}.pre-restore-${stamp}.sqlite`;
     backupOnline(target, safetyCopy);
   }
 
-  const tmpRestore = `${target}.restoring-${process.pid}.sqlite`;
+  const tmpRestore = `${target}.restoring-${process.pid}-${Date.now()}.sqlite`;
   try {
     fs.copyFileSync(backupInfo.path, tmpRestore);
     const tmpCheck = verifySqlite(tmpRestore);
     if (tmpCheck.integrity !== 'ok') {
       throw new Error(`Restored copy failed integrity check: ${tmpCheck.integrity}`);
     }
-    // Remove stale WAL/SHM sidecars for target before swapping in clean snapshot
-    for (const suffix of ['-wal', '-shm']) {
-      if (fs.existsSync(target + suffix)) fs.unlinkSync(target + suffix);
-    }
     fs.renameSync(tmpRestore, target);
     const finalInfo = verifySqlite(target);
+    if (finalInfo.integrity !== 'ok') {
+      throw new Error(`Post-restore integrity check failed: ${finalInfo.integrity}`);
+    }
     return { ...finalInfo, safetyCopy };
   } catch (err) {
     if (fs.existsSync(tmpRestore)) fs.unlinkSync(tmpRestore);
+    // Attempt automatic rollback from the verified safety copy if target was replaced.
+    if (safetyCopy && fs.existsSync(safetyCopy)) {
+      try {
+        const rollbackTmp = `${target}.rollback-${process.pid}.sqlite`;
+        fs.copyFileSync(safetyCopy, rollbackTmp);
+        fs.renameSync(rollbackTmp, target);
+      } catch {
+        // Preserve safetyCopy on disk for manual recovery
+      }
+    }
     throw err;
   }
 }

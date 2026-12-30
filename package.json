@@ -21,8 +21,9 @@
     "test:e2e": "tsx scripts/test-e2e.ts",
     "test:onboarding": "tsx scripts/test-onboarding.ts",
     "test:db": "tsx scripts/test-db-reliability.ts",
+    "test:socket": "tsx scripts/test-socket-chat.ts",
     "test:load": "tsx scripts/load-test.ts",
-    "test": "tsx scripts/test-accounts.ts && tsx scripts/test-campus.ts && tsx scripts/test-announcements.ts && tsx scripts/test-security.ts && tsx scripts/test-counselling.ts && tsx scripts/test-e2e.ts && tsx scripts/test-onboarding.ts && tsx scripts/test-db-reliability.ts"
+    "test": "tsx scripts/test-accounts.ts && tsx scripts/test-campus.ts && tsx scripts/test-announcements.ts && tsx scripts/test-security.ts && tsx scripts/test-counselling.ts && tsx scripts/test-e2e.ts && tsx scripts/test-onboarding.ts && tsx scripts/test-db-reliability.ts && tsx scripts/test-socket-chat.ts"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^6.0.2",
