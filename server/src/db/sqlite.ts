@@ -62,6 +62,55 @@ function snapshotKey(collection: string, id: string): string {
   return `${collection}\0${id}`;
 }
 
+export function getDatabasePath(): string {
+  return filename;
+}
+
+export function checkDatabaseHealth(): { ok: boolean; userVersion: number; revision: number; error?: string } {
+  try {
+    const ping = sql.prepare('SELECT 1 AS ok').get() as { ok?: number } | undefined;
+    if (!ping || ping.ok !== 1) {
+      return { ok: false, userVersion: 0, revision: 0, error: 'Database ping failed' };
+    }
+    const ver = Number((sql.prepare('PRAGMA user_version').get() as any)?.user_version || 0);
+    const rev = Number((sql.prepare("SELECT value FROM metadata WHERE key='revision'").get() as any)?.value || 0);
+    return { ok: true, userVersion: ver, revision: rev };
+  } catch (err: any) {
+    return { ok: false, userVersion: 0, revision: 0, error: err?.message || 'Database unavailable' };
+  }
+}
+
+export function backupDatabase(destinationPath: string): { path: string; sizeBytes: number; revision: number; integrity: string } {
+  const target = path.resolve(destinationPath);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  if (fs.existsSync(target)) {
+    fs.unlinkSync(target);
+  }
+  sql.exec(`VACUUM INTO '${target.replace(/'/g, "''")}'`);
+  const verify = new DatabaseSync(target, { readOnly: true });
+  try {
+    const integrity = String((verify.prepare('PRAGMA integrity_check').get() as any)?.integrity_check || 'unknown');
+    const rev = Number((verify.prepare("SELECT value FROM metadata WHERE key='revision'").get() as any)?.value || 0);
+    const sizeBytes = fs.statSync(target).size;
+    return { path: target, sizeBytes, revision: rev, integrity };
+  } finally {
+    verify.close();
+  }
+}
+
+export function closeDatabase(): void {
+  try {
+    sql.exec('PRAGMA wal_checkpoint(TRUNCATE)');
+  } catch {
+    // Ignore checkpoint errors if DB is read-only or already closed
+  }
+  try {
+    sql.close();
+  } catch {
+    // Ignore double-close
+  }
+}
+
 export function readDatabase(): any | undefined {
   const rows = sql.prepare('SELECT * FROM records ORDER BY collection,position').all() as any[];
   const settings = sql.prepare('SELECT * FROM settings').all() as any[];

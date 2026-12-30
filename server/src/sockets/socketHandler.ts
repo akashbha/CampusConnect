@@ -10,7 +10,9 @@ const onlineUsers = new Map<string, Set<string>>();
 export function setupSockets(io: Server) {
   // Authentication middleware for socket connections (strict JWT verification only)
   io.use((socket: Socket, next) => {
-    const token = socket.handshake.auth?.token || socket.handshake.query?.token;
+    const authToken = socket.handshake.auth?.token;
+    const queryToken = process.env.NODE_ENV === 'production' ? undefined : socket.handshake.query?.token;
+    const token = authToken || queryToken;
 
     if (token && typeof token === 'string') {
       const payload = verifyAccessToken(token);
@@ -18,6 +20,7 @@ export function setupSockets(io: Server) {
         const user = db.getUserById(payload.userId);
         if (user && user.status !== 'SUSPENDED') {
           socket.data.userId = user.id;
+          socket.data.institutionId = user.institutionId || 'inst_rvce';
           return next();
         }
       }
@@ -28,13 +31,15 @@ export function setupSockets(io: Server) {
 
   io.on('connection', (socket: Socket) => {
     const userId = socket.data.userId as string;
+    const institutionId = (socket.data.institutionId as string) || 'inst_rvce';
     if (!userId) {
       socket.disconnect();
       return;
     }
 
-    // Add to personal room
+    // Add to personal & institution rooms
     socket.join(`user:${userId}`);
+    socket.join(`institution:${institutionId}`);
 
     // Update presence
     let socketSet = onlineUsers.get(userId);
@@ -44,14 +49,17 @@ export function setupSockets(io: Server) {
     }
     socketSet.add(socket.id);
 
-    // Broadcast user online if first connection
+    // Broadcast user online only within the user's institution
     if (socketSet.size === 1) {
       db.updateUser(userId, { lastSeen: new Date().toISOString() });
-      io.emit('user:presence', { userId, status: 'online' });
+      io.to(`institution:${institutionId}`).emit('user:presence', { userId, status: 'online' });
     }
 
-    // Send current online user list to the connected socket
-    const activeUserIds = Array.from(onlineUsers.keys());
+    // Send current online user list scoped to the user's institution
+    const activeUserIds = Array.from(onlineUsers.keys()).filter((id) => {
+      const peer = db.getUserById(id);
+      return peer && (peer.institutionId || 'inst_rvce') === institutionId;
+    });
     socket.emit('presence:list', activeUserIds);
 
     // Join conversation rooms
@@ -113,6 +121,13 @@ export function setupSockets(io: Server) {
           return;
         }
 
+        const sender = db.getUserById(userId);
+        if (!sender || sender.status !== 'ACTIVE') {
+          socket.emit('error', { message: 'Account is no longer active.' });
+          socket.disconnect();
+          return;
+        }
+
         const conv = db.getConversationById(conversationId);
         if (!conv || !conv.participants.includes(userId)) {
           socket.emit('error', { message: 'Unauthorized conversation access' });
@@ -141,7 +156,6 @@ export function setupSockets(io: Server) {
             io.to(`user:${pId}`).emit('message:new', savedMsg);
 
             // Create notification for recipient
-            const sender = db.getUserById(userId);
             const notif: Notification = {
               id: `notif_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
               recipientId: pId,
@@ -181,7 +195,7 @@ export function setupSockets(io: Server) {
           onlineUsers.delete(userId);
           const lastSeen = new Date().toISOString();
           db.updateUser(userId, { lastSeen });
-          io.emit('user:presence', { userId, status: 'offline', lastSeen });
+          io.to(`institution:${institutionId}`).emit('user:presence', { userId, status: 'offline', lastSeen });
         }
       }
     });

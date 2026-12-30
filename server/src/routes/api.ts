@@ -15,6 +15,7 @@ import {
   verifyRefreshToken,
   hashPassword,
   comparePassword,
+  comparePasswordAsync,
 } from '../utils/auth';
 import { calculateMatch, getRankedMatches } from '../services/matchingEngine';
 import { SocketManager } from '../sockets/socketHandler';
@@ -74,6 +75,49 @@ const REFRESH_COOKIE_OPTIONS = {
   sameSite: 'strict' as const,
 };
   const router = Router();
+  const authRateMap = new Map<string, { count: number; resetAt: number }>();
+  const checkAuthLimit = (key: string, max: number, windowMs: number): boolean => {
+    const now = Date.now();
+    const cur = authRateMap.get(key);
+    if (!cur || cur.resetAt <= now) {
+      authRateMap.set(key, { count: 1, resetAt: now + windowMs });
+      if (authRateMap.size > 10_000) {
+        for (const [k, v] of authRateMap) if (v.resetAt <= now) authRateMap.delete(k);
+      }
+      return true;
+    }
+    if (cur.count >= max) return false;
+    cur.count++;
+    return true;
+  };
+  router.use((req, res, next) => {
+    const p = req.path;
+    if (req.method !== 'POST') return next();
+    if (p === '/auth/login' || p === '/auth/student/login' || p === '/auth/professor/login' || p === '/auth/institution/login') {
+      const emailKey = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+      if (!checkAuthLimit(`ip:${req.ip}:login`, 300, 60_000) || (emailKey && !checkAuthLimit(`acct:${req.ip}:${emailKey}`, 15, 15 * 60_000))) {
+        return res.status(429).json({
+          success: false,
+          error: { code: 'RATE_LIMITED', message: 'Too many sign-in attempts. Please try again later.' },
+        });
+      }
+    } else if (p === '/auth/register' || p === '/auth/student/register') {
+      if (!checkAuthLimit(`ip:${req.ip}:register`, 30, 15 * 60_000)) {
+        return res.status(429).json({
+          success: false,
+          error: { code: 'RATE_LIMITED', message: 'Too many registration attempts. Please try again later.' },
+        });
+      }
+    } else if (p === '/auth/refresh') {
+      if (!checkAuthLimit(`ip:${req.ip}:refresh`, 300, 60_000)) {
+        return res.status(429).json({
+          success: false,
+          error: { code: 'RATE_LIMITED', message: 'Too many token refresh attempts. Please try again later.' },
+        });
+      }
+    }
+    next();
+  });
   router.use('/campus', campusRouter);
   router.use(createAccountsRouter());
 
@@ -246,7 +290,7 @@ const REFRESH_COOKIE_OPTIONS = {
     });
   });
 
-  router.post('/auth/login', (req, res) => {
+  router.post('/auth/login', async (req, res) => {
     const { email, password, expectedRole } = req.body;
 
     if (!email || !password) {
@@ -264,7 +308,10 @@ const REFRESH_COOKIE_OPTIONS = {
       });
     }
 
-    const isValid = typeof password === 'string' && Boolean((user as any).passwordHash) && comparePassword(password, (user as any).passwordHash);
+    const isValid =
+      typeof password === 'string' &&
+      Boolean((user as any).passwordHash) &&
+      (await comparePasswordAsync(password, (user as any).passwordHash));
     if (!isValid) {
       return res.status(401).json({
         success: false,

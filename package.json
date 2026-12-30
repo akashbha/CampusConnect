@@ -11,6 +11,7 @@
     "build": "vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
     "start": "node dist/server.cjs",
     "create-admin": "tsx scripts/create-admin.ts",
+    "backup": "tsx scripts/backup-db.ts",
     "lint": "tsc --noEmit",
     "test:accounts": "tsx scripts/test-accounts.ts",
     "test:campus": "tsx scripts/test-campus.ts",
@@ -19,7 +20,9 @@
     "test:counselling": "tsx scripts/test-counselling.ts",
     "test:e2e": "tsx scripts/test-e2e.ts",
     "test:onboarding": "tsx scripts/test-onboarding.ts",
-    "test": "tsx scripts/test-accounts.ts && tsx scripts/test-campus.ts && tsx scripts/test-announcements.ts && tsx scripts/test-security.ts && tsx scripts/test-counselling.ts && tsx scripts/test-e2e.ts && tsx scripts/test-onboarding.ts"
+    "test:db": "tsx scripts/test-db-reliability.ts",
+    "test:load": "tsx scripts/load-test.ts",
+    "test": "tsx scripts/test-accounts.ts && tsx scripts/test-campus.ts && tsx scripts/test-announcements.ts && tsx scripts/test-security.ts && tsx scripts/test-counselling.ts && tsx scripts/test-e2e.ts && tsx scripts/test-onboarding.ts && tsx scripts/test-db-reliability.ts"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^6.0.2",

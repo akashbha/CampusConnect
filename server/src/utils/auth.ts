@@ -15,6 +15,9 @@ const requireSecret = (name: 'JWT_ACCESS_SECRET' | 'JWT_REFRESH_SECRET', develop
 
 const ACCESS_SECRET = requireSecret('JWT_ACCESS_SECRET', 'campus_connect_access_jwt_secret_key_2026');
 const REFRESH_SECRET = requireSecret('JWT_REFRESH_SECRET', 'campus_connect_refresh_jwt_secret_key_2026');
+if (process.env.NODE_ENV === 'production' && ACCESS_SECRET === REFRESH_SECRET) {
+  throw new Error('JWT_ACCESS_SECRET and JWT_REFRESH_SECRET must be distinct values in production.');
+}
 
 export interface AuthenticatedRequest extends Request {
   user?: User;
@@ -26,6 +29,10 @@ export function hashPassword(password: string): string {
 
 export function comparePassword(password: string, hash: string): boolean {
   return bcryptjs.compareSync(password, hash);
+}
+
+export async function comparePasswordAsync(password: string, hash: string): Promise<boolean> {
+  return bcryptjs.compare(password, hash);
 }
 
 export function generateTokens(userId: string): AuthTokens {

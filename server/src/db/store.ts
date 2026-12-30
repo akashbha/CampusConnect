@@ -67,7 +67,11 @@ interface StoreData {
 if (process.env.NODE_ENV === 'production' && !process.env.CAMPUS_CONNECT_DATA_FILE && !process.env.CAMPUS_CONNECT_DATABASE) {
   throw new Error('CAMPUS_CONNECT_DATA_FILE is required in production.');
 }
-const DATA_FILE = path.resolve(process.env.CAMPUS_CONNECT_DATA_FILE || path.join(process.cwd(), '.campus_connect_data.json'));
+const DATA_FILE = process.env.CAMPUS_CONNECT_DATA_FILE
+  ? path.resolve(process.env.CAMPUS_CONNECT_DATA_FILE)
+  : process.env.NODE_ENV === 'production'
+    ? ''
+    : path.resolve(path.join(process.cwd(), '.campus_connect_data.json'));
 
 class DatabaseStore {
   private data: StoreData;
@@ -354,7 +358,16 @@ class DatabaseStore {
     if (existing) return existing;
     const seed = this.generateSeedData();
     try {
-      if (fs.existsSync(DATA_FILE)) {
+      if (DATA_FILE && fs.existsSync(DATA_FILE)) {
+        if (
+          process.env.NODE_ENV === 'production' &&
+          path.basename(DATA_FILE) === '.campus_connect_data.json' &&
+          process.env.ALLOW_DEMO_SEED_IN_PRODUCTION !== 'true'
+        ) {
+          throw new Error(
+            'Refusing to import demonstration dataset (.campus_connect_data.json) in production. Provision a clean data file or run create-admin --create.'
+          );
+        }
         const raw = fs.readFileSync(DATA_FILE, 'utf-8');
         const parsed = JSON.parse(raw);
         if (parsed.users && parsed.projects) {
@@ -475,7 +488,7 @@ class DatabaseStore {
         }
       }
     } catch (error) {
-      if (fs.existsSync(DATA_FILE)) throw error;
+      if (DATA_FILE && fs.existsSync(DATA_FILE)) throw error;
     }
     if (process.env.NODE_ENV === 'production') {
       throw new Error('Production data file is missing. Configure CAMPUS_CONNECT_DATA_FILE with a provisioned data store.');
