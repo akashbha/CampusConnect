@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "tsx server.ts",
-    "build": "vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
+    "build": "vite build && node scripts/build-pwa.mjs && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
     "start": "node dist/server.cjs",
     "create-admin": "tsx scripts/create-admin.ts",
     "backup": "tsx scripts/backup-db.ts",
@@ -23,7 +23,9 @@
     "test:db": "tsx scripts/test-db-reliability.ts",
     "test:socket": "tsx scripts/test-socket-chat.ts",
     "test:load": "tsx scripts/load-test.ts",
-    "test": "tsx scripts/test-accounts.ts && tsx scripts/test-campus.ts && tsx scripts/test-announcements.ts && tsx scripts/test-security.ts && tsx scripts/test-counselling.ts && tsx scripts/test-e2e.ts && tsx scripts/test-onboarding.ts && tsx scripts/test-db-reliability.ts && tsx scripts/test-socket-chat.ts"
+    "test:pwa": "node scripts/test-pwa.mjs",
+    "test:bootstrap": "tsx scripts/test-production-bootstrap.ts",
+    "test": "tsx scripts/test-accounts.ts && tsx scripts/test-campus.ts && tsx scripts/test-announcements.ts && tsx scripts/test-security.ts && tsx scripts/test-counselling.ts && tsx scripts/test-e2e.ts && tsx scripts/test-onboarding.ts && tsx scripts/test-db-reliability.ts && tsx scripts/test-socket-chat.ts && tsx scripts/test-production-bootstrap.ts"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^6.0.2",

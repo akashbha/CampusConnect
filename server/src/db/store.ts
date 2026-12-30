@@ -353,9 +353,26 @@ class DatabaseStore {
 
   public saveData() { this.persist(); }
   public reload() { this.data = readDatabase() || this.data; }
+  private emptyStore(): StoreData {
+    const now = new Date().toISOString();
+    return {
+      users: [], portfolioItems: [], projects: [], requests: [], conversations: [], messages: [],
+      notifications: [], events: [], eventRegistrations: [], reviews: [], reports: [], matchScores: [],
+      researchOpportunities: [], researchApplications: [], announcements: [], departments: [], coes: [],
+      opportunities: [], institutions: [{ id: 'inst_rvce', name: 'R.V. College of Engineering', shortName: 'RVCE',
+        domain: process.env.ALLOWED_EMAIL_DOMAIN || 'rvce.edu.in', createdAt: now, updatedAt: now }],
+      counsellingConfig: { maxStudentsPerProfessor: 20 },
+    };
+  }
   private loadInitialData(): StoreData {
     const existing = readDatabase();
-    if (existing) return existing;
+    if (existing) return { ...this.emptyStore(), ...existing };
+    // A new production database can be provisioned without importing demo data.
+    if (process.env.NODE_ENV === 'production' && process.env.CAMPUS_CONNECT_DATABASE && !DATA_FILE) {
+      const empty = this.emptyStore();
+      this.persist(empty);
+      return empty;
+    }
     const seed = this.generateSeedData();
     try {
       if (DATA_FILE && fs.existsSync(DATA_FILE)) {

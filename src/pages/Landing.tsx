@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
+import { PwaInstallButton } from '../pwa/PwaProvider';
 import { ArrowRight, ArrowUpRight, Bell, Compass, MessageCircle, Sparkles, Users } from 'lucide-react';
 import './Landing.css';
 
@@ -41,6 +42,6 @@ export default function Landing() {
       <section className="cc-projects" data-reveal><span className="cc-kicker">Ideas in motion</span><h2>Find a project worth joining.</h2><p>Real work gets better with people from different disciplines.</p><div className="cc-project-grid"><article><span>01 / CAMPUS ACCESS</span><h3>Accessible campus wayfinding</h3><p>Design routes that work for everyone.</p><Link to="/projects">Explore project <ArrowUpRight size={15}/></Link></article><article><span>02 / SUSTAINABILITY</span><h3>Autonomous solar rover</h3><p>Build tools for smarter soil research.</p><Link to="/projects">Explore project <ArrowUpRight size={15}/></Link></article></div></section>
       <section className="cc-campus" id="campus" data-reveal><div><span className="cc-kicker">Beyond the project board</span><h2>Campus life is part of the story.</h2><p>Post a moment, share an achievement, and see what other students are building.</p><Link className="cc-black-button" to="/campus">Explore campus life <ArrowRight size={15}/></Link></div><div className="cc-story-art"><div className="cc-story-card"><span>✦</span><strong>Made something today.</strong><small>Share your story with campus</small></div><div className="cc-story-ring">CC</div></div></section>
       <section className="cc-finale" data-reveal><span className="cc-kicker">YOUR NEXT COLLABORATION STARTS HERE</span><h2>Meet your people.<br/>Make your mark.</h2><Link className="cc-white-button" to="/student/signup">Join Campus Connect <ArrowUpRight size={15}/></Link></section>
-    </main><footer><strong>CAMPUS CONNECT</strong><span>R.V. College of Engineering</span><Link to="/login">Sign in ↗</Link></footer>
+    </main><footer><strong>CAMPUS CONNECT</strong><span>R.V. College of Engineering</span><PwaInstallButton /><Link to="/login">Sign in ↗</Link></footer>
   </div>;
 }
