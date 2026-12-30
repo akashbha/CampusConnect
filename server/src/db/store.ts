@@ -1963,6 +1963,14 @@ class DatabaseStore {
     return this.data.users[idx];
   }
 
+  public deleteUser(id: string): boolean {
+    const idx = this.data.users.findIndex((u) => u.id === id);
+    if (idx === -1) return false;
+    this.data.users.splice(idx, 1);
+    this.persist();
+    return true;
+  }
+
   // Portfolio
   public getPortfolioItems(ownerId: string): PortfolioItem[] {
     return this.data.portfolioItems.filter((p) => p.ownerId === ownerId);

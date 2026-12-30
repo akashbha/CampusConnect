@@ -40,6 +40,8 @@ export interface User {
   resume?: string;
   verified: boolean;
   verificationStatus?: VerificationStatus;
+  emailVerified?: boolean;
+  emailVerifiedAt?: string;
   role: UserRole;
   status: UserStatus;
   lastSeen: string;

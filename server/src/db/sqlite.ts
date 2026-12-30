@@ -11,8 +11,49 @@ sql.exec(`PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA busy_timeout=
  CREATE TABLE IF NOT EXISTS records (collection TEXT NOT NULL, id TEXT NOT NULL, position INTEGER NOT NULL, body TEXT NOT NULL CHECK(json_valid(body)), PRIMARY KEY(collection,id));
  CREATE UNIQUE INDEX IF NOT EXISTS user_email ON records(lower(json_extract(body,'$.email'))) WHERE collection='users';
  CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, body TEXT NOT NULL CHECK(json_valid(body)));
- CREATE TABLE IF NOT EXISTS account_links (hash TEXT PRIMARY KEY, kind TEXT NOT NULL, email TEXT NOT NULL, payload TEXT NOT NULL, expires INTEGER NOT NULL, used INTEGER NOT NULL DEFAULT 0);
- PRAGMA user_version=1;`);
+ CREATE TABLE IF NOT EXISTS account_links (hash TEXT PRIMARY KEY, kind TEXT NOT NULL, email TEXT NOT NULL, payload TEXT NOT NULL, expires INTEGER NOT NULL, used INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL DEFAULT 0);
+ CREATE INDEX IF NOT EXISTS account_links_email_kind ON account_links(lower(email), kind, used);`);
+
+// Idempotent schema & legacy account migrations
+function runMigrations() {
+  const linkCols = sql.prepare('PRAGMA table_info(account_links)').all() as any[];
+  if (!linkCols.some((col) => String(col.name) === 'created_at')) {
+    sql.exec('ALTER TABLE account_links ADD COLUMN created_at INTEGER NOT NULL DEFAULT 0;');
+  }
+  sql.exec('CREATE INDEX IF NOT EXISTS account_links_email_kind ON account_links(lower(email), kind, used);');
+
+  const userVersion = Number((sql.prepare('PRAGMA user_version').get() as any).user_version || 0);
+  if (userVersion < 2) {
+    sql.exec('BEGIN IMMEDIATE');
+    try {
+      const userRows = sql
+        .prepare("SELECT id, body FROM records WHERE collection='users'")
+        .all() as { id: string; body: string }[];
+      const updateStmt = sql.prepare("UPDATE records SET body=? WHERE collection='users' AND id=?");
+      const nowIso = new Date().toISOString();
+      let migrated = 0;
+
+      for (const row of userRows) {
+        const parsed = JSON.parse(String(row.body));
+        if (parsed.emailVerified === undefined) {
+          parsed.emailVerified = true;
+          parsed.emailVerifiedAt = parsed.emailVerifiedAt || parsed.createdAt || nowIso;
+          updateStmt.run(JSON.stringify(parsed), row.id);
+          migrated++;
+        }
+      }
+
+      if (migrated > 0) {
+        sql.prepare("UPDATE metadata SET value=value+1 WHERE key='revision'").run();
+      }
+      sql.exec('PRAGMA user_version=2; COMMIT;');
+    } catch (err) {
+      sql.exec('ROLLBACK');
+      throw err;
+    }
+  }
+}
+runMigrations();
 let revision = Number((sql.prepare("SELECT value FROM metadata WHERE key='revision'").get() as any).value);
 let recordSnapshot = new Map<string, { collection: string; id: string; position: number; body: string }>();
 let settingSnapshot = new Map<string, string>();

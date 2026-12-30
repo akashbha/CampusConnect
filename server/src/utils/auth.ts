@@ -83,6 +83,13 @@ export function authenticate(req: AuthenticatedRequest, res: Response, next: Nex
     });
   }
 
+  if (user.status === 'PENDING_VERIFICATION' || (user.role === 'STUDENT' && user.emailVerified === false)) {
+    return res.status(403).json({
+      success: false,
+      error: { code: 'EMAIL_NOT_VERIFIED', message: 'Please verify your institutional email address before continuing.' },
+    });
+  }
+
   req.user = user;
   next();
 }
@@ -122,5 +129,7 @@ export const requireStudent = requireRoles('STUDENT');
 
 function validateSession(payload: any): { userId: string } | null {
   const user = db.getUserById(payload.userId) as any;
-  return user && user.status !== 'SUSPENDED' && (payload.version || 0) === (user.sessionVersion || 0) ? payload : null;
+  if (!user || user.status === 'SUSPENDED' || user.status === 'PENDING_VERIFICATION') return null;
+  if (user.role === 'STUDENT' && user.emailVerified === false) return null;
+  return (payload.version || 0) === (user.sessionVersion || 0) ? payload : null;
 }
