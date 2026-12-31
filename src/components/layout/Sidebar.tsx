@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { 
   Home, 
@@ -36,6 +36,30 @@ interface SidebarProps {
 export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   const { user, logout } = useAuth();
   const [canManageAnnouncements, setCanManageAnnouncements] = useState(false);
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 767px)').matches);
+  const menuRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 767px)');
+    const sync = () => setIsMobile(media.matches);
+    media.addEventListener('change', sync);
+    return () => media.removeEventListener('change', sync);
+  }, []);
+  useEffect(() => {
+    if (!isOpen || !isMobile) return;
+    const previous = document.activeElement as HTMLElement | null;
+    const focusable = () => Array.from(menuRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') || []);
+    focusable()[0]?.focus();
+    const keyboard = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { event.preventDefault(); onClose(); }
+      if (event.key !== 'Tab') return;
+      const items = focusable();
+      const first = items[0], last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    };
+    document.addEventListener('keydown', keyboard);
+    return () => { document.removeEventListener('keydown', keyboard); previous?.focus(); };
+  }, [isOpen, isMobile, onClose]);
 
   const isStudent = user?.role === 'STUDENT';
   const isFaculty = user?.role === 'FACULTY' || user?.role === 'PROFESSOR';
@@ -144,7 +168,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
         onClick={onClose}
       />
       
-      <div className={`campus-sidebar fixed md:static inset-y-0 left-0 z-40 md:z-30 w-[82vw] max-w-72 md:w-64 bg-white md:bg-white/15  border-r border-white/25 shadow-sm md:shadow-sm transform transition-transform duration-300 ease-in-out flex flex-col pb-safe md:pb-0 ${isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}`}>
+      <div ref={menuRef} inert={isMobile && !isOpen} role={isMobile && isOpen ? 'dialog' : undefined} aria-modal={isMobile && isOpen ? true : undefined} aria-label="Campus navigation" className={`campus-sidebar fixed md:static inset-y-0 left-0 z-40 md:z-30 w-[82vw] max-w-72 md:w-64 bg-white md:bg-white/15 border-r border-white/25 shadow-sm transform transition-transform duration-300 ease-in-out flex flex-col pb-safe md:pb-0 ${isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}`}>
         <div className="h-16 flex items-center justify-between px-4 border-b border-white/20 shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="p-1 rounded-xl bg-white/40  border border-white/40 shadow-xs">
