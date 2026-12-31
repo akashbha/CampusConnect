@@ -58,16 +58,10 @@ export default function ProfessorLogin() {
   );
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-slate-900/5 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
-      {/* Ambient Aurora Gradient Orbs for Frosted Glass Depth */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
-        <div className="absolute top-10 left-10 w-96 h-96 rounded-full bg-emerald-500/20 blur-[120px]" />
-        <div className="absolute bottom-10 right-10 w-[30rem] h-[30rem] rounded-full bg-brand-500/20 blur-[130px]" />
-      </div>
-
+    <div className="min-h-screen relative bg-[#faf9f4] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center mb-6 flex flex-col items-center">
         <Link to="/login" className="inline-flex items-center justify-center mb-4 group" title="Return to Portal Selection">
-          <div className="p-3 bg-white/30  rounded-lg border border-white/40 shadow-sm group-hover:scale-105 group-hover:bg-white/40 transition-all">
+          <div className="p-3 bg-[#fffefa] rounded-xl border border-[#d5d9cc] group-hover:border-brand-600 transition-colors">
             <img
               src="/rvce-logo.png"
               alt="R.V. College of Engineering Logo"
@@ -75,21 +69,21 @@ export default function ProfessorLogin() {
             />
           </div>
         </Link>
-        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-white/25  border border-white/35 text-emerald-900 rounded-full text-xs font-bold uppercase tracking-wider mb-2 shadow-xs">
-          <BookOpen className="w-3.5 h-3.5 text-emerald-600" />
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-100 border border-brand-200 text-brand-900 rounded-full text-xs font-semibold uppercase tracking-wider mb-2">
+          <BookOpen className="w-3.5 h-3.5 text-brand-700" />
           Faculty / Professor Portal
         </div>
         <h2 className="text-3xl font-semibold text-slate-900 tracking-tight">Faculty Sign In</h2>
-        <p className="mt-1 text-sm text-slate-700 font-medium">
+        <p className="mt-1 text-sm text-slate-600 font-medium">
           Supervise research, post lab projects & discover top student talent
         </p>
       </div>
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white/25  py-8 px-6 shadow-sm rounded-xl border border-white/30">
-          {/* 1-Click Demo Faculty Frosted Pill Box */}
+        <div className="bg-[#fffefa] py-8 px-6 rounded-2xl border border-[#d5d9cc]">
+          {/* 1-Click Demo Faculty */}
           {facultyDemos.length > 0 && (
-            <div className="mb-6 p-4 rounded-lg bg-white/30  border border-white/35 shadow-xs">
+            <div className="mb-6 p-4 rounded-xl bg-[#faf9f4] border border-[#d5d9cc]">
               <div className="flex items-center justify-between mb-2.5">
                 <span className="text-xs font-semibold text-emerald-950 uppercase tracking-wide flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-emerald-600" />

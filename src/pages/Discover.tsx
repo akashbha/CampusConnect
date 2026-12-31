@@ -151,8 +151,8 @@ export const Discover: React.FC = () => {
         </p>
       </div>
 
-      {/* Frosted Glass Filter and Search Bar */}
-      <div className="p-6 rounded-xl bg-white/25 hover:bg-white/30  border border-white/30 shadow-sm space-y-4 transition-all">
+      {/* Filter and Search Bar */}
+      <div className="p-4 sm:p-6 rounded-xl bg-[#fffefa] border border-[#d5d9cc] space-y-4">
         {/* Search input */}
         <div className="relative">
           <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
@@ -164,17 +164,18 @@ export const Discover: React.FC = () => {
               setQuery(e.target.value);
               setSearchParams(e.target.value ? { search: e.target.value } : {});
             }}
-            placeholder="Search by student name, technical skill (e.g. Figma, Python), or department..."
-            className="w-full pl-10 pr-4 py-2.5 text-sm bg-white/40 focus:bg-white/70  border border-white/35 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500/50 text-slate-900 placeholder:text-slate-500 font-semibold shadow-inner transition-all"
+            placeholder="Search students, skills, or departments..."
+            className="w-full pl-10 pr-9 py-2.5 text-sm bg-slate-50 focus:bg-[#fffefa] border border-[#d5d9cc] rounded-xl focus:outline-none focus:border-brand-600 text-slate-900 placeholder:text-slate-500 font-medium transition-colors"
           />
           {query && (
             <button
               type="button"
+              aria-label="Clear search"
               onClick={() => {
                 setQuery('');
                 setSearchParams({});
               }}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-900 p-1"
             >
               <X size={15} />
             </button>
@@ -182,7 +183,7 @@ export const Discover: React.FC = () => {
         </div>
 
         {/* Dropdowns Row */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div>
             <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
               Department
@@ -191,7 +192,7 @@ export const Discover: React.FC = () => {
               id="filter-department-select"
               value={department}
               onChange={(e) => setDepartment(e.target.value)}
-              className="w-full px-3 py-2 text-xs font-bold bg-white/40 focus:bg-white/70  border border-white/35 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/40 text-slate-800"
+              className="w-full px-3 py-2 text-xs font-semibold bg-slate-50 focus:bg-[#fffefa] border border-[#d5d9cc] rounded-xl focus:outline-none focus:border-brand-600 text-slate-800"
             >
               {DEPARTMENTS.map((d) => (
                 <option key={d} value={d}>
@@ -327,23 +328,23 @@ export const Discover: React.FC = () => {
             return (
               <div
                 key={student.id}
-                className="p-6 rounded-xl bg-white/25 hover:bg-white/35  border border-white/30 hover:border-white/50 shadow-sm hover:shadow-sm transition-all duration-300  flex flex-col justify-between"
+                className="p-5 rounded-xl bg-[#fffefa] hover:border-slate-300 border border-[#d5d9cc] transition-colors flex flex-col justify-between"
               >
                 <div>
                   {/* Top card header */}
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <div className="relative">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="relative shrink-0">
                         <UserAvatar
                           src={student.avatar}
                           name={student.name}
                           role={student.role}
                           id={student.id}
                           showBadge={isOnline}
-                          className="w-12 h-12 rounded-lg border border-white/40 shadow-xs"
+                          className="w-12 h-12 rounded-lg border border-[#d5d9cc]"
                         />
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <div className="flex items-center gap-1.5 flex-wrap">
                           <Link
                             to={`/profile/${student.id}`}
@@ -353,8 +354,8 @@ export const Discover: React.FC = () => {
                           </Link>
                           <TrustBadge verified={student.verified} size="sm" showLabel={false} />
                         </div>
-                        <p className="text-xs text-slate-600 font-semibold mt-0.5">
-                          {student.department} • {student.year}
+                        <p className="text-xs text-slate-600 font-medium mt-0.5 truncate">
+                          {student.department}{student.year ? ` • Year ${student.year}` : ''}
                         </p>
                       </div>
                     </div>

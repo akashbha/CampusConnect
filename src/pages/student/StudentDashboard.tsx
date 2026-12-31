@@ -158,10 +158,8 @@ export default function StudentDashboard() {
         {problem}
         <button type="button" className="underline" onClick={() => window.location.reload()}>Reload dashboard</button>
       </div>}
-      {/* Frosted Glass Student Welcome Hero */}
-      <div className="dashboard-hero border border-white/25 rounded-xl p-6 sm:p-8 text-white relative overflow-hidden shadow-sm">
-        <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-brand-400/15 to-transparent pointer-events-none" />
-        
+      {/* Student Welcome Hero */}
+      <div className="dashboard-hero rounded-xl p-6 sm:p-8 text-white relative overflow-hidden">
         <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-6">
           <div className="flex items-start gap-4">
             <UserAvatar
@@ -169,26 +167,26 @@ export default function StudentDashboard() {
               name={user?.name}
               role={user?.role}
               id={user?.id}
-              className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg shrink-0 border border-slate-200 shadow-md"
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg shrink-0 border border-white/20"
             />
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                <span className="bg-white/20  text-white border border-white/25 text-[11px] font-semibold px-3 py-0.5 rounded-full uppercase tracking-wider shadow-xs">
+                <span className="bg-white/15 text-white border border-white/20 text-[11px] font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
                   Your campus workspace
                 </span>
                 {user?.usn && (
-                  <span className="bg-white/15  text-white font-mono text-xs px-3 py-0.5 rounded-full border border-white/20 flex items-center gap-1 shadow-xs">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                  <span className="bg-white/10 text-white font-mono text-xs px-2.5 py-0.5 rounded-full border border-white/15 flex items-center gap-1">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#c8f084]" />
                     USN: {user.usn}
                   </span>
                 )}
               </div>
-              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white drop-shadow-xs">
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
                 Hello, {user?.name?.split(' ')[0]}.
               </h1>
-              <p className="text-brand-100/95 text-xs sm:text-sm mt-1 max-w-xl flex items-center gap-1.5 flex-wrap font-medium">
+              <p className="text-brand-100 text-xs sm:text-sm mt-1 max-w-xl flex items-center gap-1.5 flex-wrap font-medium">
                 {user?.degreeLevel && (
-                  <span className="bg-white/20 px-2 py-0.5 rounded-lg text-white font-semibold text-[11px] border border-white/25">
+                  <span className="bg-white/15 px-2 py-0.5 rounded-md text-white font-semibold text-[11px] border border-white/20">
                     {user.degreeLevel}
                   </span>
                 )}
@@ -200,27 +198,27 @@ export default function StudentDashboard() {
           </div>
 
           {/* Quick Actions */}
-          <div className="dashboard-actions flex flex-wrap items-center gap-3 shrink-0">
+          <div className="dashboard-actions flex flex-wrap items-center gap-2 shrink-0">
             <Link
               to="/student/counsellor"
-              className="inline-flex items-center gap-2 px-4 py-2.5 dashboard-primary text-xs sm:text-sm font-semibold rounded-xl transition-all shadow-sm "
+              className="inline-flex items-center gap-2 px-4 py-2.5 dashboard-primary text-xs sm:text-sm font-semibold rounded-xl transition-colors"
             >
               <GraduationCap className="w-4 h-4" />
               <span>My Counsellor</span>
             </Link>
             <Link
               to="/discover"
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-brand-500 hover:bg-brand-400 text-white text-xs sm:text-sm font-semibold rounded-xl transition-all shadow-sm "
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/15 hover:bg-white/25 text-white border border-white/20 text-xs sm:text-sm font-semibold rounded-xl transition-colors"
             >
               <Search className="w-4 h-4" />
-              <span>Discover Teammates</span>
+              <span>Discover</span>
             </Link>
             <Link
               to="/projects"
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/20 hover:bg-white/35 text-white border border-slate-200  text-xs sm:text-sm font-bold rounded-xl transition-all shadow-xs "
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-transparent hover:bg-white/10 text-white border border-white/20 text-xs sm:text-sm font-medium rounded-xl transition-colors"
             >
               <FolderGit2 className="w-4 h-4" />
-              <span>Project Board</span>
+              <span>Projects</span>
             </Link>
           </div>
         </div>
@@ -350,7 +348,7 @@ export default function StudentDashboard() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between pt-3 border-t border-white/20 text-xs">
+                  <div className="flex items-center justify-between pt-3 border-t border-[#d5d9cc] text-xs">
                     <span className="text-[11px] font-semibold text-emerald-800 flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                       {peer.matchScore == null ? 'Suggested peer' : peer.matchScore + '% Match'}

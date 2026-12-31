@@ -268,45 +268,37 @@ export default function AdminCounselling() {
           </div>
         </div>
 
-        {/* 6 Key Institutional Counselling KPIs */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-7 pt-6 border-t border-white/15 text-xs">
-          <div className="bg-white/10  rounded-lg p-3.5 border border-white/15">
-            <span className="text-brand-200/80 font-bold block">Participating Faculty</span>
-            <p className="text-2xl font-semibold text-white mt-1">
-              {analytics?.totalProfessorsParticipating || 0}{' '}
-              <span className="text-xs font-normal text-brand-200">/ {analytics?.totalFacultyCount ?? 0}</span>
+        {/* Key Institutional Counselling KPIs */}
+        <div className="dashboard-metrics grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mt-6 pt-5 border-t border-white/15 text-xs">
+          <div className="px-3 py-1">
+            <span className="text-brand-200 font-medium block">Faculty</span>
+            <p className="text-xl font-semibold text-white mt-0.5">
+              {analytics?.totalProfessorsParticipating || 0}
+              <span className="text-xs font-normal text-brand-200"> / {analytics?.totalFacultyCount ?? 0}</span>
             </p>
           </div>
-
-          <div className="bg-white/10  rounded-lg p-3.5 border border-white/15">
-            <span className="text-emerald-200/80 font-bold block">Assigned Students</span>
-            <p className="text-2xl font-semibold text-emerald-300 mt-1">{analytics?.assignedStudentsCount || 0}</p>
+          <div className="px-3 py-1">
+            <span className="text-brand-200 font-medium block">Assigned</span>
+            <p className="text-xl font-semibold text-white mt-0.5">{analytics?.assignedStudentsCount || 0}</p>
           </div>
-
-          <div className="bg-white/10  rounded-lg p-3.5 border border-white/15">
-            <span className="text-amber-200/80 font-bold block">Unassigned Students</span>
-            <p className="text-2xl font-semibold text-amber-300 mt-1">{analytics?.unassignedStudentsCount || 0}</p>
+          <div className="px-3 py-1">
+            <span className="text-brand-200 font-medium block">Unassigned</span>
+            <p className="text-xl font-semibold text-[#c8f084] mt-0.5">{analytics?.unassignedStudentsCount || 0}</p>
           </div>
-
-          <div className="bg-white/10  rounded-lg p-3.5 border border-white/15">
-            <span className="text-brand-200/80 font-bold block">Available Capacity</span>
-            <p className="text-2xl font-semibold text-brand-300 mt-1">
-              {analytics?.availableCapacity || 0}{' '}
-              <span className="text-[11px] font-normal">slots</span>
+          <div className="px-3 py-1">
+            <span className="text-brand-200 font-medium block">Open Slots</span>
+            <p className="text-xl font-semibold text-white mt-0.5">{analytics?.availableCapacity || 0}</p>
+          </div>
+          <div className="px-3 py-1">
+            <span className="text-brand-200 font-medium block">Sessions</span>
+            <p className="text-xl font-semibold text-white mt-0.5">
+              {analytics?.completedSessionsCount || 0}
+              <span className="text-xs font-normal text-brand-200"> / {analytics?.pendingSessionsCount || 0} pend.</span>
             </p>
           </div>
-
-          <div className="bg-white/10  rounded-lg p-3.5 border border-white/15">
-            <span className="text-brand-200/80 font-bold block">Sessions (Done / Pend)</span>
-            <p className="text-2xl font-semibold text-white mt-1">
-              {analytics?.completedSessionsCount || 0}{' '}
-              <span className="text-xs text-amber-300">/ {analytics?.pendingSessionsCount || 0}</span>
-            </p>
-          </div>
-
-          <div className="bg-white/10  rounded-lg p-3.5 border border-white/15">
-            <span className="text-rose-200/80 font-bold block">Overdue Follow-Ups</span>
-            <p className="text-2xl font-semibold text-rose-300 mt-1">{analytics?.overdueFollowUpsCount || 0}</p>
+          <div className="px-3 py-1">
+            <span className="text-brand-200 font-medium block">Overdue</span>
+            <p className="text-xl font-semibold text-white mt-0.5">{analytics?.overdueFollowUpsCount || 0}</p>
           </div>
         </div>
       </div>
@@ -314,55 +306,66 @@ export default function AdminCounselling() {
       {/* Notice Toast */}
       {notice && (
         <div
-          className={`p-4 rounded-lg border  flex items-center justify-between text-xs sm:text-sm font-bold shadow-md ${
+          role="status"
+          className={`p-3.5 rounded-xl border flex items-center justify-between text-xs sm:text-sm font-semibold ${
             notice.type === 'success'
-              ? 'bg-emerald-500/15 border-emerald-400/30 text-emerald-950'
-              : 'bg-rose-500/15 border-rose-400/30 text-rose-950'
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+              : 'bg-rose-50 border-rose-200 text-rose-900'
           }`}
         >
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            {notice.type === 'success' ? (
+              <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
+            ) : (
+              <AlertTriangle className="w-4 h-4 text-rose-700 shrink-0" />
+            )}
             <span>{notice.message}</span>
           </div>
-          <button onClick={() => setNotice(null)}>
+          <button type="button" aria-label="Dismiss notice" onClick={() => setNotice(null)} className="p-1 rounded hover:bg-black/5">
             <X className="w-4 h-4" />
           </button>
         </div>
       )}
 
       {/* Navigation Tabs */}
-      <div className="flex bg-white  p-1.5 rounded-lg border border-slate-200 space-x-2 overflow-x-auto shadow-xs">
+      <div className="flex bg-[#fffefa] p-1.5 rounded-xl border border-[#d5d9cc] gap-1.5 overflow-x-auto no-scrollbar" role="tablist">
         <button
           type="button"
+          role="tab"
+          aria-selected={activeTab === 'ALLOCATION'}
           onClick={() => setActiveTab('ALLOCATION')}
-          className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 whitespace-nowrap ${
-            activeTab === 'ALLOCATION' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-700 hover:bg-white/40'
+          className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 ${
+            activeTab === 'ALLOCATION' ? 'bg-brand-900 text-white' : 'text-slate-700 hover:bg-slate-100'
           }`}
         >
           <Users className="w-4 h-4" />
-          <span>Student Allocation & Transfer Manager</span>
+          <span>Allocation & Transfers</span>
         </button>
 
         <button
           type="button"
+          role="tab"
+          aria-selected={activeTab === 'ANALYTICS'}
           onClick={() => setActiveTab('ANALYTICS')}
-          className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 whitespace-nowrap ${
-            activeTab === 'ANALYTICS' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-700 hover:bg-white/40'
+          className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 ${
+            activeTab === 'ANALYTICS' ? 'bg-brand-900 text-white' : 'text-slate-700 hover:bg-slate-100'
           }`}
         >
           <BarChart3 className="w-4 h-4" />
-          <span>Counselling Analytics & Dept Breakdown</span>
+          <span>Analytics</span>
         </button>
 
         <button
           type="button"
+          role="tab"
+          aria-selected={activeTab === 'HISTORY'}
           onClick={() => setActiveTab('HISTORY')}
-          className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 whitespace-nowrap ${
-            activeTab === 'HISTORY' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-700 hover:bg-white/40'
+          className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 ${
+            activeTab === 'HISTORY' ? 'bg-brand-900 text-white' : 'text-slate-700 hover:bg-slate-100'
           }`}
         >
           <History className="w-4 h-4" />
-          <span>Assignment History & Security Audit Trail</span>
+          <span>Audit History</span>
         </button>
       </div>
 
@@ -429,7 +432,7 @@ export default function AdminCounselling() {
                           Assigned: <strong className="text-slate-900">{prof.assignedCount}</strong> / {prof.maxCapacity}
                         </span>
                         <span className={isFull ? 'text-rose-700 font-semibold' : 'text-emerald-700 font-semibold'}>
-                          {prof.availableSlots} slots available
+                          {prof.availableSlots} {prof.availableSlots === 1 ? 'slot' : 'slots'} available
                         </span>
                       </div>
                       <div className="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden">

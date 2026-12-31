@@ -420,18 +420,19 @@ export function StoriesTray({
             ))}
 
           {groups.length === 0 && (
-            <button
-              type="button"
-              onClick={() => setCreateOpen(true)}
-              className="flex flex-col items-center gap-1.5 shrink-0 w-[76px] text-slate-400 hover:text-brand-700 transition-colors"
-            >
-              <div className="flex h-[74px] w-[74px] items-center justify-center rounded-full border-2 border-dashed border-slate-300 bg-slate-50">
-                <Plus className="h-6 w-6" />
+            <div className="flex flex-1 min-w-[200px] items-center justify-between gap-3 rounded-xl border border-dashed border-[#d5d9cc] bg-[#faf9f4] px-4 py-3.5 text-left">
+              <div>
+                <p className="text-xs font-semibold text-slate-900">No active campus stories yet</p>
+                <p className="text-xs text-slate-600 mt-0.5">Share a 24-hour snapshot, lab win, or team callout.</p>
               </div>
-              <span className="w-full truncate text-center text-[11px] font-medium">
-                New story
-              </span>
-            </button>
+              <button
+                type="button"
+                onClick={() => setCreateOpen(true)}
+                className="shrink-0 rounded-lg bg-brand-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-800 transition-colors"
+              >
+                Post story
+              </button>
+            </div>
           )}
         </div>
       </section>

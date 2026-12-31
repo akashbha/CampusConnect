@@ -104,11 +104,11 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
 
   return <PwaContext.Provider value={{ canInstall: Boolean(installEvent), installed, isIOS, install }}>
     <div className={`pwa-frame ${!online || (waiting && !dismissed) ? 'has-notice' : ''}`}>
-    {!online && <div role="status" className="flex items-center justify-center gap-2 bg-brand-900 px-4 py-2 text-sm font-medium text-white"><WifiOff size={16} /> Offline. Changes may not be saved until you reconnect.</div>}
-    {waiting && !dismissed && <div role="status" className="flex flex-wrap items-center justify-center gap-3 bg-brand-100 px-4 py-3 text-sm text-brand-950">
+    {!online && <div role="status" className="flex items-center justify-center gap-2 border-b border-brand-800 bg-brand-900 px-4 py-2 text-sm font-medium text-white"><WifiOff size={16} /> Offline. Changes may not be saved until you reconnect.</div>}
+    {waiting && !dismissed && <div role="status" className="flex flex-wrap items-center justify-center gap-3 border-b border-brand-200 bg-brand-100 px-4 py-2.5 text-sm text-brand-950">
       <RefreshCw size={16} /><span>A new version is ready. Save your work before reloading.</span>
-      <button onClick={update} disabled={applyUpdate} className="rounded-lg bg-brand-800 px-3 py-1.5 font-semibold text-white hover:bg-brand-900 disabled:opacity-60">{applyUpdate ? 'Updating…' : 'Reload to update'}</button>
-      <button onClick={() => setDismissed(true)} aria-label="Dismiss update notice" className="rounded-lg p-1"><X size={18} /></button>
+      <button type="button" onClick={update} disabled={applyUpdate} className="rounded-lg bg-brand-800 px-3 py-1.5 font-semibold text-white transition-colors hover:bg-brand-900 disabled:opacity-60">{applyUpdate ? 'Updating…' : 'Reload to update'}</button>
+      <button type="button" onClick={() => setDismissed(true)} aria-label="Dismiss update notice" className="rounded-lg p-1.5 hover:bg-brand-200 transition-colors"><X size={16} /></button>
     </div>}
     <div className="pwa-content">{children}</div>
     </div>

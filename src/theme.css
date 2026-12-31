@@ -30,14 +30,15 @@
 body { background: #faf9f4; color:#132e26; font-family:var(--font-sans); }
 :root { --campus-paper:#faf9f4; --campus-surface:#fffefa; --campus-line:#d5d9cc; }
 button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
-:where(button,a,input,textarea,select):focus-visible { outline:2px solid #a44c2a; outline-offset:3px; }
+:where(button,a,input,textarea,select):focus-visible { outline:2px solid #365c47; outline-offset:3px; }
 :where(input,textarea,select) { accent-color:#365c47; }
 .campus-app { background:var(--campus-paper); }
-.campus-sidebar { background:#eeeee5; border-right:1px solid var(--campus-line); box-shadow:none; }
-.campus-sidebar nav { padding-top:20px; }
-.campus-sidebar nav a { font-weight:500; min-height:42px; border-radius:4px; }
+.campus-sidebar { background:var(--campus-paper); border-right:1px solid var(--campus-line); box-shadow:none; }
+.campus-sidebar nav { padding-top:16px; }
+.campus-sidebar nav a { font-weight:500; min-height:42px; border-radius:10px; }
 .campus-sidebar nav a[aria-current=page] { background:var(--campus-lime); color:#132e26; border-color:var(--campus-lime); box-shadow:none; }
-.campus-sidebar nav a[aria-current=page] svg { color:inherit; }
+.campus-sidebar nav a[aria-current=page] svg { color:#132e26; }
+.campus-app .dashboard-hero :where(button,a):focus-visible { outline-color:var(--campus-lime); }
 .campus-app > div > header { background:var(--campus-surface); border-bottom-color:var(--campus-line); box-shadow:none; }
 .campus-app main { scrollbar-color:#bec6b7 transparent; }
 .campus-app h1 { font-family:var(--campus-display); font-weight:600; letter-spacing:-.7px; }
@@ -110,9 +111,9 @@ button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 }
 :where(h1,h2,h3), .cc-logo {font-family:var(--campus-display)}
 .campus-app .dashboard-hero {
-  background:radial-gradient(ellipse at top right,#335541,transparent 64%),var(--campus-evergreen);
-  border:1px solid #365647;
-  border-radius:20px;
+  background:var(--campus-evergreen);
+  border:1px solid #24463a;
+  border-radius:18px;
 }
 .dashboard-hero .dashboard-primary {
   color:var(--campus-evergreen);background:var(--campus-lime);border-radius:999px;
