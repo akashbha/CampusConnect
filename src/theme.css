@@ -341,9 +341,12 @@ button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 }
 .photo-editor:focus-within { outline: 2px solid #83a786; outline-offset: 3px; }
 .photo-editor:has(input:disabled) { cursor: wait; opacity: .65; }
+.campus-app[data-role="STUDENT"] { --campus-photo: url('/campus-student.webp'); }
+.campus-app:is([data-role="FACULTY"], [data-role="PROFESSOR"]) { --campus-photo: url('/campus-faculty.webp'); }
+.campus-app:is([data-role="ADMIN"], [data-role="COLLEGE_ADMIN"]) { --campus-photo: url('/campus-admin.webp'); }
 .campus-app main {
   background: linear-gradient(var(--campus-wash, #faf9f4d9), var(--campus-paper) 420px),
-    url('/campus-sign-in.webp') center 56% / cover no-repeat;
+    var(--campus-photo, url('/campus-sign-in.webp')) center 56% / cover no-repeat;
   background-attachment: scroll;
 }
 .campus-app .campus-page { animation: campus-enter .32s var(--campus-ease); }
@@ -369,7 +372,7 @@ button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
   --campus-surface: #1b2b25;
   --campus-line: #3b5147;
   --campus-ink: #edf4e8;
-  --campus-wash: #101c18c9;
+  --campus-wash: #101c18bb;
 }
 [data-theme="dark"] .campus-app {
   color-scheme: dark;
@@ -393,6 +396,13 @@ button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
   --color-brand-800: #c1e5b7;
   --color-brand-900: #d7edd2;
   --color-brand-950: #e5f5df;
+  --color-emerald-50: #21392d;
+  --color-emerald-100: #294637;
+  --color-emerald-200: #5b8468;
+  --color-emerald-700: #b9dfae;
+  --color-emerald-800: #c5ebbb;
+  --color-emerald-900: #dbf1d5;
+  --color-emerald-950: #edf7e7;
   color: var(--campus-ink);
 }
 [data-theme="dark"] .campus-app :is(.campus-sidebar, header, #mobile-bottom-nav, [class*="bg-[#fffefa]"], [class*="bg-[#faf9f4]"]) {
@@ -459,6 +469,44 @@ button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 [data-theme="dark"] .campus-app :is(.campus-sidebar, header) img[alt="RVCE Logo"] { background: #faf9f4; border-radius: 6px; }
 [data-theme="dark"] .campus-app .professor-home .dashboard-actions a { background: #22362c; color: #edf4e8; border-color: #4d6656; }
 [data-theme="dark"] .campus-app main { scrollbar-color: #536b5c #101c18; }
+[data-theme="dark"] .campus-app .student-notices :is(p, span):not(.text-amber-300) { color: #e3f0e6; }
+[data-theme="dark"] .campus-app .student-notices a { color: #d7edce; }
+[data-theme="dark"] .campus-app :is(.text-emerald-800, .text-emerald-900, .text-emerald-950, .text-green-700, .text-green-800, .text-green-900) { color: #c5ebbb; }
+[data-theme="dark"] .campus-app :is(.bg-emerald-100, .bg-green-100, .bg-amber-100, .bg-red-100, .bg-rose-100, .bg-blue-100, .bg-blue-50, .bg-purple-100, .bg-purple-50) { background-color: #293b30; }
+[data-theme="dark"] .campus-app :is(.text-blue-700, .text-blue-800, .text-blue-900, .text-blue-600, [class*="text-[#0F214D]"]) { color: #bcd9ff; }
+[data-theme="dark"] .campus-app :is(.text-purple-700, .text-purple-800, .text-purple-900, [class*="text-[#7C3AED]"]) { color: #dcc4ff; }
+[data-theme="dark"] .campus-app :is([class*="bg-[#ECFDF5]"], [class*="bg-[#F5F3FF]"], [class*="bg-[#FFFBEB]"], [class*="bg-[#f6f5ed]"]) { background-color: #253b30; }
+[data-theme="dark"] .campus-app :is([class*="text-[#334155]"], [class*="text-[#059669]"], .text-slate-400) { color: #c4d6c9; }
+[data-theme="dark"] .campus-app :is([class*="text-[#D97706]"], .text-amber-600) { color: #ffdc92; }
+[data-theme="dark"] .campus-app :is(.bg-brand-100, .bg-brand-50).text-brand-900 { color: #e2f2dc; }
+[data-theme="dark"] .campus-app .campus-sidebar [class*="tracking-wider"] { color: #d0edc6; }
+[data-theme="dark"] .campus-app :is(.bg-brand-600, .bg-emerald-600).text-white { background-color: #356448; }
+.invite-page {
+  background: linear-gradient(var(--campus-wash, #faf9f4cc), var(--campus-paper)),
+    url('/campus-admin.webp') center / cover;
+}
+[data-theme="dark"] .campus-app :is(.bg-gradient-to-br, .bg-gradient-to-r).text-white {
+  background: #1c3b30;
+}
+[data-theme="dark"] .campus-app :is(.bg-gradient-to-br, .bg-brand-900).text-white :is([class*="text-brand-100"], [class*="text-brand-200"], [class*="text-emerald-100"], [class*="text-emerald-200"], [class*="text-teal-100"], [class*="text-teal-200"]) {
+  color: #d9eddf;
+}
+[data-theme="dark"] .campus-app :is(.bg-white\/35, .bg-white\/60, .bg-white\/65, .bg-white\/70, .bg-white\/75, .bg-white\/80, .bg-white\/90, .bg-white\/95) {
+  background-color: #253b30;
+}
+[data-theme="dark"] .campus-app :is(.bg-white\/15, .bg-white\/10) { background-color: #ffffff12; }
+[data-theme="dark"] .campus-app :is(.text-amber-950, .text-amber-800, .text-amber-700, .text-amber-600) { color: #ffdc92; }
+[data-theme="dark"] .campus-app :is(.text-rose-900, .text-red-900, .text-rose-950, .text-red-950) { color: #ffb7b4; }
+[data-theme="dark"] .campus-app :is(.bg-brand-700, .bg-brand-800).text-white { background-color: #28543c; }
+[data-theme="dark"] .campus-app :is(.bg-brand-700, .bg-brand-800).text-white:hover { background-color: #376b4b; }
+[data-theme="dark"] .campus-app .bg-gradient-to-br.from-amber-50 { background: #302e21; }
+[data-theme="dark"] .campus-app img[alt="RVCE Logo"] { background: #faf9f4; border-radius: 6px; }
+[data-theme="dark"] .campus-app :is(.text-emerald-500, .text-brand-500, .text-teal-700, .text-teal-800) { color: #a9d9b2; }
+[data-theme="dark"] .campus-app :is(.bg-brand-500, .bg-emerald-500).text-white { background-color: #346446; }
+@media (max-width: 540px) {
+  #official-announcements-page > div:first-child > div > div:first-child { flex-direction: column; }
+  #official-announcements-page h1 { font-size: 24px; overflow-wrap: normal; }
+}
 @media (prefers-reduced-motion: reduce) {
   .cc-landing .cc-hero-glow { animation: none; }
 }

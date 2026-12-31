@@ -32,7 +32,7 @@ export default function AccountAccess({ invite = false }: { invite?: boolean }) 
 
   const Icon = invite ? UserPlus : isLink ? KeyRound : Mail;
   const fieldClass = 'mt-1 w-full rounded-xl border border-slate-300 bg-white p-3 text-slate-900 focus:outline-brand-600';
-  return <main className="min-h-screen bg-[#f6f5ed] px-4 py-10 flex items-center justify-center">
+  return <main className={`min-h-screen px-4 py-10 flex items-center justify-center ${invite ? 'campus-app invite-page' : 'bg-[#f6f5ed]'}`}>
     <section className="w-full max-w-md rounded-2xl border border-brand-900/15 bg-white p-6 sm:p-8 shadow-sm">
       <div className="mb-5 inline-flex rounded-xl bg-brand-100 p-3 text-brand-800"><Icon size={24} /></div>
       <p className="text-sm font-semibold text-brand-700">Campus Connect</p>
