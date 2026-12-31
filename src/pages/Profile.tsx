@@ -18,6 +18,7 @@ import {
   FolderGit2,
   AlertCircle,
   Flag,
+  Camera,
 } from 'lucide-react';
 import { api } from '../api/client';
 import { useAuth } from '../contexts/AuthContext';
@@ -30,7 +31,41 @@ import { AddReviewModal } from '../components/profile/AddReviewModal';
 
 export const Profile: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const { user: currentUser } = useAuth();
+  const { user: currentUser, updateUser } = useAuth();
+  const [photoStatus, setPhotoStatus] = useState('');
+  const [savingPhoto, setSavingPhoto] = useState(false);
+
+  async function changePhoto(file: File) {
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
+      setPhotoStatus('Choose a JPG, PNG or WebP image up to 5 MB.');
+      return;
+    }
+    if (!currentUser || savingPhoto) return;
+    setSavingPhoto(true);
+    setPhotoStatus('Saving photo…');
+    try {
+      const bitmap = await createImageBitmap(file);
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 384;
+      const side = Math.min(bitmap.width, bitmap.height);
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('Image processing unavailable');
+      context.fillStyle = '#fffefa';
+      context.fillRect(0, 0, 384, 384);
+      context.drawImage(bitmap, (bitmap.width - side) / 2, (bitmap.height - side) / 2, side, side, 0, 0, 384, 384);
+      bitmap.close();
+      const avatar = canvas.toDataURL('image/jpeg', 0.88);
+      const result = await api.patch<User>(`/users/${currentUser.id}`, { avatar });
+      if (!result.success || !result.data) throw new Error('Could not save photo');
+      updateUser(result.data);
+      setProfileUser(previous => previous?.id === currentUser.id ? { ...previous, avatar } : previous);
+      setPhotoStatus('Photo saved.');
+    } catch {
+      setPhotoStatus('Could not save this photo. Try another image.');
+    } finally {
+      setSavingPhoto(false);
+    }
+  }
   const { isUserOnline } = useSocket();
   const navigate = useNavigate();
 
@@ -162,9 +197,22 @@ export const Profile: React.FC = () => {
                 showBadge={isOnline}
                 className="w-20 h-20 sm:w-24 sm:h-24"
               />
+              {profileUser.id === currentUser?.id && (
+                <label className="photo-editor" title="Change profile photo">
+                  <Camera size={17} aria-hidden="true" />
+                  <input type="file" className="sr-only" aria-label="Change profile photo"
+                    accept="image/jpeg,image/png,image/webp" disabled={savingPhoto}
+                    onChange={event => {
+                      const file = event.target.files?.[0];
+                      event.target.value = '';
+                      if (file) void changePhoto(file);
+                    }} />
+                </label>
+              )}
             </div>
 
             <div className="space-y-1.5">
+              {profileUser.id === currentUser?.id && <p role="status" className="text-sm">{photoStatus}</p>}
               <div className="flex items-center gap-2 flex-wrap">
                 <h1 className="text-xl sm:text-2xl font-bold text-[#20372e] tracking-tight">
                   {profileUser.name}

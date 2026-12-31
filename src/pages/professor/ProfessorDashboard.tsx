@@ -12,6 +12,7 @@ import {
   Search, 
   FileText, 
   Sparkles, 
+  ArrowRight,
   ChevronRight, 
   ExternalLink,
   Filter,
@@ -149,56 +150,37 @@ export default function ProfessorDashboard() {
   const pendingApps = applications.filter((a) => a.status === 'PENDING');
 
   return (
-    <div className="campus-dashboard space-y-8 pb-12">
+    <div className="campus-dashboard professor-home space-y-6 pb-12">
       {problem && !showCreateModal && <div role="alert" className="flex flex-wrap items-center gap-3 border border-amber-300 bg-amber-50 p-3 text-sm text-slate-900">
         {problem}
         <button type="button" className="underline" onClick={() => window.location.reload()}>Reload dashboard</button>
       </div>}
       {/* Faculty Hero Banner */}
-      <div className="dashboard-hero rounded-xl p-6 sm:p-8 text-white relative overflow-hidden shadow-xl shadow-emerald-950/10">
-        <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-6">
-          <div className="flex items-start gap-4">
-            <UserAvatar
-              src={user?.avatar}
-              name={user?.name}
-              role={user?.role}
-              id={user?.id}
-              className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg shrink-0"
-            />
-            <div>
-              <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                <span className="bg-emerald-500/30 text-emerald-200 border border-emerald-400/30 text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                  Faculty Mentor Portal • RVCE
-                </span>
-                {user?.facultyId && (
-                  <span className="bg-white/10 text-white font-mono text-xs px-2.5 py-0.5 rounded-full border border-white/10">
-                    ID: {user.facultyId}
-                  </span>
-                )}
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+      <div className="dashboard-hero">
+        <div className="dashboard-heading">
+          <div className="dashboard-identity">
+              <h1 className="font-semibold">
                 {user?.name}
               </h1>
-              <p className="text-emerald-100/80 text-xs sm:text-sm mt-1 max-w-xl">
+              <p className="dashboard-subtitle">
                 {user?.designation || 'Professor'} • {user?.department}
               </p>
-            </div>
           </div>
 
-          <div className="dashboard-actions flex flex-wrap items-center gap-3 shrink-0">
+          <div className="dashboard-actions">
             <Link
               to="/professor/counselling"
               className="inline-flex items-center gap-2 px-4 py-2.5 dashboard-primary text-xs sm:text-sm font-semibold rounded-xl transition-all shadow-md"
             >
               <Users className="w-4 h-4" />
-              <span>My Counselling Students</span>
+              <span>Counselling</span>
             </Link>
             <button
               onClick={() => setShowCreateModal(true)}
               className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-white text-xs sm:text-sm font-bold rounded-xl transition-all shadow-sm"
             >
               <Plus className="w-4 h-4" />
-              <span>Post Research Opportunity</span>
+              <span>Post opportunity</span>
             </button>
             <Link
               to="/discover"
@@ -211,13 +193,13 @@ export default function ProfessorDashboard() {
         </div>
 
         {/* Quick Metric Stats */}
-        <div className="dashboard-metrics grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6 pt-6 border-t border-white/15 text-xs">
+        <div className="dashboard-metrics">
           <div className="rounded-xl p-3">
             <p className="text-brand-200 font-medium">Supervised</p>
             <p className="text-white font-semibold mt-0.5 text-lg">{projects.length}</p>
           </div>
           <div className="rounded-xl p-3">
-            <p className="text-brand-200 font-medium">Pending Apps</p>
+            <p className="text-brand-200 font-medium">Pending reviews</p>
             <p className="text-[#c8f084] font-semibold mt-0.5 text-lg">{pendingApps.length}</p>
           </div>
           <div className="rounded-xl p-3">
@@ -244,7 +226,7 @@ export default function ProfessorDashboard() {
       )}
 
       {/* Tabs Switcher — horizontally scrollable on narrow screens without wrapping mid-word */}
-      <div className="flex border-b border-[#d5d9cc] gap-1.5 pb-1 overflow-x-auto no-scrollbar" role="tablist" aria-label="Faculty workspace sections">
+      <div className="dashboard-tabs flex gap-1.5 overflow-x-auto" role="tablist" aria-label="Faculty workspace sections">
         <button
           type="button"
           role="tab"
@@ -308,8 +290,8 @@ export default function ProfessorDashboard() {
         <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
           <div className="flex items-center justify-between mb-5">
             <div>
-              <h2 className="text-lg font-bold text-slate-900">Student Applications to Supervised Projects</h2>
-              <p className="text-xs text-slate-500">Review student portfolio, USN, and department before accepting into your lab</p>
+              <h2 className="text-lg font-bold text-slate-900">Student applications</h2>
+              <p className="text-xs text-slate-500">Review each applicant’s profile and project proposal.</p>
             </div>
             <span className="text-xs font-semibold bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full border border-emerald-200">
               {pendingApps.length} Action Needed
@@ -317,7 +299,10 @@ export default function ProfessorDashboard() {
           </div>
 
           {applications.length === 0 ? (
-            <p className="text-xs text-slate-500 py-8 text-center">No student applications submitted yet.</p>
+            <div className="faculty-empty">
+              <p>No applications yet.</p>
+              <button type="button" onClick={() => setShowCreateModal(true)}>Post a research opportunity <ArrowRight size={16} /></button>
+            </div>
           ) : (
             <div className="space-y-4">
               {applications.map((app) => (

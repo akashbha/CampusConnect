@@ -251,7 +251,7 @@ export default function InstitutionDashboard() {
   );
 
   return (
-    <div className="campus-dashboard space-y-8 pb-12">
+    <div className="campus-dashboard institution-home space-y-6 pb-12">
       {problem && <div role="alert" className="flex flex-wrap items-center gap-3 border border-amber-300 bg-amber-50 p-3 text-sm text-slate-900">
         {problem}
         <button type="button" className="underline" onClick={() => window.location.reload()}>Reload dashboard</button>
@@ -283,35 +283,21 @@ export default function InstitutionDashboard() {
       )}
 
       {/* Principal & College Head Hero */}
-      <div className="dashboard-hero rounded-xl p-6 sm:p-8 text-white relative overflow-hidden shadow-xl shadow-brand-950/10">
-        <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-6">
-          <div className="flex items-start gap-4">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg bg-brand-800/80 border-2 border-white/20 flex items-center justify-center text-white shadow-lg shrink-0">
-              <Building2 className="w-9 h-9 text-brand-200" />
-            </div>
-            <div>
-              <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                <span className="bg-brand-500/30 text-brand-200 border border-brand-400/30 text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                  College Administration • RVCE
-                </span>
-                <span className="bg-white/10 text-white text-xs px-2.5 py-0.5 rounded-full border border-white/10 flex items-center gap-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                  RVCE · Autonomous College (VTU)
-                </span>
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
-                {user?.name || 'Office of Principal & Academic Deans'}
+      <div className="dashboard-hero">
+        <div className="dashboard-heading">
+          <div className="dashboard-identity">
+              <h1 className="font-semibold">
+                Institution overview
               </h1>
-              <p className="text-brand-100/80 text-xs sm:text-sm mt-1 max-w-xl">
-                R.V. College of Engineering — Inter-Department Collaboration & Institutional Governance
+              <p className="dashboard-subtitle">
+                R.V. College of Engineering
               </p>
-            </div>
           </div>
 
-          <div className="dashboard-actions flex flex-wrap items-center gap-2 shrink-0">
+          <div className="dashboard-actions">
             <Link
               to="/institution/counselling"
-              className="inline-flex items-center gap-2 px-4 py-2.5 dashboard-primary text-xs sm:text-sm font-semibold rounded-xl transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-xl transition-colors"
             >
               <Users className="w-4 h-4" />
               <span>Counselling</span>
@@ -322,7 +308,7 @@ export default function InstitutionDashboard() {
                 setActiveTab('ANNOUNCEMENTS');
                 navigate('/announcements/manage?create=1');
               }}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs sm:text-sm font-semibold rounded-xl transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 dashboard-primary bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs sm:text-sm font-semibold rounded-xl transition-colors"
             >
               <Megaphone className="w-4 h-4" />
               <span>New Notice</span>
@@ -347,24 +333,24 @@ export default function InstitutionDashboard() {
         </div>
 
         {/* Institution Stats Row */}
-        <div className="dashboard-metrics grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-white/10 text-xs">
+        <div className="dashboard-metrics">
           <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-            <p className="text-brand-200/70 font-medium">Departments & HODs</p>
+            <p className="text-brand-200/70 font-medium">Departments</p>
             <p className="text-amber-300 font-bold mt-0.5 text-base flex items-center gap-1.5">
               <Award className="w-4 h-4" />
-              <span>{departments.length} Academic Branches</span>
+              <span>{departments.length} branches</span>
             </p>
           </div>
           <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-            <p className="text-brand-200/70 font-medium">Platform Accounts</p>
+            <p className="text-brand-200/70 font-medium">Students</p>
             <p className="text-white font-bold mt-0.5 text-base">{students.length} Students</p>
           </div>
           <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-            <p className="text-brand-200/70 font-medium">Faculty Strength</p>
-            <p className="text-brand-300 font-bold mt-0.5 text-base">{faculty.length} Active / {totalFacultyAcrossDepts} Dept</p>
+            <p className="text-brand-200/70 font-medium">Faculty</p>
+            <p className="text-brand-300 font-bold mt-0.5 text-base">{faculty.length} active / {totalFacultyAcrossDepts} total</p>
           </div>
           <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-            <p className="text-brand-200/70 font-medium">Cross-Dept Synergy Index</p>
+            <p className="text-brand-200/70 font-medium">Cross-department synergy</p>
             <p className="text-emerald-300 font-bold mt-0.5 text-base flex items-center gap-1">
               <Activity className="w-3.5 h-3.5" />
               <span>{avgSynergyIndex}% Synergy</span>
@@ -374,7 +360,7 @@ export default function InstitutionDashboard() {
       </div>
 
       {/* Main Navigation Tabs */}
-      <div className="flex border-b border-[#d5d9cc] gap-1.5 pb-1 overflow-x-auto no-scrollbar" role="tablist">
+      <div className="dashboard-tabs flex gap-1.5 overflow-x-auto" role="tablist">
         <button
           type="button"
           role="tab"
@@ -494,11 +480,10 @@ export default function InstitutionDashboard() {
               <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h3 className="text-base font-bold text-slate-900">Active Platform Accounts by Department</h3>
-                    <p className="text-xs text-slate-500">Live counts computed directly from registered student accounts</p>
+                    <h3 className="text-base font-bold text-slate-900">Students by department</h3>
                   </div>
                   <span className="text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-lg border border-brand-200">
-                    {students.length} Verified/Registered
+                    {students.length} verified
                   </span>
                 </div>
 
@@ -529,8 +514,7 @@ export default function InstitutionDashboard() {
 
               <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">Live Campus Health Snapshot</h3>
-                  <p className="text-xs text-slate-500">Computed from active database records</p>
+                  <h3 className="text-base font-bold text-slate-900">Campus activity</h3>
                 </div>
 
                 <div className="space-y-3 text-xs">

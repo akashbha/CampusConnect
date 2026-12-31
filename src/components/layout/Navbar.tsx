@@ -17,6 +17,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useSocket } from '../../contexts/SocketContext';
 import { TrustBadge } from '../common/TrustBadge';
 import { UserAvatar } from '../common/UserAvatar';
+import { ThemeSwitch } from '../common/ThemeSwitch';
 
 function displayShortName(fullName?: string): string {
   if (!fullName) return '';
@@ -92,7 +93,7 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
           <Menu size={20} />
         </button>
 
-        <Link to="/dashboard" className="flex items-center gap-2 sm:gap-2.5 group min-w-0" aria-label="Campus Connect Home">
+        <Link to="/dashboard" className="flex items-center gap-2 group min-w-0 md:hidden" aria-label="Campus Connect Home">
           <div className="p-1 rounded-xl bg-slate-50 border border-[#d5d9cc] shrink-0">
             <img
               src="/rvce-logo.png"
@@ -115,7 +116,7 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
       </div>
 
       {/* Center Search Input */}
-      <div className="flex-1 max-w-md mx-4 hidden md:block">
+      <div className="flex-1 max-w-md mr-4 hidden md:block">
         <form onSubmit={handleSearch} className="relative">
           <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
           <input
@@ -123,7 +124,7 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search by skill, department, student, or project..."
+            placeholder="Search campus"
             className="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-[#d5d9cc] rounded-xl focus:outline-none focus:border-brand-600 focus:bg-[#fffefa] transition-colors placeholder:text-slate-500 text-slate-900"
           />
         </form>
@@ -145,6 +146,7 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
           {showMobileSearch ? <X size={17} /> : <Search size={17} />}
         </button>
 
+        <ThemeSwitch />
         {/* Real-time Presence Indicator */}
         <div
           id="realtime-status-pill"

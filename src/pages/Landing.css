@@ -43,31 +43,6 @@
   .is-visible .cc-story-card {animation:cc-story-turn .6s var(--ease) both}
 }
 
-.cc-orbit {
-  position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1;
-  mask-image:radial-gradient(ellipse at center, transparent 32%, black 72%);
-}
-.cc-orbit-track {
-  position:absolute;width:clamp(38px,7vw,106px);aspect-ratio:4/5;
-  offset-path:ellipse(54% 48% at 50% 50%);
-  offset-rotate:0deg;
-  animation:cc-orbit-lap 76s linear infinite;
-  animation-delay:var(--phase);
-}
-.cc-orbit-print {
-  width:100%;height:100%;padding:4px 4px 10px;background:#e3dfc8;
-  transform:rotate(var(--tilt));opacity:.57;
-  box-shadow:6px 7px 0 #5f796e65,12px 14px 0 #bac5a125;
-}
-.cc-orbit-print img {width:100%;height:100%;object-fit:cover;object-position:var(--crop) center}
-.cc-orbit-track:nth-child(4n+3) .cc-orbit-print,
-.cc-orbit-track:nth-child(4n) .cc-orbit-print {
-  display:grid;place-items:center;background:#28846a;color:#e8ffd1;
-}
-.cc-orbit-track:nth-child(4n) .cc-orbit-print {background:#98905e}
-.cc-orbit-track:nth-child(3n) {width:clamp(25px,4vw,65px)}
-.cc-orbit[data-paused=true] .cc-orbit-track {animation-play-state:paused}
-@keyframes cc-orbit-lap {from{offset-distance:0%}to{offset-distance:100%}}
 .cc-motion-toggle {color:white;font:inherit;border:1px solid #ffffff55;background:#17291f;border-radius:20px;padding:7px 13px;cursor:pointer}
 .cc-hero-bottom {align-items:center}
 .cc-hero-content .cc-white-button,.cc-finale .cc-white-button {background:var(--campus-lime);color:#132e26!important}
@@ -80,9 +55,7 @@
   .cc-landing a svg {transition:translate .25s cubic-bezier(.2,.75,.2,1)}
   .cc-landing a:hover svg {translate:3px -2px}
 }
-@media(max-width:700px) {.cc-orbit {opacity:.35;mask-image:radial-gradient(ellipse 68% 58% at center, transparent 60%, black 98%)}}
 @media(prefers-reduced-motion:reduce) {
-  .cc-orbit-track {animation-play-state:paused}
   .cc-motion-toggle {display:none}
   .cc-landing :is(a,button) {transition:none}
 }
