@@ -342,6 +342,25 @@ button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 .photo-editor:focus-within { outline: 2px solid #83a786; outline-offset: 3px; }
 .photo-editor:has(input:disabled) { cursor: wait; opacity: .65; }
 .campus-app[data-role="STUDENT"] { --campus-photo: url('/campus-student.webp'); }
+.campus-app main:has(.campus-dashboard) { background: var(--campus-paper); }
+.student-home .dashboard-hero {
+  padding: clamp(20px, 3vw, 38px);
+  border-radius: 16px;
+  background: linear-gradient(90deg, #102b24f5, #102b24c9 42%, #102b2426 85%),
+    var(--campus-photo) center 17% / cover no-repeat;
+}
+.campus-app .student-home .dashboard-hero h1 { color: #fffefa; }
+.student-home .dashboard-subtitle { color: #f0f5e9; }
+.student-home .dashboard-actions { align-self: flex-end; }
+.student-home .dashboard-actions a { background: #fffefa; color: #173329; }
+.student-home .dashboard-actions .dashboard-primary { background: #c8f084; color: #173329; border-color: #c8f084; }
+@media (max-width: 767px) {
+  .student-home .dashboard-hero {
+    background: linear-gradient(180deg, #102b24f5, #102b24c9 34%, #102b2426 62%, #102b24cf),
+      var(--campus-photo) center / cover no-repeat;
+  }
+  .student-home .dashboard-heading { gap: 76px; }
+}
 .campus-app:is([data-role="FACULTY"], [data-role="PROFESSOR"]) { --campus-photo: url('/campus-faculty.webp'); }
 .campus-app:is([data-role="ADMIN"], [data-role="COLLEGE_ADMIN"]) { --campus-photo: url('/campus-admin.webp'); }
 .campus-app main {
@@ -362,10 +381,10 @@ button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
   .dashboard-actions :is(a,button):hover { transform: translateY(-1px); }
 }
 .cc-landing .cc-hero-glow {
-  background: linear-gradient(180deg, #0d281db0, #0d281de8), url('/campus-sign-in.webp') center / cover;
+  background: linear-gradient(180deg, #072c3026, transparent 55%, #10251d77), url('/campus-landing.webp') center / cover;
 }
 .cc-landing .cc-finale {
-  background: linear-gradient(#102c21b8, #102c21e8), url('/campus-sign-in.webp') center 62% / cover;
+  background: #102c29;
 }
 [data-theme="dark"] .campus-app {
   --campus-paper: #101c18;
@@ -447,13 +466,19 @@ button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
   .dashboard-actions :is(a,button):hover { transform: none; }
 }
 
+.cc-landing .cc-hero {
+  min-height: clamp(560px, 54vw, 850px);
+  background: #08454e;
+}
 .cc-landing .cc-hero-glow {
+  inset: 0;
+  transform-origin: center bottom;
   animation: campus-photo-motion 24s ease-in-out infinite alternate;
 }
 .cc-landing .cc-hero-glow[data-paused=true] { animation-play-state: paused; }
 @keyframes campus-photo-motion {
   from { transform: scale(1); }
-  to { transform: scale(1.08); }
+  to { transform: scale(1.035); }
 }
 .cc-landing .cc-hero-ui .cc-ui-pill { color: #132e26; }
 [data-theme="dark"] .campus-app :is([class*="text-[#475569]"], [class*="text-[#66705f]"], [class*="text-[#314638]"], [class*="text-[#53634e]"], [class*="text-[#365c47]"], [class*="text-[#42533e]"], [class*="text-[#85927e]"]) {
@@ -509,4 +534,123 @@ button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cc-landing .cc-hero-glow { animation: none; }
+}
+
+.cc-landing .cc-hero-content { margin-top: clamp(28px, 4vw, 70px); }
+.cc-landing .cc-hero-content h1 { font-size: clamp(38px, 4.5vw, 78px); }
+.cc-landing .cc-hero-content p { color: #fff9e9; text-shadow: 0 1px 5px #052d35; }
+.cc-landing .cc-explore-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 16px;
+  color: #fffefa;
+  font-size: 14px;
+  font-weight: 650;
+  text-shadow: 0 1px 4px #052d35;
+}
+.cc-landing .cc-hero-bottom { color: #fffefa; text-shadow: 0 1px 4px #142721; }
+.cc-landing .cc-story-art { background: url('/campus-student.webp') center 25% / cover; }
+.cc-landing .cc-feature-art { background: #e1ebd5; }
+.cc-landing .cc-feature-art .cc-window-bar, .cc-landing .cc-showcase .cc-window-bar { color: #365c47; }
+.cc-landing .cc-steps .cc-kicker { color: #c8f084; }
+@media (max-width: 700px) {
+  .cc-landing .cc-hero { min-height: 580px; }
+  .cc-landing .cc-hero-glow {
+    background: linear-gradient(#08454e 0%, #08454e 38%, transparent 66%, #10251d55),
+      url('/campus-landing.webp') center bottom / auto 72% no-repeat;
+  }
+  .cc-landing .cc-hero-content { margin-top: 32px; }
+  .cc-landing .cc-explore-link { margin: 12px auto 0; display: flex; justify-content: center; }
+  .cc-landing .cc-hero-bottom > span { display: none; }
+  .cc-landing .cc-hero-bottom { justify-content: flex-end; }
+}
+
+.campus-app main:has(.professor-home, .institution-home) { background: var(--campus-paper); }
+.campus-dashboard:is(.professor-home, .institution-home) .dashboard-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44%;
+  grid-template-rows: auto auto;
+  gap: 18px 24px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--campus-surface);
+  border: 1px solid var(--campus-line);
+}
+.campus-dashboard:is(.professor-home, .institution-home) .dashboard-heading::after {
+  content: '';
+  grid-column: 2;
+  grid-row: 1 / 3;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  background: var(--campus-photo) center / cover no-repeat;
+}
+.campus-dashboard:is(.professor-home, .institution-home) .dashboard-identity {
+  grid-column: 1;
+  align-self: end;
+  padding: 24px 0 0 26px;
+}
+.campus-dashboard:is(.professor-home, .institution-home) .dashboard-actions {
+  grid-column: 1;
+  align-self: start;
+  padding: 0 0 24px 26px;
+}
+@media (max-width: 920px) {
+  .campus-dashboard:is(.professor-home, .institution-home) .dashboard-heading {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 16px;
+  }
+  .campus-dashboard:is(.professor-home, .institution-home) .dashboard-heading::after {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 0;
+    aspect-ratio: 3 / 2;
+    background-position: center 48%;
+  }
+  .campus-dashboard:is(.professor-home, .institution-home) .dashboard-identity { padding: 0 18px; }
+  .campus-dashboard:is(.professor-home, .institution-home) .dashboard-actions { padding: 0 18px 18px; }
+}
+.cc-landing .cc-project-grid article {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fffefa;
+  background: #16362b;
+}
+.cc-landing .cc-project-grid article::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(transparent 10%, #102b24b5 55%, #102b24fa 95%), var(--project-scene) center / cover;
+  transition: transform .65s cubic-bezier(.22,1,.36,1);
+}
+.cc-landing .cc-project-grid article:first-child { --project-scene: url('/campus-wayfinding.webp'); }
+.cc-landing .cc-project-grid article:last-child { --project-scene: url('/campus-rover.webp'); }
+.cc-landing .cc-project-grid article :is(p,span,a) { color: #fffefa; }
+.cc-landing .cc-project-grid article > span { align-self: start; background: #102b24e8; padding: 6px 10px; border-radius: 6px; }
+.cc-landing .cc-project-grid article:is(:hover,:focus-within)::before { transform: scale(1.06); }
+.cc-landing .cc-steps .cc-step-grid article { min-height: 220px; transition: transform .3s, background-color .3s; }
+.cc-landing .cc-step-grid article:hover { transform: translateY(-5px); background: #2b4638; }
+.cc-landing .cc-hero-content .cc-white-button { transition: transform .25s, box-shadow .25s; }
+.cc-landing .cc-hero-content .cc-white-button:hover { transform: translateY(-3px); }
+.cc-landing .cc-hero-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 89% 18%, #faff93a6, transparent 12%),
+    radial-gradient(ellipse at 15% 26%, #faff9380, transparent 10%);
+  animation: festival-lights 3.8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes festival-lights {
+  from { opacity: .12; }
+  to { opacity: .68; }
+}
+.cc-landing .cc-hero-glow[data-paused=true]::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .cc-landing .cc-hero-glow::after { animation: none; opacity: 0; }
+  .cc-landing .cc-project-grid article:is(:hover,:focus-within)::before,
+  .cc-landing .cc-step-grid article:hover, .cc-landing .cc-hero-content .cc-white-button:hover { transform: none; }
 }

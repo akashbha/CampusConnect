@@ -19,7 +19,7 @@
   padding: clamp(24px, 4vw, 64px);
   overflow: hidden;
   color: #fffdf3;
-  background: #193b2e url('/campus-sign-in.webp') 54% center / cover no-repeat;
+  background: #193b2e url('/campus-student.webp') 48% center / cover no-repeat;
 }
 .login-scene::before {
   content: '';
