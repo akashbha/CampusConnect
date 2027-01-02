@@ -146,6 +146,14 @@ async function startServer() {
 
   // REST API Routes
   app.use('/api', createApiRouter(socketManager));
+  // Unmatched API routes must never fall through to the SPA's index.html.
+  app.use('/api', (_req, res) => {
+    res.status(404).json({
+      success: false,
+      error: { code: 'NOT_FOUND', message: 'API endpoint not found.' },
+    });
+  });
+
 
   // Global Error Handler (mask internal error details on 500s in production)
   app.use((err: any, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
@@ -179,6 +187,11 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
+    // Server bundles are built into dist-server/ and are never served publicly.
+    // Reject the previous bundle paths explicitly instead of returning the SPA.
+    app.get(['/server.cjs', '/server.cjs.map'], (_req, res) => {
+      res.sendStatus(404);
+    });
     const distPath = path.join(process.cwd(), 'dist');
     app.use(express.static(distPath));
     app.get('*', (req, res) => {

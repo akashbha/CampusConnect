@@ -39,7 +39,7 @@ Campus Connect unifies Student, Faculty Mentor, Institution Administration, and 
 | **Frontend** | React `19`, TypeScript `~5.8.2` (`strict: true`), React Router `^7.18.3`, Tailwind CSS `^4.1.14`, Recharts `^3.10.1`, Lucide React |
 | **Backend** | Node.js `>=22.15.0`, Express `^4.21.2`, Socket.IO `^4.8.3`, `jsonwebtoken`, `bcryptjs`, `cookie-parser`, `dotenv`, `nodemailer` |
 | **Persistence** | Node built-in SQLite (`node:sqlite`, WAL + `FULL` sync durability) in `server/src/db/sqlite.ts` — see [DATABASE.md](DATABASE.md) |
-| **Build & Tooling** | Vite `^6.2.3`, `tsx` `^4.21.0`, `esbuild` `^0.25.0` (bundled backend to `dist/server.cjs`) |
+| **Build & Tooling** | Vite `^6.2.3`, `tsx` `^4.21.0`, `esbuild` `^0.25.0` (bundled backend to `dist-server/server.cjs`) |
 
 ---
 
@@ -117,7 +117,7 @@ npm run test:security
 npm run test:counselling
 npm run test:e2e
 
-# Build frontend (dist/) and bundle server (dist/server.cjs)
+# Build frontend (dist/) and bundle server (dist-server/server.cjs)
 npm run build
 
 # Start production server (requires NODE_ENV=production, strong JWT secrets, and persistent DB path)
