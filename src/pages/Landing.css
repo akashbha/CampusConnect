@@ -34,13 +34,34 @@
   .cc-hero-content p {animation:cc-enter .38s .08s var(--ease) both; --travel:12px}
   .cc-hero-content a {animation:cc-enter .38s .12s var(--ease) both; --travel:10px}
   .cc-hero-ui {--travel:24px;animation:cc-enter .46s .16s var(--ease) both}
-  .is-visible :is(h2,.cc-feature-art,.cc-match-row,.cc-step-grid article,.cc-project-grid article,.cc-showcase-screen,.cc-story-ring) {animation:cc-enter .48s var(--ease) both; --travel:18px}
-  .is-visible .cc-feature-art,.is-visible .cc-step-grid article:nth-child(2),.is-visible .cc-project-grid article:nth-child(2) {animation-delay:.06s}
-  .is-visible .cc-match-row:nth-child(2),.is-visible .cc-step-grid article:nth-child(3) {animation-delay:.1s}
-  .is-visible .cc-match-row:nth-child(3) {animation-delay:.14s}
-  .is-visible .cc-match-row:nth-child(4) {animation-delay:.18s}
-  .is-visible .cc-bars i {transform-origin:bottom;animation:cc-chart .6s .1s var(--ease) both}
-  .is-visible .cc-story-card {animation:cc-story-turn .6s var(--ease) both}
+  .cc-landing[data-paused="false"] :is(
+    .cc-feature, .cc-showcase, .cc-campus
+  ) > :nth-child(odd),
+  .cc-landing[data-paused="false"] :is(.cc-step-grid, .cc-project-grid) article:nth-child(odd) {
+    --slide: -1;
+  }
+  .cc-landing[data-paused="false"] :is(.cc-feature, .cc-showcase, .cc-campus) > :nth-child(even),
+  .cc-landing[data-paused="false"] :is(.cc-step-grid, .cc-project-grid) article:nth-child(even) {
+    --slide: 1;
+  }
+  .cc-landing[data-paused="false"] :is(.cc-intro, .cc-steps, .cc-projects, .cc-finale):nth-child(even) {
+    --direction: 1;
+  }
+  .cc-landing[data-paused="false"] :is(.cc-intro, .cc-steps, .cc-projects, .cc-finale):nth-child(odd) {
+    --direction: -1;
+  }
+  .cc-landing[data-paused="false"] :is(.cc-intro, .cc-projects, .cc-finale).is-visible > :not(.cc-project-grid),
+  .cc-landing[data-paused="false"] .cc-steps.is-visible .cc-steps-heading,
+  .cc-landing[data-paused="false"] :is(.cc-feature, .cc-showcase, .cc-campus) > .is-visible,
+  .cc-landing[data-paused="false"] :is(.cc-step-grid, .cc-project-grid) article.is-visible {
+    animation: cc-slide-in .85s var(--ease) backwards;
+  }
+  .cc-landing[data-paused="false"] :is(.cc-feature, .cc-showcase, .cc-campus) > .is-visible:last-child,
+  .cc-landing[data-paused="false"] :is(.cc-step-grid, .cc-project-grid) article.is-visible:nth-child(2) {
+    animation-delay: .09s;
+  }
+  .cc-landing[data-paused="false"] .is-visible .cc-bars i {transform-origin:bottom;animation:cc-chart .6s .1s var(--ease) both}
+  .cc-landing[data-paused="false"] .is-visible .cc-story-card {animation:cc-story-turn .6s var(--ease) both}
 }
 
 .cc-motion-toggle {color:white;font:inherit;border:1px solid #ffffff55;background:#17291f;border-radius:20px;padding:7px 13px;cursor:pointer}
@@ -63,4 +84,12 @@
 @media (max-width: 700px) {
   .cc-nav > a:nth-child(4) { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
   .cc-nav-join { min-height: 44px; white-space: nowrap; }
+}
+
+@keyframes cc-slide-in {
+  from {
+    opacity: 0;
+    translate: calc(var(--slide, var(--direction, -1)) * clamp(48px, 10vw, 150px)) 0;
+  }
+  to { opacity: 1; translate: none; }
 }

@@ -8,16 +8,16 @@ export default function Landing() {
   const [paused, setPaused] = useState(false);
   const page = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const items = page.current?.querySelectorAll('[data-reveal]');
+    const items = page.current?.querySelectorAll('[data-reveal], .cc-feature > *, .cc-showcase > *, .cc-campus > *, .cc-step-grid article, .cc-project-grid article');
     if (!items) return;
-    if (!('IntersectionObserver' in window)) { items.forEach(item => item.classList.add('is-visible')); return; }
+    if (paused || !('IntersectionObserver' in window)) return;
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
-    }), { threshold: .12 });
+      entry.target.classList.toggle('is-visible', entry.isIntersecting);
+    }), { rootMargin: '0px 0px -8% 0px' });
     items.forEach(item => observer.observe(item));
     return () => observer.disconnect();
-  }, []);
-  return <div className="cc-landing" ref={page}>
+  }, [paused]);
+  return <div className="cc-landing" ref={page} data-paused={paused}>
 
     <header className="cc-nav"><a href="#how">Explore</a><a href="#campus">Campus life</a><Link className="cc-logo" to="/">CAMPUS<span>CONNECT</span></Link><Link to="/login">Sign in</Link><Link className="cc-nav-join" to="/student/signup">Join campus <ArrowUpRight size={13}/></Link></header>
     <main>
