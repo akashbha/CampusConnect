@@ -67,7 +67,11 @@ interface StoreData {
 if (process.env.NODE_ENV === 'production' && !process.env.CAMPUS_CONNECT_DATA_FILE && !process.env.CAMPUS_CONNECT_DATABASE) {
   throw new Error('CAMPUS_CONNECT_DATA_FILE is required in production.');
 }
-const DATA_FILE = path.resolve(process.env.CAMPUS_CONNECT_DATA_FILE || path.join(process.cwd(), '.campus_connect_data.json'));
+const DATA_FILE = process.env.CAMPUS_CONNECT_DATA_FILE
+  ? path.resolve(process.env.CAMPUS_CONNECT_DATA_FILE)
+  : process.env.NODE_ENV === 'production'
+    ? ''
+    : path.resolve(path.join(process.cwd(), '.campus_connect_data.json'));
 
 class DatabaseStore {
   private data: StoreData;
@@ -349,12 +353,38 @@ class DatabaseStore {
 
   public saveData() { this.persist(); }
   public reload() { this.data = readDatabase() || this.data; }
+  private emptyStore(): StoreData {
+    const now = new Date().toISOString();
+    return {
+      users: [], portfolioItems: [], projects: [], requests: [], conversations: [], messages: [],
+      notifications: [], events: [], eventRegistrations: [], reviews: [], reports: [], matchScores: [],
+      researchOpportunities: [], researchApplications: [], announcements: [], departments: [], coes: [],
+      opportunities: [], institutions: [{ id: 'inst_rvce', name: 'R.V. College of Engineering', shortName: 'RVCE',
+        domain: process.env.ALLOWED_EMAIL_DOMAIN || 'rvce.edu.in', createdAt: now, updatedAt: now }],
+      counsellingConfig: { maxStudentsPerProfessor: 20 },
+    };
+  }
   private loadInitialData(): StoreData {
     const existing = readDatabase();
-    if (existing) return existing;
+    if (existing) return { ...this.emptyStore(), ...existing };
+    // A new production database can be provisioned without importing demo data.
+    if (process.env.NODE_ENV === 'production' && process.env.CAMPUS_CONNECT_DATABASE && !DATA_FILE) {
+      const empty = this.emptyStore();
+      this.persist(empty);
+      return empty;
+    }
     const seed = this.generateSeedData();
     try {
-      if (fs.existsSync(DATA_FILE)) {
+      if (DATA_FILE && fs.existsSync(DATA_FILE)) {
+        if (
+          process.env.NODE_ENV === 'production' &&
+          path.basename(DATA_FILE) === '.campus_connect_data.json' &&
+          process.env.ALLOW_DEMO_SEED_IN_PRODUCTION !== 'true'
+        ) {
+          throw new Error(
+            'Refusing to import demonstration dataset (.campus_connect_data.json) in production. Provision a clean data file or run create-admin --create.'
+          );
+        }
         const raw = fs.readFileSync(DATA_FILE, 'utf-8');
         const parsed = JSON.parse(raw);
         if (parsed.users && parsed.projects) {
@@ -475,7 +505,7 @@ class DatabaseStore {
         }
       }
     } catch (error) {
-      if (fs.existsSync(DATA_FILE)) throw error;
+      if (DATA_FILE && fs.existsSync(DATA_FILE)) throw error;
     }
     if (process.env.NODE_ENV === 'production') {
       throw new Error('Production data file is missing. Configure CAMPUS_CONNECT_DATA_FILE with a provisioned data store.');
@@ -1961,6 +1991,14 @@ class DatabaseStore {
     };
     this.persist();
     return this.data.users[idx];
+  }
+
+  public deleteUser(id: string): boolean {
+    const idx = this.data.users.findIndex((u) => u.id === id);
+    if (idx === -1) return false;
+    this.data.users.splice(idx, 1);
+    this.persist();
+    return true;
   }
 
   // Portfolio

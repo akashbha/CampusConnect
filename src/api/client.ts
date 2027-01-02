@@ -24,7 +24,7 @@ class ApiClient {
   public async request<T = any>(
     endpoint: string,
     options: RequestInit = {}
-  ): Promise<{ success: boolean; data?: T; error?: { code: string; message: string }; message?: string }> {
+  ): Promise<{ success: boolean; data?: T; error?: { code: string; message: string; email?: string; retryAfterSeconds?: number }; message?: string }> {
     const url = `${API_BASE}${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`;
     const isFormData = typeof FormData !== 'undefined' && options.body instanceof FormData;
     const headers: Record<string, string> = {

@@ -1,21 +1,24 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import Sidebar from './Sidebar';
 import { MobileBottomNav } from './MobileBottomNav';
 import { InAppPushToast } from '../notifications/InAppPushToast';
+import { useAuth } from '../../contexts/AuthContext';
 
 export const AppLayout: React.FC = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const { pathname } = useLocation();
+  const { user } = useAuth();
+  const closeSidebar = useCallback(() => setSidebarOpen(false), []);
 
   return (
-    <div className="campus-app relative flex h-[100dvh] overflow-hidden font-sans text-slate-800 bg-slate-50 selection:bg-brand-500/20">
+    <div data-role={user?.role} className="campus-app relative flex h-[100dvh] overflow-hidden font-sans text-slate-800 bg-slate-50 selection:bg-brand-500/20">
       {/* Real-time In-App Push Toasts */}
       <InAppPushToast />
 
       {/* Frosted Glass Sidebar */}
-      <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      <Sidebar isOpen={sidebarOpen} onClose={closeSidebar} />
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative">

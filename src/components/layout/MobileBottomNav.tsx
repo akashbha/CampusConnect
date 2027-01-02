@@ -51,36 +51,37 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ onOpenMenu }) 
     <nav
       id="mobile-bottom-nav"
       aria-label="Mobile Bottom Navigation"
-      className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/92  border-t border-slate-200/80 shadow-sm pb-safe"
+      className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#fffefa] border-t border-slate-200 shadow-sm pb-safe"
     >
-      <div className="grid grid-cols-5 items-center h-14 px-1">
+      <div className="grid grid-cols-5 items-center min-h-16 px-1">
         {items.map((item) => (
           <NavLink
             key={item.path}
             to={item.path}
             className={({ isActive }) =>
-              `relative flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-bold transition-colors ${
-                isActive ? 'text-brand-600' : 'text-slate-600 hover:text-slate-900'
+              `relative flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-[11px] font-semibold transition-colors ${
+                isActive ? 'text-brand-900' : 'text-slate-600 hover:text-slate-900'
               }`
             }
           >
-            <span className="relative">
+            {({ isActive }) => <><span className={`relative flex h-8 w-12 items-center justify-center rounded-full transition-colors ${isActive ? 'bg-[#dce9b2]' : ''}`}>
               <item.icon size={19} />
               {item.showDot && (
                 <span className="absolute -top-0.5 -right-1 w-2 h-2 rounded-full bg-brand-600 ring-2 ring-white" />
               )}
             </span>
             <span className="leading-none truncate max-w-full">{item.label}</span>
+            </>}
           </NavLink>
         ))}
 
         <button
           type="button"
           onClick={onOpenMenu}
-          className="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-bold text-slate-600 hover:text-slate-900 transition-colors"
+          className="flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition-colors"
           aria-label="Open full navigation menu"
         >
-          <Menu size={19} />
+          <span className="flex h-8 w-12 items-center justify-center"><Menu size={19} /></span>
           <span className="leading-none">More</span>
         </button>
       </div>

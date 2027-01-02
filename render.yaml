@@ -4,7 +4,7 @@ services:
     runtime: node
     plan: starter
     buildCommand: npm ci && npm run build
-    startCommand: node dist/server.cjs
+    startCommand: node dist-server/server.cjs
     healthCheckPath: /api/health/ready
     disk:
       name: campus-connect-data
@@ -18,9 +18,23 @@ services:
       - key: CAMPUS_CONNECT_DATABASE
         value: /var/data/campus-connect.sqlite
       - key: CAMPUS_CONNECT_DATA_FILE
-        value: .campus_connect_data.json
+        sync: false
+      - key: TRUST_PROXY
+        value: 1
       - key: ALLOWED_EMAIL_DOMAIN
         value: rvce.edu.in
+      - key: APP_URL
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: 587
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
       - key: JWT_ACCESS_SECRET
         generateValue: true
       - key: JWT_REFRESH_SECRET

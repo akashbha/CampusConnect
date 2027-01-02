@@ -35,6 +35,7 @@ import { api } from '../../api/client';
 import { User, Project, DepartmentInfo, Announcement, AnnouncementCategory, TargetRole } from '../../shared/types';
 import { RVCE_DEPARTMENTS } from '../../utils/rvce';
 import { UserAvatar } from '../../components/common/UserAvatar';
+import { Modal } from '../../components/common/Modal';
 
 export default function InstitutionDashboard() {
   const navigate = useNavigate();
@@ -73,6 +74,8 @@ export default function InstitutionDashboard() {
   // Announcement filter and creation state
   const [announcementCategoryFilter, setAnnouncementCategoryFilter] = useState<string>('ALL');
   const [actionNotice, setActionNotice] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const [deleteAnnTarget, setDeleteAnnTarget] = useState<Announcement | null>(null);
+  const [deletingAnn, setDeletingAnn] = useState(false);
   const [problem, setProblem] = useState('');
   const [loading, setLoading] = useState(true);
 
@@ -153,29 +156,39 @@ export default function InstitutionDashboard() {
     }
   };
 
-  const handleDeleteAnnouncement = async (id: string) => {
-    if (!window.confirm('Are you sure you want to remove this announcement?')) return;
+  const handleDeleteAnnouncement = (id: string) => {
+    const target = announcements.find((a) => a.id === id) || null;
+    setDeleteAnnTarget(target);
+  };
+
+  const confirmDeleteAnnouncement = async () => {
+    if (!deleteAnnTarget) return;
+    setDeletingAnn(true);
     try {
-      const res = await api.delete(`/announcements/${id}`);
+      const res = await api.delete(`/announcements/${deleteAnnTarget.id}`);
       if (!res.success) {
         if (res.error?.code === 'PREFER_CANCEL_OR_ARCHIVE') {
           setActionNotice({
             type: 'error',
             message: 'Published notices cannot be hard-deleted. Cancel or archive them in Announcement Management to keep the audit trail.',
           });
+          setDeleteAnnTarget(null);
           return;
         }
         setProblem(res.error?.message || 'The action could not be completed. Please try again.');
+        setDeleteAnnTarget(null);
         return;
       }
       setProblem('');
-      if (res.success) {
-        setAnnouncements((prev) => prev.filter((a) => a.id !== id));
-        setActionNotice({ type: 'success', message: 'Announcement deleted.' });
-        setTimeout(() => setActionNotice(null), 3000);
-      }
-    } catch (e) {
+      setAnnouncements((prev) => prev.filter((a) => a.id !== deleteAnnTarget.id));
+      setActionNotice({ type: 'success', message: 'Announcement removed.' });
+      setDeleteAnnTarget(null);
+      setTimeout(() => setActionNotice(null), 3000);
+    } catch {
       setProblem('The request could not be completed. Check your connection and try again.');
+      setDeleteAnnTarget(null);
+    } finally {
+      setDeletingAnn(false);
     }
   };
 
@@ -238,7 +251,7 @@ export default function InstitutionDashboard() {
   );
 
   return (
-    <div className="campus-dashboard space-y-8 pb-12">
+    <div className="campus-dashboard institution-home space-y-6 pb-12">
       {problem && <div role="alert" className="flex flex-wrap items-center gap-3 border border-amber-300 bg-amber-50 p-3 text-sm text-slate-900">
         {problem}
         <button type="button" className="underline" onClick={() => window.location.reload()}>Reload dashboard</button>
@@ -270,85 +283,74 @@ export default function InstitutionDashboard() {
       )}
 
       {/* Principal & College Head Hero */}
-      <div className="dashboard-hero rounded-xl p-6 sm:p-8 text-white relative overflow-hidden shadow-xl shadow-brand-950/10">
-        <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-6">
-          <div className="flex items-start gap-4">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg bg-brand-800/80 border-2 border-white/20 flex items-center justify-center text-white shadow-lg shrink-0">
-              <Building2 className="w-9 h-9 text-brand-200" />
-            </div>
-            <div>
-              <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                <span className="bg-brand-500/30 text-brand-200 border border-brand-400/30 text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                  College Administration • RVCE
-                </span>
-                <span className="bg-white/10 text-white text-xs px-2.5 py-0.5 rounded-full border border-white/10 flex items-center gap-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                  RVCE · Autonomous College (VTU)
-                </span>
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
-                {user?.name || 'Office of Principal & Academic Deans'}
+      <div className="dashboard-hero">
+        <div className="dashboard-heading">
+          <div className="dashboard-identity">
+              <h1 className="font-semibold">
+                Institution overview
               </h1>
-              <p className="text-brand-100/80 text-xs sm:text-sm mt-1 max-w-xl">
-                R.V. College of Engineering — Inter-Department Collaboration & Institutional Governance
+              <p className="dashboard-subtitle">
+                R.V. College of Engineering
               </p>
-            </div>
           </div>
 
-          <div className="dashboard-actions flex flex-wrap items-center gap-3 shrink-0">
+          <div className="dashboard-actions">
             <Link
               to="/institution/counselling"
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-white text-xs sm:text-sm font-semibold rounded-xl transition-all shadow-md"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-xl transition-colors"
             >
               <Users className="w-4 h-4" />
-              <span>Counselling Allocation & Analytics</span>
+              <span>Counselling</span>
             </Link>
             <button
-              onClick={() => setActiveTab('HODS')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 dashboard-primary text-xs sm:text-sm font-bold rounded-xl transition-all shadow-md"
-            >
-              <Award className="w-4 h-4 text-slate-950" />
-              <span>All Department HODs ({departments.length})</span>
-            </button>
-            <button
+              type="button"
               onClick={() => {
                 setActiveTab('ANNOUNCEMENTS');
                 navigate('/announcements/manage?create=1');
               }}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-brand-600 hover:bg-brand-500 text-white text-xs sm:text-sm font-bold rounded-xl transition-all shadow-sm"
+              className="inline-flex items-center gap-2 px-4 py-2.5 dashboard-primary bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs sm:text-sm font-semibold rounded-xl transition-colors"
             >
               <Megaphone className="w-4 h-4" />
-              <span>+ Post Announcement</span>
+              <span>New Notice</span>
             </button>
             <button
+              type="button"
+              onClick={() => setActiveTab('HODS')}
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-semibold rounded-xl transition-colors"
+            >
+              <Award className="w-4 h-4" />
+              <span>HODs ({departments.length})</span>
+            </button>
+            <button
+              type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-semibold rounded-xl transition-all"
+              className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-transparent hover:bg-white/10 text-white border border-white/20 text-xs sm:text-sm font-medium rounded-xl transition-colors"
             >
               <Download className="w-4 h-4" />
-              <span>Export Audit</span>
+              <span>Export</span>
             </button>
           </div>
         </div>
 
         {/* Institution Stats Row */}
-        <div className="dashboard-metrics grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-white/10 text-xs">
+        <div className="dashboard-metrics">
           <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-            <p className="text-brand-200/70 font-medium">Departments & HODs</p>
+            <p className="text-brand-200/70 font-medium">Departments</p>
             <p className="text-amber-300 font-bold mt-0.5 text-base flex items-center gap-1.5">
               <Award className="w-4 h-4" />
-              <span>{departments.length} Academic Branches</span>
+              <span>{departments.length} branches</span>
             </p>
           </div>
           <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-            <p className="text-brand-200/70 font-medium">Platform Accounts</p>
+            <p className="text-brand-200/70 font-medium">Students</p>
             <p className="text-white font-bold mt-0.5 text-base">{students.length} Students</p>
           </div>
           <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-            <p className="text-brand-200/70 font-medium">Faculty Strength</p>
-            <p className="text-brand-300 font-bold mt-0.5 text-base">{faculty.length} Active / {totalFacultyAcrossDepts} Dept</p>
+            <p className="text-brand-200/70 font-medium">Faculty</p>
+            <p className="text-brand-300 font-bold mt-0.5 text-base">{faculty.length} active / {totalFacultyAcrossDepts} total</p>
           </div>
           <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-            <p className="text-brand-200/70 font-medium">Cross-Dept Synergy Index</p>
+            <p className="text-brand-200/70 font-medium">Cross-department synergy</p>
             <p className="text-emerald-300 font-bold mt-0.5 text-base flex items-center gap-1">
               <Activity className="w-3.5 h-3.5" />
               <span>{avgSynergyIndex}% Synergy</span>
@@ -358,77 +360,95 @@ export default function InstitutionDashboard() {
       </div>
 
       {/* Main Navigation Tabs */}
-      <div className="flex border-b border-slate-200 space-x-2 pb-1 overflow-x-auto">
+      <div className="dashboard-tabs flex gap-1.5 overflow-x-auto" role="tablist">
         <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'ANALYTICS'}
           onClick={() => setActiveTab('ANALYTICS')}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 shrink-0 ${
+          className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
             activeTab === 'ANALYTICS'
-              ? 'bg-brand-600 text-white shadow-sm'
-              : 'text-slate-600 hover:bg-slate-100'
+              ? 'bg-brand-900 text-white'
+              : 'text-slate-700 hover:bg-slate-100'
           }`}
         >
           <BarChart3 className="w-4 h-4" />
-          <span>Inter-Department Analytics</span>
+          <span>Analytics</span>
         </button>
 
         <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'HODS'}
           onClick={() => setActiveTab('HODS')}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 shrink-0 ${
+          className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
             activeTab === 'HODS'
-              ? 'bg-brand-600 text-white shadow-sm'
-              : 'text-slate-600 hover:bg-slate-100'
+              ? 'bg-brand-900 text-white'
+              : 'text-slate-700 hover:bg-slate-100'
           }`}
         >
           <Award className="w-4 h-4" />
-          <span>Department HODs ({departments.length})</span>
+          <span>HODs ({departments.length})</span>
         </button>
 
         <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'ANNOUNCEMENTS'}
           onClick={() => setActiveTab('ANNOUNCEMENTS')}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 shrink-0 ${
+          className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
             activeTab === 'ANNOUNCEMENTS'
-              ? 'bg-brand-600 text-white shadow-sm'
-              : 'text-slate-600 hover:bg-slate-100'
+              ? 'bg-brand-900 text-white'
+              : 'text-slate-700 hover:bg-slate-100'
           }`}
         >
           <Megaphone className="w-4 h-4" />
-          <span>Announcements & Circulars ({announcements.length})</span>
+          <span>Notices ({announcements.length})</span>
         </button>
 
         <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'STUDENTS'}
           onClick={() => setActiveTab('STUDENTS')}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 shrink-0 ${
+          className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
             activeTab === 'STUDENTS'
-              ? 'bg-brand-600 text-white shadow-sm'
-              : 'text-slate-600 hover:bg-slate-100'
+              ? 'bg-brand-900 text-white'
+              : 'text-slate-700 hover:bg-slate-100'
           }`}
         >
           <GraduationCap className="w-4 h-4" />
-          <span>Student Directory & USN ({students.length})</span>
+          <span>Students ({students.length})</span>
         </button>
 
         <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'FACULTY'}
           onClick={() => setActiveTab('FACULTY')}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 shrink-0 ${
+          className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
             activeTab === 'FACULTY'
-              ? 'bg-brand-600 text-white shadow-sm'
-              : 'text-slate-600 hover:bg-slate-100'
+              ? 'bg-brand-900 text-white'
+              : 'text-slate-700 hover:bg-slate-100'
           }`}
         >
           <BookOpen className="w-4 h-4" />
-          <span>Faculty Mentors ({faculty.length})</span>
+          <span>Faculty ({faculty.length})</span>
         </button>
 
         <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'PROJECTS'}
           onClick={() => setActiveTab('PROJECTS')}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 shrink-0 ${
+          className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
             activeTab === 'PROJECTS'
-              ? 'bg-brand-600 text-white shadow-sm'
-              : 'text-slate-600 hover:bg-slate-100'
+              ? 'bg-brand-900 text-white'
+              : 'text-slate-700 hover:bg-slate-100'
           }`}
         >
           <FolderGit2 className="w-4 h-4" />
-          <span>All Campus Projects ({projects.length})</span>
+          <span>Projects ({projects.length})</span>
         </button>
       </div>
 
@@ -460,11 +480,10 @@ export default function InstitutionDashboard() {
               <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h3 className="text-base font-bold text-slate-900">Active Platform Accounts by Department</h3>
-                    <p className="text-xs text-slate-500">Live counts computed directly from registered student accounts</p>
+                    <h3 className="text-base font-bold text-slate-900">Students by department</h3>
                   </div>
                   <span className="text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-lg border border-brand-200">
-                    {students.length} Verified/Registered
+                    {students.length} verified
                   </span>
                 </div>
 
@@ -495,8 +514,7 @@ export default function InstitutionDashboard() {
 
               <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">Live Campus Health Snapshot</h3>
-                  <p className="text-xs text-slate-500">Computed from active database records</p>
+                  <h3 className="text-base font-bold text-slate-900">Campus activity</h3>
                 </div>
 
                 <div className="space-y-3 text-xs">
@@ -1075,9 +1093,39 @@ export default function InstitutionDashboard() {
         </div>
       )}
 
-      {/* ========================================================================= */}
-      {/* MODAL: PUBLISH ANNOUNCEMENT / CIRCULAR                                     */}
-      {/* ========================================================================= */}
+      <Modal
+        isOpen={Boolean(deleteAnnTarget)}
+        onClose={() => !deletingAnn && setDeleteAnnTarget(null)}
+        labelledBy="delete-ann-title"
+        className="w-full max-w-md rounded-2xl bg-[#fffefa] border border-[#d5d9cc] p-6 shadow-xl space-y-4"
+      >
+        <div className="space-y-2">
+          <h2 id="delete-ann-title" className="text-lg font-semibold text-slate-900">
+            Remove announcement?
+          </h2>
+          <p className="text-sm text-slate-700 leading-relaxed">
+            &ldquo;{deleteAnnTarget?.title}&rdquo; will be removed. Published circulars with an audit trail may require cancelling or archiving in Announcement Management instead.
+          </p>
+        </div>
+        <div className="flex items-center justify-end gap-2.5 pt-2">
+          <button
+            type="button"
+            disabled={deletingAnn}
+            onClick={() => setDeleteAnnTarget(null)}
+            className="px-4 py-2 rounded-xl border border-[#d5d9cc] text-xs sm:text-sm font-semibold text-slate-800 hover:bg-slate-100"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            disabled={deletingAnn}
+            onClick={confirmDeleteAnnouncement}
+            className="px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-xs sm:text-sm font-semibold text-white"
+          >
+            {deletingAnn ? 'Removing…' : 'Remove'}
+          </button>
+        </div>
+      </Modal>
     </div>
   );
 }

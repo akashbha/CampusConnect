@@ -17,6 +17,16 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useSocket } from '../../contexts/SocketContext';
 import { TrustBadge } from '../common/TrustBadge';
 import { UserAvatar } from '../common/UserAvatar';
+import { ThemeSwitch } from '../common/ThemeSwitch';
+
+function displayShortName(fullName?: string): string {
+  if (!fullName) return '';
+  const parts = fullName.trim().split(/\s+/);
+  if (parts.length >= 2 && /^(dr|prof|mr|ms|mrs)\.?$/i.test(parts[0])) {
+    return `${parts[0]} ${parts[parts.length - 1]}`;
+  }
+  return parts[0];
+}
 
 export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSidebar }) => {
   const { user, logout, demoAccounts, switchDemoAccount } = useAuth();
@@ -69,7 +79,7 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
     <div className="sticky top-0 z-30">
     <header
       id="main-navbar"
-      className="flex items-center justify-between h-15 sm:h-16 px-3 sm:px-4 md:px-8 bg-white/75 md:bg-white/25  border-b border-white/25 shadow-sm"
+      className="flex items-center justify-between h-16 px-3 sm:px-4 md:px-8 bg-[#fffefa] border-b border-[#d5d9cc]"
     >
       {/* Left section */}
       <div className="flex items-center gap-2 sm:gap-3 md:gap-4 min-w-0">
@@ -77,36 +87,36 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
           id="sidebar-toggle-btn"
           type="button"
           onClick={onToggleSidebar}
-          className="p-2 -ml-1 text-slate-700 rounded-xl hover:bg-white/50  md:hidden transition-colors shrink-0"
+          className="p-2 -ml-1 text-slate-800 rounded-xl hover:bg-slate-100 md:hidden transition-colors shrink-0"
           aria-label="Toggle Navigation"
         >
           <Menu size={20} />
         </button>
 
-        <Link to="/dashboard" className="flex items-center gap-2 sm:gap-2.5 group min-w-0">
-          <div className="p-1 rounded-xl bg-white/60  border border-white/40 shadow-xs shrink-0">
+        <Link to="/dashboard" className="flex items-center gap-2 group min-w-0 md:hidden" aria-label="Campus Connect Home">
+          <div className="p-1 rounded-xl bg-slate-50 border border-[#d5d9cc] shrink-0">
             <img
               src="/rvce-logo.png"
               alt="RVCE Logo"
               className="w-7 h-7 sm:w-8 sm:h-8 object-contain"
             />
           </div>
-          <div className="flex flex-col min-w-0">
+          <div className="hidden sm:flex flex-col min-w-0">
             <span className="text-sm sm:text-base font-semibold tracking-tight text-slate-900 flex items-center gap-1.5 leading-tight truncate">
               Campus Connect
-              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-lg bg-brand-500/15 text-brand-800 border border-brand-400/30  hidden md:inline-block ml-1">
+              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-lg bg-brand-100 text-brand-900 border border-brand-200 hidden md:inline-block ml-1">
                 RVCE Hub
               </span>
             </span>
-            <span className="text-[11px] text-slate-600 font-semibold leading-none mt-0.5 hidden sm:inline truncate">
-              R.V College of Engineering
+            <span className="text-[11px] text-slate-600 font-medium leading-none mt-0.5 truncate">
+              R.V. College of Engineering
             </span>
           </div>
         </Link>
       </div>
 
       {/* Center Search Input */}
-      <div className="flex-1 max-w-md mx-4 hidden md:block">
+      <div className="flex-1 max-w-md mr-4 hidden md:block">
         <form onSubmit={handleSearch} className="relative">
           <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
           <input
@@ -114,14 +124,14 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search by skill, department, student, or project..."
-            className="w-full pl-10 pr-4 py-1.5 text-sm bg-white/30  border border-white/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:bg-white/50 transition-all placeholder:text-slate-500 text-slate-900 shadow-inner"
+            placeholder="Search campus"
+            className="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-[#d5d9cc] rounded-xl focus:outline-none focus:border-brand-600 focus:bg-[#fffefa] transition-colors placeholder:text-slate-500 text-slate-900"
           />
         </form>
       </div>
 
       {/* Right controls */}
-      <div ref={menusRef} className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+      <div ref={menusRef} className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         {/* Mobile Search Toggle */}
         <button
           type="button"
@@ -130,24 +140,25 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
             setShowAccountMenu(false);
             setShowNotifMenu(false);
           }}
-          className="md:hidden p-2 text-slate-700 rounded-xl bg-white/40 hover:bg-white/60 border border-white/35 transition-colors"
+          className="md:hidden p-2 text-slate-800 rounded-xl bg-slate-50 hover:bg-slate-100 border border-[#d5d9cc] transition-colors"
           aria-label="Search campus"
         >
           {showMobileSearch ? <X size={17} /> : <Search size={17} />}
         </button>
 
+        <ThemeSwitch />
         {/* Real-time Presence Indicator */}
         <div
           id="realtime-status-pill"
-          className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold bg-white/20  text-slate-700 border border-white/25 shadow-xs"
+          className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-50 text-slate-700 border border-[#d5d9cc]"
           title={isConnected ? 'Real-time WebSocket connected' : 'Connecting to real-time service...'}
         >
           <span
             className={`w-2 h-2 rounded-full ${
-              isConnected ? 'bg-emerald-500 shadow-sm animate-pulse' : 'bg-amber-400'
+              isConnected ? 'bg-emerald-600' : 'bg-amber-500'
             }`}
           />
-          <span className="text-[11px] font-bold">{isConnected ? 'Live' : 'Connecting'}</span>
+          <span className="text-[11px] font-semibold">{isConnected ? 'Live' : 'Connecting'}</span>
         </div>
 
         {/* Demo Switcher Quick Chip */}
@@ -210,7 +221,10 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
                         )}
                       </p>
                       <p className="text-[11px] text-slate-600 font-medium truncate">
-                        {account.department} • {account.year}
+                        {account.department}
+                        {account.role === 'STUDENT' && Number(account.year) > 0
+                          ? ` • Year ${account.year}`
+                          : ` • ${account.role.replace(/_/g, ' ')}`}
                       </p>
                     </div>
                     {user?.id === account.id && (
@@ -352,10 +366,10 @@ export const Navbar: React.FC<{ onToggleSidebar: () => void }> = ({ onToggleSide
                 className="w-7 h-7 rounded-full border border-white/40 shadow-xs"
               />
               <div className="hidden lg:flex flex-col text-left">
-                <span className="text-xs font-bold text-slate-900 leading-tight flex items-center gap-1">
-                  {user.name.split(' ')[0]}
+                <span className="text-xs font-bold text-slate-900 leading-tight flex items-center gap-1 whitespace-nowrap">
+                  {displayShortName(user.name)}
                 </span>
-                <span className="text-[10px] text-slate-600 font-semibold leading-tight truncate max-w-[90px]">
+                <span className="text-[11px] text-slate-600 font-medium leading-tight truncate max-w-[120px]">
                   {user.department}
                 </span>
               </div>

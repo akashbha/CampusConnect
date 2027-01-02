@@ -12,6 +12,7 @@ import {
   Search, 
   FileText, 
   Sparkles, 
+  ArrowRight,
   ChevronRight, 
   ExternalLink,
   Filter,
@@ -149,56 +150,37 @@ export default function ProfessorDashboard() {
   const pendingApps = applications.filter((a) => a.status === 'PENDING');
 
   return (
-    <div className="campus-dashboard space-y-8 pb-12">
+    <div className="campus-dashboard professor-home space-y-6 pb-12">
       {problem && !showCreateModal && <div role="alert" className="flex flex-wrap items-center gap-3 border border-amber-300 bg-amber-50 p-3 text-sm text-slate-900">
         {problem}
         <button type="button" className="underline" onClick={() => window.location.reload()}>Reload dashboard</button>
       </div>}
       {/* Faculty Hero Banner */}
-      <div className="dashboard-hero rounded-xl p-6 sm:p-8 text-white relative overflow-hidden shadow-xl shadow-emerald-950/10">
-        <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-6">
-          <div className="flex items-start gap-4">
-            <UserAvatar
-              src={user?.avatar}
-              name={user?.name}
-              role={user?.role}
-              id={user?.id}
-              className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg shrink-0"
-            />
-            <div>
-              <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                <span className="bg-emerald-500/30 text-emerald-200 border border-emerald-400/30 text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                  Faculty Mentor Portal • RVCE
-                </span>
-                {user?.facultyId && (
-                  <span className="bg-white/10 text-white font-mono text-xs px-2.5 py-0.5 rounded-full border border-white/10">
-                    ID: {user.facultyId}
-                  </span>
-                )}
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+      <div className="dashboard-hero">
+        <div className="dashboard-heading">
+          <div className="dashboard-identity">
+              <h1 className="font-semibold">
                 {user?.name}
               </h1>
-              <p className="text-emerald-100/80 text-xs sm:text-sm mt-1 max-w-xl">
+              <p className="dashboard-subtitle">
                 {user?.designation || 'Professor'} • {user?.department}
               </p>
-            </div>
           </div>
 
-          <div className="dashboard-actions flex flex-wrap items-center gap-3 shrink-0">
+          <div className="dashboard-actions">
             <Link
               to="/professor/counselling"
               className="inline-flex items-center gap-2 px-4 py-2.5 dashboard-primary text-xs sm:text-sm font-semibold rounded-xl transition-all shadow-md"
             >
               <Users className="w-4 h-4" />
-              <span>My Counselling Students</span>
+              <span>Counselling</span>
             </Link>
             <button
               onClick={() => setShowCreateModal(true)}
               className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-white text-xs sm:text-sm font-bold rounded-xl transition-all shadow-sm"
             >
               <Plus className="w-4 h-4" />
-              <span>Post Research Opportunity</span>
+              <span>Post opportunity</span>
             </button>
             <Link
               to="/discover"
@@ -211,25 +193,25 @@ export default function ProfessorDashboard() {
         </div>
 
         {/* Quick Metric Stats */}
-        <div className="dashboard-metrics grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-white/10 text-xs">
-          <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-            <p className="text-emerald-200/70 font-medium">Supervised Projects</p>
-            <p className="text-white font-bold mt-0.5 text-base">{projects.length}</p>
+        <div className="dashboard-metrics">
+          <div className="rounded-xl p-3">
+            <p className="text-brand-200 font-medium">Supervised</p>
+            <p className="text-white font-semibold mt-0.5 text-lg">{projects.length}</p>
           </div>
-          <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-            <p className="text-emerald-200/70 font-medium">Pending Student Applicants</p>
-            <p className="text-amber-300 font-bold mt-0.5 text-base">{pendingApps.length}</p>
+          <div className="rounded-xl p-3">
+            <p className="text-brand-200 font-medium">Pending reviews</p>
+            <p className="text-[#c8f084] font-semibold mt-0.5 text-lg">{pendingApps.length}</p>
           </div>
-          <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-            <p className="text-emerald-200/70 font-medium">Student Collaborators</p>
-            <p className="text-emerald-300 font-bold mt-0.5 text-base">
+          <div className="rounded-xl p-3">
+            <p className="text-brand-200 font-medium">Collaborators</p>
+            <p className="text-white font-semibold mt-0.5 text-lg">
               {new Set(applications.filter((a) => a.status === 'ACCEPTED').map((a) => a.senderId)).size}
             </p>
           </div>
-          <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-            <p className="text-emerald-200/70 font-medium">Active Projects</p>
-            <p className="text-white font-bold mt-0.5 text-base flex items-center gap-1">
-              <Award className="w-3.5 h-3.5 text-emerald-400" />
+          <div className="rounded-xl p-3">
+            <p className="text-brand-200 font-medium">Active Projects</p>
+            <p className="text-white font-semibold mt-0.5 text-lg flex items-center gap-1.5">
+              <Award className="w-4 h-4 text-[#c8f084]" />
               <span>{projects.filter((p) => p.status !== 'COMPLETED' && p.status !== 'CLOSED').length}</span>
             </p>
           </div>
@@ -237,57 +219,69 @@ export default function ProfessorDashboard() {
       </div>
 
       {actionNotice && (
-        <div className="p-4 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold flex items-center gap-2 shadow-sm">
-          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+        <div className="p-3.5 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-semibold flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
           <span>{actionNotice}</span>
         </div>
       )}
 
-      {/* Tabs Switcher */}
-      <div className="flex border-b border-slate-200 space-x-2 pb-1">
+      {/* Tabs Switcher — horizontally scrollable on narrow screens without wrapping mid-word */}
+      <div className="dashboard-tabs flex gap-1.5 overflow-x-auto" role="tablist" aria-label="Faculty workspace sections">
         <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'APPLICATIONS'}
           onClick={() => setActiveTab('APPLICATIONS')}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
+          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 ${
             activeTab === 'APPLICATIONS'
-              ? 'bg-emerald-600 text-white shadow-sm'
-              : 'text-slate-600 hover:bg-slate-100'
+              ? 'bg-brand-900 text-white'
+              : 'text-slate-700 hover:bg-slate-100'
           }`}
         >
-          <GitPullRequest className="w-4 h-4" />
-          <span>Student Applications ({pendingApps.length})</span>
+          <GitPullRequest className="w-4 h-4 shrink-0" />
+          <span>Applications ({pendingApps.length})</span>
         </button>
         <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'PROJECTS'}
           onClick={() => setActiveTab('PROJECTS')}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
+          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 ${
             activeTab === 'PROJECTS'
-              ? 'bg-emerald-600 text-white shadow-sm'
-              : 'text-slate-600 hover:bg-slate-100'
+              ? 'bg-brand-900 text-white'
+              : 'text-slate-700 hover:bg-slate-100'
           }`}
         >
-          <FolderGit2 className="w-4 h-4" />
-          <span>Research Opportunities ({projects.length})</span>
+          <FolderGit2 className="w-4 h-4 shrink-0" />
+          <span>Opportunities ({projects.length})</span>
         </button>
         <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'DISCOVER'}
           onClick={() => setActiveTab('DISCOVER')}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
+          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 ${
             activeTab === 'DISCOVER'
-              ? 'bg-emerald-600 text-white shadow-sm'
-              : 'text-slate-600 hover:bg-slate-100'
+              ? 'bg-brand-900 text-white'
+              : 'text-slate-700 hover:bg-slate-100'
           }`}
         >
-          <Users className="w-4 h-4" />
+          <Users className="w-4 h-4 shrink-0" />
           <span>Discover Students</span>
         </button>
         <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'CIRCULARS'}
           onClick={() => setActiveTab('CIRCULARS')}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
+          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 ${
             activeTab === 'CIRCULARS'
-              ? 'bg-emerald-600 text-white shadow-sm'
-              : 'text-slate-600 hover:bg-slate-100'
+              ? 'bg-brand-900 text-white'
+              : 'text-slate-700 hover:bg-slate-100'
           }`}
         >
-          <Megaphone className="w-4 h-4" />
-          <span>College Circulars ({announcements.length})</span>
+          <Megaphone className="w-4 h-4 shrink-0" />
+          <span>Circulars ({announcements.length})</span>
         </button>
       </div>
 
@@ -296,8 +290,8 @@ export default function ProfessorDashboard() {
         <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
           <div className="flex items-center justify-between mb-5">
             <div>
-              <h2 className="text-lg font-bold text-slate-900">Student Applications to Supervised Projects</h2>
-              <p className="text-xs text-slate-500">Review student portfolio, USN, and department before accepting into your lab</p>
+              <h2 className="text-lg font-bold text-slate-900">Student applications</h2>
+              <p className="text-xs text-slate-500">Review each applicant’s profile and project proposal.</p>
             </div>
             <span className="text-xs font-semibold bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full border border-emerald-200">
               {pendingApps.length} Action Needed
@@ -305,7 +299,10 @@ export default function ProfessorDashboard() {
           </div>
 
           {applications.length === 0 ? (
-            <p className="text-xs text-slate-500 py-8 text-center">No student applications submitted yet.</p>
+            <div className="faculty-empty">
+              <p>No applications yet.</p>
+              <button type="button" onClick={() => setShowCreateModal(true)}>Post a research opportunity <ArrowRight size={16} /></button>
+            </div>
           ) : (
             <div className="space-y-4">
               {applications.map((app) => (

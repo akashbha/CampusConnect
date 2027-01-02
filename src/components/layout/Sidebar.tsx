@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { 
   Home, 
   Search, 
@@ -35,7 +35,32 @@ interface SidebarProps {
 
 export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   const { user, logout } = useAuth();
+  const location = useLocation();
   const [canManageAnnouncements, setCanManageAnnouncements] = useState(false);
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 767px)').matches);
+  const menuRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 767px)');
+    const sync = () => setIsMobile(media.matches);
+    media.addEventListener('change', sync);
+    return () => media.removeEventListener('change', sync);
+  }, []);
+  useEffect(() => {
+    if (!isOpen || !isMobile) return;
+    const previous = document.activeElement as HTMLElement | null;
+    const focusable = () => Array.from(menuRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') || []);
+    focusable()[0]?.focus();
+    const keyboard = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { event.preventDefault(); onClose(); }
+      if (event.key !== 'Tab') return;
+      const items = focusable();
+      const first = items[0], last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    };
+    document.addEventListener('keydown', keyboard);
+    return () => { document.removeEventListener('keydown', keyboard); previous?.focus(); };
+  }, [isOpen, isMobile, onClose]);
 
   const isStudent = user?.role === 'STUDENT';
   const isFaculty = user?.role === 'FACULTY' || user?.role === 'PROFESSOR';
@@ -137,17 +162,31 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
 
   const portal = getPortalInfo();
 
+  const isNavItemActive = (itemPath: string, routerActive: boolean): boolean => {
+    const [basePath, queryStr] = itemPath.split('?');
+    if (queryStr) {
+      const targetTab = new URLSearchParams(queryStr).get('tab');
+      const currentTab = new URLSearchParams(location.search).get('tab');
+      return location.pathname === basePath && currentTab === targetTab;
+    }
+    if (basePath === '/institution/dashboard') {
+      const currentTab = new URLSearchParams(location.search).get('tab');
+      return location.pathname === basePath && (!currentTab || currentTab.toUpperCase() === 'ANALYTICS');
+    }
+    return routerActive;
+  };
+
   return (
     <>
       <div 
-        className={`fixed inset-0 bg-slate-900/30  z-20 transition-opacity md:hidden ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+        className={`fixed inset-0 bg-slate-900/35 z-20 transition-opacity md:hidden ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
         onClick={onClose}
       />
       
-      <div className={`campus-sidebar fixed md:static inset-y-0 left-0 z-40 md:z-30 w-[82vw] max-w-72 md:w-64 bg-white md:bg-white/15  border-r border-white/25 shadow-sm md:shadow-sm transform transition-transform duration-300 ease-in-out flex flex-col pb-safe md:pb-0 ${isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}`}>
-        <div className="h-16 flex items-center justify-between px-4 border-b border-white/20 shrink-0">
+      <div ref={menuRef} inert={isMobile && !isOpen} role={isMobile && isOpen ? 'dialog' : undefined} aria-modal={isMobile && isOpen ? true : undefined} aria-label="Campus navigation" className={`campus-sidebar fixed md:static inset-y-0 left-0 z-40 md:z-30 w-[82vw] max-w-72 md:w-64 bg-[#faf9f4] border-r border-[#d5d9cc] transform transition-transform duration-300 ease-in-out flex flex-col pb-safe md:pb-0 ${isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}`}>
+        <div className="h-16 flex items-center justify-between px-4 border-b border-[#d5d9cc] shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="p-1 rounded-xl bg-white/40  border border-white/40 shadow-xs">
+            <div className="p-1 rounded-xl bg-[#fffefa] border border-[#d5d9cc]">
               <img
                 src="/rvce-logo.png"
                 alt="RVCE Logo"
@@ -156,7 +195,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
             </div>
             <div>
               <span className="text-sm font-semibold tracking-tight text-slate-900 block leading-none">Campus Connect</span>
-              <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-lg border inline-block mt-1  ${portal.color}`}>
+              <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border inline-block mt-1 ${portal.color}`}>
                 {portal.label}
               </span>
             </div>
@@ -165,62 +204,67 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
             type="button"
             onClick={onClose}
             aria-label="Close navigation menu"
-            className="md:hidden text-slate-500 hover:text-slate-700 p-1.5 rounded-xl hover:bg-white/30 transition-colors"
+            className="md:hidden text-slate-600 hover:text-slate-900 p-1.5 rounded-xl hover:bg-slate-100 transition-colors"
           >
             <X size={20} />
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto py-5 px-3 space-y-1.5">
-          {navItems.map((item) => (
-            <NavLink
-              key={item.label}
-              to={item.path}
-              onClick={() => onClose()}
-              className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 ${
-                  isActive 
-                    ? portal.activeClass
-                    : 'text-slate-700 hover:bg-white/35 hover:text-slate-900'
-                }`
-              }
-            >
-              <item.icon className="h-4 w-4 shrink-0 text-slate-600" />
-              <span>{item.label}</span>
-            </NavLink>
-          ))}
+        <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+          {navItems.map((item) => {
+            const [basePath] = item.path.split('?');
+            const routerActive =
+              basePath === '/announcements'
+                ? location.pathname === '/announcements'
+                : location.pathname === basePath || location.pathname.startsWith(`${basePath}/`);
+            const active = isNavItemActive(item.path, routerActive);
+            return (
+              <Link
+                key={item.label}
+                to={item.path}
+                onClick={() => onClose()}
+                aria-current={active ? 'page' : undefined}
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] transition-colors ${
+                  active
+                    ? 'bg-[#c8f084] text-[#132e26] font-semibold border border-[#b5e06a]'
+                    : 'text-slate-700 font-medium hover:bg-slate-100 hover:text-slate-900 border border-transparent'
+                }`}
+              >
+                <item.icon className={`h-4 w-4 shrink-0 ${active ? 'text-[#132e26]' : 'text-slate-600'}`} />
+                <span className="truncate">{item.label}</span>
+              </Link>
+            );
+          })}
         </nav>
 
-        <div className="p-3 border-t border-white/20 space-y-1 shrink-0 text-xs">
-          <NavLink
+        <div className="p-3 border-t border-[#d5d9cc] space-y-1 shrink-0 text-[13px]">
+          <Link
             to={`/profile/${user?.id}`}
             onClick={() => onClose()}
-            className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2 rounded-xl font-bold transition-all ${
-                isActive 
-                  ? 'bg-white/40 text-slate-900 border border-white/30 shadow-xs' 
-                  : 'text-slate-700 hover:bg-white/30 hover:text-slate-900'
-              }`
-            }
+            aria-current={location.pathname === `/profile/${user?.id}` ? 'page' : undefined}
+            className={`flex items-center gap-3 px-3 py-2 rounded-xl font-medium transition-colors ${
+              location.pathname === `/profile/${user?.id}`
+                ? 'bg-[#c8f084] text-[#132e26] font-semibold'
+                : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+            }`}
           >
-            <User className="h-4 w-4 shrink-0 text-slate-600" />
+            <User className="h-4 w-4 shrink-0" />
             <span>My Profile</span>
-          </NavLink>
+          </Link>
           
-          <NavLink
+          <Link
             to="/settings"
             onClick={() => onClose()}
-            className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2 rounded-xl font-bold transition-all ${
-                isActive 
-                  ? 'bg-white/40 text-slate-900 border border-white/30 shadow-xs' 
-                  : 'text-slate-700 hover:bg-white/30 hover:text-slate-900'
-              }`
-            }
+            aria-current={location.pathname === '/settings' ? 'page' : undefined}
+            className={`flex items-center gap-3 px-3 py-2 rounded-xl font-medium transition-colors ${
+              location.pathname === '/settings'
+                ? 'bg-[#c8f084] text-[#132e26] font-semibold'
+                : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+            }`}
           >
-            <Settings className="h-4 w-4 shrink-0 text-slate-600" />
+            <Settings className="h-4 w-4 shrink-0" />
             <span>Settings</span>
-          </NavLink>
+          </Link>
           
           <button
             onClick={() => {

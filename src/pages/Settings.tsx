@@ -11,6 +11,7 @@ import {
 import { useAuth } from '../contexts/AuthContext';
 import { api } from '../api/client';
 import { TrustBadge } from '../components/common/TrustBadge';
+import { PwaInstallButton } from '../pwa/PwaProvider';
 
 export const Settings: React.FC = () => {
   const { user, updateUser, refreshUser } = useAuth();
@@ -24,11 +25,13 @@ export const Settings: React.FC = () => {
   const [portfolio, setPortfolio] = useState(user?.portfolio || '');
   const [isSaving, setIsSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState('');
+  const [saveError, setSaveError] = useState('');
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSaving(true);
     setSaveMessage('');
+    setSaveError('');
 
     const skills = skillsStr
       .split(',')
@@ -60,6 +63,8 @@ export const Settings: React.FC = () => {
       updateUser(res.data);
       setSaveMessage('Profile and collaboration preferences saved successfully!');
       setTimeout(() => setSaveMessage(''), 3000);
+    } else {
+      setSaveError(res.error?.message || 'Your changes could not be saved. Please try again.');
     }
   };
 
@@ -75,12 +80,19 @@ export const Settings: React.FC = () => {
         </p>
       </div>
 
+      <section className="rounded-xl border border-slate-200 bg-white p-5 space-y-3">
+        <h2 className="text-lg font-semibold text-brand-950">Campus Connect app</h2>
+        <p className="text-sm text-slate-600">Install the app for quick access from your home screen or desktop.</p>
+        <PwaInstallButton />
+      </section>
+
       {saveMessage && (
         <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
           <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
           <span>{saveMessage}</span>
         </div>
       )}
+      {saveError && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">{saveError}</p>}
 
       {/* Institutional Verification Card (Read-only verified data) */}
       <div className="p-6 rounded-xl bg-white border border-[#d5d9cc] shadow-sm space-y-4">

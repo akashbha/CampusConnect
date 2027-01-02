@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { getAnimatedFaceAvatar, getInlineAnimatedFaceSvg } from '../../utils/avatar';
 
 export interface UserAvatarProps {
   src?: string;
@@ -26,7 +25,6 @@ export const UserAvatar: React.FC<UserAvatarProps> = ({
   src,
   name = 'User',
   role = 'STUDENT',
-  id,
   className = '',
   size = 'md',
   showBadge = false,
@@ -38,14 +36,6 @@ export const UserAvatar: React.FC<UserAvatarProps> = ({
   React.useEffect(() => {
     setHasError(false);
   }, [src]);
-
-  // Compute the optimal animated face avatar URL
-  const resolvedAvatarUrl = React.useMemo(() => {
-    if (hasError) {
-      return getInlineAnimatedFaceSvg(name || id || 'scholar', role);
-    }
-    return getAnimatedFaceAvatar(src || id || name, role, name);
-  }, [src, id, name, role, hasError]);
 
   const hasCustomSize = className.includes('w-') || className.includes('h-');
   const sizeClasses = hasCustomSize ? '' : (SIZE_MAP[size] || SIZE_MAP.md);
@@ -65,17 +55,23 @@ export const UserAvatar: React.FC<UserAvatarProps> = ({
         onClick ? 'cursor-pointer' : ''
       } ${className}`}
     >
-      <img
-        src={resolvedAvatarUrl}
-        alt={`${name}'s animated face avatar`}
-        loading="lazy"
-        onError={() => setHasError(true)}
-        className={`w-full h-full ${roundedClass} object-cover bg-slate-100 shadow-sm transition-all duration-300 ${roleRing} ${
-          animated
-            ? 'group-hover:scale-105 group-hover:shadow-md'
-            : ''
-        }`}
-      />
+      {src && /^(data:image\/(png|jpeg|webp|gif);base64,|blob:|\/uploads\/)/i.test(src) && !hasError ? (
+        <img
+          src={src}
+          alt={name}
+          loading="lazy"
+          onError={() => setHasError(true)}
+          className={`w-full h-full ${roundedClass} object-cover bg-slate-100 shadow-sm transition-all duration-300 ${roleRing} ${
+            animated
+              ? 'group-hover:scale-105 group-hover:shadow-md'
+              : ''
+          }`}
+        />
+      ) : (
+        <span className="campus-initials" role="img" aria-label={name}>
+          {name.trim().split(/\s+/).filter(part => !/^dr\.?$/i.test(part)).slice(0, 2).map(part => part[0]).join('').toUpperCase()}
+        </span>
+      )}
 
       {showBadge && (
         <span

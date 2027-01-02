@@ -462,8 +462,8 @@ export default function Campus() {
         </section>
       )}
 
-      {/* Filter pills */}
-      <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+      {/* Filter pills — wrap cleanly on desktop, horizontally scrollable on mobile */}
+      <div className="flex sm:flex-wrap gap-2 overflow-x-auto sm:overflow-visible pb-1 no-scrollbar">
         {['All', 'My achievements', 'My rooms', ...kinds.filter((k) => k !== 'Story')].map((k) => (
           <button
             key={k}
@@ -471,8 +471,8 @@ export default function Campus() {
             onClick={() => setFilter(k)}
             className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               filter === k
-                ? 'bg-slate-900 text-white'
-                : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                ? 'bg-brand-900 text-white'
+                : 'border border-[#d5d9cc] bg-[#fffefa] text-slate-700 hover:bg-slate-100'
             }`}
           >
             {k}

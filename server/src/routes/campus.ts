@@ -3,6 +3,7 @@ import { Router } from 'express';
 import { randomUUID } from 'node:crypto';
 import { sql } from '../db/sqlite';
 import { authenticate, AuthenticatedRequest } from '../utils/auth';
+import { imageAttachment } from '../../../src/shared/media';
 
 const kinds = ['Story','Achievement','Sidequest','Looking for team','Build room','Skill swap','Campus event','Circle','Demo reel','Poll','Study room','Office hours'];
 sql.exec(`
@@ -103,7 +104,7 @@ campusRouter.get('/',(req:AuthenticatedRequest,res)=>{
 campusRouter.post('/',(req:AuthenticatedRequest,res)=>{
  const user=req.user!;
  const {kind,title,body='',media=''}=req.body;
- if(!kinds.includes(kind)||typeof title!=='string'||!title.trim()||title.length>100||typeof body!=='string'||body.length>1200||typeof media!=='string'||(media && !/^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(media))||media.length>2000000)
+ if(!kinds.includes(kind)||typeof title!=='string'||!title.trim()||title.length>100||typeof body!=='string'||body.length>1200||typeof media!=='string'||(media && (!/^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(media)||!imageAttachment(media)))||media.length>2000000)
  return res.status(400).json({error:{message:'Check the title, description, and media size.'}});
  if(kind==='Office hours' && user.role==='STUDENT')return res.status(403).json({error:{message:'Faculty publish office hours.'}});
  const now=Date.now();

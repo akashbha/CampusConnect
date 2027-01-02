@@ -1,5 +1,5 @@
 import { campusRouter } from './campus';
-import { createAccountsRouter } from './accounts';
+import { createAccountsRouter, isAccountEmailConfigured, issueAccountLink } from './accounts';
 import { normalizeInstitutionId } from '../services/announcementService';
 import { Router, Response } from 'express';
 import { db } from '../db/store';
@@ -15,6 +15,7 @@ import {
   verifyRefreshToken,
   hashPassword,
   comparePassword,
+  comparePasswordAsync,
 } from '../utils/auth';
 import { calculateMatch, getRankedMatches } from '../services/matchingEngine';
 import { SocketManager } from '../sockets/socketHandler';
@@ -74,36 +75,70 @@ const REFRESH_COOKIE_OPTIONS = {
   sameSite: 'strict' as const,
 };
   const router = Router();
+  const authRateMap = new Map<string, { count: number; resetAt: number }>();
+  const checkAuthLimit = (key: string, max: number, windowMs: number): boolean => {
+    const now = Date.now();
+    const cur = authRateMap.get(key);
+    if (!cur || cur.resetAt <= now) {
+      authRateMap.set(key, { count: 1, resetAt: now + windowMs });
+      if (authRateMap.size > 10_000) {
+        for (const [k, v] of authRateMap) if (v.resetAt <= now) authRateMap.delete(k);
+      }
+      return true;
+    }
+    if (cur.count >= max) return false;
+    cur.count++;
+    return true;
+  };
+  router.use((req, res, next) => {
+    const p = req.path;
+    if (req.method !== 'POST') return next();
+    if (p === '/auth/login' || p === '/auth/student/login' || p === '/auth/professor/login' || p === '/auth/institution/login') {
+      const emailKey = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+      if (!checkAuthLimit(`ip:${req.ip}:login`, 300, 60_000) || (emailKey && !checkAuthLimit(`acct:${req.ip}:${emailKey}`, 15, 15 * 60_000))) {
+        return res.status(429).json({
+          success: false,
+          error: { code: 'RATE_LIMITED', message: 'Too many sign-in attempts. Please try again later.' },
+        });
+      }
+    } else if (p === '/auth/register' || p === '/auth/student/register') {
+      if (!checkAuthLimit(`ip:${req.ip}:register`, 30, 15 * 60_000)) {
+        return res.status(429).json({
+          success: false,
+          error: { code: 'RATE_LIMITED', message: 'Too many registration attempts. Please try again later.' },
+        });
+      }
+    } else if (p === '/auth/refresh') {
+      if (!checkAuthLimit(`ip:${req.ip}:refresh`, 300, 60_000)) {
+        return res.status(429).json({
+          success: false,
+          error: { code: 'RATE_LIMITED', message: 'Too many token refresh attempts. Please try again later.' },
+        });
+      }
+    }
+    next();
+  });
   router.use('/campus', campusRouter);
   router.use(createAccountsRouter());
 
   // ==========================================
   // AUTH ROUTES
   // ==========================================
-  router.post('/auth/register', (req, res) => {
+  router.post('/auth/register', async (req, res) => {
     const {
       name,
       email,
       password,
-      institutionId,
       studentId,
       usn,
       degreeLevel,
       program,
-      facultyId,
-      designation,
       department,
       year,
       semester,
       skills,
       bio,
       role = 'STUDENT',
-      researchInterests,
-      areasOfExpertise,
-      qualifications,
-      principalName,
-      institutionName,
-      institutionEmail,
     } = req.body;
 
     if (!email || !password || !name || !department) {
@@ -122,7 +157,8 @@ const REFRESH_COOKIE_OPTIONS = {
     }
 
     const allowedDomain = process.env.ALLOWED_EMAIL_DOMAIN || 'rvce.edu.in';
-    if (!email.toLowerCase().endsWith(`@${allowedDomain}`)) {
+    const normalizedEmail = email.trim().toLowerCase();
+    if (!normalizedEmail.endsWith(`@${allowedDomain.toLowerCase()}`)) {
       return res.status(403).json({
         success: false,
         error: { code: 'INVALID_DOMAIN', message: `Registration is restricted to ${allowedDomain} emails.` },
@@ -133,117 +169,128 @@ const REFRESH_COOKIE_OPTIONS = {
       return res.status(403).json({ success: false, error: { code: 'ROLE_REQUIRES_APPROVAL', message: 'Faculty and administrator accounts must be provisioned by your institution.' } });
     }
 
-    const assignedRole: UserRole = ['STUDENT', 'FACULTY', 'COLLEGE_ADMIN', 'ADMIN'].includes(role) ? role as UserRole : 'STUDENT';
-
-    let resolvedUsn = studentId || usn;
-    if (assignedRole === 'STUDENT') {
-      if (!resolvedUsn) {
-        return res.status(400).json({
-          success: false,
-          error: { code: 'VALIDATION_ERROR', message: 'USN is required for students.' },
-        });
-      }
-      
-      const usnRegex = /^1RV[0-9]{2}[A-Z]{2,4}[0-9]{2,3}$/i;
-      if (!usnRegex.test(resolvedUsn)) {
-         return res.status(400).json({
-          success: false,
-          error: { code: 'INVALID_USN_FORMAT', message: 'Invalid USN format. Example: 1RV21CS045 or 1RV23SCS01' },
-        });
-      }
+    const resolvedUsn = String(studentId || usn || '').trim().toUpperCase();
+    if (!resolvedUsn) {
+      return res.status(400).json({
+        success: false,
+        error: { code: 'VALIDATION_ERROR', message: 'USN is required for students.' },
+      });
     }
 
-    const existing = db.getUserByEmail(email);
+    const usnRegex = /^1RV[0-9]{2}[A-Z]{2,4}[0-9]{2,3}$/i;
+    if (!usnRegex.test(resolvedUsn)) {
+      return res.status(400).json({
+        success: false,
+        error: { code: 'INVALID_USN_FORMAT', message: 'Invalid USN format. Example: 1RV21CS045 or 1RV23SCS01' },
+      });
+    }
+
+    const existing = db.getUserByEmail(normalizedEmail);
     if (existing) {
       return res.status(409).json({
         success: false,
         error: { code: 'EMAIL_ALREADY_EXISTS', message: 'An account with this institutional email already exists.' },
       });
     }
-    
-    // Check if USN is unique
-    if (assignedRole === 'STUDENT' && resolvedUsn) {
-      const existingUsn = db.getUsers().find(u => u.usn?.toLowerCase() === resolvedUsn!.toLowerCase() || u.studentId?.toLowerCase() === resolvedUsn!.toLowerCase());
-      if (existingUsn) {
-         return res.status(409).json({
-          success: false,
-          error: { code: 'USN_ALREADY_EXISTS', message: 'An account with this USN already exists.' },
-        });
-      }
+
+    const existingUsn = db.getUsers().find(
+      (u) => u.usn?.toLowerCase() === resolvedUsn.toLowerCase() || u.studentId?.toLowerCase() === resolvedUsn.toLowerCase()
+    );
+    if (existingUsn) {
+      return res.status(409).json({
+        success: false,
+        error: { code: 'USN_ALREADY_EXISTS', message: 'An account with this USN already exists.' },
+      });
+    }
+
+    const emailConfigured = isAccountEmailConfigured();
+    if (process.env.NODE_ENV === 'production' && !emailConfigured) {
+      return res.status(503).json({
+        success: false,
+        error: {
+          code: 'EMAIL_NOT_CONFIGURED',
+          message: 'Student verification email is not configured. Contact your administrator.',
+        },
+      });
     }
 
     const now = new Date().toISOString();
     const newUser: User = {
       id: `usr_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
       name: name.trim(),
-      email: email.trim().toLowerCase(),
+      email: normalizedEmail,
       institutionId: 'inst_rvce',
-      studentId: assignedRole === 'STUDENT' ? resolvedUsn : undefined,
-      usn: assignedRole === 'STUDENT' ? resolvedUsn : undefined,
-      degreeLevel: assignedRole === 'STUDENT' ? (degreeLevel === 'PG' ? 'PG' : 'UG') : undefined,
-      program: assignedRole === 'STUDENT' ? (program || (degreeLevel === 'PG' ? 'M.Tech Computer Science' : 'B.E. Computer Science')) : undefined,
-      facultyId: assignedRole !== 'STUDENT' ? (facultyId || `FAC-${department.substring(0, 3).toUpperCase()}-${Math.floor(100 + Math.random() * 900)}`) : undefined,
-      designation: designation || (assignedRole === 'FACULTY' ? 'Assistant Faculty' : assignedRole === 'COLLEGE_ADMIN' ? 'Head of Institution' : undefined),
+      studentId: resolvedUsn,
+      usn: resolvedUsn,
+      degreeLevel: degreeLevel === 'PG' ? 'PG' : 'UG',
+      program: program || (degreeLevel === 'PG' ? 'M.Tech Computer Science' : 'B.E. Computer Science'),
       department: department.trim(),
-      year: assignedRole === 'STUDENT' ? (Number(year) || 1) : 0,
-      semester: assignedRole === 'STUDENT' ? (Number(semester) || (Number(year) ? Number(year) * 2 - 1 : 1)) : undefined,
-      avatar: assignedRole === 'FACULTY'
-        ? `https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80`
-        : assignedRole === 'COLLEGE_ADMIN'
-        ? `https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80`
-        : `https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=400&q=80`,
-      bio: bio || (assignedRole === 'FACULTY' ? 'Faculty mentor actively supervising research and student innovation initiatives.' : assignedRole === 'COLLEGE_ADMIN' ? 'Institutional administrator championing interdisciplinary campus collaboration.' : 'Student looking to build meaningful cross-department projects.'),
-      skills: Array.isArray(skills) ? skills : [],
+      year: Number(year) || 1,
+      semester: Number(semester) || (Number(year) ? Number(year) * 2 - 1 : 1),
+      avatar: `https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=400&q=80`,
+      bio: typeof bio === 'string' && bio.trim() ? bio.trim() : 'Student looking to build meaningful cross-department projects.',
+      skills: Array.isArray(skills) ? skills.filter((s) => typeof s === 'string').map((s) => s.trim()).filter(Boolean) : [],
       interests: [],
       languages: ['English'],
       availability: 'AVAILABLE',
       verified: false,
       verificationStatus: 'PENDING',
-      role: assignedRole,
-      status: 'ACTIVE',
+      emailVerified: false,
+      role: 'STUDENT',
+      status: 'PENDING_VERIFICATION',
       lastSeen: now,
       createdAt: now,
       updatedAt: now,
-      researchInterests: Array.isArray(researchInterests) ? researchInterests : [],
-      areasOfExpertise: Array.isArray(areasOfExpertise) ? areasOfExpertise : [],
-      qualifications: Array.isArray(qualifications) ? qualifications : [],
-      principalName,
-      institutionName,
-      institutionEmail,
+      researchInterests: [],
+      areasOfExpertise: [],
+      qualifications: [],
       stats: {
         completedProjects: 0,
         collaborationCount: 0,
-        rating: 5.0,
+        rating: 0,
         reviewCount: 0,
       },
     };
 
     (newUser as any).passwordHash = hashPassword(password);
+    (newUser as any).sessionVersion = 0;
     db.createUser(newUser);
 
-    const tokens = generateTokens(newUser.id);
-    
-    // Send Welcome Email
-    sendEmail({
-      to: newUser.email,
-      subject: 'Welcome to Campus Connect - RVCE',
-      text: `Hello ${newUser.name},\n\nWelcome to Campus Connect. Your account has been created.\n\nRegards,\nCampus Connect Team`
-    }).catch(console.error);
+    let verificationSent = false;
+    let expiresAt: string | undefined;
+    if (emailConfigured) {
+      try {
+        const issued = await issueAccountLink('email_verify', newUser.email, { userId: newUser.id });
+        verificationSent = true;
+        expiresAt = issued.expiresAt;
+      } catch (err: any) {
+        db.deleteUser(newUser.id);
+        return res.status(503).json({
+          success: false,
+          error: {
+            code: err?.code || 'EMAIL_DELIVERY_FAILED',
+            message: 'Could not send verification email. Please try again later.',
+          },
+        });
+      }
+    }
 
     const safeUser = db.sanitizeUser(newUser);
-
-    res.cookie('campus_connect_refresh_token', tokens.refreshToken, {
-      ...REFRESH_COOKIE_OPTIONS,
-      maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
-    });
-
     return res.status(201).json({
       success: true,
-      data: { user: safeUser, tokens: { accessToken: tokens.accessToken } },
+      message: verificationSent
+        ? 'Account created. Check your institutional email to verify ownership before signing in.'
+        : 'Account created and pending email verification.',
+      data: {
+        user: safeUser,
+        requiresEmailVerification: true,
+        verificationSent,
+        ...(expiresAt ? { expiresAt } : {}),
+      },
     });
   });
 
-  router.post('/auth/login', (req, res) => {
+  router.post('/auth/login', async (req, res) => {
     const { email, password, expectedRole } = req.body;
 
     if (!email || !password) {
@@ -261,7 +308,10 @@ const REFRESH_COOKIE_OPTIONS = {
       });
     }
 
-    const isValid = typeof password === 'string' && Boolean((user as any).passwordHash) && comparePassword(password, (user as any).passwordHash);
+    const isValid =
+      typeof password === 'string' &&
+      Boolean((user as any).passwordHash) &&
+      (await comparePasswordAsync(password, (user as any).passwordHash));
     if (!isValid) {
       return res.status(401).json({
         success: false,
@@ -280,6 +330,17 @@ const REFRESH_COOKIE_OPTIONS = {
       return res.status(403).json({
         success: false,
         error: { code: 'ACCOUNT_SUSPENDED', message: 'Account is suspended. Please contact institutional administration.' },
+      });
+    }
+
+    if (user.status === 'PENDING_VERIFICATION' || (user.role === 'STUDENT' && user.emailVerified === false)) {
+      return res.status(403).json({
+        success: false,
+        error: {
+          code: 'EMAIL_NOT_VERIFIED',
+          message: 'Please verify your institutional email address before signing in.',
+          email: user.email,
+        },
       });
     }
 
@@ -353,6 +414,18 @@ const REFRESH_COOKIE_OPTIONS = {
       return res.status(401).json({
         success: false,
         error: { code: 'USER_NOT_FOUND', message: 'User not found.' },
+      });
+    }
+    if (user.status === 'SUSPENDED') {
+      return res.status(403).json({
+        success: false,
+        error: { code: 'ACCOUNT_SUSPENDED', message: 'Account is suspended.' },
+      });
+    }
+    if (user.status === 'PENDING_VERIFICATION' || (user.role === 'STUDENT' && user.emailVerified === false)) {
+      return res.status(403).json({
+        success: false,
+        error: { code: 'EMAIL_NOT_VERIFIED', message: 'Please verify your institutional email address before continuing.' },
       });
     }
 

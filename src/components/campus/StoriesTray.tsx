@@ -319,6 +319,7 @@ export function StoriesTray({
       {/* Instagram-style horizontal Stories tray */}
       <section
         aria-label="Campus stories"
+        data-empty={groups.length === 0}
         className="rounded-2xl border border-slate-200 bg-white px-4 py-4"
       >
         <div className="flex items-center justify-between mb-3 px-1">
@@ -334,7 +335,8 @@ export function StoriesTray({
           </button>
         </div>
 
-        <div className="flex items-start gap-4 overflow-x-auto pb-1 no-scrollbar">
+        {groups.length === 0 && <p className="stories-empty-note hidden text-sm text-slate-600">No stories yet. Share a campus moment.</p>}
+        <div className="stories-row flex items-start gap-4 overflow-x-auto pb-1 no-scrollbar">
           {/* Your Story / Add Story bubble */}
           <div className="flex flex-col items-center gap-1.5 shrink-0 w-[76px]">
             <div className="relative">
@@ -420,18 +422,19 @@ export function StoriesTray({
             ))}
 
           {groups.length === 0 && (
-            <button
-              type="button"
-              onClick={() => setCreateOpen(true)}
-              className="flex flex-col items-center gap-1.5 shrink-0 w-[76px] text-slate-400 hover:text-brand-700 transition-colors"
-            >
-              <div className="flex h-[74px] w-[74px] items-center justify-center rounded-full border-2 border-dashed border-slate-300 bg-slate-50">
-                <Plus className="h-6 w-6" />
+            <div className="flex flex-1 min-w-[200px] items-center justify-between gap-3 rounded-xl border border-dashed border-[#d5d9cc] bg-[#faf9f4] px-4 py-3.5 text-left">
+              <div>
+                <p className="text-xs font-semibold text-slate-900">No active campus stories yet</p>
+                <p className="text-xs text-slate-600 mt-0.5">Share a 24-hour snapshot, lab win, or team callout.</p>
               </div>
-              <span className="w-full truncate text-center text-[11px] font-medium">
-                New story
-              </span>
-            </button>
+              <button
+                type="button"
+                onClick={() => setCreateOpen(true)}
+                className="shrink-0 rounded-lg bg-brand-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-800 transition-colors"
+              >
+                Post story
+              </button>
+            </div>
           )}
         </div>
       </section>
