@@ -319,6 +319,7 @@ export function StoriesTray({
       {/* Instagram-style horizontal Stories tray */}
       <section
         aria-label="Campus stories"
+        data-empty={groups.length === 0}
         className="rounded-2xl border border-slate-200 bg-white px-4 py-4"
       >
         <div className="flex items-center justify-between mb-3 px-1">
@@ -334,7 +335,8 @@ export function StoriesTray({
           </button>
         </div>
 
-        <div className="flex items-start gap-4 overflow-x-auto pb-1 no-scrollbar">
+        {groups.length === 0 && <p className="stories-empty-note hidden text-sm text-slate-600">No stories yet. Share a campus moment.</p>}
+        <div className="stories-row flex items-start gap-4 overflow-x-auto pb-1 no-scrollbar">
           {/* Your Story / Add Story bubble */}
           <div className="flex flex-col items-center gap-1.5 shrink-0 w-[76px]">
             <div className="relative">

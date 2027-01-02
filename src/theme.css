@@ -654,3 +654,11 @@ button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
   .cc-landing .cc-project-grid article:is(:hover,:focus-within)::before,
   .cc-landing .cc-step-grid article:hover, .cc-landing .cc-hero-content .cc-white-button:hover { transform: none; }
 }
+
+@media (max-width: 767px) {
+  .student-stories [data-empty="true"] { padding: 8px 16px 12px; }
+  .student-stories [data-empty="true"] .stories-row { display: none; }
+  .student-stories [data-empty="true"] > div:first-child { margin-bottom: 0; padding: 0; }
+  .student-stories [data-empty="true"] > div:first-child button { font-size: 14px; }
+  .student-stories .stories-empty-note { display: block; }
+}
